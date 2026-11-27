@@ -1,0 +1,18 @@
+# Godot
+.godot/
+.import/
+*.translation
+export_credentials.cfg
+/android/
+/build/
+
+# Node / Python tooling
+node_modules/
+__pycache__/
+*.pyc
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+*.tmp
