@@ -457,6 +457,30 @@
       "growth_rate": "medium_slow",
       "base_happiness": 70
     },
+    "gothita": {
+      "name_es": "Gothita",
+      "genus_es": "Pokémon Inquisitivo",
+      "capture_rate": 200,
+      "base_exp": 58,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "gothitelle": {
+      "name_es": "Gothitelle",
+      "genus_es": "Pokémon Astro",
+      "capture_rate": 50,
+      "base_exp": 221,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "gothorita": {
+      "name_es": "Gothorita",
+      "genus_es": "Pokémon Manipulador",
+      "capture_rate": 100,
+      "base_exp": 137,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
     "granbull": {
       "name_es": "Granbull",
       "genus_es": "Pokémon Hada",
@@ -2172,6 +2196,9 @@
     },
     "machpunch": {
       "name_es": "Ultrapuño"
+    },
+    "magicroom": {
+      "name_es": "Zona Mágica"
     },
     "magneticflux": {
       "name_es": "Aura Magnética"

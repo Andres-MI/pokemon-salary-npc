@@ -27,7 +27,7 @@ func test_type_chart_known_matchups() -> void:
 
 func test_species_count() -> void:
 	var files := DirAccess.get_files_at(SPECIES_DIR)
-	assert_eq(files.size(), 191)
+	assert_eq(files.size(), 194)
 
 
 func test_every_class_has_three_existing_starters() -> void:
