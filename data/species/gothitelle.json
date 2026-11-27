@@ -1,0 +1,96 @@
+{
+  "id": "gothitelle",
+  "num": 576,
+  "gen": 5,
+  "name_en": "Gothitelle",
+  "name_es": "Gothitelle",
+  "genus_es": "Pokémon Astro",
+  "types": [
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 70,
+    "atk": 55,
+    "def": 95,
+    "spa": 95,
+    "spd": 110,
+    "spe": 65
+  },
+  "bst": 490,
+  "gender_ratio": {
+    "m": 0.25,
+    "f": 0.75
+  },
+  "weight_kg": 44,
+  "family": "gothita",
+  "prevo": "gothorita",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "confusion"
+    ],
+    [
+      1,
+      "playnice"
+    ],
+    [
+      1,
+      "pound"
+    ],
+    [
+      1,
+      "tickle"
+    ],
+    [
+      12,
+      "psybeam"
+    ],
+    [
+      16,
+      "charm"
+    ],
+    [
+      20,
+      "psyshock"
+    ],
+    [
+      24,
+      "hypnosis"
+    ],
+    [
+      28,
+      "faketears"
+    ],
+    [
+      35,
+      "psychup"
+    ],
+    [
+      40,
+      "psychic"
+    ],
+    [
+      48,
+      "flatter"
+    ],
+    [
+      56,
+      "futuresight"
+    ],
+    [
+      64,
+      "magicroom"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 50,
+  "base_exp": 221,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/gothitelle.png",
+    "back": "res://assets/sprites/pokemon/back/gothitelle.png"
+  }
+}
