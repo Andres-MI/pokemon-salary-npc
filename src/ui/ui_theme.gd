@@ -1,6 +1,7 @@
 class_name UITheme
 extends RefCounted
-## Theme global: fuentes legibles a 256x192 y botones con foco visible.
+## Theme global (project setting gui/theme/custom = src/ui/theme.tres, generado con tools/make_theme.gd):
+## fuentes legibles a 256x192 y botones con foco visible.
 
 const BG := Color(0.09, 0.11, 0.18)
 const PANEL := Color(0.14, 0.17, 0.27)

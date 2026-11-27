@@ -30,6 +30,7 @@ pointing/emulate_touch_from_mouse=true
 
 [gui]
 
+theme/custom="res://src/ui/theme.tres"
 theme/default_font_antialiasing=0
 theme/default_font_hinting=2
 theme/default_font_subpixel_positioning=0

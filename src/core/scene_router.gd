@@ -21,10 +21,6 @@ var last_args: Dictionary = {}
 var _args: Dictionary = {}
 
 
-func _ready() -> void:
-	get_tree().root.theme = UITheme.build()
-
-
 func goto(scene: StringName, args: Dictionary = {}) -> void:
 	last_scene = scene
 	last_args = args
