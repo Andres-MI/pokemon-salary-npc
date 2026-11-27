@@ -3,7 +3,8 @@
   "num": 42,
   "gen": 1,
   "name_en": "Golbat",
-  "name_es": null,
+  "name_es": "Golbat",
+  "genus_es": "Pokémon Murciélago",
   "types": [
     "poison",
     "flying"
@@ -85,10 +86,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 91,
-    "growth_rate": "medium_fast"
+  "catch_rate": 90,
+  "base_exp": 159,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/golbat.png",
+    "back": "res://assets/sprites/pokemon/back/golbat.png"
   }
 }

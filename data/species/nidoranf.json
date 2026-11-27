@@ -3,7 +3,8 @@
   "num": 29,
   "gen": 1,
   "name_en": "Nidoran-F",
-  "name_es": null,
+  "name_es": "Nidoran♀",
+  "genus_es": "Pokémon Pin Veneno",
   "types": [
     "poison"
   ],
@@ -88,10 +89,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 55,
-    "growth_rate": "medium_fast"
+  "catch_rate": 235,
+  "base_exp": 55,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/nidoranf.png",
+    "back": "res://assets/sprites/pokemon/back/nidoranf.png"
   }
 }

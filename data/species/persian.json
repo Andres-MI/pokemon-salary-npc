@@ -3,7 +3,8 @@
   "num": 53,
   "gen": 1,
   "name_en": "Persian",
-  "name_es": null,
+  "name_es": "Persian",
+  "genus_es": "Pokémon Gato Fino",
   "types": [
     "normal"
   ],
@@ -88,10 +89,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 198,
-    "growth_rate": "medium_fast"
+  "catch_rate": 90,
+  "base_exp": 154,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/persian.png",
+    "back": "res://assets/sprites/pokemon/back/persian.png"
   }
 }

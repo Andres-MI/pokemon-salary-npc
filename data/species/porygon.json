@@ -3,7 +3,8 @@
   "num": 137,
   "gen": 1,
   "name_en": "Porygon",
-  "name_es": null,
+  "name_es": "Porygon",
+  "genus_es": "Pokémon Virtual",
   "types": [
     "normal"
   ],
@@ -81,10 +82,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 79,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 79,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/porygon.png",
+    "back": "res://assets/sprites/pokemon/back/porygon.png"
   }
 }

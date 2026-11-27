@@ -3,7 +3,8 @@
   "num": 35,
   "gen": 1,
   "name_en": "Clefairy",
-  "name_es": null,
+  "name_es": "Clefairy",
+  "genus_es": "Pokémon Hada",
   "types": [
     "fairy"
   ],
@@ -120,10 +121,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 65,
-    "growth_rate": "medium_fast"
+  "catch_rate": 150,
+  "base_exp": 113,
+  "growth_rate": "fast",
+  "base_happiness": 140,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/clefairy.png",
+    "back": "res://assets/sprites/pokemon/back/clefairy.png"
   }
 }

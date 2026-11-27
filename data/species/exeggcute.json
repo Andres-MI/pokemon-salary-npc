@@ -3,7 +3,8 @@
   "num": 102,
   "gen": 1,
   "name_en": "Exeggcute",
-  "name_es": null,
+  "name_es": "Exeggcute",
+  "genus_es": "Pokémon Huevo",
   "types": [
     "grass",
     "psychic"
@@ -89,10 +90,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 65,
-    "growth_rate": "medium_fast"
+  "catch_rate": 90,
+  "base_exp": 65,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/exeggcute.png",
+    "back": "res://assets/sprites/pokemon/back/exeggcute.png"
   }
 }

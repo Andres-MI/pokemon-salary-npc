@@ -3,7 +3,8 @@
   "num": 228,
   "gen": 2,
   "name_en": "Houndour",
-  "name_es": null,
+  "name_es": "Houndour",
+  "genus_es": "Pokémon Siniestro",
   "types": [
     "dark",
     "fire"
@@ -101,10 +102,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 66,
-    "growth_rate": "medium_fast"
+  "catch_rate": 120,
+  "base_exp": 66,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/houndour.png",
+    "back": "res://assets/sprites/pokemon/back/houndour.png"
   }
 }

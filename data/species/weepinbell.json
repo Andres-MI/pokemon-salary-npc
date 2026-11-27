@@ -3,7 +3,8 @@
   "num": 70,
   "gen": 1,
   "name_en": "Weepinbell",
-  "name_es": null,
+  "name_es": "Weepinbell",
+  "genus_es": "Pokémon Matamoscas",
   "types": [
     "grass",
     "poison"
@@ -93,10 +94,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 78,
-    "growth_rate": "medium_fast"
+  "catch_rate": 120,
+  "base_exp": 137,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/weepinbell.png",
+    "back": "res://assets/sprites/pokemon/back/weepinbell.png"
   }
 }

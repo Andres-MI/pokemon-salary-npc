@@ -24,4 +24,4 @@
 | Pandillero/a | Siniestro | Poochyena, Houndour, Murkrow |
 | Bailarín/Bailarina | Hada | Clefairy, Jigglypuff, Snubbull |
 
-Sprites de entrenador: estilo Gen 3; las variantes que no existan se editarán/recolorearán (fase de arte).
+Sprites de entrenador: estilo Gen 5 (a juego con los Pokémon); las variantes que no existan se editarán/recolorearán (fase de arte).

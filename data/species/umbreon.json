@@ -3,7 +3,8 @@
   "num": 197,
   "gen": 2,
   "name_en": "Umbreon",
-  "name_es": null,
+  "name_es": "Umbreon",
+  "genus_es": "Pokémon Luz Lunar",
   "types": [
     "dark"
   ],
@@ -124,10 +125,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 236,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 184,
+  "growth_rate": "medium",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/umbreon.png",
+    "back": "res://assets/sprites/pokemon/back/umbreon.png"
   }
 }

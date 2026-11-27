@@ -3,7 +3,8 @@
   "num": 136,
   "gen": 1,
   "name_en": "Flareon",
-  "name_es": null,
+  "name_es": "Flareon",
+  "genus_es": "Pokémon Llama",
   "types": [
     "fire"
   ],
@@ -120,10 +121,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 236,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 184,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/flareon.png",
+    "back": "res://assets/sprites/pokemon/back/flareon.png"
   }
 }

@@ -3,7 +3,8 @@
   "num": 238,
   "gen": 2,
   "name_en": "Smoochum",
-  "name_es": null,
+  "name_es": "Smoochum",
+  "genus_es": "Pokémon Beso",
   "types": [
     "ice",
     "psychic"
@@ -93,10 +94,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 61,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 61,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/smoochum.png",
+    "back": "res://assets/sprites/pokemon/back/smoochum.png"
   }
 }

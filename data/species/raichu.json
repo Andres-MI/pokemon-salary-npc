@@ -3,7 +3,8 @@
   "num": 26,
   "gen": 1,
   "name_en": "Raichu",
-  "name_es": null,
+  "name_es": "Raichu",
+  "genus_es": "Pokémon Ratón",
   "types": [
     "electric"
   ],
@@ -112,10 +113,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 218,
-    "growth_rate": "medium_fast"
+  "catch_rate": 75,
+  "base_exp": 218,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/raichu.png",
+    "back": "res://assets/sprites/pokemon/back/raichu.png"
   }
 }

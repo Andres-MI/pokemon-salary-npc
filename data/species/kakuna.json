@@ -3,7 +3,8 @@
   "num": 14,
   "gen": 1,
   "name_en": "Kakuna",
-  "name_es": null,
+  "name_es": "Kakuna",
+  "genus_es": "Pokémon Capullo",
   "types": [
     "bug",
     "poison"
@@ -41,10 +42,12 @@
     ]
   ],
   "learnset_source_gen": 7,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 41,
-    "growth_rate": "medium_fast"
+  "catch_rate": 120,
+  "base_exp": 72,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/kakuna.png",
+    "back": "res://assets/sprites/pokemon/back/kakuna.png"
   }
 }

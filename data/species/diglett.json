@@ -3,7 +3,8 @@
   "num": 50,
   "gen": 1,
   "name_en": "Diglett",
-  "name_es": null,
+  "name_es": "Diglett",
+  "genus_es": "Pokémon Topo",
   "types": [
     "ground"
   ],
@@ -88,10 +89,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 53,
-    "growth_rate": "medium_fast"
+  "catch_rate": 255,
+  "base_exp": 53,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/diglett.png",
+    "back": "res://assets/sprites/pokemon/back/diglett.png"
   }
 }

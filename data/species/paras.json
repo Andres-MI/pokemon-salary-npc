@@ -3,7 +3,8 @@
   "num": 46,
   "gen": 1,
   "name_en": "Paras",
-  "name_es": null,
+  "name_es": "Paras",
+  "genus_es": "Pokémon Hongo",
   "types": [
     "bug",
     "grass"
@@ -85,10 +86,12 @@
     ]
   ],
   "learnset_source_gen": 7,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 57,
-    "growth_rate": "medium_fast"
+  "catch_rate": 190,
+  "base_exp": 57,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/paras.png",
+    "back": "res://assets/sprites/pokemon/back/paras.png"
   }
 }

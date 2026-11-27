@@ -3,7 +3,8 @@
   "num": 221,
   "gen": 2,
   "name_en": "Piloswine",
-  "name_es": null,
+  "name_es": "Piloswine",
+  "genus_es": "Pokémon Puerco",
   "types": [
     "ice",
     "ground"
@@ -89,10 +90,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 90,
-    "growth_rate": "medium_fast"
+  "catch_rate": 75,
+  "base_exp": 158,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/piloswine.png",
+    "back": "res://assets/sprites/pokemon/back/piloswine.png"
   }
 }

@@ -3,7 +3,8 @@
   "num": 151,
   "gen": 1,
   "name_en": "Mew",
-  "name_es": null,
+  "name_es": "Mew",
+  "genus_es": "Pokémon Nueva Especie",
   "types": [
     "psychic"
   ],
@@ -73,10 +74,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 270,
-    "growth_rate": "slow"
+  "catch_rate": 45,
+  "base_exp": 270,
+  "growth_rate": "medium_slow",
+  "base_happiness": 100,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/mew.png",
+    "back": "res://assets/sprites/pokemon/back/mew.png"
   }
 }

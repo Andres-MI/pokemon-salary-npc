@@ -3,7 +3,8 @@
   "num": 12,
   "gen": 1,
   "name_en": "Butterfree",
-  "name_es": null,
+  "name_es": "Butterfree",
+  "genus_es": "Pokémon Mariposa",
   "types": [
     "bug",
     "flying"
@@ -101,10 +102,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 178,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 178,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/butterfree.png",
+    "back": "res://assets/sprites/pokemon/back/butterfree.png"
   }
 }

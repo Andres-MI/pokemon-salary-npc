@@ -37,3 +37,12 @@ func test_every_class_has_three_existing_starters() -> void:
 		assert_eq(c["starters"].size(), 3, "Clase %s" % c["id"])
 		for starter: String in c["starters"]:
 			assert_true(FileAccess.file_exists(SPECIES_DIR + starter + ".json"), "Falta %s" % starter)
+
+
+func test_species_have_official_data_and_sprites() -> void:
+	for file: String in DirAccess.get_files_at(SPECIES_DIR):
+		var sp: Dictionary = _load_json(SPECIES_DIR + file)
+		assert_not_null(sp["name_es"], "%s sin name_es" % file)
+		assert_gt(sp["catch_rate"], 0, "%s sin catch_rate" % file)
+		assert_true(ResourceLoader.exists(sp["sprites"]["front"]), "%s sin sprite front" % file)
+		assert_true(ResourceLoader.exists(sp["sprites"]["back"]), "%s sin sprite back" % file)

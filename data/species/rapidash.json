@@ -3,7 +3,8 @@
   "num": 78,
   "gen": 1,
   "name_en": "Rapidash",
-  "name_es": null,
+  "name_es": "Rapidash",
+  "genus_es": "Pokémon Caballo Fuego",
   "types": [
     "fire"
   ],
@@ -96,10 +97,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 225,
-    "growth_rate": "medium_fast"
+  "catch_rate": 60,
+  "base_exp": 175,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/rapidash.png",
+    "back": "res://assets/sprites/pokemon/back/rapidash.png"
   }
 }

@@ -1,5 +1,6 @@
 // Genera data/species/*.json, data/moves.json y data/types.json desde @pkmn/dex (offline).
 // Entrada: data/roster.json, data/classes.json, data/gym_rules.json
+// Requiere data/sources/pokeapi_extract.json y sprites (tools/fetch_pokeapi.py).
 // Uso: cd tools && npm ci && node build_data.mjs
 import { Dex } from '@pkmn/dex';
 import fs from 'node:fs';
@@ -46,27 +47,9 @@ async function levelLearnset(id) {
   return { gen, moves };
 }
 
-// ---------- Valores provisionales (no están en @pkmn/dex) ----------
+// ---------- Datos oficiales (extracto de PokeAPI, ver tools/fetch_pokeapi.py) ----------
 function familyRoot(s) { while (s.prevo) s = Dex.species.get(s.prevo); return s; }
-function familyMaxBst(s) {
-  let max = 0;
-  const walk = (x) => { max = Math.max(max, x.bst); x.evos?.forEach((e) => walk(Dex.species.get(e))); };
-  walk(familyRoot(s));
-  return max;
-}
-function provisional(s) {
-  const pseudo = familyMaxBst(s) >= 600;
-  const isFinal = !s.evos?.length;
-  const stage = s.prevo ? (isFinal ? 'final' : 'mid') : (isFinal ? 'single' : 'base');
-  const catchRate = pseudo ? 45
-    : { base: 190, mid: 120, final: 45, single: s.bst >= 480 ? 45 : 75 }[stage];
-  return {
-    _nota: 'Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.',
-    catch_rate: catchRate,
-    base_exp: Math.round(s.bst * (stage === 'final' || stage === 'single' ? 0.45 : 0.2)),
-    growth_rate: pseudo ? 'slow' : 'medium_fast',
-  };
-}
+const extract = readJson('sources/pokeapi_extract.json');
 
 // ---------- Especies ----------
 const usedMoves = new Set();
@@ -90,7 +73,8 @@ for (const id of ids) {
     num: s.num,
     gen: s.gen,
     name_en: s.name,
-    name_es: null,
+    name_es: extract.species[s.id]?.name_es ?? null,
+    genus_es: extract.species[s.id]?.genus_es ?? null,
     types: s.types.map(lc),
     base_stats: { hp: bs.hp, atk: bs.atk, def: bs.def, spa: bs.spa, spd: bs.spd, spe: bs.spe },
     bst: s.bst,
@@ -102,8 +86,19 @@ for (const id of ids) {
     in_base_game: !excluded.has(s.id),
     learnset_level: moves,
     learnset_source_gen: lsGen,
-    provisional: provisional(s),
+    catch_rate: extract.species[s.id]?.capture_rate ?? null,
+    base_exp: extract.species[s.id]?.base_exp ?? null,
+    growth_rate: extract.species[s.id]?.growth_rate ?? null,
+    base_happiness: extract.species[s.id]?.base_happiness ?? null,
+    sprites: {
+      front: `res://assets/sprites/pokemon/front/${s.id}.png`,
+      back: `res://assets/sprites/pokemon/back/${s.id}.png`,
+    },
   };
+  for (const k of ['name_es', 'catch_rate', 'base_exp', 'growth_rate'])
+    if (out[k] == null) errors.push(`${id}: falta ${k} (¿ejecutaste tools/fetch_pokeapi.py?)`);
+  for (const v of ['front', 'back'])
+    if (!fs.existsSync(path.join(ROOT, out.sprites[v].replace('res://', '')))) errors.push(`${id}: falta sprite ${v}`);
   speciesOut.push(out);
 }
 fs.rmSync(path.join(DATA, 'species'), { recursive: true, force: true });
@@ -131,7 +126,7 @@ for (const id of [...usedMoves].sort()) {
   movesOut[id] = {
     id: m.id,
     name_en: m.name,
-    name_es: null,
+    name_es: extract.moves[m.id]?.name_es ?? null,
     type: lc(m.type),
     category: lc(m.category),
     power: m.basePower || null,
@@ -154,6 +149,7 @@ for (const id of [...usedMoves].sort()) {
     desc: m.shortDesc,
   };
 }
+for (const m of Object.values(movesOut)) if (!m.name_es) errors.push(`movimiento ${m.id}: falta name_es`);
 writeJson('moves.json', movesOut);
 
 // ---------- Tabla de tipos ----------

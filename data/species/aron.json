@@ -3,7 +3,8 @@
   "num": 304,
   "gen": 3,
   "name_en": "Aron",
-  "name_es": null,
+  "name_es": "Aron",
+  "genus_es": "Pokémon Coraza Férrea",
   "types": [
     "steel",
     "rock"
@@ -105,10 +106,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 66,
-    "growth_rate": "medium_fast"
+  "catch_rate": 180,
+  "base_exp": 66,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/aron.png",
+    "back": "res://assets/sprites/pokemon/back/aron.png"
   }
 }

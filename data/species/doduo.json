@@ -3,7 +3,8 @@
   "num": 84,
   "gen": 1,
   "name_en": "Doduo",
-  "name_es": null,
+  "name_es": "Doduo",
+  "genus_es": "Pokémon Ave Gemela",
   "types": [
     "normal",
     "flying"
@@ -89,10 +90,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 62,
-    "growth_rate": "medium_fast"
+  "catch_rate": 190,
+  "base_exp": 62,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/doduo.png",
+    "back": "res://assets/sprites/pokemon/back/doduo.png"
   }
 }

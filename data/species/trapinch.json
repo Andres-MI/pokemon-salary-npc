@@ -3,7 +3,8 @@
   "num": 328,
   "gen": 3,
   "name_en": "Trapinch",
-  "name_es": null,
+  "name_es": "Trapinch",
+  "genus_es": "Pokémon Hormiga León",
   "types": [
     "ground"
   ],
@@ -88,10 +89,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 58,
-    "growth_rate": "medium_fast"
+  "catch_rate": 255,
+  "base_exp": 58,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/trapinch.png",
+    "back": "res://assets/sprites/pokemon/back/trapinch.png"
   }
 }

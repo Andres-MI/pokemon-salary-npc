@@ -3,7 +3,8 @@
   "num": 198,
   "gen": 2,
   "name_en": "Murkrow",
-  "name_es": null,
+  "name_es": "Murkrow",
+  "genus_es": "Pokémon Oscuridad",
   "types": [
     "dark",
     "flying"
@@ -81,10 +82,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 81,
-    "growth_rate": "medium_fast"
+  "catch_rate": 30,
+  "base_exp": 81,
+  "growth_rate": "medium_slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/murkrow.png",
+    "back": "res://assets/sprites/pokemon/back/murkrow.png"
   }
 }

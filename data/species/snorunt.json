@@ -3,7 +3,8 @@
   "num": 361,
   "gen": 3,
   "name_en": "Snorunt",
-  "name_es": null,
+  "name_es": "Snorunt",
+  "genus_es": "Pokémon Gorro Nieve",
   "types": [
     "ice"
   ],
@@ -96,10 +97,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 60,
-    "growth_rate": "medium_fast"
+  "catch_rate": 190,
+  "base_exp": 60,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/snorunt.png",
+    "back": "res://assets/sprites/pokemon/back/snorunt.png"
   }
 }

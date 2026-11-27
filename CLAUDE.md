@@ -34,6 +34,7 @@ docs/gdd      diseño   docs/specs  specs por feature   docs/arch  decisiones de
 
 ## Comandos
 - Tests: `godot --headless --import && godot --headless -s addons/gut/gut_cmdln.gd` (config en `.gutconfig.json`)
+- Datos oficiales + sprites (solo si cambia el roster): `python3 tools/fetch_pokeapi.py && cd tools && npm ci && node build_data.mjs`
 - Datos: `cd tools && npm ci && node build_data.mjs` (regenera `data/species`, `moves.json`, `types.json` desde `@pkmn/dex`; valida roster, clases y gym_rules)
 
 ## Git (gitflow)

@@ -3,7 +3,8 @@
   "num": 305,
   "gen": 3,
   "name_en": "Lairon",
-  "name_es": null,
+  "name_es": "Lairon",
+  "genus_es": "Pokémon Coraza Férrea",
   "types": [
     "steel",
     "rock"
@@ -105,10 +106,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 86,
-    "growth_rate": "medium_fast"
+  "catch_rate": 90,
+  "base_exp": 151,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/lairon.png",
+    "back": "res://assets/sprites/pokemon/back/lairon.png"
   }
 }

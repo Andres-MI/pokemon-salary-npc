@@ -3,7 +3,8 @@
   "num": 6,
   "gen": 1,
   "name_en": "Charizard",
-  "name_es": null,
+  "name_es": "Charizard",
+  "genus_es": "Pokémon Llama",
   "types": [
     "fire",
     "flying"
@@ -89,10 +90,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 240,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 240,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/charizard.png",
+    "back": "res://assets/sprites/pokemon/back/charizard.png"
   }
 }
