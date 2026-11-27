@@ -1,6 +1,6 @@
 class_name CutsceneQueue
 extends RefCounted
-## Cola de comandos de un script de mapa (pura). Resuelve internamente set_flag, if_flag, goto y label;
+## Cola de comandos de un script de mapa (pura). Resuelve internamente set_flag, if_flag, if_won, if_lost, goto y label;
 ## el resto (say, move, battle...) se devuelve a quien lo ejecute con nodos.
 
 const MAX_STEPS := 5000
@@ -36,6 +36,12 @@ func next() -> Dictionary:
 					jump(String(c.get("goto", "")))
 			"goto":
 				jump(String(c.get("goto", "")))
+			"if_won":
+				if bool(world.last_battle.get("won", false)):
+					jump(String(c.get("goto", "")))
+			"if_lost":
+				if bool(world.last_battle.get("lost", false)):
+					jump(String(c.get("goto", "")))
 			"label":
 				pass
 			_:

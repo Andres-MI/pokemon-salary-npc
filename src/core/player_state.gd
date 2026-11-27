@@ -16,14 +16,12 @@ var world: WorldState = WorldState.new()
 
 ## Partida nueva: dinero y objetos de balance/battle.json -> start, inicial a nivel 5.
 static func new_game(db: GameData, class_id_value: StringName, gender_value: StringName,
-		starter_id: StringName, rng: RandomNumberGenerator) -> PlayerState:
+		starter_id: StringName, rng: RandomNumberGenerator, grant_start_kit: bool = true) -> PlayerState:
 	var p := PlayerState.new()
-	var start: Dictionary = db.battle_cfg().get("start", {})
 	p.class_id = class_id_value
 	p.gender = gender_value
-	p.money = int(start.get("money", 0))
-	for id: String in start.get("items", {}):
-		p.bag[id] = int(start["items"][id])
+	if grant_start_kit:
+		p.grant_start_kit(db)
 	p.party.append(PokemonInstance.create(db, starter_id, 5, rng))
 	var st: Dictionary = db.balance(&"overworld").get("start", {})
 	p.world.map_id = StringName(st.get("map", ""))
@@ -31,6 +29,14 @@ static func new_game(db: GameData, class_id_value: StringName, gender_value: Str
 	p.world.cell = Vector2i(int(c[0]), int(c[1]))
 	p.world.facing = Dir.from_name(String(st.get("facing", "down")))
 	return p
+
+
+## Dinero y objetos iniciales de balance/battle.json -> start (la madre los entrega en el juego).
+func grant_start_kit(db: GameData) -> void:
+	var start: Dictionary = db.battle_cfg().get("start", {})
+	money += int(start.get("money", 0))
+	for id: String in start.get("items", {}):
+		bag[id] = int(bag.get(id, 0)) + int(start["items"][id])
 
 
 ## false si el dinero resultante seria negativo (no se aplica).

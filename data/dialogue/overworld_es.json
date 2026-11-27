@@ -190,6 +190,10 @@
   "dlg_confirmar_salir": [
     "?¿Salir al título? Lo no guardado se pierde."
   ],
+  "dlg_cartel_pueblo": [
+    "Villanueva del Cupo. Población: la justa.",
+    "Cupo de habitantes completo. No se admiten protagonistas."
+  ],
   "_notas": {
     "formato": "Cada id es una lista de páginas. Una página que empieza por '?' es pregunta Sí/No (se muestra sin el '?').",
     "preguntas": [
@@ -206,7 +210,8 @@
       "dlg_dependiente_compra_ok: tras comprar",
       "dlg_dependiente_adios: al cerrar",
       "dlg_objeto_vacio: opcional, objeto ya recogido",
-      "dlg_madre_inicio frente a dlg_madre_vuelta: antes y después de recibir dinero"
+      "dlg_madre_inicio frente a dlg_madre_vuelta: antes y después de recibir dinero",
+      "dlg_cartel_pueblo: cartel del pueblo (añadido por programación)"
     ],
     "variables": "{player_title} {price} {money} {item} {pokemon}",
     "elegido": "elegido_derrota = ganas tú; elegido_victoria = pierdes tú; elegido_post = después de cualquiera"

@@ -9,7 +9,8 @@ var flags: Dictionary = {}  # String -> true
 var respawn: Dictionary = {}  # {"map": String, "cell": [x, y]} ultimo Centro
 var steps: int = 0
 var play_time_s: float = 0.0
-var pending: Dictionary = {}  # {"map", "script", "index"} cutscene a reanudar (no se guarda)
+var pending: Dictionary = {}  # {"map", "script", "index", ...} cutscene a reanudar (no se guarda)
+var last_battle: Dictionary = {}  # {"won", "lost", "wild"} resultado del ultimo combate (no se guarda)
 
 
 func has_flag(f: String) -> bool:

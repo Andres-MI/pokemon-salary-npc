@@ -140,6 +140,8 @@ func test_pokecenter_without_money_heals_anyway_and_money_stays_zero() -> void:
 
 func test_game_state_autoload_wraps_player() -> void:
 	GameState.new_game(&"bug_catcher", &"m", &"weedle")
+	assert_eq(GameState.player.money, 0, "el kit inicial lo entrega la madre")
+	GameState.player.grant_start_kit(DataDB.data)
 	assert_eq(GameState.player.money, 1000)
 	assert_eq(GameState.trainer_team_limit(), 2)
 	watch_signals(GameState)
