@@ -14,7 +14,7 @@ const PANEL_H := 112
 static var auto_answer: bool = true
 
 var active: bool = false
-var panel: PanelContainer
+var panel: Panel
 var label: Label
 var arrow: Label
 var yes_no: HBoxContainer
@@ -31,7 +31,7 @@ var _opened_frame: int = -1
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel = PanelContainer.new()
+	panel = Panel.new()
 	panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	panel.offset_left = MARGIN
 	panel.offset_right = -MARGIN
@@ -41,7 +41,11 @@ func _ready() -> void:
 	panel.gui_input.connect(_on_panel_input)
 	add_child(panel)
 	label = UIKit.label("", UITheme.FONT_SIZE, UITheme.TEXT, true)
-	label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	label.offset_left = 12
+	label.offset_top = 8
+	label.offset_right = -12
+	label.offset_bottom = -8
 	panel.add_child(label)
 	arrow = UIKit.label("▼", UITheme.FONT_SMALL, UITheme.FOCUS)
 	arrow.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)

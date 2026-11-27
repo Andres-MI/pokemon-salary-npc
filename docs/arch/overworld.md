@@ -209,3 +209,15 @@ prueba. 4. `CharFrames`, `Actor`, `PlayerController`, cámara. 5. `StepResolver`
 - Descartado: física (`CharacterBody2D`) para colisiones; la rejilla es determinista y testeable.
 - Descartado: combate como hijo del overworld sin cambiar de escena (más acoplamiento; el guardado ya obliga a reconstruir).
 - Descartado: plugin de diálogos (Dialogic); un JSON por mapa y una cola de comandos bastan.
+
+## 15. Notas de implementación del bloque B (manda el código)
+- Flags: `defeated:<id>` (entrenador/Elegido), `item:<mapa>:<id>`, `got_start_kit`, `met_union`, `free_movement`, `elegido_met`,
+  `elegido_beaten`, `elegido_loss_rep`. Reglas puras en `OverworldRules` (reputación, derrotado, regreso tras perder).
+- Entrenadores: entrada de mapa `{id, trainer, sprite, at, facing, sight, before, defeat, after}`; su cutscene la genera `TrainerScript`.
+  El Elegido es un `trigger` + script con `battle {trainer, id, kind:"elegido"}`; NPC con `hide_if_flag` / `show_if_flag`.
+- Comandos extra de script: `alert`, `approach`, `start_kit`, `if_won`, `if_lost` (resueltos por `CutsceneQueue`); `ask {text, yes, no}` usa una página `?`.
+- Combate desde el overworld: `world.pending` guarda mapa/script/índice y el comando `battle`; `GameState.apply_battle_outcome` deja
+  `world.last_battle`; al volver `OverworldScene._resume()` aplica reputación, reanuda la cutscene y, si se perdió, `defeat_respawn()`.
+- `new_game` ya no da dinero ni mochila: los entrega la madre (`start_kit`). Mapas generados por `tools/gen_maps.py` (editables a mano).
+- `hub` eliminado; las pantallas de fase 1 vuelven con `SceneRouter.go_back(&"overworld")`.
+- Táctil: opción `TouchControls.force_visible` en Opciones de prueba (no se guarda).
