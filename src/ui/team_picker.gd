@@ -4,6 +4,7 @@ extends Screen
 ## El orden de seleccion es el orden de salida.
 
 var trainer_id: StringName = &""
+var return_to: StringName = &""  # overworld: te han retado, no se puede volver atras
 var limit: int = 1
 var selected: Array[int] = []
 var go_button: Button
@@ -14,6 +15,7 @@ var _rows: Array[Button] = []
 func _build() -> void:
 	var args: Dictionary = SceneRouter.take_args()
 	trainer_id = StringName(args.get("trainer_id", ""))
+	return_to = StringName(args.get("return_to", ""))
 	var party: Array[PokemonInstance] = GameState.player.party
 	limit = mini(GameState.trainer_team_limit(), BattleFactory.eligible_indices(party).size())
 	limit = maxi(1, limit)
@@ -37,9 +39,10 @@ func _build() -> void:
 	go_button = UIKit.button("Combatir", _go)
 	go_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(go_button)
-	var back: Button = UIKit.button("Volver", _on_back)
-	back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(back)
+	if return_to == &"":
+		var back: Button = UIKit.button("Volver", _on_back)
+		back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(back)
 	_refresh()
 
 
@@ -70,8 +73,9 @@ func _go() -> void:
 	if picked.is_empty():
 		info.text = "Selección no válida."
 		return
-	SceneRouter.goto(&"battle", {"mode": "trainer", "trainer_id": trainer_id, "picked": selected.duplicate()})
+	SceneRouter.goto(&"battle", {"mode": "trainer", "trainer_id": trainer_id, "picked": selected.duplicate(), "return_to": return_to})
 
 
 func _on_back() -> void:
-	SceneRouter.goto(&"hub")
+	if return_to == &"":
+		SceneRouter.go_back(&"overworld")

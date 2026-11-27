@@ -5,7 +5,6 @@ const SCENES: Dictionary = {
 	&"title": "res://src/ui/title.tscn",
 	&"class_select": "res://src/ui/class_select.tscn",
 	&"starter_select": "res://src/ui/starter_select.tscn",
-	&"hub": "res://src/ui/hub.tscn",
 	&"overworld": "res://src/overworld/overworld.tscn",
 	&"team_view": "res://src/ui/team_view.tscn",
 	&"team_picker": "res://src/ui/team_picker.tscn",

@@ -119,8 +119,10 @@ func test_encounter_goes_to_battle_with_return_to_overworld() -> void:
 			continue
 		for y: int in m.size.y:
 			for x: int in m.size.x:
-				if not found and m.is_tall_grass(Vector2i(x, y)) and not m.is_solid(Vector2i(x - 1, y)):
+				if not found and m.is_tall_grass(Vector2i(x, y)) and not m.is_solid(Vector2i(x - 1, y)) and m.triggers_at(Vector2i(x, y)).is_empty():
 					found = true
+					for t: Dictionary in m.trainers:  # sin entrenadores que vean al jugador
+						GameState.world.set_flag(WorldState.defeated_flag(String(t["id"])))
 					sc.load_map(m.id, Vector2i(x - 1, y), Dir.D.RIGHT)
 					sc.grace = false
 	assert_true(found, "hay hierba alta en algun mapa con zona")

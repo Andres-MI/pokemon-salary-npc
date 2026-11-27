@@ -1,6 +1,9 @@
 extends GutTest
 ## Humo de UI: cada escena se instancia y vive un frame; flujo titulo -> combate salvaje.
 
+const WILD_ZONE: StringName = &"ruta3_prueba"
+const TRAINER_ID: StringName = &"elegido_prueba"
+
 var _starter: StringName = &""
 
 
@@ -39,15 +42,15 @@ func test_every_non_battle_scene_instantiates() -> void:
 
 
 func test_battle_scene_instantiates_wild_and_trainer() -> void:
-	var w: BattleScene = await _spawn(String(SceneRouter.SCENES[&"battle"]), {"mode": "wild", "zone": HubScreen.WILD_ZONE})
+	var w: BattleScene = await _spawn(String(SceneRouter.SCENES[&"battle"]), {"mode": "wild", "zone": WILD_ZONE})
 	w.message_delay = 0.0
 	assert_not_null(w.eng)
 	var t: BattleScene = await _spawn(String(SceneRouter.SCENES[&"battle"]),
-		{"mode": "trainer", "trainer_id": HubScreen.TRAINER_ID, "picked": [0]})
+		{"mode": "trainer", "trainer_id": TRAINER_ID, "picked": [0]})
 	assert_false(t.eng.state.is_wild)
 
 
-func test_title_to_hub_to_wild_battle_flow() -> void:
+func test_title_to_overworld_to_wild_battle_flow() -> void:
 	# Titulo -> clase (si hubiera un guardado, pide confirmar: auto_mode acepta)
 	var title: TitleScreen = await _spawn("res://src/ui/title.tscn") as TitleScreen
 	title.start_button.pressed.emit()
@@ -67,9 +70,8 @@ func test_title_to_hub_to_wild_battle_flow() -> void:
 	assert_eq(GameState.player.party.size(), 1)
 	assert_eq(GameState.player.party[0].species_id, StringName(ss.starters[1]))
 	assert_eq(GameState.player.class_id, cid)
-	# Hub -> combate salvaje
-	var hub: HubScreen = await _spawn("res://src/ui/hub.tscn") as HubScreen
-	hub._on_wild()
+	# Overworld (casa) -> combate salvaje por encuentro
+	SceneRouter.goto(&"battle", {"mode": "wild", "zone": WILD_ZONE, "return_to": &"overworld"})
 	assert_eq(SceneRouter.last_scene, &"battle")
 	# Combate: resolver turnos por codigo hasta BATTLE_END
 	var args: Dictionary = SceneRouter.last_args
@@ -93,7 +95,7 @@ func test_title_to_hub_to_wild_battle_flow() -> void:
 
 
 func test_battle_scene_plays_to_the_end_by_itself() -> void:
-	var eng: BattleEngine = BattleFactory.wild(DataDB.data, HubScreen.WILD_ZONE, GameState.player.party, GameState.player.bag, TestFixtures.rng(11))
+	var eng: BattleEngine = BattleFactory.wild(DataDB.data, WILD_ZONE, GameState.player.party, GameState.player.bag, TestFixtures.rng(11))
 	var sc: BattleScene = (load(String(SceneRouter.SCENES[&"battle"])) as PackedScene).instantiate() as BattleScene
 	sc.message_delay = 0.0
 	sc.auto_play = true
@@ -104,13 +106,13 @@ func test_battle_scene_plays_to_the_end_by_itself() -> void:
 		guard += 1
 		await get_tree().process_frame
 	assert_true(sc.finished, "el combate termina solo")
-	assert_eq(SceneRouter.last_scene, &"hub")
+	assert_eq(SceneRouter.last_scene, &"overworld")
 
 
 func test_trainer_battle_scene_plays_to_the_end() -> void:
 	var pl: PlayerState = GameState.player
 	var picked: Array[PokemonInstance] = BattleFactory.pick_team(pl.party, [0], 2)
-	var eng: BattleEngine = BattleFactory.trainer(DataDB.data, HubScreen.TRAINER_ID, pl.party, picked, pl.bag, TestFixtures.rng(3))
+	var eng: BattleEngine = BattleFactory.trainer(DataDB.data, TRAINER_ID, pl.party, picked, pl.bag, TestFixtures.rng(3))
 	var sc: BattleScene = (load(String(SceneRouter.SCENES[&"battle"])) as PackedScene).instantiate() as BattleScene
 	sc.message_delay = 0.0
 	sc.auto_play = true

@@ -56,4 +56,4 @@ func _use(id: StringName) -> void:
 
 
 func _on_back() -> void:
-	SceneRouter.goto(&"hub")
+	SceneRouter.go_back(&"overworld")

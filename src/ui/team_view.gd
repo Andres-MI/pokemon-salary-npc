@@ -90,4 +90,4 @@ func _on_back() -> void:
 	if detail_index >= 0:
 		_show_list()
 	else:
-		SceneRouter.goto(&"hub")
+		SceneRouter.go_back(&"overworld")

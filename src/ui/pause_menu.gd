@@ -1,0 +1,104 @@
+class_name PauseMenu
+extends Control
+## Menu de pausa del overworld: Pokemon, Mochila, Guardar (con confirmacion), Opciones de prueba,
+## Salir al titulo. Las pantallas de fase 1 se abren por SceneRouter con return_to = overworld.
+
+signal closed()
+
+const RETURN_TO: StringName = &"overworld"
+
+var dialogue: DialogueBox
+var panel: PanelContainer
+var box: VBoxContainer
+var is_open: bool = false
+var busy: bool = false
+var _opened_frame: int = -1
+var _table: Dictionary = {}
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	_table = DataDB.data.dialogue(&"overworld_es")
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.35)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dim)
+	panel = PanelContainer.new()
+	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	panel.offset_left = -236
+	panel.offset_top = 8
+	panel.offset_right = -8
+	add_child(panel)
+	box = VBoxContainer.new()
+	panel.add_child(box)
+	box.add_child(UIKit.label("Menú", UITheme.FONT_TITLE, UITheme.FOCUS))
+	_add("Pokémon", func() -> void: _goto(&"team_view"))
+	_add("Mochila", func() -> void: _goto(&"bag"))
+	_add("Guardar", _save)
+	_add("Opciones de prueba", func() -> void: _goto(&"debug_options"))
+	_add("Salir al título", _exit_to_title)
+	_add("Cerrar", close)
+	visible = false
+
+
+func _add(text: String, cb: Callable) -> Button:
+	var b: Button = UIKit.button(text, cb)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	box.add_child(b)
+	return b
+
+
+func open() -> void:
+	is_open = true
+	visible = true
+	_opened_frame = Engine.get_process_frames()
+	UIKit.focus_first(box)
+
+
+func close() -> void:
+	if not is_open:
+		return
+	is_open = false
+	visible = false
+	closed.emit()
+
+
+func _goto(scene: StringName) -> void:
+	SceneRouter.goto(scene, {"return_to": RETURN_TO})
+
+
+func _pages(id: String) -> PackedStringArray:
+	return DialogueText.resolve(_table, id, DialogueText.base_vars(GameState.player, DataDB.data))
+
+
+func _save() -> void:
+	if busy:
+		return
+	busy = true
+	if await dialogue.say_pages(_pages("dlg_confirmar_guardar")):
+		if SaveSystem.save_game():
+			await dialogue.say_pages(_pages("dlg_guardado"))
+		else:
+			await dialogue.say("No se pudo guardar: %s." % SaveSystem.last_error)
+	busy = false
+	UIKit.focus_first(box)
+
+
+func _exit_to_title() -> void:
+	if busy:
+		return
+	busy = true
+	if await dialogue.say_pages(_pages("dlg_confirmar_salir")):
+		SceneRouter.goto(&"title")
+	busy = false
+	UIKit.focus_first(box)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_open or busy or Engine.get_process_frames() == _opened_frame:
+		return
+	if event.is_action_pressed(&"b") or event.is_action_pressed(&"menu") or event.is_action_pressed(&"ui_cancel"):
+		close()
+		get_viewport().set_input_as_handled()

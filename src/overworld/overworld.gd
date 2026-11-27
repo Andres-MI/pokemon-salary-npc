@@ -22,7 +22,15 @@ var map_root: Node2D
 var actors: Node2D
 var ui: CanvasLayer
 var fade: ColorRect
+var dialogue: DialogueBox
+var pause: PauseMenu
+var touch: TouchControls
+var runner: CutsceneRunner
+var npc_actors: Dictionary = {}  # id -> Actor
+var trainer_actors: Dictionary = {}  # id -> Actor
+var item_nodes: Dictionary = {}  # id -> ItemMarker
 var rng := RandomNumberGenerator.new()
+var menu_queued: bool = false
 var transitioning: bool = false
 var grace: bool = true  # sin encuentro en la primera casilla tras un warp o un combate
 var fade_enabled: bool = true
@@ -45,16 +53,31 @@ func _ready() -> void:
 	ui = CanvasLayer.new()
 	ui.name = "UI"
 	add_child(ui)
+	dialogue = DialogueBox.new()
+	dialogue.name = "Dialogue"
+	ui.add_child(dialogue)
+	pause = PauseMenu.new()
+	pause.name = "PauseMenu"
+	pause.dialogue = dialogue
+	pause.closed.connect(_on_pause_closed)
+	ui.add_child(pause)
 	fade = ColorRect.new()
 	fade.color = Color.BLACK
 	fade.modulate.a = 0.0
 	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui.add_child(fade)
+	touch = TouchControls.new()
+	touch.name = "TouchControls"
+	add_child(touch)
+	runner = CutsceneRunner.new()
+	runner.name = "CutsceneRunner"
+	runner.scene = self
+	add_child(runner)
 	_make_player()
 	var w: WorldState = GameState.world
-	_respawn_if_defeated(w)
 	load_map(w.map_id, w.cell, w.facing as Dir.D)
+	_resume.call_deferred()
 
 
 func _make_player() -> void:
@@ -91,12 +114,22 @@ func load_map(map_id: StringName, cell: Vector2i, facing: Dir.D) -> void:
 	for c: Node in map_root.get_children():
 		map_root.remove_child(c)
 		c.queue_free()
+	for c: Node in actors.get_children():
+		if c != player:
+			actors.remove_child(c)
+			c.queue_free()
+	npc_actors.clear()
+	trainer_actors.clear()
+	item_nodes.clear()
 	map = MapData.load_map(map_id)
 	if not map.errors.is_empty():
 		push_error("mapa %s: %s" % [map_id, "; ".join(map.errors)])
 	MapBuilder.build(map, legend, map_root)
 	grid = MapGrid.new(map)
 	grid.place(PLAYER_ID, cell)
+	_block_signs()
+	_spawn_npcs()
+	_spawn_trainers_and_items()
 	player.teleport(cell, facing)
 	controller.setup(player, grid, cfg)
 	controller.allow_run = map.outdoor
@@ -130,6 +163,8 @@ func _on_step_finished(cell: Vector2i) -> void:
 	w.cell = cell
 	w.facing = player.facing
 	w.steps += 1
+	if runner.running:
+		return  # paso de una cutscene: sin warps ni encuentros
 	var was_grace: bool = grace
 	grace = false
 	var party_ok: bool = GameState.player.has_able_pokemon()
@@ -141,16 +176,25 @@ func _on_step_finished(cell: Vector2i) -> void:
 		StepResolver.Kind.ENCOUNTER:
 			controller.locked = true
 			start_wild_battle(StringName(res["zone"]))
-		StepResolver.Kind.NONE:
-			controller.continue_chain()
-		_:
+		StepResolver.Kind.SCRIPT:
 			step_resolved.emit(res)
+			run_script(String(res["script"]))
+		StepResolver.Kind.TRAINER:
+			step_resolved.emit(res)
+			run_trainer(res["trainer"], int(res["distance"]) - 1, true)
+		_:
+			if menu_queued:
+				menu_queued = false
+				open_pause()
+			else:
+				controller.continue_chain()
 
 
 ## Warp {to, to_at, facing}: fundido, cambia de mapa y vuelve a dar control.
 func warp_to(warp: Dictionary) -> void:
 	transitioning = true
 	controller.locked = true
+	menu_queued = false
 	var to: StringName = StringName(warp["to"])
 	var at: Vector2i = MapData.cell_of(warp.get("to_at", []))
 	var f: Dir.D = Dir.from_variant(warp.get("facing", "down"))
@@ -161,7 +205,9 @@ func warp_to(warp: Dictionary) -> void:
 	if t > 0.0:
 		await _fade(0.0, t)
 	transitioning = false
-	controller.locked = false
+	_refresh_lock()
+	if not runner.running:
+		_check_sight()
 
 
 func _fade(target: float, seconds: float) -> void:
@@ -176,16 +222,360 @@ func start_wild_battle(zone: StringName) -> void:
 	SceneRouter.goto(&"battle", {"mode": "wild", "zone": zone, "return_to": &"overworld"})
 
 
-## Tras perder un combate (sin Pokemon aptos) vuelve al ultimo Centro o, si no hay, al inicio, curado.
-func _respawn_if_defeated(w: WorldState) -> void:
-	if GameState.player.has_able_pokemon():
+# ---------------------------------------------------------------- entidades del mapa
+
+func _npc_visible(e: Dictionary) -> bool:
+	var w: WorldState = GameState.world
+	var hide_flag: String = String(e.get("hide_if_flag", ""))
+	if hide_flag != "" and w.has_flag(hide_flag):
+		return false
+	var show_flag: String = String(e.get("show_if_flag", ""))
+	return show_flag == "" or w.has_flag(show_flag)
+
+
+func _make_actor(id: String, sprite: String, at: Vector2i, facing: Dir.D) -> Actor:
+	var a := Actor.new()
+	a.name = id
+	actors.add_child(a)
+	a.setup(StringName(id), CHAR_ROOT + sprite + ".png", at, facing, cfg)
+	grid.place(StringName(id), at)
+	return a
+
+
+func _spawn_npcs() -> void:
+	for e: Dictionary in map.npcs:
+		if _npc_visible(e):
+			var id: String = String(e["id"])
+			npc_actors[id] = _make_actor(id, String(e.get("sprite", "")), MapData.cell_of(e["at"]), Dir.from_variant(e.get("facing", "down")))
+
+
+func _spawn_trainers_and_items() -> void:
+	for e: Dictionary in map.trainers:
+		var id: String = String(e["id"])
+		trainer_actors[id] = _make_actor(id, String(e.get("sprite", "")), MapData.cell_of(e["at"]), Dir.from_variant(e.get("facing", "down")))
+	for e: Dictionary in map.items:
+		if GameState.world.has_flag(WorldState.item_flag(String(map.id), String(e["id"]))):
+			continue
+		var m := ItemMarker.new()
+		m.item_type = String(DataDB.item(StringName(e.get("item", ""))).get("type", ""))
+		m.position = Vector2(MapData.cell_of(e["at"]) * Actor.TILE)
+		map_root.add_child(m)
+		item_nodes[String(e["id"])] = m
+		grid.place(StringName(Interaction.ITEM_PREFIX + String(e["id"])), MapData.cell_of(e["at"]))
+
+
+## Los carteles no se pisan.
+func _block_signs() -> void:
+	for i: int in map.signs.size():
+		var at: Vector2i = MapData.cell_of(map.signs[i]["at"])
+		if grid.occupant(at) == &"":
+			grid.place(StringName("sign:%d" % i), at)
+
+
+## Vuelve a crear los NPC (tras un cambio de flags que los muestra u oculta).
+func refresh_npcs() -> void:
+	for id: Variant in npc_actors:
+		var a: Actor = npc_actors[id]
+		grid.remove(a.actor_id)
+		a.queue_free()
+	npc_actors.clear()
+	_spawn_npcs()
+
+
+func _npc_signature() -> String:
+	var ids: Array[String] = []
+	for e: Dictionary in map.npcs:
+		if _npc_visible(e):
+			ids.append(String(e["id"]))
+	return ",".join(ids)
+
+
+func npc_entry(id: String) -> Dictionary:
+	for e: Dictionary in map.npcs:
+		if String(e["id"]) == id:
+			return e
+	return {}
+
+
+func trainer_entry(id: String) -> Dictionary:
+	for e: Dictionary in map.trainers:
+		if String(e["id"]) == id:
+			return e
+	return {}
+
+
+func actor_of(id: StringName) -> Actor:
+	if id == PLAYER_ID:
+		return player
+	if npc_actors.has(String(id)):
+		return npc_actors[String(id)]
+	if trainer_actors.has(String(id)):
+		return trainer_actors[String(id)]
+	return null
+
+
+func hide_actor(id: StringName) -> void:
+	var a: Actor = actor_of(id)
+	if a == null or a == player:
 		return
-	var st: Dictionary = w.respawn if not w.respawn.is_empty() else cfg.get("start", {})
-	var c: Array = st.get("cell", [0, 0])
-	w.map_id = StringName(st.get("map", w.map_id))
-	w.cell = Vector2i(int(c[0]), int(c[1]))
+	grid.remove(a.actor_id)
+	npc_actors.erase(String(id))
+	trainer_actors.erase(String(id))
+	a.queue_free()
+
+
+func face_actor(id: StringName, d: Dir.D) -> void:
+	var a: Actor = actor_of(id)
+	if a != null:
+		a.face(d)
+
+
+## Gira a `id` hacia el jugador (eje dominante).
+func face_towards_player(id: StringName) -> void:
+	var a: Actor = actor_of(id)
+	if a == null or a == player:
+		return
+	var d: Vector2i = player.cell - a.cell
+	if d == Vector2i.ZERO:
+		return
+	var v: Vector2i = Vector2i(signi(d.x), 0) if absi(d.x) > absi(d.y) else Vector2i(0, signi(d.y))
+	a.face(Dir.from_vec(v))
+
+
+## Camina una cadena "UULL" respetando la colision y esperando cada casilla.
+func walk_actor(id: StringName, path: String) -> void:
+	var a: Actor = actor_of(id)
+	if a == null:
+		return
+	for ch: String in path.to_upper():
+		var d: Dir.D = Dir.from_letter(ch)
+		a.face(d)
+		if not grid.move(a.actor_id, a.cell + Dir.vec(d)):
+			break
+		a.step(d, false)
+		await a.step_finished
+
+
+## Signo "!" sobre el personaje durante 0,5 s.
+func show_alert(id: StringName) -> void:
+	var a: Actor = actor_of(id)
+	if a == null:
+		return
+	var l := Label.new()
+	l.text = "!"
+	l.add_theme_font_size_override("font_size", 12)
+	l.add_theme_color_override("font_color", Color(1, 0.25, 0.2))
+	l.add_theme_color_override("font_outline_color", Color.WHITE)
+	l.add_theme_constant_override("outline_size", 4)
+	l.position = Vector2(5, -16)
+	a.add_child(l)
+	await get_tree().create_timer(0.5 if fade_enabled else 0.0).timeout
+	l.queue_free()
+
+
+func set_respawn_here() -> void:
+	var at: Vector2i = map.respawn_at if map.respawn_at.x > -9000 else player.cell
+	GameState.world.respawn = {"map": String(map.id), "cell": [at.x, at.y]}
+
+
+func start_trainer_battle(trainer_id: StringName) -> void:
+	if navigate_on_encounter:
+		SceneRouter.goto(&"team_picker", {"trainer_id": trainer_id, "return_to": &"overworld"})
+
+
+func open_shop(shop_id: StringName) -> void:
+	var m := ShopMenu.new()
+	ui.add_child(m)
+	ui.move_child(m, dialogue.get_index())
+	_set_touch(false)
+	await m.run(shop_id)
+	_set_touch(true)
+
+
+func _set_touch(show_it: bool) -> void:
+	touch.visible = show_it and TouchControls.should_show()
+
+
+# ---------------------------------------------------------------- interaccion y scripts
+
+func busy() -> bool:
+	return transitioning or runner.running or pause.is_open
+
+
+func _refresh_lock() -> void:
+	controller.locked = busy()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if busy():
+		return
+	if event.is_action_pressed(&"menu"):
+		if player.moving:
+			menu_queued = true
+		else:
+			open_pause()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"a") and not player.moving:
+		interact()
+		get_viewport().set_input_as_handled()
+
+
+func open_pause() -> void:
+	if busy():
+		return
+	pause.open()
+	_set_touch(false)
+	_refresh_lock()
+
+
+func _on_pause_closed() -> void:
+	_set_touch(true)
+	_refresh_lock()
+
+
+## A: actua sobre lo que hay delante (cartel, NPC, entrenador, objeto, NPC tras un mostrador).
+func interact() -> void:
+	if busy() or player.moving:
+		return
+	var r: Dictionary = Interaction.resolve(map, grid, player.cell, player.facing)
+	match String(r["kind"]):
+		"sign":
+			var sg: Dictionary = r["sign"]
+			if String(sg.get("script", "")) != "":
+				run_script(String(sg["script"]))
+			else:
+				run_cmds([{"cmd": "say", "text": String(sg.get("text", ""))}])
+		"occupant":
+			var id: String = String(r["id"])
+			if id.begins_with(Interaction.ITEM_PREFIX):
+				collect_item(id.trim_prefix(Interaction.ITEM_PREFIX))
+			elif npc_actors.has(id):
+				var e: Dictionary = npc_entry(id)
+				face_towards_player(StringName(id))
+				if String(e.get("script", "")) != "":
+					run_script(String(e["script"]))
+				else:
+					run_cmds([{"cmd": "say", "text": String(e.get("talk", "")), "who": id}])
+			elif trainer_actors.has(id):
+				var t: Dictionary = trainer_entry(id)
+				face_towards_player(StringName(id))
+				if GameState.world.has_flag(WorldState.defeated_flag(id)):
+					run_cmds([{"cmd": "say", "text": String(t.get("after", "")), "who": id}])
+				else:
+					run_trainer(t, 0, false)
+
+
+func collect_item(id: String) -> void:
+	for e: Dictionary in map.items:
+		if String(e["id"]) != id:
+			continue
+		var item_id: StringName = StringName(e.get("item", ""))
+		GameState.add_item(item_id, int(e.get("qty", 1)))
+		GameState.world.set_flag(WorldState.item_flag(String(map.id), id))
+		grid.remove(StringName(Interaction.ITEM_PREFIX + id))
+		if item_nodes.has(id):
+			(item_nodes[id] as Node).queue_free()
+			item_nodes.erase(id)
+		var name: String = String(DataDB.item(item_id).get("name_es", String(item_id)))
+		run_cmds([{"cmd": "say", "text": "dlg_objeto_encontrado"}], {"vars": {"item": name}})
+		return
+
+
+func run_script(script_name: String) -> void:
+	run_cmds(map.scripts.get(script_name, []), {"script": script_name})
+
+
+func run_trainer(entry: Dictionary, steps: int, alert: bool) -> void:
+	var cmds: Array = TrainerScript.build(entry, maxi(0, steps), alert)
+	run_cmds(cmds, {"script": "trainer:" + String(entry["id"]), "steps": maxi(0, steps), "alert": alert})
+
+
+## Ejecuta una cutscene bloqueando el control. Al acabar re-crea los NPC si cambio su visibilidad.
+func run_cmds(cmds: Array, meta: Dictionary = {}, start: int = 0) -> void:
+	if runner.running:
+		return
+	var sig: String = _npc_signature()
+	runner.running = true
+	_refresh_lock()
+	await runner.run(cmds, start, meta)
+	if runner.left_scene:
+		return
+	if _npc_signature() != sig:
+		refresh_npcs()
+	_refresh_lock()
+	if menu_queued:
+		menu_queued = false
+		open_pause()
+	else:
+		_check_sight()
+
+
+## Entrenador sin derrotar que ya ve al jugador (al cargar el mapa o tras una cutscene).
+func _check_sight() -> void:
+	if busy():
+		return
+	var seen: Dictionary = Sight.spotter(grid, map.trainers, player.cell, GameState.world)
+	if not seen.is_empty():
+		run_trainer(seen["trainer"], int(seen["distance"]) - 1, true)
+
+
+## Al entrar en la escena: aplica el resultado de un combate, reanuda la cutscene pendiente y,
+## si se perdio, vuelve al ultimo Centro curado.
+func _resume() -> void:
+	var w: WorldState = GameState.world
+	var lb: Dictionary = w.last_battle
+	var pend: Dictionary = w.pending
+	var lost: bool = bool(lb.get("lost", false))
+	if not lb.is_empty() and not pend.is_empty():
+		var cmd: Dictionary = pend.get("cmd", {})
+		if not cmd.is_empty():
+			GameState.apply_overworld_result(cmd, bool(lb.get("won", false)))
+	if not pend.is_empty() and String(pend.get("map", "")) == String(map.id):
+		w.pending = {}
+		var cmds: Array = _pending_cmds(pend)
+		await run_cmds(cmds, {"script": pend.get("script", ""), "steps": pend.get("steps", 0), "alert": pend.get("alert", true)},
+			int(pend.get("index", 0)))
+	w.pending = {}
+	w.last_battle = {}
+	if lost or not GameState.player.has_able_pokemon():
+		await defeat_respawn()
+	else:
+		_check_sight()
+
+
+func _pending_cmds(pend: Dictionary) -> Array:
+	var script_name: String = String(pend.get("script", ""))
+	if script_name.begins_with("trainer:"):
+		var e: Dictionary = trainer_entry(script_name.trim_prefix("trainer:"))
+		return TrainerScript.build(e, int(pend.get("steps", 0)), bool(pend.get("alert", true)))
+	return map.scripts.get(script_name, [])
+
+
+## Derrota: despiertas en el ultimo Centro (o la casa) con el equipo curado y sin cobrar (la multa ya se aplico).
+func defeat_respawn() -> void:
 	GameState.heal_party_free()
+	var t: Dictionary = OverworldRules.respawn_target(GameState.world, cfg)
+	var at: Vector2i = t["cell"]
+	await warp_to({"to": t["map"], "to_at": [at.x, at.y], "facing": "up"})
 
 
 func _process(delta: float) -> void:
 	GameState.world.play_time_s += delta
+	if not busy():
+		_look_around(delta)
+
+
+var _look_t: float = 2.0
+
+
+## NPC con behavior "look_around": giran de vez en cuando.
+func _look_around(delta: float) -> void:
+	_look_t -= delta
+	if _look_t > 0.0:
+		return
+	_look_t = rng.randf_range(1.5, 4.0)
+	for e: Dictionary in map.npcs:
+		if String(e.get("behavior", "")) == "look_around" and npc_actors.has(String(e["id"])):
+			var a: Actor = npc_actors[String(e["id"])]
+			if not a.moving and rng.randf() < 0.6:
+				a.face(rng.randi_range(0, 3) as Dir.D)

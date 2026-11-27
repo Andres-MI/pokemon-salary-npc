@@ -52,3 +52,26 @@ static func from_vec(v: Vector2i, fallback: D = D.DOWN) -> D:
 		if vec(i as D) == v:
 			return i as D
 	return fallback
+
+
+## Letra de camino para Actor.walk_path / script `move`: D U L R.
+static func letter(d: D) -> String:
+	match d:
+		D.UP:
+			return "U"
+		D.LEFT:
+			return "L"
+		D.RIGHT:
+			return "R"
+	return "D"
+
+
+static func from_letter(ch: String) -> D:
+	match ch.to_upper():
+		"U":
+			return D.UP
+		"L":
+			return D.LEFT
+		"R":
+			return D.RIGHT
+	return D.DOWN

@@ -95,4 +95,4 @@ func _move_selected() -> void:
 
 
 func _on_back() -> void:
-	SceneRouter.goto(&"hub")
+	SceneRouter.go_back(&"overworld")

@@ -467,4 +467,4 @@ func _finish() -> void:
 	finished = true
 	battle_finished.emit(int(st.outcome))
 	if navigate_on_finish:
-		SceneRouter.go_back(&"hub")
+		SceneRouter.go_back(&"overworld")

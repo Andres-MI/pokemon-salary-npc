@@ -46,7 +46,10 @@ func _on_continue() -> void:
 
 func _on_start() -> void:
 	if SaveSystem.has_save():
-		var ok: bool = await Dialogs.confirm(self, "Ya hay una partida guardada. Se sobrescribirá cuando guardes. ¿Empezar una nueva?", "Sí", "No")
+		var text: PackedStringArray = []
+		for page: String in DialogueText.pages(DataDB.data.dialogue(&"overworld_es"), "dlg_confirmar_nueva_partida"):
+			text.append(DialogueText.clean(page))
+		var ok: bool = await Dialogs.confirm(self, " ".join(text), "Sí", "No")
 		if not ok:
 			return
 	SceneRouter.goto(&"class_select")

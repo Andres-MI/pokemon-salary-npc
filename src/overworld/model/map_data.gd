@@ -10,6 +10,7 @@ var id: StringName = &""
 var name_es: String = ""
 var encounter_zone: StringName = &""
 var outdoor: bool = true
+var respawn_at: Vector2i = Vector2i(-9999, -9999)  # solo Centros: donde despiertas tras perder
 var fill: String = ","
 var size: Vector2i = Vector2i.ZERO
 var errors: PackedStringArray = []
@@ -68,6 +69,7 @@ static func parse(d: Dictionary, legend_value: Dictionary) -> MapData:
 	m.encounter_zone = StringName(d.get("encounter_zone", ""))
 	m.outdoor = bool(d.get("outdoor", true))
 	m.fill = String(d.get("fill", ","))
+	m.respawn_at = _cell_of(d.get("respawn_at", []))
 	m.legend = legend_value.get("chars", {})
 	var layers: Dictionary = d.get("layers", {})
 	var ground: Array = layers.get("ground", [])
