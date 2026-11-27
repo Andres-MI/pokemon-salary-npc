@@ -48,7 +48,7 @@ func test_battle_scene_instantiates_wild_and_trainer() -> void:
 
 
 func test_title_to_hub_to_wild_battle_flow() -> void:
-	# Titulo -> clase
+	# Titulo -> clase (si hubiera un guardado, pide confirmar: auto_mode acepta)
 	var title: TitleScreen = await _spawn("res://src/ui/title.tscn") as TitleScreen
 	title.start_button.pressed.emit()
 	assert_eq(SceneRouter.last_scene, &"class_select")
@@ -59,11 +59,11 @@ func test_title_to_hub_to_wild_battle_flow() -> void:
 	cs._choose_class(cid)
 	assert_eq(SceneRouter.last_scene, &"starter_select")
 	assert_eq(SceneRouter.last_args["gender"], &"f")
-	# Inicial -> hub
+	# Inicial -> overworld (casa del jugador)
 	var ss: StarterSelectScreen = await _spawn("res://src/ui/starter_select.tscn", SceneRouter.last_args) as StarterSelectScreen
 	assert_eq(ss.starters.size(), 3)
 	await ss._choose(StringName(ss.starters[1]))
-	assert_eq(SceneRouter.last_scene, &"hub")
+	assert_eq(SceneRouter.last_scene, &"overworld")
 	assert_eq(GameState.player.party.size(), 1)
 	assert_eq(GameState.player.party[0].species_id, StringName(ss.starters[1]))
 	assert_eq(GameState.player.class_id, cid)

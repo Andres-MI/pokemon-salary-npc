@@ -54,7 +54,7 @@ func _choose(starter_id: StringName) -> void:
 		UIKit.texture(UIKit.sprite_path(starter_id, "front")))
 	if ok:
 		GameState.new_game(class_id, gender, starter_id)
-		SceneRouter.goto(&"hub")
+		SceneRouter.goto(&"overworld")
 
 
 func _on_back() -> void:

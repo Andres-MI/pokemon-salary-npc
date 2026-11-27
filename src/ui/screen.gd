@@ -1,6 +1,6 @@
 class_name Screen
 extends Control
-## Base de las pantallas: fondo, construccion en _build(), atras con Esc/X y aceptar con Z.
+## Base de las pantallas: fondo, construccion en _build(), atras con ui_cancel (Esc/X) y aceptar con ui_accept (Enter/Z).
 
 var bg: ColorRect
 var root_box: VBoxContainer
@@ -38,20 +38,6 @@ func title_label(text: String) -> Label:
 	var l: Label = UIKit.label(text, UITheme.FONT_TITLE, UITheme.FOCUS)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return l
-
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	var k := event as InputEventKey
-	if k == null or not k.pressed or k.echo:
-		return
-	if k.keycode == KEY_X:
-		_on_back()
-		get_viewport().set_input_as_handled()
-	elif k.keycode == KEY_Z:
-		var f: Control = get_viewport().gui_get_focus_owner()
-		if f is Button and not (f as Button).disabled:
-			(f as Button).pressed.emit()
-			get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:
