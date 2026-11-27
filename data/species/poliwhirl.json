@@ -3,7 +3,8 @@
   "num": 61,
   "gen": 1,
   "name_en": "Poliwhirl",
-  "name_es": null,
+  "name_es": "Poliwhirl",
+  "genus_es": "Pokémon Renacuajo",
   "types": [
     "water"
   ],
@@ -80,10 +81,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 77,
-    "growth_rate": "medium_fast"
+  "catch_rate": 120,
+  "base_exp": 135,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/poliwhirl.png",
+    "back": "res://assets/sprites/pokemon/back/poliwhirl.png"
   }
 }

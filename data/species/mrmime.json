@@ -3,7 +3,8 @@
   "num": 122,
   "gen": 1,
   "name_en": "Mr. Mime",
-  "name_es": null,
+  "name_es": "Mr. Mime",
+  "genus_es": "Pokémon Barrera",
   "types": [
     "psychic",
     "fairy"
@@ -113,10 +114,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 207,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 161,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/mrmime.png",
+    "back": "res://assets/sprites/pokemon/back/mrmime.png"
   }
 }

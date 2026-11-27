@@ -3,7 +3,8 @@
   "num": 355,
   "gen": 3,
   "name_en": "Duskull",
-  "name_es": null,
+  "name_es": "Duskull",
+  "genus_es": "Pokémon Réquiem",
   "types": [
     "ghost"
   ],
@@ -88,10 +89,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 59,
-    "growth_rate": "medium_fast"
+  "catch_rate": 190,
+  "base_exp": 59,
+  "growth_rate": "fast",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/duskull.png",
+    "back": "res://assets/sprites/pokemon/back/duskull.png"
   }
 }

@@ -3,7 +3,8 @@
   "num": 25,
   "gen": 1,
   "name_en": "Pikachu",
-  "name_es": null,
+  "name_es": "Pikachu",
+  "genus_es": "Pokémon Ratón",
   "types": [
     "electric"
   ],
@@ -116,10 +117,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 64,
-    "growth_rate": "medium_fast"
+  "catch_rate": 190,
+  "base_exp": 112,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/pikachu.png",
+    "back": "res://assets/sprites/pokemon/back/pikachu.png"
   }
 }

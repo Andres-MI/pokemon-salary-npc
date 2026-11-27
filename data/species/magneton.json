@@ -3,7 +3,8 @@
   "num": 82,
   "gen": 1,
   "name_en": "Magneton",
-  "name_es": null,
+  "name_es": "Magneton",
+  "genus_es": "Pokémon Imán",
   "types": [
     "electric",
     "steel"
@@ -94,10 +95,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 93,
-    "growth_rate": "medium_fast"
+  "catch_rate": 60,
+  "base_exp": 163,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/magneton.png",
+    "back": "res://assets/sprites/pokemon/back/magneton.png"
   }
 }

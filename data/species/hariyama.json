@@ -3,7 +3,8 @@
   "num": 297,
   "gen": 3,
   "name_en": "Hariyama",
-  "name_es": null,
+  "name_es": "Hariyama",
+  "genus_es": "Pokémon Empuje",
   "types": [
     "fighting"
   ],
@@ -104,10 +105,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 213,
-    "growth_rate": "medium_fast"
+  "catch_rate": 200,
+  "base_exp": 166,
+  "growth_rate": "fast_then_very_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/hariyama.png",
+    "back": "res://assets/sprites/pokemon/back/hariyama.png"
   }
 }

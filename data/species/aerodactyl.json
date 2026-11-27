@@ -3,7 +3,8 @@
   "num": 142,
   "gen": 1,
   "name_en": "Aerodactyl",
-  "name_es": null,
+  "name_es": "Aerodactyl",
+  "genus_es": "Pokémon Fósil",
   "types": [
     "rock",
     "flying"
@@ -85,10 +86,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 232,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 180,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/aerodactyl.png",
+    "back": "res://assets/sprites/pokemon/back/aerodactyl.png"
   }
 }

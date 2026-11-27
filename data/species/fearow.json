@@ -3,7 +3,8 @@
   "num": 22,
   "gen": 1,
   "name_en": "Fearow",
-  "name_es": null,
+  "name_es": "Fearow",
+  "genus_es": "Pokémon Pico",
   "types": [
     "normal",
     "flying"
@@ -85,10 +86,12 @@
     ]
   ],
   "learnset_source_gen": 7,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 199,
-    "growth_rate": "medium_fast"
+  "catch_rate": 90,
+  "base_exp": 155,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/fearow.png",
+    "back": "res://assets/sprites/pokemon/back/fearow.png"
   }
 }

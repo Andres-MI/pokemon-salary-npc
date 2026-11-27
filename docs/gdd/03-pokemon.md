@@ -24,4 +24,5 @@ Recuento verificado (sin legendarios): todos los tipos ≥5 familias; los más j
 (Eléctrico, Hada, Lucha, Fantasma, Dragón, Siniestro) tienen 5.
 
 Ampliaciones futuras por generación: se añaden a `data/roster.json` y se regenera `data/`.
-Sprites: Esmeralda/RFVH (Gen 3) para todo el roster.
+Sprites: **Gen 5 (Negro/Blanco)**, 96×96, frontal y espalda, para todo el roster (último estilo pixel oficial).
+Nombres en español, ratio de captura, experiencia base y curva de crecimiento: oficiales (PokeAPI).

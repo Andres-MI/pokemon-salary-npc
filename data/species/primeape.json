@@ -3,7 +3,8 @@
   "num": 57,
   "gen": 1,
   "name_en": "Primeape",
-  "name_es": null,
+  "name_es": "Primeape",
+  "genus_es": "Pokémon Mono Cerdo",
   "types": [
     "fighting"
   ],
@@ -96,10 +97,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 91,
-    "growth_rate": "medium_fast"
+  "catch_rate": 75,
+  "base_exp": 159,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/primeape.png",
+    "back": "res://assets/sprites/pokemon/back/primeape.png"
   }
 }

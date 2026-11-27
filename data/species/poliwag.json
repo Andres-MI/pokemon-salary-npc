@@ -3,7 +3,8 @@
   "num": 60,
   "gen": 1,
   "name_en": "Poliwag",
-  "name_es": null,
+  "name_es": "Poliwag",
+  "genus_es": "Pokémon Renacuajo",
   "types": [
     "water"
   ],
@@ -80,10 +81,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 60,
-    "growth_rate": "medium_fast"
+  "catch_rate": 255,
+  "base_exp": 60,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/poliwag.png",
+    "back": "res://assets/sprites/pokemon/back/poliwag.png"
   }
 }

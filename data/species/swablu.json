@@ -3,7 +3,8 @@
   "num": 333,
   "gen": 3,
   "name_en": "Swablu",
-  "name_es": null,
+  "name_es": "Swablu",
+  "genus_es": "Pokémon Ave Algodón",
   "types": [
     "normal",
     "flying"
@@ -89,10 +90,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 62,
-    "growth_rate": "medium_fast"
+  "catch_rate": 255,
+  "base_exp": 62,
+  "growth_rate": "slow_then_very_fast",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/swablu.png",
+    "back": "res://assets/sprites/pokemon/back/swablu.png"
   }
 }

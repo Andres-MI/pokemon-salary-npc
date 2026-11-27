@@ -3,7 +3,8 @@
   "num": 10,
   "gen": 1,
   "name_en": "Caterpie",
-  "name_es": null,
+  "name_es": "Caterpie",
+  "genus_es": "Pokémon Gusano",
   "types": [
     "bug"
   ],
@@ -48,10 +49,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 39,
-    "growth_rate": "medium_fast"
+  "catch_rate": 255,
+  "base_exp": 39,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/caterpie.png",
+    "back": "res://assets/sprites/pokemon/back/caterpie.png"
   }
 }

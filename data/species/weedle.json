@@ -3,7 +3,8 @@
   "num": 13,
   "gen": 1,
   "name_en": "Weedle",
-  "name_es": null,
+  "name_es": "Weedle",
+  "genus_es": "Pokémon Oruga",
   "types": [
     "bug",
     "poison"
@@ -49,10 +50,12 @@
     ]
   ],
   "learnset_source_gen": 7,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 39,
-    "growth_rate": "medium_fast"
+  "catch_rate": 255,
+  "base_exp": 39,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/weedle.png",
+    "back": "res://assets/sprites/pokemon/back/weedle.png"
   }
 }

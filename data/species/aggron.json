@@ -3,7 +3,8 @@
   "num": 306,
   "gen": 3,
   "name_en": "Aggron",
-  "name_es": null,
+  "name_es": "Aggron",
+  "genus_es": "Pokémon Coraza Férrea",
   "types": [
     "steel",
     "rock"
@@ -97,10 +98,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 239,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 239,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/aggron.png",
+    "back": "res://assets/sprites/pokemon/back/aggron.png"
   }
 }

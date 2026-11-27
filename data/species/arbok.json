@@ -3,7 +3,8 @@
   "num": 24,
   "gen": 1,
   "name_en": "Arbok",
-  "name_es": null,
+  "name_es": "Arbok",
+  "genus_es": "Pokémon Cobra",
   "types": [
     "poison"
   ],
@@ -112,10 +113,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 202,
-    "growth_rate": "medium_fast"
+  "catch_rate": 90,
+  "base_exp": 157,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/arbok.png",
+    "back": "res://assets/sprites/pokemon/back/arbok.png"
   }
 }

@@ -3,7 +3,8 @@
   "num": 372,
   "gen": 3,
   "name_en": "Shelgon",
-  "name_es": null,
+  "name_es": "Shelgon",
+  "genus_es": "Pokémon Resistencia",
   "types": [
     "dragon"
   ],
@@ -92,10 +93,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 84,
-    "growth_rate": "slow"
+  "catch_rate": 45,
+  "base_exp": 147,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/shelgon.png",
+    "back": "res://assets/sprites/pokemon/back/shelgon.png"
   }
 }

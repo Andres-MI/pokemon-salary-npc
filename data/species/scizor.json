@@ -3,7 +3,8 @@
   "num": 212,
   "gen": 2,
   "name_en": "Scizor",
-  "name_es": null,
+  "name_es": "Scizor",
+  "genus_es": "Pokémon Tenaza",
   "types": [
     "bug",
     "steel"
@@ -97,10 +98,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 225,
-    "growth_rate": "medium_fast"
+  "catch_rate": 25,
+  "base_exp": 175,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/scizor.png",
+    "back": "res://assets/sprites/pokemon/back/scizor.png"
   }
 }

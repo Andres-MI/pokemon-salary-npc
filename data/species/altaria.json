@@ -3,7 +3,8 @@
   "num": 334,
   "gen": 3,
   "name_en": "Altaria",
-  "name_es": null,
+  "name_es": "Altaria",
+  "genus_es": "Pokémon Cantor",
   "types": [
     "dragon",
     "flying"
@@ -93,10 +94,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 221,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 172,
+  "growth_rate": "slow_then_very_fast",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/altaria.png",
+    "back": "res://assets/sprites/pokemon/back/altaria.png"
   }
 }

@@ -3,7 +3,8 @@
   "num": 220,
   "gen": 2,
   "name_en": "Swinub",
-  "name_es": null,
+  "name_es": "Swinub",
+  "genus_es": "Pokémon Cerdo",
   "types": [
     "ice",
     "ground"
@@ -85,10 +86,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 50,
-    "growth_rate": "medium_fast"
+  "catch_rate": 225,
+  "base_exp": 50,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/swinub.png",
+    "back": "res://assets/sprites/pokemon/back/swinub.png"
   }
 }

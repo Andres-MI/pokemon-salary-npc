@@ -3,7 +3,8 @@
   "num": 210,
   "gen": 2,
   "name_en": "Granbull",
-  "name_es": null,
+  "name_es": "Granbull",
+  "genus_es": "Pokémon Hada",
   "types": [
     "fairy"
   ],
@@ -96,10 +97,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 203,
-    "growth_rate": "medium_fast"
+  "catch_rate": 75,
+  "base_exp": 158,
+  "growth_rate": "fast",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/granbull.png",
+    "back": "res://assets/sprites/pokemon/back/granbull.png"
   }
 }

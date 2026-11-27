@@ -3,7 +3,8 @@
   "num": 144,
   "gen": 1,
   "name_en": "Articuno",
-  "name_es": null,
+  "name_es": "Articuno",
+  "genus_es": "Pokémon Congelar",
   "types": [
     "ice",
     "flying"
@@ -90,10 +91,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 261,
-    "growth_rate": "medium_fast"
+  "catch_rate": 3,
+  "base_exp": 261,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/articuno.png",
+    "back": "res://assets/sprites/pokemon/back/articuno.png"
   }
 }

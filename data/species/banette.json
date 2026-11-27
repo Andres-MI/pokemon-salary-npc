@@ -3,7 +3,8 @@
   "num": 354,
   "gen": 3,
   "name_en": "Banette",
-  "name_es": null,
+  "name_es": "Banette",
+  "genus_es": "Pokémon Marioneta",
   "types": [
     "ghost"
   ],
@@ -80,10 +81,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 205,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 159,
+  "growth_rate": "fast",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/banette.png",
+    "back": "res://assets/sprites/pokemon/back/banette.png"
   }
 }

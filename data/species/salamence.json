@@ -3,7 +3,8 @@
   "num": 373,
   "gen": 3,
   "name_en": "Salamence",
-  "name_es": null,
+  "name_es": "Salamence",
+  "genus_es": "Pokémon Dragón",
   "types": [
     "dragon",
     "flying"
@@ -97,10 +98,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 270,
-    "growth_rate": "slow"
+  "catch_rate": 45,
+  "base_exp": 270,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/salamence.png",
+    "back": "res://assets/sprites/pokemon/back/salamence.png"
   }
 }

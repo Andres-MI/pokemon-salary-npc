@@ -3,7 +3,8 @@
   "num": 108,
   "gen": 1,
   "name_en": "Lickitung",
-  "name_es": null,
+  "name_es": "Lickitung",
+  "genus_es": "Pokémon Lametazo",
   "types": [
     "normal"
   ],
@@ -76,10 +77,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 190,
-    "base_exp": 77,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 77,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/lickitung.png",
+    "back": "res://assets/sprites/pokemon/back/lickitung.png"
   }
 }

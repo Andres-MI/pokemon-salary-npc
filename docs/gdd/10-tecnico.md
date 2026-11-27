@@ -5,8 +5,8 @@
 | Motor | Godot 4.7 (GDScript) |
 | Render | gl_compatibility (web + Android) |
 | Resolución | 240×160 escalada, pixel art |
-| Datos | JSON generados con `@pkmn/dex` (offline) |
-| Sprites | Gen 3 (Esmeralda/RFVH) |
+| Datos | JSON generados con `@pkmn/dex` + extracto oficial de PokeAPI (nombres ES, captura, exp) |
+| Sprites Pokémon | Gen 5 (Negro/Blanco) 96×96 |
 | Tests | GUT headless |
 | CI | GitHub Actions: tests + export web + APK Android |
 | Plataformas | PC, web, Android (APK por sideload; no Google Play) |

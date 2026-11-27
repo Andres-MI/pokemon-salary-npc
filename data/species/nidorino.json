@@ -3,7 +3,8 @@
   "num": 33,
   "gen": 1,
   "name_en": "Nidorino",
-  "name_es": null,
+  "name_es": "Nidorino",
+  "genus_es": "Pokémon Pin Veneno",
   "types": [
     "poison"
   ],
@@ -88,10 +89,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 73,
-    "growth_rate": "medium_fast"
+  "catch_rate": 120,
+  "base_exp": 128,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/nidorino.png",
+    "back": "res://assets/sprites/pokemon/back/nidorino.png"
   }
 }

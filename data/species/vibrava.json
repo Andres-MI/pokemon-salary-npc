@@ -3,7 +3,8 @@
   "num": 329,
   "gen": 3,
   "name_en": "Vibrava",
-  "name_es": null,
+  "name_es": "Vibrava",
+  "genus_es": "Pokémon Vibrante",
   "types": [
     "ground",
     "dragon"
@@ -121,10 +122,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 68,
-    "growth_rate": "medium_fast"
+  "catch_rate": 120,
+  "base_exp": 119,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/vibrava.png",
+    "back": "res://assets/sprites/pokemon/back/vibrava.png"
   }
 }

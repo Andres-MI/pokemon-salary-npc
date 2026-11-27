@@ -3,7 +3,8 @@
   "num": 39,
   "gen": 1,
   "name_en": "Jigglypuff",
-  "name_es": null,
+  "name_es": "Jigglypuff",
+  "genus_es": "Pokémon Globo",
   "types": [
     "normal",
     "fairy"
@@ -117,10 +118,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 120,
-    "base_exp": 54,
-    "growth_rate": "medium_fast"
+  "catch_rate": 170,
+  "base_exp": 95,
+  "growth_rate": "fast",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/jigglypuff.png",
+    "back": "res://assets/sprites/pokemon/back/jigglypuff.png"
   }
 }

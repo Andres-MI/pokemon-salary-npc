@@ -3,7 +3,8 @@
   "num": 208,
   "gen": 2,
   "name_en": "Steelix",
-  "name_es": null,
+  "name_es": "Steelix",
+  "genus_es": "Pokémon Serpiente Férrea",
   "types": [
     "steel",
     "ground"
@@ -125,10 +126,12 @@
     ]
   ],
   "learnset_source_gen": 8,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 230,
-    "growth_rate": "medium_fast"
+  "catch_rate": 25,
+  "base_exp": 179,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/steelix.png",
+    "back": "res://assets/sprites/pokemon/back/steelix.png"
   }
 }

@@ -3,7 +3,8 @@
   "num": 330,
   "gen": 3,
   "name_en": "Flygon",
-  "name_es": null,
+  "name_es": "Flygon",
+  "genus_es": "Pokémon Místico",
   "types": [
     "ground",
     "dragon"
@@ -125,10 +126,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 234,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 234,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/flygon.png",
+    "back": "res://assets/sprites/pokemon/back/flygon.png"
   }
 }

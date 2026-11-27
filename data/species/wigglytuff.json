@@ -3,7 +3,8 @@
   "num": 40,
   "gen": 1,
   "name_en": "Wigglytuff",
-  "name_es": null,
+  "name_es": "Wigglytuff",
+  "genus_es": "Pokémon Globo",
   "types": [
     "normal",
     "fairy"
@@ -113,10 +114,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 196,
-    "growth_rate": "medium_fast"
+  "catch_rate": 50,
+  "base_exp": 196,
+  "growth_rate": "fast",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/wigglytuff.png",
+    "back": "res://assets/sprites/pokemon/back/wigglytuff.png"
   }
 }

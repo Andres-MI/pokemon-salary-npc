@@ -3,7 +3,8 @@
   "num": 205,
   "gen": 2,
   "name_en": "Forretress",
-  "name_es": null,
+  "name_es": "Forretress",
+  "genus_es": "Pokémon Larva",
   "types": [
     "bug",
     "steel"
@@ -101,10 +102,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 45,
-    "base_exp": 209,
-    "growth_rate": "medium_fast"
+  "catch_rate": 75,
+  "base_exp": 163,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/forretress.png",
+    "back": "res://assets/sprites/pokemon/back/forretress.png"
   }
 }

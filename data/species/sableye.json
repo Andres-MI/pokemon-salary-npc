@@ -3,7 +3,8 @@
   "num": 302,
   "gen": 3,
   "name_en": "Sableye",
-  "name_es": null,
+  "name_es": "Sableye",
+  "genus_es": "Pokémon Oscuridad",
   "types": [
     "dark",
     "ghost"
@@ -97,10 +98,12 @@
     ]
   ],
   "learnset_source_gen": 9,
-  "provisional": {
-    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
-    "catch_rate": 75,
-    "base_exp": 171,
-    "growth_rate": "medium_fast"
+  "catch_rate": 45,
+  "base_exp": 133,
+  "growth_rate": "medium_slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/sableye.png",
+    "back": "res://assets/sprites/pokemon/back/sableye.png"
   }
 }
