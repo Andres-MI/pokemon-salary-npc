@@ -51,3 +51,18 @@ func test_ask_jump_and_errors() -> void:
 	var loop := CutsceneQueue.new([{"cmd": "label", "name": "a"}, {"cmd": "goto", "goto": "a"}], w)
 	assert_true(loop.next().is_empty(), "bucle infinito cortado")
 	assert_gt(loop.errors.size(), 0)
+
+
+func test_if_money_and_if_period() -> void:
+	var cal: Dictionary = GameData.read_json("res://data/balance/calendar.json")
+	var p := PlayerState.new()
+	p.money = 100
+	var cmds: Array = [{"cmd": "if_money", "amount": 100, "goto": "rico"}, {"cmd": "say"}, {"cmd": "goto", "goto": "fin"},
+		{"cmd": "label", "name": "rico"}, {"cmd": "if_period", "period": "tarde", "goto": "fin"}, {"cmd": "heal"},
+		{"cmd": "label", "name": "fin"}, {"cmd": "rent"}]
+	assert_eq(_drain(CutsceneQueue.new(cmds, p.world, 0, p, cal)), ["heal", "rent"], "con dinero, manana")
+	p.calendar.slot = 1
+	assert_eq(_drain(CutsceneQueue.new(cmds, p.world, 0, p, cal)), ["rent"], "con dinero, tarde")
+	p.money = 99
+	assert_eq(_drain(CutsceneQueue.new(cmds, p.world, 0, p, cal)), ["say", "rent"], "sin dinero")
+	assert_eq(_drain(CutsceneQueue.new(cmds, p.world)), ["say", "rent"], "sin player: if_money no salta")

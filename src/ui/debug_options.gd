@@ -70,7 +70,7 @@ func _add_rep(delta: int) -> void:
 
 
 func _add_money(delta: int) -> void:
-	GameState.add_money(delta)
+	GameState.add_money(delta, &"debug")
 	info.text = "+%d de dinero." % delta
 	_refresh()
 

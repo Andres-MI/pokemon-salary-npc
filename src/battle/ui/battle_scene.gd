@@ -1,7 +1,7 @@
 class_name BattleScene
 extends Control
 ## Escena de combate: reproduce los eventos del BattleEngine, recoge acciones y aplica el resultado.
-## args (SceneRouter): {"mode":"wild","zone":id} | {"mode":"trainer","trainer_id":id,"picked":[idx]} | {"engine": BattleEngine}
+## args (SceneRouter): {"mode":"wild","zone":id,"slot":id} | {"mode":"rental","n":i} | {"mode":"trainer","trainer_id":id,"picked":[idx]} | {"engine": BattleEngine}
 
 signal battle_finished(outcome: int)
 signal _advance
@@ -59,7 +59,9 @@ func _make_engine(args: Dictionary) -> BattleEngine:
 			idxs.append(int(i))
 		var picked: Array[PokemonInstance] = BattleFactory.pick_team(pl.party, idxs, GameState.trainer_team_limit())
 		return BattleFactory.trainer(db, StringName(args.get("trainer_id", "")), pl.party, picked, pl.bag, _rng)
-	return BattleFactory.wild(db, StringName(args.get("zone", "")), pl.party, pl.bag, _rng)
+	if String(args.get("mode", "")) == "rental" and GameState.shift != null:
+		return BattleFactory.rental(db, db.exam(), GameState.shift.aspirants[int(args.get("n", 0))], pl.party, _rng)
+	return BattleFactory.wild(db, StringName(args.get("zone", "")), pl.party, pl.bag, _rng, StringName(args.get("slot", "")))
 
 
 # ---------------------------------------------------------------- UI

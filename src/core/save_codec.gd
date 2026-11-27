@@ -2,7 +2,7 @@ class_name SaveCodec
 extends RefCounted
 ## Formato del guardado (puro): version, migraciones y validacion. Sin E/S.
 
-const VERSION := 1
+const VERSION := 2
 
 
 static func encode(player: PlayerState, saved_at: int = 0) -> Dictionary:
@@ -10,11 +10,20 @@ static func encode(player: PlayerState, saved_at: int = 0) -> Dictionary:
 
 
 ## Sube el diccionario de version en version hasta VERSION. Las versiones futuras o ausentes no se tocan.
-static func migrate(d: Dictionary) -> Dictionary:
+static func migrate(d: Dictionary, cfg_calendar: Dictionary = {}) -> Dictionary:
 	var out: Dictionary = d.duplicate(true)
 	var v: int = int(out.get("version", 0)) if out.get("version") is int or out.get("version") is float else 0
 	while v >= 1 and v < VERSION:
-		# v_n -> v_n+1: aqui van las migraciones futuras (match v).
+		match v:
+			1:  # v1 -> v2: calendario inicial, libro vacio, sin alquiler
+				var pl: Variant = out.get("player")
+				if pl is Dictionary:
+					var st: Dictionary = cfg_calendar.get("start", {})
+					var day: int = int(st.get("day_index", 0))
+					pl["calendar"] = {"day_index": day, "slot": int(st.get("slot", 0)), "points": 0}
+					pl["ledger"] = {"day": day, "entries": []}
+					pl["rent"] = {}
+					pl["counters"] = {}
 		v += 1
 		out["version"] = v
 	return out
@@ -35,7 +44,7 @@ static func validate(d: Dictionary) -> PackedStringArray:
 		errs.append("falta player")
 		return errs
 	var pd: Dictionary = p
-	for k: String in ["class_id", "gender", "money", "bag", "party", "box", "reputation", "world"]:
+	for k: String in ["class_id", "gender", "money", "bag", "party", "box", "reputation", "world", "calendar", "ledger", "rent"]:
 		if not pd.has(k):
 			errs.append("player sin %s" % k)
 	if not errs.is_empty():

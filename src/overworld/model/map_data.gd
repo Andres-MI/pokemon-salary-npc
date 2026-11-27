@@ -149,6 +149,12 @@ func is_tall_grass(cell: Vector2i) -> bool:
 	return in_bounds(cell) and _tall[cell.y * size.x + cell.x] != 0
 
 
+## Un warp con "if_flag" solo esta abierto si el flag esta puesto (si no: "locked_text" lo explica).
+static func warp_open(warp: Dictionary, world: WorldState) -> bool:
+	var need: String = String(warp.get("if_flag", ""))
+	return need == "" or world.has_flag(need)
+
+
 func warp_at(cell: Vector2i) -> Dictionary:
 	for w: Dictionary in warps:
 		if _cell_of(w.get("at", [])) == cell:

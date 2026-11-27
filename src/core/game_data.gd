@@ -20,6 +20,11 @@ var _balance: Dictionary = {}
 var _dialogue: Dictionary = {}
 var _gym_rules: Dictionary = {}
 var _gym_rules_loaded: bool = false
+var _exam: Dictionary = {}
+var _exam_loaded: bool = false
+var _buildings: Dictionary = {}
+var _buildings_loaded: bool = false
+var _rentals: Dictionary = {}
 var _classes: Array = []
 var _classes_loaded: bool = false
 
@@ -48,6 +53,11 @@ static func from_dicts(d: Dictionary) -> GameData:
 	g._gym_rules = d.get("gym_rules", {})
 	g._gym_rules_loaded = true
 	g._classes = d.get("classes", [])
+	g._exam = d.get("exam", {})
+	g._exam_loaded = true
+	g._buildings = d.get("buildings", {})
+	g._buildings_loaded = true
+	g._rentals = d.get("rentals", {})
 	g._classes_loaded = true
 	return g
 
@@ -128,6 +138,34 @@ func encounters(zone: StringName) -> Dictionary:
 	return _encounters.get(key, {})
 
 
+## data/exam/exam.json (turno de funcionario).
+func exam() -> Dictionary:
+	if not _exam_loaded:
+		var row: Variant = read_json(DATA_ROOT + "exam/exam.json")
+		_exam = row if row is Dictionary else {}
+		_exam_loaded = true
+	return _exam
+
+
+## data/buildings.json -> {id: fila}
+func buildings() -> Dictionary:
+	if not _buildings_loaded:
+		var row: Variant = read_json(DATA_ROOT + "buildings.json")
+		_buildings = row if row is Dictionary else {}
+		_buildings_loaded = true
+	return _buildings
+
+
+## data/rental/<id>.json (equipo de alquiler).
+func rental(id: StringName) -> Dictionary:
+	var key := String(id)
+	if not _rentals.has(key) and _from_disk:
+		var row: Variant = read_json("%srental/%s.json" % [DATA_ROOT, key])
+		if row is Dictionary:
+			_rentals[key] = row
+	return _rentals.get(key, {})
+
+
 func trainer(id: StringName) -> Dictionary:
 	var key := String(id)
 	if not _trainers.has(key) and _from_disk:
@@ -204,6 +242,12 @@ func type_multiplier(atk_type: StringName, def_types: Array) -> float:
 	for t: Variant in def_types:
 		mult *= float(row_atk.get(String(t), 1.0))
 	return mult
+
+
+## types.json -> chart {atacante: {defensor: multiplicador}}.
+func type_chart() -> Dictionary:
+	type_multiplier(&"", [])  # fuerza la carga
+	return _types.get("chart", {})
 
 
 func _ensure_moves() -> void:

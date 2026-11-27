@@ -1,11 +1,1 @@
-{"id":"ruta3_prueba","name_es":"Ruta 3 (prueba)","entries":[
-{"species":"rattata","min":2,"max":5,"weight":24},
-{"species":"pidgey","min":2,"max":5,"weight":18},
-{"species":"caterpie","min":2,"max":4,"weight":14},
-{"species":"zubat","min":3,"max":6,"weight":10},
-{"species":"geodude","min":3,"max":6,"weight":8},
-{"species":"oddish","min":3,"max":6,"weight":8},
-{"species":"machop","min":3,"max":6,"weight":6},
-{"species":"magikarp","min":2,"max":5,"weight":5},
-{"species":"sandshrew","min":3,"max":6,"weight":4},
-{"species":"pikachu","min":3,"max":5,"weight":3}]}
+{"id": "ruta3_prueba", "name_es": "Ruta 3 (prueba)", "entries": [{"species": "rattata", "min": 2, "max": 5, "weight": 24}, {"species": "pidgey", "min": 2, "max": 5, "weight": 18}, {"species": "caterpie", "min": 2, "max": 4, "weight": 14}, {"species": "zubat", "min": 3, "max": 6, "weight": 10}, {"species": "geodude", "min": 3, "max": 6, "weight": 8}, {"species": "oddish", "min": 3, "max": 6, "weight": 8}, {"species": "machop", "min": 3, "max": 6, "weight": 6}, {"species": "magikarp", "min": 2, "max": 5, "weight": 5}, {"species": "sandshrew", "min": 3, "max": 6, "weight": 4}, {"species": "pikachu", "min": 3, "max": 5, "weight": 3}], "slots": {"noche": {"mode": "replace", "entries": [{"species": "rattata", "min": 2, "max": 5, "weight": 10}, {"species": "poochyena", "min": 2, "max": 5, "weight": 16}, {"species": "zubat", "min": 3, "max": 6, "weight": 14}, {"species": "venonat", "min": 3, "max": 6, "weight": 12}, {"species": "meowth", "min": 2, "max": 5, "weight": 12}, {"species": "ekans", "min": 3, "max": 5, "weight": 8}, {"species": "houndour", "min": 3, "max": 5, "weight": 6}, {"species": "murkrow", "min": 3, "max": 6, "weight": 4}, {"species": "gastly", "min": 3, "max": 5, "weight": 4}]}}}

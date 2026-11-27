@@ -27,7 +27,7 @@ func run(cmds: Array, start: int = 0, meta: Dictionary = {}) -> void:
 	running = true
 	left_scene = false
 	vars = (meta.get("vars", {}) as Dictionary).duplicate()
-	queue = CutsceneQueue.new(cmds, GameState.world, start)
+	queue = CutsceneQueue.new(cmds, GameState.world, start, GameState.player, GameState.calendar_cfg())
 	var c: Dictionary = queue.next()
 	while not c.is_empty():
 		if not await _exec(c, meta):
@@ -68,7 +68,7 @@ func _exec(c: Dictionary, meta: Dictionary) -> bool:
 		"give_item":
 			GameState.add_item(StringName(c.get("item", "")), int(c.get("qty", 1)))
 		"money":
-			GameState.add_money(int(c.get("delta", 0)))
+			GameState.add_money(int(c.get("delta", 0)), &"script")
 		"reputation":
 			GameState.add_reputation(int(c.get("delta", 0)))
 		"start_kit":

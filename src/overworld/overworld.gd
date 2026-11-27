@@ -169,14 +169,15 @@ func _on_step_finished(cell: Vector2i) -> void:
 	var was_grace: bool = grace
 	grace = false
 	var party_ok: bool = GameState.player.has_able_pokemon()
-	var res: Dictionary = StepResolver.resolve(map, grid, w, cell, cfg, rng, player.running, was_grace or not party_ok)
+	var res: Dictionary = StepResolver.resolve(map, grid, w, cell, cfg, rng, player.running, was_grace or not party_ok,
+			GameState.player.calendar.slot_id(GameState.calendar_cfg()))
 	match int(res["kind"]):
 		StepResolver.Kind.WARP:
 			controller.locked = true
 			warp_to(res["warp"])
 		StepResolver.Kind.ENCOUNTER:
 			controller.locked = true
-			start_wild_battle(StringName(res["zone"]))
+			start_wild_battle(StringName(res["zone"]), StringName(res.get("slot", "")))
 		StepResolver.Kind.SCRIPT:
 			step_resolved.emit(res)
 			run_script(String(res["script"]))
@@ -217,10 +218,10 @@ func _fade(target: float, seconds: float) -> void:
 	await tw.finished
 
 
-func start_wild_battle(zone: StringName) -> void:
+func start_wild_battle(zone: StringName, slot_id: StringName = &"") -> void:
 	if not navigate_on_encounter:
 		return
-	SceneRouter.goto(&"battle", {"mode": "wild", "zone": zone, "return_to": &"overworld"})
+	SceneRouter.goto(&"battle", {"mode": "wild", "zone": zone, "slot": slot_id, "return_to": &"overworld"})
 
 
 # ---------------------------------------------------------------- entidades del mapa

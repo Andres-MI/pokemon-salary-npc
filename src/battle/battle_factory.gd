@@ -3,8 +3,21 @@ extends RefCounted
 ## Construye combates: salvaje desde data/encounters, entrenador desde data/trainers.
 
 
-static func roll_wild(db: GameData, zone: StringName, rng: RandomNumberGenerator) -> PokemonInstance:
-	var entries: Array = db.encounters(zone).get("entries", [])
+## Entradas de la tabla para una franja: si existe `slots[slot_id]` la usa (mode "replace" = sola;
+## "add" = base + suya); si no, `entries`.
+static func entries_for(db: GameData, zone: StringName, slot_id: StringName = &"") -> Array:
+	var table: Dictionary = db.encounters(zone)
+	var base: Array = table.get("entries", [])
+	var ov: Dictionary = table.get("slots", {}).get(String(slot_id), {})
+	if slot_id == &"" or ov.is_empty():
+		return base
+	if String(ov.get("mode", "replace")) == "add":
+		return base + (ov.get("entries", []) as Array)
+	return ov.get("entries", [])
+
+
+static func roll_wild(db: GameData, zone: StringName, rng: RandomNumberGenerator, slot_id: StringName = &"") -> PokemonInstance:
+	var entries: Array = entries_for(db, zone, slot_id)
 	var total: int = 0
 	for e: Dictionary in entries:
 		total += int(e["weight"])
@@ -30,12 +43,13 @@ static func _player_side(state: BattleState, party: Array[PokemonInstance], bag:
 
 
 ## Combate contra un salvaje (equipo completo del jugador).
-static func wild(db: GameData, zone: StringName, party: Array[PokemonInstance], bag: Dictionary, rng: RandomNumberGenerator) -> BattleEngine:
+static func wild(db: GameData, zone: StringName, party: Array[PokemonInstance], bag: Dictionary, rng: RandomNumberGenerator,
+		slot_id: StringName = &"") -> BattleEngine:
 	var state := BattleState.new()
 	state.is_wild = true
 	state.fine_pct = int(db.battle_cfg().get("wild_fine_pct", 10))
 	_player_side(state, party, bag)
-	var foe: PokemonInstance = roll_wild(db, zone, rng)
+	var foe: PokemonInstance = roll_wild(db, zone, rng, slot_id)
 	state.side(BattleState.ENEMY).party = [foe]
 	return _engine(db, state, rng, WildAI.new())
 
@@ -106,3 +120,46 @@ static func trainer(db: GameData, trainer_id: StringName, full_party: Array[Poke
 	state.prize_money = int(row.get("prize_per_level", 0)) * prize_level
 	var ai: BattleAI = TrainerAI.new() if String(row.get("ai", "")) == "typical_player" else WildAI.new()
 	return _engine(db, state, rng, ai)
+
+
+## Nivel del equipo de alquiler: clamp(round(nivel medio del equipo), min, max); equipo vacio -> min.
+static func rental_level(rental_row: Dictionary, party: Array[PokemonInstance]) -> int:
+	var lo: int = int(rental_row.get("min_level", 5))
+	if party.is_empty():
+		return lo
+	var sum: int = 0
+	for p: PokemonInstance in party:
+		sum += p.level
+	return clampi(roundi(float(sum) / party.size()), lo, int(rental_row.get("max_level", 100)))
+
+
+## Combate de alquiler del turno de funcionario. Tu equipo = el de data/rental (nuevo, curado, sin
+## tocar el tuyo); rival = aspirante {elegido, name?} con equipo del pool de cfg_exam. Sin bolsa,
+## sin dinero, sin exp (BattleState.rental).
+static func rental(db: GameData, cfg_exam: Dictionary, aspirant: Dictionary, player_party: Array[PokemonInstance],
+		rng: RandomNumberGenerator) -> BattleEngine:
+	var row: Dictionary = db.rental(StringName(cfg_exam.get("rental", "")))
+	var level: int = rental_level(row, player_party)
+	var state := BattleState.new()
+	state.is_wild = false
+	state.rental = true
+	var mine: Array[PokemonInstance] = []
+	for id: Variant in row.get("team", []):
+		mine.append(PokemonInstance.create(db, StringName(id), level, rng))
+	_player_side(state, mine, {})
+	var elegido: bool = bool(aspirant.get("elegido", false))
+	var acfg: Dictionary = cfg_exam.get("elegido" if elegido else "aspirant", {})
+	var delta: Array = [int(acfg["level_delta"]), int(acfg["level_delta"])] if acfg.get("level_delta") is float or acfg.get("level_delta") is int \
+		else acfg.get("level_delta", [0, 0])
+	var pool: Array = (cfg_exam.get("aspirant", {}).get("pool", []) as Array).duplicate()
+	for i: int in range(pool.size() - 1, 0, -1):
+		var j: int = rng.randi_range(0, i)
+		var tmp: Variant = pool[i]
+		pool[i] = pool[j]
+		pool[j] = tmp
+	var enemy: BattleSide = state.side(BattleState.ENEMY)
+	for i: int in mini(int(acfg.get("team_size", 2)), pool.size()):
+		var lv: int = clampi(level + rng.randi_range(int(delta[0]), int(delta[1])), 1, int(db.battle_cfg().get("max_level", 100)))
+		enemy.party.append(PokemonInstance.create(db, StringName(pool[i]), lv, rng))
+	enemy.trainer_name = String(aspirant.get("name", ""))
+	return _engine(db, state, rng, WildAI.new())

@@ -16,7 +16,7 @@ static func cost(party: Array[PokemonInstance], cfg: Dictionary) -> int:
 static func visit(player: PlayerState, cfg: Dictionary) -> int:
 	var price: int = cost(player.party, cfg)
 	var charged: int = mini(price, player.money)
-	player.money -= charged
+	player.add_money(-charged, &"center")
 	for p: PokemonInstance in player.party:
 		p.heal_full()
 	return charged
