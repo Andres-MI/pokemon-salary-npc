@@ -1,0 +1,94 @@
+{
+  "id": "pidgeot",
+  "num": 18,
+  "gen": 1,
+  "name_en": "Pidgeot",
+  "name_es": null,
+  "types": [
+    "normal",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 83,
+    "atk": 80,
+    "def": 75,
+    "spa": 70,
+    "spd": 70,
+    "spe": 101
+  },
+  "bst": 479,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 39.5,
+  "family": "pidgey",
+  "prevo": "pidgeotto",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "gust"
+    ],
+    [
+      1,
+      "hurricane"
+    ],
+    [
+      1,
+      "quickattack"
+    ],
+    [
+      1,
+      "sandattack"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      17,
+      "whirlwind"
+    ],
+    [
+      22,
+      "twister"
+    ],
+    [
+      27,
+      "featherdance"
+    ],
+    [
+      32,
+      "agility"
+    ],
+    [
+      38,
+      "wingattack"
+    ],
+    [
+      44,
+      "roost"
+    ],
+    [
+      50,
+      "tailwind"
+    ],
+    [
+      56,
+      "mirrormove"
+    ],
+    [
+      62,
+      "airslash"
+    ]
+  ],
+  "learnset_source_gen": 7,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 216,
+    "growth_rate": "medium_fast"
+  }
+}

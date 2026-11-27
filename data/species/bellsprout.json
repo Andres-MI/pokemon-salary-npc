@@ -1,0 +1,102 @@
+{
+  "id": "bellsprout",
+  "num": 69,
+  "gen": 1,
+  "name_en": "Bellsprout",
+  "name_es": null,
+  "types": [
+    "grass",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 50,
+    "atk": 75,
+    "def": 35,
+    "spa": 70,
+    "spd": 30,
+    "spe": 40
+  },
+  "bst": 300,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 4,
+  "family": "bellsprout",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "weepinbell",
+      "method": "level",
+      "level": 21,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "vinewhip"
+    ],
+    [
+      7,
+      "growth"
+    ],
+    [
+      11,
+      "wrap"
+    ],
+    [
+      13,
+      "sleeppowder"
+    ],
+    [
+      15,
+      "poisonpowder"
+    ],
+    [
+      17,
+      "stunspore"
+    ],
+    [
+      23,
+      "acid"
+    ],
+    [
+      27,
+      "knockoff"
+    ],
+    [
+      29,
+      "sweetscent"
+    ],
+    [
+      35,
+      "gastroacid"
+    ],
+    [
+      39,
+      "razorleaf"
+    ],
+    [
+      41,
+      "poisonjab"
+    ],
+    [
+      47,
+      "slam"
+    ],
+    [
+      52,
+      "powerwhip"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 60,
+    "growth_rate": "medium_fast"
+  }
+}

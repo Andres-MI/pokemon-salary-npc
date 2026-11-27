@@ -1,0 +1,49 @@
+{
+  "id": "metapod",
+  "num": 11,
+  "gen": 1,
+  "name_en": "Metapod",
+  "name_es": null,
+  "types": [
+    "bug"
+  ],
+  "base_stats": {
+    "hp": 50,
+    "atk": 20,
+    "def": 55,
+    "spa": 25,
+    "spd": 25,
+    "spe": 30
+  },
+  "bst": 205,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 9.9,
+  "family": "caterpie",
+  "prevo": "caterpie",
+  "evolutions": [
+    {
+      "to": "butterfree",
+      "method": "level",
+      "level": 10,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "harden"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 120,
+    "base_exp": 41,
+    "growth_rate": "medium_fast"
+  }
+}

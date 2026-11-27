@@ -1,0 +1,118 @@
+{
+  "id": "dragonite",
+  "num": 149,
+  "gen": 1,
+  "name_en": "Dragonite",
+  "name_es": null,
+  "types": [
+    "dragon",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 91,
+    "atk": 134,
+    "def": 95,
+    "spa": 100,
+    "spd": 100,
+    "spe": 80
+  },
+  "bst": 600,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 210,
+  "family": "dratini",
+  "prevo": "dragonair",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "hurricane"
+    ],
+    [
+      1,
+      "extremespeed"
+    ],
+    [
+      1,
+      "firepunch"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "roost"
+    ],
+    [
+      1,
+      "thunderpunch"
+    ],
+    [
+      1,
+      "thunderwave"
+    ],
+    [
+      1,
+      "twister"
+    ],
+    [
+      1,
+      "wingattack"
+    ],
+    [
+      1,
+      "wrap"
+    ],
+    [
+      15,
+      "dragontail"
+    ],
+    [
+      20,
+      "agility"
+    ],
+    [
+      25,
+      "slam"
+    ],
+    [
+      33,
+      "aquatail"
+    ],
+    [
+      39,
+      "dragonrush"
+    ],
+    [
+      41,
+      "outrage"
+    ],
+    [
+      46,
+      "safeguard"
+    ],
+    [
+      53,
+      "raindance"
+    ],
+    [
+      62,
+      "dragondance"
+    ],
+    [
+      80,
+      "hyperbeam"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 270,
+    "growth_rate": "slow"
+  }
+}

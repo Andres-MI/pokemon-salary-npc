@@ -1,0 +1,114 @@
+{
+  "id": "gyarados",
+  "num": 130,
+  "gen": 1,
+  "name_en": "Gyarados",
+  "name_es": null,
+  "types": [
+    "water",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 95,
+    "atk": 125,
+    "def": 79,
+    "spa": 60,
+    "spd": 100,
+    "spe": 81
+  },
+  "bst": 540,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 235,
+  "family": "magikarp",
+  "prevo": "magikarp",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "bite"
+    ],
+    [
+      1,
+      "flail"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "splash"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "twister"
+    ],
+    [
+      4,
+      "whirlpool"
+    ],
+    [
+      8,
+      "icefang"
+    ],
+    [
+      12,
+      "brine"
+    ],
+    [
+      16,
+      "scaryface"
+    ],
+    [
+      21,
+      "waterfall"
+    ],
+    [
+      24,
+      "crunch"
+    ],
+    [
+      28,
+      "raindance"
+    ],
+    [
+      32,
+      "aquatail"
+    ],
+    [
+      36,
+      "dragondance"
+    ],
+    [
+      40,
+      "hydropump"
+    ],
+    [
+      44,
+      "hurricane"
+    ],
+    [
+      48,
+      "thrash"
+    ],
+    [
+      52,
+      "hyperbeam"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 243,
+    "growth_rate": "medium_fast"
+  }
+}

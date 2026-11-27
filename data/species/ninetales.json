@@ -1,0 +1,101 @@
+{
+  "id": "ninetales",
+  "num": 38,
+  "gen": 1,
+  "name_en": "Ninetales",
+  "name_es": null,
+  "types": [
+    "fire"
+  ],
+  "base_stats": {
+    "hp": 73,
+    "atk": 76,
+    "def": 75,
+    "spa": 81,
+    "spd": 100,
+    "spe": 100
+  },
+  "bst": 505,
+  "gender_ratio": {
+    "m": 0.25,
+    "f": 0.75
+  },
+  "weight_kg": 19.9,
+  "family": "vulpix",
+  "prevo": "vulpix",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "confuseray"
+    ],
+    [
+      1,
+      "disable"
+    ],
+    [
+      1,
+      "ember"
+    ],
+    [
+      1,
+      "extrasensory"
+    ],
+    [
+      1,
+      "fireblast"
+    ],
+    [
+      1,
+      "firespin"
+    ],
+    [
+      1,
+      "flamethrower"
+    ],
+    [
+      1,
+      "imprison"
+    ],
+    [
+      1,
+      "incinerate"
+    ],
+    [
+      1,
+      "inferno"
+    ],
+    [
+      1,
+      "nastyplot"
+    ],
+    [
+      1,
+      "quickattack"
+    ],
+    [
+      1,
+      "safeguard"
+    ],
+    [
+      1,
+      "spite"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      1,
+      "willowisp"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 227,
+    "growth_rate": "medium_fast"
+  }
+}

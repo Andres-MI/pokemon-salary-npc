@@ -1,0 +1,113 @@
+{
+  "id": "hitmonchan",
+  "num": 107,
+  "gen": 1,
+  "name_en": "Hitmonchan",
+  "name_es": null,
+  "types": [
+    "fighting"
+  ],
+  "base_stats": {
+    "hp": 50,
+    "atk": 105,
+    "def": 79,
+    "spa": 35,
+    "spd": 110,
+    "spe": 76
+  },
+  "bst": 455,
+  "gender_ratio": {
+    "m": 1,
+    "f": 0
+  },
+  "weight_kg": 50.2,
+  "family": "tyrogue",
+  "prevo": "tyrogue",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "drainpunch"
+    ],
+    [
+      1,
+      "fakeout"
+    ],
+    [
+      1,
+      "feint"
+    ],
+    [
+      1,
+      "focusenergy"
+    ],
+    [
+      1,
+      "helpinghand"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      4,
+      "machpunch"
+    ],
+    [
+      8,
+      "vacuumwave"
+    ],
+    [
+      12,
+      "detect"
+    ],
+    [
+      16,
+      "bulletpunch"
+    ],
+    [
+      21,
+      "quickguard"
+    ],
+    [
+      24,
+      "firepunch"
+    ],
+    [
+      24,
+      "icepunch"
+    ],
+    [
+      24,
+      "thunderpunch"
+    ],
+    [
+      28,
+      "agility"
+    ],
+    [
+      32,
+      "megapunch"
+    ],
+    [
+      36,
+      "closecombat"
+    ],
+    [
+      40,
+      "counter"
+    ],
+    [
+      44,
+      "focuspunch"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 205,
+    "growth_rate": "medium_fast"
+  }
+}

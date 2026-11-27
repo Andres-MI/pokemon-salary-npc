@@ -1,0 +1,11 @@
+{
+  "name": "ruta3-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build-data": "node build_data.mjs"
+  },
+  "dependencies": {
+    "@pkmn/dex": "0.11.0"
+  }
+}

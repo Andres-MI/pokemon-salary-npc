@@ -1,0 +1,106 @@
+{
+  "id": "kabutops",
+  "num": 141,
+  "gen": 1,
+  "name_en": "Kabutops",
+  "name_es": null,
+  "types": [
+    "rock",
+    "water"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 115,
+    "def": 105,
+    "spa": 65,
+    "spd": 70,
+    "spe": 80
+  },
+  "bst": 495,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 40.5,
+  "family": "kabuto",
+  "prevo": "kabuto",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "slash"
+    ],
+    [
+      1,
+      "absorb"
+    ],
+    [
+      1,
+      "feint"
+    ],
+    [
+      1,
+      "harden"
+    ],
+    [
+      1,
+      "nightslash"
+    ],
+    [
+      1,
+      "sandattack"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      15,
+      "aquajet"
+    ],
+    [
+      20,
+      "leer"
+    ],
+    [
+      25,
+      "mudshot"
+    ],
+    [
+      30,
+      "ancientpower"
+    ],
+    [
+      35,
+      "brine"
+    ],
+    [
+      43,
+      "protect"
+    ],
+    [
+      49,
+      "leechlife"
+    ],
+    [
+      56,
+      "liquidation"
+    ],
+    [
+      63,
+      "metalsound"
+    ],
+    [
+      70,
+      "stoneedge"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 223,
+    "growth_rate": "medium_fast"
+  }
+}

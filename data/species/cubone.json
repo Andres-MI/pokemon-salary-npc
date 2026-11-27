@@ -1,0 +1,101 @@
+{
+  "id": "cubone",
+  "num": 104,
+  "gen": 1,
+  "name_en": "Cubone",
+  "name_es": null,
+  "types": [
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 50,
+    "atk": 50,
+    "def": 95,
+    "spa": 40,
+    "spd": 50,
+    "spe": 35
+  },
+  "bst": 320,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 6.5,
+  "family": "cubone",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "marowak",
+      "method": "level",
+      "level": 28,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "mudslap"
+    ],
+    [
+      4,
+      "tailwhip"
+    ],
+    [
+      8,
+      "falseswipe"
+    ],
+    [
+      12,
+      "headbutt"
+    ],
+    [
+      16,
+      "retaliate"
+    ],
+    [
+      20,
+      "fling"
+    ],
+    [
+      24,
+      "stompingtantrum"
+    ],
+    [
+      29,
+      "bonerush"
+    ],
+    [
+      32,
+      "focusenergy"
+    ],
+    [
+      36,
+      "endeavor"
+    ],
+    [
+      40,
+      "bonemerang"
+    ],
+    [
+      44,
+      "thrash"
+    ],
+    [
+      48,
+      "doubleedge"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 64,
+    "growth_rate": "medium_fast"
+  }
+}

@@ -34,13 +34,14 @@ docs/gdd      diseño   docs/specs  specs por feature   docs/arch  decisiones de
 
 ## Comandos
 - Tests: `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`
-- Datos: `node tools/build_data.mjs` (regenera `data/` desde `@pkmn/dex`)
+- Datos: `cd tools && npm ci && node build_data.mjs` (regenera `data/species`, `moves.json`, `types.json` desde `@pkmn/dex`; valida roster, clases y gym_rules)
 
 ## Git (gitflow)
 - Ramas: `main` (releases por fase), `develop` (integración), `feature/<nombre>`, `fix/<nombre>`.
 - Trabaja siempre en `feature/*` o `fix/*` salidas de `develop`; merge `--no-ff` a `develop`.
 - `develop` → `main` solo al cerrar una fase (tag `fase-N`).
 - Commits pequeños, mensaje en español con prefijo: `feat:`, `fix:`, `docs:`, `chore:`, `test:`, `data:`.
+- Autor: Andres-MI. Última línea del mensaje, exactamente: `Co-Authored-By: Claude` (sin modelo ni sesión).
 
 ## Agentes (`.claude/agents/`)
 | Agente | Modelo | Uso |

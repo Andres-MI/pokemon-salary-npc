@@ -1,0 +1,117 @@
+{
+  "id": "mightyena",
+  "num": 262,
+  "gen": 3,
+  "name_en": "Mightyena",
+  "name_es": null,
+  "types": [
+    "dark"
+  ],
+  "base_stats": {
+    "hp": 70,
+    "atk": 90,
+    "def": 70,
+    "spa": 60,
+    "spd": 60,
+    "spe": 70
+  },
+  "bst": 420,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 37,
+  "family": "poochyena",
+  "prevo": "poochyena",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "snarl"
+    ],
+    [
+      1,
+      "bite"
+    ],
+    [
+      1,
+      "crunch"
+    ],
+    [
+      1,
+      "firefang"
+    ],
+    [
+      1,
+      "icefang"
+    ],
+    [
+      1,
+      "sandattack"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "thief"
+    ],
+    [
+      1,
+      "thunderfang"
+    ],
+    [
+      13,
+      "howl"
+    ],
+    [
+      13,
+      "leer"
+    ],
+    [
+      16,
+      "roar"
+    ],
+    [
+      20,
+      "swagger"
+    ],
+    [
+      24,
+      "assurance"
+    ],
+    [
+      28,
+      "scaryface"
+    ],
+    [
+      36,
+      "taunt"
+    ],
+    [
+      44,
+      "yawn"
+    ],
+    [
+      48,
+      "takedown"
+    ],
+    [
+      52,
+      "suckerpunch"
+    ],
+    [
+      56,
+      "playrough"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 189,
+    "growth_rate": "medium_fast"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "salamence",
+  "num": 373,
+  "gen": 3,
+  "name_en": "Salamence",
+  "name_es": null,
+  "types": [
+    "dragon",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 95,
+    "atk": 135,
+    "def": 80,
+    "spa": 110,
+    "spd": 80,
+    "spe": 100
+  },
+  "bst": 600,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 102.6,
+  "family": "bagon",
+  "prevo": "shelgon",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "fly"
+    ],
+    [
+      1,
+      "bite"
+    ],
+    [
+      1,
+      "dragonbreath"
+    ],
+    [
+      1,
+      "dragontail"
+    ],
+    [
+      1,
+      "dualwingbeat"
+    ],
+    [
+      1,
+      "ember"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "protect"
+    ],
+    [
+      1,
+      "roost"
+    ],
+    [
+      15,
+      "headbutt"
+    ],
+    [
+      20,
+      "scaryface"
+    ],
+    [
+      25,
+      "crunch"
+    ],
+    [
+      33,
+      "dragonclaw"
+    ],
+    [
+      39,
+      "zenheadbutt"
+    ],
+    [
+      46,
+      "focusenergy"
+    ],
+    [
+      55,
+      "flamethrower"
+    ],
+    [
+      73,
+      "doubleedge"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 270,
+    "growth_rate": "slow"
+  }
+}

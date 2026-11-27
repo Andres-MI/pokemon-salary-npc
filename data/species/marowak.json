@@ -1,0 +1,93 @@
+{
+  "id": "marowak",
+  "num": 105,
+  "gen": 1,
+  "name_en": "Marowak",
+  "name_es": null,
+  "types": [
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 80,
+    "def": 110,
+    "spa": 50,
+    "spd": 80,
+    "spe": 45
+  },
+  "bst": 425,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 45,
+  "family": "cubone",
+  "prevo": "cubone",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "falseswipe"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "mudslap"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      12,
+      "headbutt"
+    ],
+    [
+      16,
+      "retaliate"
+    ],
+    [
+      20,
+      "fling"
+    ],
+    [
+      24,
+      "stompingtantrum"
+    ],
+    [
+      31,
+      "bonerush"
+    ],
+    [
+      36,
+      "focusenergy"
+    ],
+    [
+      42,
+      "endeavor"
+    ],
+    [
+      48,
+      "bonemerang"
+    ],
+    [
+      54,
+      "thrash"
+    ],
+    [
+      60,
+      "doubleedge"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 191,
+    "growth_rate": "medium_fast"
+  }
+}

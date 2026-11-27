@@ -1,0 +1,14 @@
+{
+  "_doc": "Lista de especies del juego. Fuente de verdad para tools/build_data.mjs. Ver docs/gdd/03-pokemon.md",
+  "dex_ranges": [[1, 151]],
+  "extra": [
+    "tyrogue", "makuhita", "hariyama",
+    "misdreavus", "shuppet", "banette", "duskull", "dusclops", "sableye",
+    "bagon", "shelgon", "salamence", "swablu", "altaria", "trapinch", "vibrava", "flygon", "kingdra",
+    "smoochum", "swinub", "piloswine", "snorunt", "glalie",
+    "aron", "lairon", "aggron", "mawile", "skarmory", "pineco", "forretress", "steelix", "scizor",
+    "poochyena", "mightyena", "houndour", "houndoom", "murkrow", "umbreon",
+    "snubbull", "granbull"
+  ],
+  "excluded_from_base_game": ["articuno", "zapdos", "moltres", "mewtwo", "mew"]
+}

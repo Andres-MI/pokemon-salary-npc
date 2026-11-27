@@ -1,0 +1,98 @@
+{
+  "id": "piloswine",
+  "num": 221,
+  "gen": 2,
+  "name_en": "Piloswine",
+  "name_es": null,
+  "types": [
+    "ice",
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 100,
+    "atk": 100,
+    "def": 80,
+    "spa": 60,
+    "spd": 60,
+    "spe": 50
+  },
+  "bst": 450,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 55.8,
+  "family": "swinub",
+  "prevo": "swinub",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "icefang"
+    ],
+    [
+      1,
+      "ancientpower"
+    ],
+    [
+      1,
+      "flail"
+    ],
+    [
+      1,
+      "mudslap"
+    ],
+    [
+      1,
+      "powdersnow"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      15,
+      "iceshard"
+    ],
+    [
+      20,
+      "mist"
+    ],
+    [
+      25,
+      "endure"
+    ],
+    [
+      30,
+      "icywind"
+    ],
+    [
+      37,
+      "amnesia"
+    ],
+    [
+      44,
+      "takedown"
+    ],
+    [
+      51,
+      "earthquake"
+    ],
+    [
+      58,
+      "blizzard"
+    ],
+    [
+      65,
+      "thrash"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 120,
+    "base_exp": 90,
+    "growth_rate": "medium_fast"
+  }
+}

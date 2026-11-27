@@ -1,0 +1,109 @@
+{
+  "id": "mankey",
+  "num": 56,
+  "gen": 1,
+  "name_en": "Mankey",
+  "name_es": null,
+  "types": [
+    "fighting"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 80,
+    "def": 35,
+    "spa": 35,
+    "spd": 45,
+    "spe": 70
+  },
+  "bst": 305,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 28,
+  "family": "mankey",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "primeape",
+      "method": "level",
+      "level": 28,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "covet"
+    ],
+    [
+      1,
+      "focusenergy"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      5,
+      "furyswipes"
+    ],
+    [
+      8,
+      "lowkick"
+    ],
+    [
+      12,
+      "seismictoss"
+    ],
+    [
+      17,
+      "swagger"
+    ],
+    [
+      22,
+      "crosschop"
+    ],
+    [
+      26,
+      "assurance"
+    ],
+    [
+      29,
+      "thrash"
+    ],
+    [
+      33,
+      "closecombat"
+    ],
+    [
+      36,
+      "screech"
+    ],
+    [
+      40,
+      "stompingtantrum"
+    ],
+    [
+      44,
+      "outrage"
+    ],
+    [
+      48,
+      "finalgambit"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 61,
+    "growth_rate": "medium_fast"
+  }
+}

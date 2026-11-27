@@ -1,0 +1,101 @@
+{
+  "id": "dratini",
+  "num": 147,
+  "gen": 1,
+  "name_en": "Dratini",
+  "name_es": null,
+  "types": [
+    "dragon"
+  ],
+  "base_stats": {
+    "hp": 41,
+    "atk": 64,
+    "def": 45,
+    "spa": 50,
+    "spd": 50,
+    "spe": 50
+  },
+  "bst": 300,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 3.3,
+  "family": "dratini",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "dragonair",
+      "method": "level",
+      "level": 30,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "wrap"
+    ],
+    [
+      5,
+      "twister"
+    ],
+    [
+      10,
+      "thunderwave"
+    ],
+    [
+      15,
+      "dragontail"
+    ],
+    [
+      20,
+      "agility"
+    ],
+    [
+      25,
+      "slam"
+    ],
+    [
+      31,
+      "aquatail"
+    ],
+    [
+      35,
+      "dragonrush"
+    ],
+    [
+      40,
+      "safeguard"
+    ],
+    [
+      45,
+      "raindance"
+    ],
+    [
+      50,
+      "dragondance"
+    ],
+    [
+      55,
+      "outrage"
+    ],
+    [
+      60,
+      "hyperbeam"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 60,
+    "growth_rate": "slow"
+  }
+}

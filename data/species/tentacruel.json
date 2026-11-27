@@ -1,0 +1,98 @@
+{
+  "id": "tentacruel",
+  "num": 73,
+  "gen": 1,
+  "name_en": "Tentacruel",
+  "name_es": null,
+  "types": [
+    "water",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 80,
+    "atk": 70,
+    "def": 65,
+    "spa": 80,
+    "spd": 120,
+    "spe": 100
+  },
+  "bst": 515,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 55,
+  "family": "tentacool",
+  "prevo": "tentacool",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "acid"
+    ],
+    [
+      1,
+      "poisonsting"
+    ],
+    [
+      1,
+      "reflecttype"
+    ],
+    [
+      1,
+      "watergun"
+    ],
+    [
+      1,
+      "wrap"
+    ],
+    [
+      12,
+      "supersonic"
+    ],
+    [
+      16,
+      "waterpulse"
+    ],
+    [
+      20,
+      "screech"
+    ],
+    [
+      24,
+      "bubblebeam"
+    ],
+    [
+      28,
+      "hex"
+    ],
+    [
+      34,
+      "acidarmor"
+    ],
+    [
+      40,
+      "poisonjab"
+    ],
+    [
+      46,
+      "surf"
+    ],
+    [
+      52,
+      "sludgewave"
+    ],
+    [
+      58,
+      "hydropump"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 232,
+    "growth_rate": "medium_fast"
+  }
+}

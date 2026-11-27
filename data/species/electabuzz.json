@@ -1,0 +1,97 @@
+{
+  "id": "electabuzz",
+  "num": 125,
+  "gen": 1,
+  "name_en": "Electabuzz",
+  "name_es": null,
+  "types": [
+    "electric"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 83,
+    "def": 57,
+    "spa": 95,
+    "spd": 85,
+    "spe": 105
+  },
+  "bst": 490,
+  "gender_ratio": {
+    "m": 0.75,
+    "f": 0.25
+  },
+  "weight_kg": 30,
+  "family": "elekid",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "charge"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "quickattack"
+    ],
+    [
+      1,
+      "thundershock"
+    ],
+    [
+      12,
+      "swift"
+    ],
+    [
+      16,
+      "shockwave"
+    ],
+    [
+      20,
+      "thunderwave"
+    ],
+    [
+      24,
+      "screech"
+    ],
+    [
+      28,
+      "thunderpunch"
+    ],
+    [
+      34,
+      "discharge"
+    ],
+    [
+      40,
+      "lowkick"
+    ],
+    [
+      46,
+      "thunderbolt"
+    ],
+    [
+      52,
+      "lightscreen"
+    ],
+    [
+      58,
+      "thunder"
+    ],
+    [
+      64,
+      "gigaimpact"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 120,
+    "base_exp": 98,
+    "growth_rate": "medium_fast"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "mawile",
+  "num": 303,
+  "gen": 3,
+  "name_en": "Mawile",
+  "name_es": null,
+  "types": [
+    "steel",
+    "fairy"
+  ],
+  "base_stats": {
+    "hp": 50,
+    "atk": 85,
+    "def": 85,
+    "spa": 55,
+    "spd": 55,
+    "spe": 50
+  },
+  "bst": 380,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 11.5,
+  "family": "mawile",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "astonish"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      4,
+      "fairywind"
+    ],
+    [
+      8,
+      "batonpass"
+    ],
+    [
+      12,
+      "bite"
+    ],
+    [
+      16,
+      "spitup"
+    ],
+    [
+      16,
+      "stockpile"
+    ],
+    [
+      16,
+      "swallow"
+    ],
+    [
+      20,
+      "suckerpunch"
+    ],
+    [
+      24,
+      "irondefense"
+    ],
+    [
+      28,
+      "crunch"
+    ],
+    [
+      32,
+      "sweetscent"
+    ],
+    [
+      36,
+      "ironhead"
+    ],
+    [
+      40,
+      "taunt"
+    ],
+    [
+      44,
+      "faketears"
+    ],
+    [
+      48,
+      "playrough"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 75,
+    "base_exp": 171,
+    "growth_rate": "medium_fast"
+  }
+}

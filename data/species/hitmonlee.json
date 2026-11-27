@@ -1,0 +1,109 @@
+{
+  "id": "hitmonlee",
+  "num": 106,
+  "gen": 1,
+  "name_en": "Hitmonlee",
+  "name_es": null,
+  "types": [
+    "fighting"
+  ],
+  "base_stats": {
+    "hp": 50,
+    "atk": 120,
+    "def": 53,
+    "spa": 35,
+    "spd": 110,
+    "spe": 87
+  },
+  "bst": 455,
+  "gender_ratio": {
+    "m": 1,
+    "f": 0
+  },
+  "weight_kg": 49.8,
+  "family": "tyrogue",
+  "prevo": "tyrogue",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "brickbreak"
+    ],
+    [
+      1,
+      "fakeout"
+    ],
+    [
+      1,
+      "focusenergy"
+    ],
+    [
+      1,
+      "helpinghand"
+    ],
+    [
+      1,
+      "lowsweep"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      4,
+      "doublekick"
+    ],
+    [
+      8,
+      "lowkick"
+    ],
+    [
+      12,
+      "endure"
+    ],
+    [
+      16,
+      "suckerpunch"
+    ],
+    [
+      21,
+      "wideguard"
+    ],
+    [
+      24,
+      "blazekick"
+    ],
+    [
+      28,
+      "feint"
+    ],
+    [
+      32,
+      "megakick"
+    ],
+    [
+      36,
+      "closecombat"
+    ],
+    [
+      40,
+      "reversal"
+    ],
+    [
+      44,
+      "highjumpkick"
+    ],
+    [
+      50,
+      "axekick"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 205,
+    "growth_rate": "medium_fast"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "muk",
+  "num": 89,
+  "gen": 1,
+  "name_en": "Muk",
+  "name_es": null,
+  "types": [
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 105,
+    "atk": 105,
+    "def": 75,
+    "spa": 65,
+    "spd": 100,
+    "spe": 50
+  },
+  "bst": 500,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 30,
+  "family": "grimer",
+  "prevo": "grimer",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "harden"
+    ],
+    [
+      1,
+      "mudslap"
+    ],
+    [
+      1,
+      "poisongas"
+    ],
+    [
+      1,
+      "pound"
+    ],
+    [
+      12,
+      "disable"
+    ],
+    [
+      15,
+      "sludge"
+    ],
+    [
+      18,
+      "mudshot"
+    ],
+    [
+      21,
+      "minimize"
+    ],
+    [
+      26,
+      "toxic"
+    ],
+    [
+      29,
+      "sludgebomb"
+    ],
+    [
+      32,
+      "sludgewave"
+    ],
+    [
+      37,
+      "screech"
+    ],
+    [
+      40,
+      "gunkshot"
+    ],
+    [
+      46,
+      "acidarmor"
+    ],
+    [
+      52,
+      "belch"
+    ],
+    [
+      57,
+      "memento"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 225,
+    "growth_rate": "medium_fast"
+  }
+}

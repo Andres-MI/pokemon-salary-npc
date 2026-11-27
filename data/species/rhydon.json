@@ -1,0 +1,98 @@
+{
+  "id": "rhydon",
+  "num": 112,
+  "gen": 1,
+  "name_en": "Rhydon",
+  "name_es": null,
+  "types": [
+    "ground",
+    "rock"
+  ],
+  "base_stats": {
+    "hp": 105,
+    "atk": 130,
+    "def": 120,
+    "spa": 45,
+    "spd": 45,
+    "spe": 40
+  },
+  "bst": 485,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 120,
+  "family": "rhyhorn",
+  "prevo": "rhyhorn",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "hammerarm"
+    ],
+    [
+      1,
+      "bulldoze"
+    ],
+    [
+      1,
+      "smackdown"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      15,
+      "hornattack"
+    ],
+    [
+      20,
+      "scaryface"
+    ],
+    [
+      25,
+      "stomp"
+    ],
+    [
+      30,
+      "rockblast"
+    ],
+    [
+      35,
+      "drillrun"
+    ],
+    [
+      40,
+      "takedown"
+    ],
+    [
+      47,
+      "earthquake"
+    ],
+    [
+      54,
+      "stoneedge"
+    ],
+    [
+      61,
+      "megahorn"
+    ],
+    [
+      68,
+      "horndrill"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 120,
+    "base_exp": 97,
+    "growth_rate": "medium_fast"
+  }
+}

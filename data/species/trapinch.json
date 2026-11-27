@@ -1,0 +1,97 @@
+{
+  "id": "trapinch",
+  "num": 328,
+  "gen": 3,
+  "name_en": "Trapinch",
+  "name_es": null,
+  "types": [
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 45,
+    "atk": 100,
+    "def": 45,
+    "spa": 45,
+    "spd": 45,
+    "spe": 10
+  },
+  "bst": 290,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 15,
+  "family": "trapinch",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "vibrava",
+      "method": "level",
+      "level": 35,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "astonish"
+    ],
+    [
+      1,
+      "sandattack"
+    ],
+    [
+      8,
+      "bite"
+    ],
+    [
+      12,
+      "mudslap"
+    ],
+    [
+      16,
+      "sandtomb"
+    ],
+    [
+      20,
+      "bulldoze"
+    ],
+    [
+      24,
+      "dig"
+    ],
+    [
+      28,
+      "crunch"
+    ],
+    [
+      32,
+      "sandstorm"
+    ],
+    [
+      36,
+      "earthpower"
+    ],
+    [
+      40,
+      "earthquake"
+    ],
+    [
+      44,
+      "superpower"
+    ],
+    [
+      48,
+      "fissure"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 58,
+    "growth_rate": "medium_fast"
+  }
+}

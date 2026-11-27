@@ -1,0 +1,90 @@
+{
+  "id": "murkrow",
+  "num": 198,
+  "gen": 2,
+  "name_en": "Murkrow",
+  "name_es": null,
+  "types": [
+    "dark",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 85,
+    "def": 42,
+    "spa": 85,
+    "spd": 42,
+    "spe": 91
+  },
+  "bst": 405,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 2.1,
+  "family": "murkrow",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "astonish"
+    ],
+    [
+      1,
+      "peck"
+    ],
+    [
+      5,
+      "gust"
+    ],
+    [
+      11,
+      "haze"
+    ],
+    [
+      15,
+      "wingattack"
+    ],
+    [
+      21,
+      "nightshade"
+    ],
+    [
+      25,
+      "assurance"
+    ],
+    [
+      31,
+      "taunt"
+    ],
+    [
+      35,
+      "meanlook"
+    ],
+    [
+      40,
+      "foulplay"
+    ],
+    [
+      50,
+      "suckerpunch"
+    ],
+    [
+      55,
+      "torment"
+    ],
+    [
+      60,
+      "quash"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 81,
+    "growth_rate": "medium_fast"
+  }
+}

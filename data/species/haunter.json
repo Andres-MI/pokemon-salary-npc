@@ -1,0 +1,106 @@
+{
+  "id": "haunter",
+  "num": 93,
+  "gen": 1,
+  "name_en": "Haunter",
+  "name_es": null,
+  "types": [
+    "ghost",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 45,
+    "atk": 50,
+    "def": 45,
+    "spa": 115,
+    "spd": 55,
+    "spe": 95
+  },
+  "bst": 405,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 0.1,
+  "family": "gastly",
+  "prevo": "gastly",
+  "evolutions": [
+    {
+      "to": "gengar",
+      "method": "trade",
+      "level": null,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "shadowpunch"
+    ],
+    [
+      1,
+      "confuseray"
+    ],
+    [
+      1,
+      "hypnosis"
+    ],
+    [
+      1,
+      "lick"
+    ],
+    [
+      1,
+      "meanlook"
+    ],
+    [
+      12,
+      "payback"
+    ],
+    [
+      16,
+      "spite"
+    ],
+    [
+      20,
+      "curse"
+    ],
+    [
+      24,
+      "hex"
+    ],
+    [
+      30,
+      "nightshade"
+    ],
+    [
+      36,
+      "suckerpunch"
+    ],
+    [
+      42,
+      "darkpulse"
+    ],
+    [
+      48,
+      "shadowball"
+    ],
+    [
+      54,
+      "destinybond"
+    ],
+    [
+      60,
+      "dreameater"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 120,
+    "base_exp": 81,
+    "growth_rate": "medium_fast"
+  }
+}

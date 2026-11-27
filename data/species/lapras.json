@@ -1,0 +1,98 @@
+{
+  "id": "lapras",
+  "num": 131,
+  "gen": 1,
+  "name_en": "Lapras",
+  "name_es": null,
+  "types": [
+    "water",
+    "ice"
+  ],
+  "base_stats": {
+    "hp": 130,
+    "atk": 85,
+    "def": 80,
+    "spa": 85,
+    "spd": 95,
+    "spe": 60
+  },
+  "bst": 535,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 220,
+  "family": "lapras",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "watergun"
+    ],
+    [
+      5,
+      "sing"
+    ],
+    [
+      10,
+      "mist"
+    ],
+    [
+      15,
+      "lifedew"
+    ],
+    [
+      20,
+      "iceshard"
+    ],
+    [
+      25,
+      "confuseray"
+    ],
+    [
+      30,
+      "waterpulse"
+    ],
+    [
+      35,
+      "brine"
+    ],
+    [
+      40,
+      "bodyslam"
+    ],
+    [
+      45,
+      "icebeam"
+    ],
+    [
+      50,
+      "raindance"
+    ],
+    [
+      55,
+      "hydropump"
+    ],
+    [
+      60,
+      "perishsong"
+    ],
+    [
+      65,
+      "sheercold"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 241,
+    "growth_rate": "medium_fast"
+  }
+}

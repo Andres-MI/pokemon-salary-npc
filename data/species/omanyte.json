@@ -1,0 +1,102 @@
+{
+  "id": "omanyte",
+  "num": 138,
+  "gen": 1,
+  "name_en": "Omanyte",
+  "name_es": null,
+  "types": [
+    "rock",
+    "water"
+  ],
+  "base_stats": {
+    "hp": 35,
+    "atk": 40,
+    "def": 100,
+    "spa": 90,
+    "spd": 55,
+    "spe": 35
+  },
+  "bst": 355,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 7.5,
+  "family": "omanyte",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "omastar",
+      "method": "level",
+      "level": 40,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "bind"
+    ],
+    [
+      1,
+      "withdraw"
+    ],
+    [
+      5,
+      "rollout"
+    ],
+    [
+      10,
+      "sandattack"
+    ],
+    [
+      15,
+      "watergun"
+    ],
+    [
+      20,
+      "leer"
+    ],
+    [
+      25,
+      "mudshot"
+    ],
+    [
+      30,
+      "ancientpower"
+    ],
+    [
+      35,
+      "brine"
+    ],
+    [
+      41,
+      "protect"
+    ],
+    [
+      45,
+      "rockblast"
+    ],
+    [
+      50,
+      "surf"
+    ],
+    [
+      55,
+      "shellsmash"
+    ],
+    [
+      60,
+      "hydropump"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 71,
+    "growth_rate": "medium_fast"
+  }
+}

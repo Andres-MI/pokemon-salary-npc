@@ -1,0 +1,97 @@
+{
+  "id": "persian",
+  "num": 53,
+  "gen": 1,
+  "name_en": "Persian",
+  "name_es": null,
+  "types": [
+    "normal"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 70,
+    "def": 60,
+    "spa": 65,
+    "spd": 65,
+    "spe": 115
+  },
+  "bst": 440,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 32,
+  "family": "meowth",
+  "prevo": "meowth",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "powergem"
+    ],
+    [
+      1,
+      "fakeout"
+    ],
+    [
+      1,
+      "feint"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      1,
+      "switcheroo"
+    ],
+    [
+      12,
+      "payday"
+    ],
+    [
+      16,
+      "bite"
+    ],
+    [
+      20,
+      "taunt"
+    ],
+    [
+      24,
+      "assurance"
+    ],
+    [
+      31,
+      "furyswipes"
+    ],
+    [
+      36,
+      "screech"
+    ],
+    [
+      42,
+      "slash"
+    ],
+    [
+      48,
+      "nastyplot"
+    ],
+    [
+      54,
+      "playrough"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 198,
+    "growth_rate": "medium_fast"
+  }
+}

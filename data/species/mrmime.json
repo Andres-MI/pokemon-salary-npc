@@ -1,0 +1,122 @@
+{
+  "id": "mrmime",
+  "num": 122,
+  "gen": 1,
+  "name_en": "Mr. Mime",
+  "name_es": null,
+  "types": [
+    "psychic",
+    "fairy"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 45,
+    "def": 65,
+    "spa": 100,
+    "spd": 120,
+    "spe": 90
+  },
+  "bst": 460,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 54.5,
+  "family": "mimejr",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "batonpass"
+    ],
+    [
+      1,
+      "copycat"
+    ],
+    [
+      1,
+      "encore"
+    ],
+    [
+      1,
+      "guardswap"
+    ],
+    [
+      1,
+      "pound"
+    ],
+    [
+      1,
+      "powerswap"
+    ],
+    [
+      1,
+      "quickguard"
+    ],
+    [
+      1,
+      "wideguard"
+    ],
+    [
+      12,
+      "confusion"
+    ],
+    [
+      16,
+      "roleplay"
+    ],
+    [
+      20,
+      "protect"
+    ],
+    [
+      24,
+      "recycle"
+    ],
+    [
+      28,
+      "psybeam"
+    ],
+    [
+      32,
+      "mimic"
+    ],
+    [
+      36,
+      "lightscreen"
+    ],
+    [
+      36,
+      "reflect"
+    ],
+    [
+      36,
+      "safeguard"
+    ],
+    [
+      40,
+      "suckerpunch"
+    ],
+    [
+      44,
+      "dazzlinggleam"
+    ],
+    [
+      48,
+      "psychic"
+    ],
+    [
+      52,
+      "teeterdance"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 207,
+    "growth_rate": "medium_fast"
+  }
+}

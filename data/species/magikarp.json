@@ -1,0 +1,57 @@
+{
+  "id": "magikarp",
+  "num": 129,
+  "gen": 1,
+  "name_en": "Magikarp",
+  "name_es": null,
+  "types": [
+    "water"
+  ],
+  "base_stats": {
+    "hp": 20,
+    "atk": 10,
+    "def": 55,
+    "spa": 15,
+    "spd": 20,
+    "spe": 80
+  },
+  "bst": 200,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 10,
+  "family": "magikarp",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "gyarados",
+      "method": "level",
+      "level": 20,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "splash"
+    ],
+    [
+      15,
+      "tackle"
+    ],
+    [
+      25,
+      "flail"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 40,
+    "growth_rate": "medium_fast"
+  }
+}

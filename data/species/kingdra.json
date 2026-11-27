@@ -1,0 +1,102 @@
+{
+  "id": "kingdra",
+  "num": 230,
+  "gen": 2,
+  "name_en": "Kingdra",
+  "name_es": null,
+  "types": [
+    "water",
+    "dragon"
+  ],
+  "base_stats": {
+    "hp": 75,
+    "atk": 95,
+    "def": 95,
+    "spa": 95,
+    "spd": 95,
+    "spe": 85
+  },
+  "bst": 540,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 152,
+  "family": "horsea",
+  "prevo": "seadra",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "smokescreen"
+    ],
+    [
+      1,
+      "twister"
+    ],
+    [
+      1,
+      "watergun"
+    ],
+    [
+      1,
+      "whirlpool"
+    ],
+    [
+      1,
+      "yawn"
+    ],
+    [
+      15,
+      "focusenergy"
+    ],
+    [
+      20,
+      "dragonbreath"
+    ],
+    [
+      25,
+      "bubblebeam"
+    ],
+    [
+      30,
+      "agility"
+    ],
+    [
+      37,
+      "waterpulse"
+    ],
+    [
+      44,
+      "dragonpulse"
+    ],
+    [
+      51,
+      "hydropump"
+    ],
+    [
+      58,
+      "dragondance"
+    ],
+    [
+      65,
+      "raindance"
+    ],
+    [
+      72,
+      "wavecrash"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 243,
+    "growth_rate": "medium_fast"
+  }
+}

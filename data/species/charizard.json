@@ -1,0 +1,98 @@
+{
+  "id": "charizard",
+  "num": 6,
+  "gen": 1,
+  "name_en": "Charizard",
+  "name_es": null,
+  "types": [
+    "fire",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 78,
+    "atk": 84,
+    "def": 78,
+    "spa": 109,
+    "spd": 85,
+    "spe": 100
+  },
+  "bst": 534,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 90.5,
+  "family": "charmander",
+  "prevo": "charmeleon",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "airslash"
+    ],
+    [
+      1,
+      "dragonclaw"
+    ],
+    [
+      1,
+      "ember"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "heatwave"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      1,
+      "smokescreen"
+    ],
+    [
+      12,
+      "dragonbreath"
+    ],
+    [
+      19,
+      "firefang"
+    ],
+    [
+      24,
+      "slash"
+    ],
+    [
+      30,
+      "flamethrower"
+    ],
+    [
+      39,
+      "scaryface"
+    ],
+    [
+      46,
+      "firespin"
+    ],
+    [
+      54,
+      "inferno"
+    ],
+    [
+      62,
+      "flareblitz"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 240,
+    "growth_rate": "medium_fast"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "clefable",
+  "num": 36,
+  "gen": 1,
+  "name_en": "Clefable",
+  "name_es": null,
+  "types": [
+    "fairy"
+  ],
+  "base_stats": {
+    "hp": 95,
+    "atk": 70,
+    "def": 73,
+    "spa": 95,
+    "spd": 90,
+    "spe": 60
+  },
+  "bst": 483,
+  "gender_ratio": {
+    "m": 0.25,
+    "f": 0.75
+  },
+  "weight_kg": 40,
+  "family": "cleffa",
+  "prevo": "clefairy",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "afteryou"
+    ],
+    [
+      1,
+      "charm"
+    ],
+    [
+      1,
+      "copycat"
+    ],
+    [
+      1,
+      "cosmicpower"
+    ],
+    [
+      1,
+      "defensecurl"
+    ],
+    [
+      1,
+      "disarmingvoice"
+    ],
+    [
+      1,
+      "encore"
+    ],
+    [
+      1,
+      "followme"
+    ],
+    [
+      1,
+      "gravity"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "healingwish"
+    ],
+    [
+      1,
+      "lifedew"
+    ],
+    [
+      1,
+      "meteormash"
+    ],
+    [
+      1,
+      "metronome"
+    ],
+    [
+      1,
+      "moonblast"
+    ],
+    [
+      1,
+      "moonlight"
+    ],
+    [
+      1,
+      "pound"
+    ],
+    [
+      1,
+      "sing"
+    ],
+    [
+      1,
+      "splash"
+    ],
+    [
+      1,
+      "storedpower"
+    ],
+    [
+      1,
+      "sweetkiss"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 217,
+    "growth_rate": "medium_fast"
+  }
+}

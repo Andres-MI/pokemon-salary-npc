@@ -1,0 +1,68 @@
+{
+  "id": "tyrogue",
+  "num": 236,
+  "gen": 2,
+  "name_en": "Tyrogue",
+  "name_es": null,
+  "types": [
+    "fighting"
+  ],
+  "base_stats": {
+    "hp": 35,
+    "atk": 35,
+    "def": 35,
+    "spa": 35,
+    "spd": 35,
+    "spe": 35
+  },
+  "bst": 210,
+  "gender_ratio": {
+    "m": 1,
+    "f": 0
+  },
+  "weight_kg": 21,
+  "family": "tyrogue",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "hitmonlee",
+      "method": "level",
+      "level": 20,
+      "item": null,
+      "condition": "with an Atk stat > its Def stat"
+    },
+    {
+      "to": "hitmonchan",
+      "method": "level",
+      "level": 20,
+      "item": null,
+      "condition": "with an Atk stat < its Def stat"
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "fakeout"
+    ],
+    [
+      1,
+      "focusenergy"
+    ],
+    [
+      1,
+      "helpinghand"
+    ],
+    [
+      1,
+      "tackle"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 42,
+    "growth_rate": "medium_fast"
+  }
+}

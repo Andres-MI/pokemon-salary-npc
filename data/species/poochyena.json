@@ -1,0 +1,105 @@
+{
+  "id": "poochyena",
+  "num": 261,
+  "gen": 3,
+  "name_en": "Poochyena",
+  "name_es": null,
+  "types": [
+    "dark"
+  ],
+  "base_stats": {
+    "hp": 35,
+    "atk": 55,
+    "def": 35,
+    "spa": 30,
+    "spd": 30,
+    "spe": 35
+  },
+  "bst": 220,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 13.6,
+  "family": "poochyena",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "mightyena",
+      "method": "level",
+      "level": 18,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "tackle"
+    ],
+    [
+      4,
+      "howl"
+    ],
+    [
+      7,
+      "sandattack"
+    ],
+    [
+      10,
+      "bite"
+    ],
+    [
+      13,
+      "leer"
+    ],
+    [
+      16,
+      "roar"
+    ],
+    [
+      19,
+      "swagger"
+    ],
+    [
+      22,
+      "assurance"
+    ],
+    [
+      25,
+      "scaryface"
+    ],
+    [
+      28,
+      "taunt"
+    ],
+    [
+      31,
+      "crunch"
+    ],
+    [
+      34,
+      "yawn"
+    ],
+    [
+      36,
+      "takedown"
+    ],
+    [
+      40,
+      "suckerpunch"
+    ],
+    [
+      44,
+      "playrough"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 44,
+    "growth_rate": "medium_fast"
+  }
+}

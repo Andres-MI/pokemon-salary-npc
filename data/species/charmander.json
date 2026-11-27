@@ -1,0 +1,93 @@
+{
+  "id": "charmander",
+  "num": 4,
+  "gen": 1,
+  "name_en": "Charmander",
+  "name_es": null,
+  "types": [
+    "fire"
+  ],
+  "base_stats": {
+    "hp": 39,
+    "atk": 52,
+    "def": 43,
+    "spa": 60,
+    "spd": 50,
+    "spe": 65
+  },
+  "bst": 309,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 8.5,
+  "family": "charmander",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "charmeleon",
+      "method": "level",
+      "level": 16,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      4,
+      "ember"
+    ],
+    [
+      8,
+      "smokescreen"
+    ],
+    [
+      12,
+      "dragonbreath"
+    ],
+    [
+      17,
+      "firefang"
+    ],
+    [
+      20,
+      "slash"
+    ],
+    [
+      24,
+      "flamethrower"
+    ],
+    [
+      28,
+      "scaryface"
+    ],
+    [
+      32,
+      "firespin"
+    ],
+    [
+      36,
+      "inferno"
+    ],
+    [
+      40,
+      "flareblitz"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 62,
+    "growth_rate": "medium_fast"
+  }
+}

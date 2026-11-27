@@ -1,0 +1,99 @@
+{
+  "id": "starmie",
+  "num": 121,
+  "gen": 1,
+  "name_en": "Starmie",
+  "name_es": null,
+  "types": [
+    "water",
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 75,
+    "def": 85,
+    "spa": 100,
+    "spd": 85,
+    "spe": 115
+  },
+  "bst": 520,
+  "gender_ratio": null,
+  "weight_kg": 80,
+  "family": "staryu",
+  "prevo": "staryu",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "brine"
+    ],
+    [
+      1,
+      "confuseray"
+    ],
+    [
+      1,
+      "cosmicpower"
+    ],
+    [
+      1,
+      "harden"
+    ],
+    [
+      1,
+      "hydropump"
+    ],
+    [
+      1,
+      "lightscreen"
+    ],
+    [
+      1,
+      "minimize"
+    ],
+    [
+      1,
+      "powergem"
+    ],
+    [
+      1,
+      "psybeam"
+    ],
+    [
+      1,
+      "psychic"
+    ],
+    [
+      1,
+      "rapidspin"
+    ],
+    [
+      1,
+      "recover"
+    ],
+    [
+      1,
+      "surf"
+    ],
+    [
+      1,
+      "swift"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "watergun"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 234,
+    "growth_rate": "medium_fast"
+  }
+}

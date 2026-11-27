@@ -1,0 +1,106 @@
+{
+  "id": "venusaur",
+  "num": 3,
+  "gen": 1,
+  "name_en": "Venusaur",
+  "name_es": null,
+  "types": [
+    "grass",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 80,
+    "atk": 82,
+    "def": 83,
+    "spa": 100,
+    "spd": 100,
+    "spe": 80
+  },
+  "bst": 525,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 100,
+  "family": "bulbasaur",
+  "prevo": "ivysaur",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "petalblizzard"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "growth"
+    ],
+    [
+      1,
+      "petaldance"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "vinewhip"
+    ],
+    [
+      9,
+      "leechseed"
+    ],
+    [
+      12,
+      "razorleaf"
+    ],
+    [
+      15,
+      "poisonpowder"
+    ],
+    [
+      15,
+      "sleeppowder"
+    ],
+    [
+      20,
+      "seedbomb"
+    ],
+    [
+      25,
+      "takedown"
+    ],
+    [
+      30,
+      "sweetscent"
+    ],
+    [
+      37,
+      "synthesis"
+    ],
+    [
+      44,
+      "worryseed"
+    ],
+    [
+      51,
+      "powerwhip"
+    ],
+    [
+      58,
+      "solarbeam"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 236,
+    "growth_rate": "medium_fast"
+  }
+}

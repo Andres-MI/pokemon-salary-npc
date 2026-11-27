@@ -1,0 +1,126 @@
+{
+  "id": "jigglypuff",
+  "num": 39,
+  "gen": 1,
+  "name_en": "Jigglypuff",
+  "name_es": null,
+  "types": [
+    "normal",
+    "fairy"
+  ],
+  "base_stats": {
+    "hp": 115,
+    "atk": 45,
+    "def": 20,
+    "spa": 45,
+    "spd": 25,
+    "spe": 20
+  },
+  "bst": 270,
+  "gender_ratio": {
+    "m": 0.25,
+    "f": 0.75
+  },
+  "weight_kg": 5.5,
+  "family": "igglybuff",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "wigglytuff",
+      "method": "useItem",
+      "level": null,
+      "item": "moonstone",
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "charm"
+    ],
+    [
+      1,
+      "copycat"
+    ],
+    [
+      1,
+      "defensecurl"
+    ],
+    [
+      1,
+      "disable"
+    ],
+    [
+      1,
+      "disarmingvoice"
+    ],
+    [
+      1,
+      "pound"
+    ],
+    [
+      1,
+      "sing"
+    ],
+    [
+      1,
+      "sweetkiss"
+    ],
+    [
+      4,
+      "echoedvoice"
+    ],
+    [
+      8,
+      "covet"
+    ],
+    [
+      12,
+      "spitup"
+    ],
+    [
+      12,
+      "stockpile"
+    ],
+    [
+      12,
+      "swallow"
+    ],
+    [
+      16,
+      "round"
+    ],
+    [
+      20,
+      "rest"
+    ],
+    [
+      24,
+      "bodyslam"
+    ],
+    [
+      28,
+      "mimic"
+    ],
+    [
+      32,
+      "gyroball"
+    ],
+    [
+      36,
+      "hypervoice"
+    ],
+    [
+      44,
+      "doubleedge"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 120,
+    "base_exp": 54,
+    "growth_rate": "medium_fast"
+  }
+}

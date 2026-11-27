@@ -1,0 +1,113 @@
+{
+  "id": "hariyama",
+  "num": 297,
+  "gen": 3,
+  "name_en": "Hariyama",
+  "name_es": null,
+  "types": [
+    "fighting"
+  ],
+  "base_stats": {
+    "hp": 144,
+    "atk": 120,
+    "def": 60,
+    "spa": 40,
+    "spd": 60,
+    "spe": 50
+  },
+  "bst": 474,
+  "gender_ratio": {
+    "m": 0.75,
+    "f": 0.25
+  },
+  "weight_kg": 253.8,
+  "family": "makuhita",
+  "prevo": "makuhita",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "armthrust"
+    ],
+    [
+      1,
+      "brine"
+    ],
+    [
+      1,
+      "focusenergy"
+    ],
+    [
+      1,
+      "sandattack"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      10,
+      "fakeout"
+    ],
+    [
+      13,
+      "forcepalm"
+    ],
+    [
+      16,
+      "whirlwind"
+    ],
+    [
+      19,
+      "knockoff"
+    ],
+    [
+      22,
+      "bulkup"
+    ],
+    [
+      26,
+      "bellydrum"
+    ],
+    [
+      30,
+      "detect"
+    ],
+    [
+      34,
+      "seismictoss"
+    ],
+    [
+      38,
+      "focuspunch"
+    ],
+    [
+      42,
+      "endure"
+    ],
+    [
+      46,
+      "closecombat"
+    ],
+    [
+      50,
+      "reversal"
+    ],
+    [
+      54,
+      "heavyslam"
+    ],
+    [
+      60,
+      "headlongrush"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 213,
+    "growth_rate": "medium_fast"
+  }
+}

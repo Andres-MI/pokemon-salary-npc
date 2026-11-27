@@ -1,0 +1,105 @@
+{
+  "id": "vulpix",
+  "num": 37,
+  "gen": 1,
+  "name_en": "Vulpix",
+  "name_es": null,
+  "types": [
+    "fire"
+  ],
+  "base_stats": {
+    "hp": 38,
+    "atk": 41,
+    "def": 40,
+    "spa": 50,
+    "spd": 65,
+    "spe": 65
+  },
+  "bst": 299,
+  "gender_ratio": {
+    "m": 0.25,
+    "f": 0.75
+  },
+  "weight_kg": 9.9,
+  "family": "vulpix",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "ninetales",
+      "method": "useItem",
+      "level": null,
+      "item": "firestone",
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "ember"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      4,
+      "disable"
+    ],
+    [
+      8,
+      "quickattack"
+    ],
+    [
+      12,
+      "spite"
+    ],
+    [
+      16,
+      "incinerate"
+    ],
+    [
+      20,
+      "confuseray"
+    ],
+    [
+      24,
+      "willowisp"
+    ],
+    [
+      28,
+      "extrasensory"
+    ],
+    [
+      32,
+      "flamethrower"
+    ],
+    [
+      36,
+      "imprison"
+    ],
+    [
+      40,
+      "firespin"
+    ],
+    [
+      44,
+      "safeguard"
+    ],
+    [
+      48,
+      "inferno"
+    ],
+    [
+      52,
+      "fireblast"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 60,
+    "growth_rate": "medium_fast"
+  }
+}

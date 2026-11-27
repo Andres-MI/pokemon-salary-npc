@@ -1,0 +1,94 @@
+{
+  "id": "golem",
+  "num": 76,
+  "gen": 1,
+  "name_en": "Golem",
+  "name_es": null,
+  "types": [
+    "rock",
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 80,
+    "atk": 120,
+    "def": 130,
+    "spa": 55,
+    "spd": 65,
+    "spe": 45
+  },
+  "bst": 495,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 300,
+  "family": "geodude",
+  "prevo": "graveler",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "defensecurl"
+    ],
+    [
+      1,
+      "heavyslam"
+    ],
+    [
+      1,
+      "rockpolish"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      16,
+      "rockthrow"
+    ],
+    [
+      18,
+      "smackdown"
+    ],
+    [
+      22,
+      "bulldoze"
+    ],
+    [
+      24,
+      "selfdestruct"
+    ],
+    [
+      30,
+      "stealthrock"
+    ],
+    [
+      34,
+      "rockblast"
+    ],
+    [
+      40,
+      "earthquake"
+    ],
+    [
+      44,
+      "explosion"
+    ],
+    [
+      50,
+      "doubleedge"
+    ],
+    [
+      54,
+      "stoneedge"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 223,
+    "growth_rate": "medium_fast"
+  }
+}

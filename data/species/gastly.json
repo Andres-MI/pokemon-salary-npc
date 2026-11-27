@@ -1,0 +1,102 @@
+{
+  "id": "gastly",
+  "num": 92,
+  "gen": 1,
+  "name_en": "Gastly",
+  "name_es": null,
+  "types": [
+    "ghost",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 30,
+    "atk": 35,
+    "def": 30,
+    "spa": 100,
+    "spd": 35,
+    "spe": 80
+  },
+  "bst": 310,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 0.1,
+  "family": "gastly",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "haunter",
+      "method": "level",
+      "level": 25,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "confuseray"
+    ],
+    [
+      1,
+      "lick"
+    ],
+    [
+      4,
+      "hypnosis"
+    ],
+    [
+      8,
+      "meanlook"
+    ],
+    [
+      12,
+      "payback"
+    ],
+    [
+      16,
+      "spite"
+    ],
+    [
+      20,
+      "curse"
+    ],
+    [
+      24,
+      "hex"
+    ],
+    [
+      28,
+      "nightshade"
+    ],
+    [
+      32,
+      "suckerpunch"
+    ],
+    [
+      36,
+      "darkpulse"
+    ],
+    [
+      40,
+      "shadowball"
+    ],
+    [
+      44,
+      "destinybond"
+    ],
+    [
+      48,
+      "dreameater"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 62,
+    "growth_rate": "medium_fast"
+  }
+}

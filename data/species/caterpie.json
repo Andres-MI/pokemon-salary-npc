@@ -1,0 +1,57 @@
+{
+  "id": "caterpie",
+  "num": 10,
+  "gen": 1,
+  "name_en": "Caterpie",
+  "name_es": null,
+  "types": [
+    "bug"
+  ],
+  "base_stats": {
+    "hp": 45,
+    "atk": 30,
+    "def": 35,
+    "spa": 20,
+    "spd": 20,
+    "spe": 45
+  },
+  "bst": 195,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 2.9,
+  "family": "caterpie",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "metapod",
+      "method": "level",
+      "level": 7,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "stringshot"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      9,
+      "bugbite"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 39,
+    "growth_rate": "medium_fast"
+  }
+}
