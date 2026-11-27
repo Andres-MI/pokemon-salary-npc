@@ -13,7 +13,7 @@ var shown: float = 1.0:
 
 
 func _init() -> void:
-	custom_minimum_size = Vector2(0, 6)
+	custom_minimum_size = Vector2(0, 6 * UITheme.S)
 
 
 func set_instant(hp: int, max_value: int) -> void:
@@ -44,7 +44,8 @@ static func color_for(ratio: float) -> Color:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.05, 0.08))
 	var ratio: float = clampf(shown / float(max_hp), 0.0, 1.0)
-	var w: float = floorf((size.x - 2.0) * ratio)
+	var m: float = float(UITheme.S)
+	var w: float = floorf((size.x - 2.0 * m) * ratio)
 	if shown > 0.0:
-		w = maxf(w, 1.0)
-	draw_rect(Rect2(1, 1, w, size.y - 2.0), color_for(ratio))
+		w = maxf(w, m)
+	draw_rect(Rect2(m, m, w, size.y - 2.0 * m), color_for(ratio))

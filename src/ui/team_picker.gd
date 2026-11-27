@@ -18,7 +18,7 @@ func _build() -> void:
 	limit = mini(GameState.trainer_team_limit(), BattleFactory.eligible_indices(party).size())
 	limit = maxi(1, limit)
 	root_box.add_child(title_label("¿A quién sacas?"))
-	info = UIKit.label("", 8, UITheme.TEXT_DIM, true)
+	info = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT_DIM, true)
 	root_box.add_child(info)
 	var sl: Array = UIKit.scroll_list()
 	root_box.add_child(sl[0])
@@ -27,7 +27,7 @@ func _build() -> void:
 		var lines: Array[String] = []
 		for ln: String in UIKit.party_line(p).split("\n"):
 			lines.append(ln)
-		var b: Button = UIKit.rich_button(UIKit.texture(UIKit.sprite_path(p.species_id, "front")), 24, lines, 30, 8)
+		var b: Button = UIKit.rich_button(UIKit.texture(UIKit.sprite_path(p.species_id, "front")), 48, lines, 60, UITheme.FONT_SMALL)
 		UIKit.dim_button(b, p.is_fainted())
 		b.pressed.connect(_toggle.bind(i))
 		(sl[1] as VBoxContainer).add_child(b)

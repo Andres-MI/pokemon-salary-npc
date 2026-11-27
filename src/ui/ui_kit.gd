@@ -1,8 +1,8 @@
 class_name UIKit
 extends RefCounted
-## Utilidades para construir interfaz en codigo (256x192, botones >= 24 px).
+## Utilidades para construir interfaz en codigo (512x384, botones >= 48 px).
 
-const BTN_H := 24
+const BTN_H := 24 * UITheme.S
 
 
 static func db() -> GameData:
@@ -97,13 +97,13 @@ static func party_line(p: PokemonInstance) -> String:
 
 
 ## Boton alto con icono opcional y varias lineas (los hijos no capturan el raton).
-static func rich_button(icon: Texture2D, icon_px: int, lines: Array[String], height: int = 32, font_size: int = UITheme.FONT_SIZE) -> Button:
+static func rich_button(icon: Texture2D, icon_px: int, lines: Array[String], height: int = 32 * UITheme.S, font_size: int = UITheme.FONT_SIZE) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(0, height)
 	b.focus_mode = Control.FOCUS_ALL
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 3)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 3 * UITheme.S)
 	row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	if icon != null:
 		var tr := TextureRect.new()

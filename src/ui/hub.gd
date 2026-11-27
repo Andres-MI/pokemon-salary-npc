@@ -12,9 +12,9 @@ var trainer_button: Button
 
 
 func _build() -> void:
-	var title: Label = UIKit.label("Ruta 3", 12, UITheme.FOCUS)
+	var title: Label = UIKit.label("Ruta 3", UITheme.FONT_TITLE, UITheme.FOCUS)
 	root_box.add_child(title)
-	header = UIKit.label("", 8, UITheme.TEXT)
+	header = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT)
 	root_box.add_child(header)
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -28,7 +28,7 @@ func _build() -> void:
 	var dbg: Button = UIKit.button("[PRUEBA] Opciones de prueba", func() -> void: SceneRouter.goto(&"debug_options"))
 	dbg.add_theme_color_override("font_color", Color(1.0, 0.6, 0.3))
 	root_box.add_child(dbg)
-	message = UIKit.label("", 8, UITheme.TEXT, true)
+	message = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT, true)
 	message.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root_box.add_child(message)
 	GameState.money_changed.connect(func(_m: int) -> void: refresh())

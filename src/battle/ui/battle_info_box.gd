@@ -11,30 +11,31 @@ var max_hp: int = 1
 
 
 func setup(show_numbers: bool) -> void:
-	name_label = UIKit.label("", 8)
-	name_label.position = Vector2(4, 1)
-	name_label.size = Vector2(80, 11)
+	var col := VBoxContainer.new()
+	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 4 * UITheme.S)
+	col.add_theme_constant_override("separation", UITheme.S)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(col)
+	var top := HBoxContainer.new()
+	col.add_child(top)
+	name_label = UIKit.label("", UITheme.FONT_SMALL)
 	name_label.clip_text = true
-	add_child(name_label)
-	level_label = UIKit.label("", 8)
-	level_label.position = Vector2(size.x - 44, 1)
-	level_label.size = Vector2(40, 11)
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(name_label)
+	level_label = UIKit.label("", UITheme.FONT_SMALL)
 	level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	add_child(level_label)
+	top.add_child(level_label)
 	bar = HpBar.new()
-	bar.position = Vector2(4, 13)
-	bar.size = Vector2(size.x - 8, 6)
-	add_child(bar)
-	status_label = UIKit.label("", 8, Color(1.0, 0.7, 0.3))
-	status_label.position = Vector2(4, 19)
-	status_label.size = Vector2(40, 11)
-	add_child(status_label)
-	hp_label = UIKit.label("", 8)
-	hp_label.position = Vector2(size.x - 64, 19)
-	hp_label.size = Vector2(60, 11)
+	col.add_child(bar)
+	var bottom := HBoxContainer.new()
+	col.add_child(bottom)
+	status_label = UIKit.label("", UITheme.FONT_SMALL, Color(1.0, 0.7, 0.3))
+	status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bottom.add_child(status_label)
+	hp_label = UIKit.label("", UITheme.FONT_SMALL)
 	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hp_label.visible = show_numbers
-	add_child(hp_label)
+	bottom.add_child(hp_label)
 	bar.value_changed.connect(_on_hp_changed)
 
 

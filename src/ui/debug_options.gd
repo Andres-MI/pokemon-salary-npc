@@ -9,10 +9,10 @@ var status: Label
 
 
 func _build() -> void:
-	var t: Label = UIKit.label("[PRUEBA] Opciones de depuración", 10, Color(1.0, 0.6, 0.3))
+	var t: Label = UIKit.label("[PRUEBA] Opciones de depuración", UITheme.FONT_SIZE, Color(1.0, 0.6, 0.3))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_box.add_child(t)
-	status = UIKit.label("", 8, UITheme.TEXT)
+	status = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT)
 	root_box.add_child(status)
 	var sl: Array = UIKit.scroll_list()
 	root_box.add_child(sl[0])
@@ -27,7 +27,7 @@ func _build() -> void:
 	list.add_child(UIKit.button("Curar equipo gratis", _heal))
 	list.add_child(UIKit.button("+5 niveles al primero", _level_up))
 	list.add_child(UIKit.button("Reiniciar partida", _reset))
-	info = UIKit.label("", 8, UITheme.TEXT, true)
+	info = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT, true)
 	root_box.add_child(info)
 	root_box.add_child(UIKit.button("Volver", _on_back))
 	_refresh()

@@ -19,16 +19,16 @@ func _build() -> void:
 	for side: String in ["party", "box"]:
 		var col := VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.custom_minimum_size = Vector2(120, 0)
+		col.custom_minimum_size = Vector2(240, 0)
 		cols.add_child(col)
-		col.add_child(UIKit.label("Equipo" if side == "party" else "Caja", 8, UITheme.FOCUS))
+		col.add_child(UIKit.label("Equipo" if side == "party" else "Caja", UITheme.FONT_SMALL, UITheme.FOCUS))
 		var sl: Array = UIKit.scroll_list()
 		col.add_child(sl[0])
 		if side == "party":
 			party_box = sl[1]
 		else:
 			box_box = sl[1]
-	info = UIKit.label("", 8, UITheme.TEXT, true)
+	info = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT, true)
 	root_box.add_child(info)
 	var row := HBoxContainer.new()
 	root_box.add_child(row)
@@ -47,11 +47,11 @@ func _fill(list: VBoxContainer, side: String, mons: Array[PokemonInstance]) -> v
 		var p: PokemonInstance = mons[i]
 		var mark: String = ">" if (sel_side == side and sel_index == i) else ""
 		var lines: Array[String] = ["%s%s Nv%d" % [mark, p.name_es(UIKit.db()), p.level], "PS %d/%d" % [p.hp, p.max_hp()]]
-		var b: Button = UIKit.rich_button(UIKit.texture(UIKit.sprite_path(p.species_id, "front")), 20, lines, 26, 8)
+		var b: Button = UIKit.rich_button(UIKit.texture(UIKit.sprite_path(p.species_id, "front")), 40, lines, 52, UITheme.FONT_SMALL)
 		b.pressed.connect(_tap.bind(side, i))
 		list.add_child(b)
 	if mons.is_empty():
-		list.add_child(UIKit.label("(vacío)", 8, UITheme.TEXT_DIM))
+		list.add_child(UIKit.label("(vacío)", UITheme.FONT_SMALL, UITheme.TEXT_DIM))
 
 
 func _refresh() -> void:

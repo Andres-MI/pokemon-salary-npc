@@ -14,7 +14,7 @@ func _ready() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	root_box = VBoxContainer.new()
-	root_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 4)
+	root_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 4 * UITheme.S)
 	add_child(root_box)
 	_build()
 	_focus_first.call_deferred()
@@ -35,7 +35,7 @@ func _focus_first() -> void:
 
 
 func title_label(text: String) -> Label:
-	var l: Label = UIKit.label(text, 12, UITheme.FOCUS)
+	var l: Label = UIKit.label(text, UITheme.FONT_TITLE, UITheme.FOCUS)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return l
 
