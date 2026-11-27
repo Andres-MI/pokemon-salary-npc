@@ -204,10 +204,10 @@ func _compute_cells() -> void:
 
 
 func _apply_entry(e: Dictionary, cell: Vector2i) -> void:
-	var sz: Array = e.get("size", [1, 1])
+	var sz: Vector2i = LegendEntry.size_of(e)
 	var open: Array = e.get("open", [])
-	for dy: int in int(sz[1]):
-		for dx: int in int(sz[0]):
+	for dy: int in sz.y:
+		for dx: int in sz.x:
 			var cc := cell + Vector2i(dx, dy)
 			if not in_bounds(cc):
 				errors.append("sello '%s' en (%d,%d) se sale del mapa" % [e.get("note", "?"), cell.x, cell.y])

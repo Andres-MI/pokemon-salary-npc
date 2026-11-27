@@ -34,13 +34,14 @@ static func build(map: MapData, legend: Dictionary, parent: Node2D) -> void:
 
 
 static func _paint(layer: TileMapLayer, cell: Vector2i, e: Dictionary) -> void:
-	if not e.has("ts"):
+	if not LegendEntry.paints(e):
 		return
 	var sid: int = TilesetFactory.source_id(String(e["ts"]))
 	if sid < 0:
 		return
-	var a: Array = e["atlas"]
-	var sz: Array = e.get("size", [1, 1])
-	for dy: int in int(sz[1]):
-		for dx: int in int(sz[0]):
-			layer.set_cell(cell + Vector2i(dx, dy), sid, Vector2i(int(a[0]) + dx, int(a[1]) + dy))
+	var sz: Vector2i = LegendEntry.size_of(e)
+	for dy: int in sz.y:
+		for dx: int in sz.x:
+			var a: Vector2i = LegendEntry.atlas_at(e, dx, dy)
+			if a.x >= 0:
+				layer.set_cell(cell + Vector2i(dx, dy), sid, a)

@@ -7,7 +7,7 @@ signal map_loaded(map_id: StringName)
 ## Resultados de StepResolver que gestiona el bloque de contenido (SCRIPT, TRAINER).
 signal step_resolved(result: Dictionary)
 
-const CHAR_ROOT := "res://assets/third_party/ninja_adventure/characters/"
+
 const VIEW := Vector2(256, 192)  # lo que se ve con zoom 2 sobre 512x384
 const PLAYER_ID: StringName = &"player"
 
@@ -49,6 +49,7 @@ func _ready() -> void:
 	actors = Node2D.new()
 	actors.name = "Actors"
 	actors.z_index = 1
+	actors.y_sort_enabled = true  # los sprites altos se solapan bien: el de abajo tapa al de arriba
 	add_child(actors)
 	ui = CanvasLayer.new()
 	ui.name = "UI"
@@ -105,8 +106,8 @@ func player_sprite_path() -> String:
 		if fallback == "":
 			fallback = String(sp.get("m", ""))
 		if StringName(c["id"]) == pl.class_id and sp.has(String(pl.gender)):
-			return CHAR_ROOT + String(sp[String(pl.gender)]) + ".png"
-	return CHAR_ROOT + fallback + ".png"
+			return CharFrames.sprite_path(String(sp[String(pl.gender)]))
+	return CharFrames.sprite_path(fallback)
 
 
 ## (Re)construye el mapa y coloca al jugador. Quita lo anterior.
@@ -237,7 +238,7 @@ func _make_actor(id: String, sprite: String, at: Vector2i, facing: Dir.D) -> Act
 	var a := Actor.new()
 	a.name = id
 	actors.add_child(a)
-	a.setup(StringName(id), CHAR_ROOT + sprite + ".png", at, facing, cfg)
+	a.setup(StringName(id), CharFrames.sprite_path(sprite), at, facing, cfg)
 	grid.place(StringName(id), at)
 	return a
 

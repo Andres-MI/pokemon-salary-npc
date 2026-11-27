@@ -1,9 +1,10 @@
 class_name TilesetFactory
 extends RefCounted
-## TileSet creado por codigo: un TileSetAtlasSource por PNG de la leyenda (tiles de 16 px).
+## TileSet creado por codigo: un TileSetAtlasSource por PNG de la leyenda (tiles de 16 px). Todas las hojas
+## (exterior e interior) conviven en el mismo TileSet: el "tileset por mapa" lo da el "ts" de cada entrada.
 ## Solo se crean los tiles que la leyenda usa (incluidas las casillas de los sellos). Cacheado por sesion.
 
-const TS_ROOT := "res://assets/third_party/ninja_adventure/tilesets/"
+const DEFAULT_ROOT := "res://assets/ripped/frlg/tilesets/"
 const TILE := 16
 
 static var _cache: TileSet = null
@@ -15,9 +16,10 @@ static func get_tileset(legend: Dictionary) -> TileSet:
 		return _cache
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(TILE, TILE)
+	var root: String = String(legend.get("root", DEFAULT_ROOT))
 	var sources: Dictionary = legend.get("tilesets", {})
 	for key: String in sources:
-		var tex: Texture2D = load(TS_ROOT + String(sources[key])) as Texture2D
+		var tex: Texture2D = load(root + String(sources[key])) as Texture2D
 		if tex == null:
 			push_error("tileset no encontrado: %s" % sources[key])
 			continue
@@ -35,15 +37,14 @@ static func get_tileset(legend: Dictionary) -> TileSet:
 
 
 static func _create_tiles(ts: TileSet, e: Dictionary) -> void:
-	if not e.has("ts") or not _source_ids.has(String(e["ts"])):
+	if not LegendEntry.paints(e) or not _source_ids.has(String(e["ts"])):
 		return
 	var src := ts.get_source(_source_ids[String(e["ts"])]) as TileSetAtlasSource
-	var a: Array = e["atlas"]
-	var sz: Array = e.get("size", [1, 1])
-	for dy: int in int(sz[1]):
-		for dx: int in int(sz[0]):
-			var coords := Vector2i(int(a[0]) + dx, int(a[1]) + dy)
-			if src.has_tile(coords):
+	var sz: Vector2i = LegendEntry.size_of(e)
+	for dy: int in sz.y:
+		for dx: int in sz.x:
+			var coords: Vector2i = LegendEntry.atlas_at(e, dx, dy)
+			if coords.x < 0 or src.has_tile(coords):
 				continue
 			var region_end: Vector2i = (coords + Vector2i.ONE) * TILE
 			var tex_size: Vector2i = src.texture.get_size()

@@ -34,6 +34,7 @@ func setup(id: StringName, sprite_path: String, start_cell: Vector2i, start_faci
 		sprite.centered = false
 		add_child(sprite)
 	sprite.sprite_frames = CharFrames.build(sprite_path)
+	sprite.position = sprite.sprite_frames.get_meta("offset", Vector2.ZERO) as Vector2  # pies en la casilla
 	teleport(start_cell, start_facing)
 
 
