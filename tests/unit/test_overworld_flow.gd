@@ -95,14 +95,14 @@ func test_full_walk_casa_pueblo_gate_and_route() -> void:
 	assert_eq(String(_sc.map.id), "casa")
 	assert_eq(GameState.player.money, 0, "sin kit hasta hablar con la madre")
 	# Camina hacia la puerta: la madre te para, da el kit y sigues.
-	await _goto(Vector2i(4, 7))
+	await _goto(Vector2i(4, 8))
 	assert_true(GameState.world.has_flag("got_start_kit"))
 	assert_eq(GameState.player.money, 1000)
 	assert_eq(GameState.player.item_count(&"poke_ball"), 8)
 	assert_eq(GameState.player.item_count(&"potion"), 5)
 	await _idle()
 	assert_eq(String(_sc.map.id), "pueblo", "la puerta lleva al pueblo")
-	assert_eq(_sc.player.cell, Vector2i(4, 16))
+	assert_eq(_sc.player.cell, Vector2i(6, 9))
 	# Casilla del tutorial: sin licencia te devuelve.
 	await _goto(Vector2i(14, 2))
 	assert_false(GameState.world.has_flag("free_movement"))
@@ -110,8 +110,8 @@ func test_full_walk_casa_pueblo_gate_and_route() -> void:
 	assert_eq(String(_sc.map.id), "pueblo")
 	assert_true(_sc.npc_actors.has("agente"))
 	# Habla con el sindicalista y vuelve.
-	_sc.player.teleport(Vector2i(12, 11), Dir.D.DOWN)
-	_sc.grid.move(OverworldScene.PLAYER_ID, Vector2i(12, 11))
+	_sc.player.teleport(Vector2i(13, 12), Dir.D.DOWN)
+	_sc.grid.move(OverworldScene.PLAYER_ID, Vector2i(13, 12))
 	_sc.interact()
 	await _idle()
 	assert_true(GameState.world.has_flag("met_union"))
@@ -157,7 +157,7 @@ func test_trainer_win_marks_defeated_reputation_once_and_does_not_see_again() ->
 
 
 func test_trainer_loss_respawns_healed_at_last_center_without_marking_defeated() -> void:
-	GameState.world.respawn = {"map": "centro", "cell": [5, 8]}
+	GameState.world.respawn = {"map": "centro", "cell": [7, 7]}
 	_put(&"ruta3", Vector2i(7, 24), Dir.D.LEFT)
 	await _spawn()
 	await _step(Dir.D.LEFT)
@@ -167,7 +167,7 @@ func test_trainer_loss_respawns_healed_at_last_center_without_marking_defeated()
 	await _spawn()
 	await _idle()
 	assert_eq(String(_sc.map.id), "centro")
-	assert_eq(_sc.player.cell, Vector2i(5, 8))
+	assert_eq(_sc.player.cell, Vector2i(7, 7))
 	assert_true(GameState.player.has_able_pokemon())
 	assert_eq(GameState.player.party[0].hp, GameState.player.party[0].max_hp())
 	assert_false(GameState.world.has_flag("defeated:t_ruta3_2"), "quien te derrota no se marca")
@@ -255,7 +255,7 @@ func test_pickup_item_once_and_it_survives_save_and_load() -> void:
 
 
 func test_nurse_heals_for_a_fee_and_sets_respawn() -> void:
-	_put(&"centro", Vector2i(5, 4), Dir.D.UP)
+	_put(&"centro", Vector2i(7, 4), Dir.D.UP)
 	GameState.player.money = 500
 	GameState.player.party[0].hp = 1
 	await _spawn()
@@ -275,7 +275,7 @@ func test_nurse_heals_for_a_fee_and_sets_respawn() -> void:
 
 
 func test_pc_terminal_opens_pc_screen_only_in_center() -> void:
-	_put(&"centro", Vector2i(10, 3), Dir.D.UP)
+	_put(&"centro", Vector2i(11, 3), Dir.D.UP)
 	await _spawn()
 	_sc.interact()
 	await _idle()
@@ -359,11 +359,11 @@ func test_player_uses_class_sprite_by_gender() -> void:
 		for g: String in ["m", "f"]:
 			GameState.player.class_id = StringName(c["id"])
 			GameState.player.gender = StringName(g)
-			assert_eq(_sc.player_sprite_path(), OverworldScene.CHAR_ROOT + String(c["sprite"][g]) + ".png")
+			assert_eq(_sc.player_sprite_path(), CharFrames.sprite_path(String(c["sprite"][g])))
 
 
 func test_look_at_counter_npc_two_cells_away_in_shop() -> void:
-	_put(&"tienda", Vector2i(4, 4), Dir.D.UP)
+	_put(&"tienda", Vector2i(1, 5), Dir.D.UP)
 	GameState.player.money = 0
 	await _spawn()
 	var r: Dictionary = Interaction.resolve(_sc.map, _sc.grid, _sc.player.cell, _sc.player.facing)

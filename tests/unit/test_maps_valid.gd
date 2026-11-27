@@ -1,8 +1,6 @@
 extends GutTest
 ## Todos los data/maps reales: cargan sin errores, warps validos y simetricos, sprites existentes.
 
-const CHAR_ROOT := "res://assets/third_party/ninja_adventure/characters/"
-const TS_ROOT := "res://assets/third_party/ninja_adventure/tilesets/"
 
 
 func test_legend_entries_point_inside_their_png() -> void:
@@ -12,10 +10,14 @@ func test_legend_entries_point_inside_their_png() -> void:
 		if not e.has("ts"):
 			continue
 		assert_true(legend["tilesets"].has(e["ts"]), "tileset de '%s'" % c)
-		var tex: Texture2D = load(TS_ROOT + String(legend["tilesets"][e["ts"]])) as Texture2D
-		var sz: Array = e.get("size", [1, 1])
-		var end := Vector2i((int(e["atlas"][0]) + int(sz[0])) * 16, (int(e["atlas"][1]) + int(sz[1])) * 16)
-		assert_true(end.x <= tex.get_width() and end.y <= tex.get_height(), "atlas de '%s' dentro del PNG" % c)
+		var tex: Texture2D = load(String(legend["root"]) + String(legend["tilesets"][e["ts"]])) as Texture2D
+		assert_not_null(tex, "hoja de '%s'" % c)
+		var sz: Vector2i = LegendEntry.size_of(e)
+		for dy: int in sz.y:
+			for dx: int in sz.x:
+				var a: Vector2i = LegendEntry.atlas_at(e, dx, dy)
+				if a.x >= 0:
+					assert_true((a.x + 1) * 16 <= tex.get_width() and (a.y + 1) * 16 <= tex.get_height(), "atlas de '%s' dentro del PNG" % c)
 		if e.has("under"):
 			assert_true(legend["chars"].has(e["under"]), "under de '%s'" % c)
 
@@ -52,14 +54,14 @@ func test_all_maps_load_and_warps_are_valid_and_symmetric() -> void:
 				var at: Vector2i = MapData.cell_of(e["at"])
 				assert_false(m.is_solid(at), "%s/%s: spawn en solido" % [id, e.get("id", "?")])
 				if e.has("sprite"):
-					assert_true(ResourceLoader.exists("%s%s.png" % [CHAR_ROOT, e["sprite"]]), "%s: sprite %s" % [id, e["sprite"]])
+					assert_true(ResourceLoader.exists(CharFrames.sprite_path(String(e["sprite"]))), "%s: sprite %s" % [id, e["sprite"]])
 
 
 func test_all_classes_have_existing_sprites() -> void:
 	for c: Dictionary in DataDB.classes():
 		for g: String in ["m", "f"]:
 			var n: String = String(c.get("sprite", {}).get(g, ""))
-			assert_true(n != "" and ResourceLoader.exists("%s%s.png" % [CHAR_ROOT, n]), "%s %s" % [c["id"], g])
+			assert_true(n != "" and ResourceLoader.exists(CharFrames.sprite_path(n)), "%s %s" % [c["id"], g])
 
 
 # ---------------------------------------------------------------- textos, scripts y datos referenciados

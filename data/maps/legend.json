@@ -1,387 +1,1565 @@
 {
+ "root": "res://assets/ripped/frlg/tilesets/",
  "tilesets": {
-  "field": "TilesetField.png",
-  "nature": "TilesetNature.png",
-  "house": "TilesetHouse.png",
-  "floor": "TilesetFloor.png",
-  "water": "TilesetWater.png"
+  "ext": "general+pallet_town.png",
+  "ext2": "general+viridian_city.png",
+  "house": "building+generic_building_1.png",
+  "pc": "building+pokemon_center.png",
+  "mart": "building+mart.png"
  },
  "chars": {
   ",": {
-   "ts": "field",
-   "atlas": [
-    1,
-    4
-   ],
-   "note": "hierba (relleno)"
+   "ts": "ext",
+   "tile": 8,
+   "note": "hierba"
   },
   ";": {
-   "ts": "field",
-   "atlas": [
-    1,
-    7
-   ],
-   "note": "hierba oscura"
+   "ts": "ext",
+   "tile": 9,
+   "note": "hierba (variante)"
   },
-  "=": {
-   "ts": "floor",
-   "atlas": [
-    1,
-    1
-   ],
-   "note": "camino de tierra"
+  "`": {
+   "ts": "ext",
+   "tile": 1,
+   "note": "hierba con matas"
+  },
+  "\"": {
+   "ts": "ext",
+   "tile": 16,
+   "note": "hierba (variante 2)"
+  },
+  ":": {
+   "ts": "ext",
+   "tile": 17,
+   "note": "hierba (variante 3)"
   },
   "#": {
-   "ts": "nature",
-   "atlas": [
-    4,
-    10
-   ],
+   "ts": "ext",
+   "tile": 13,
    "under": ",",
    "tall_grass": true,
-   "note": "hierba alta (sobre hierba)"
+   "note": "hierba alta (encuentros)"
   },
   "*": {
-   "ts": "nature",
-   "atlas": [
-    3,
-    11
-   ],
+   "ts": "ext",
+   "tile": 4,
    "under": ",",
-   "note": "flor decorativa"
+   "note": "flores rojas"
   },
-  "~": {
-   "ts": "water",
-   "atlas": [
-    1,
-    1
-   ],
+  "b": {
+   "ts": "ext",
+   "tile": 5,
+   "under": ",",
    "solid": true,
-   "note": "agua (centro)"
+   "note": "arbusto"
   },
-  "7": {
-   "ts": "water",
-   "atlas": [
-    0,
-    0
-   ],
-   "solid": true,
-   "note": "orilla arriba-izq"
-  },
-  "8": {
-   "ts": "water",
-   "atlas": [
-    1,
-    0
-   ],
-   "solid": true,
-   "note": "orilla arriba"
-  },
-  "9": {
-   "ts": "water",
-   "atlas": [
-    2,
-    0
-   ],
-   "solid": true,
-   "note": "orilla arriba-der"
-  },
-  "4": {
-   "ts": "water",
-   "atlas": [
-    0,
-    1
-   ],
-   "solid": true,
-   "note": "orilla izq"
-  },
-  "6": {
-   "ts": "water",
-   "atlas": [
-    2,
-    1
-   ],
-   "solid": true,
-   "note": "orilla der"
-  },
-  "1": {
-   "ts": "water",
-   "atlas": [
-    0,
-    2
-   ],
-   "solid": true,
-   "note": "orilla abajo-izq"
-  },
-  "2": {
-   "ts": "water",
-   "atlas": [
-    1,
-    2
-   ],
-   "solid": true,
-   "note": "orilla abajo"
-  },
-  "3": {
-   "ts": "water",
-   "atlas": [
-    2,
-    2
-   ],
-   "solid": true,
-   "note": "orilla abajo-der"
-  },
-  "T": {
-   "ts": "nature",
-   "atlas": [
-    0,
-    0
-   ],
-   "size": [
-    2,
-    2
-   ],
-   "solid": true,
-   "note": "arbol 2x2"
-  },
-  "Y": {
-   "ts": "nature",
-   "atlas": [
-    3,
-    18
-   ],
-   "size": [
-    3,
-    3
-   ],
-   "solid": true,
-   "note": "arbol grande 3x3"
-  },
-  "H": {
-   "ts": "house",
-   "atlas": [
-    0,
-    0
-   ],
-   "size": [
-    4,
-    3
-   ],
-   "solid": true,
-   "open": [
-    [
-     1,
-     2
-    ]
-   ],
-   "note": "casa naranja; puerta = [1,2] del sello (transitable, warp encima)"
-  },
-  "C": {
-   "ts": "house",
-   "atlas": [
-    12,
-    0
-   ],
-   "size": [
-    4,
-    3
-   ],
-   "solid": true,
-   "open": [
-    [
-     1,
-     2
-    ]
-   ],
-   "note": "Centro: tejado rojo"
-  },
-  "S": {
-   "ts": "house",
-   "atlas": [
-    4,
-    0
-   ],
-   "size": [
-    4,
-    3
-   ],
-   "solid": true,
-   "open": [
-    [
-     1,
-     2
-    ]
-   ],
-   "note": "Tienda: fachada crema"
+  "l": {
+   "ts": "ext",
+   "tile": 662,
+   "note": "suelo claro del pueblo"
   },
   "_": {
-   "ts": "water",
-   "atlas": [
-    1,
-    13
-   ],
-   "note": "suelo interior de tablones"
+   "ts": "ext",
+   "tile": 366,
+   "note": "pavimento gris (bajo el tejado del Centro)"
   },
-  "W": {
-   "ts": "house",
-   "atlas": [
-    23,
-    4
-   ],
+  "=": {
+   "ts": "ext",
+   "tile": 220,
+   "note": "arena (centro)"
+  },
+  "(": {
+   "ts": "ext",
+   "tile": 211,
+   "note": "arena borde arriba-izq"
+  },
+  "^": {
+   "ts": "ext",
+   "tile": 212,
+   "note": "arena borde arriba"
+  },
+  ")": {
+   "ts": "ext",
+   "tile": 213,
+   "note": "arena borde arriba-der"
+  },
+  "<": {
+   "ts": "ext",
+   "tile": 219,
+   "note": "arena borde izq"
+  },
+  ">": {
+   "ts": "ext",
+   "tile": 221,
+   "note": "arena borde der"
+  },
+  "[": {
+   "ts": "ext",
+   "tile": 227,
+   "note": "arena borde abajo-izq"
+  },
+  "v": {
+   "ts": "ext",
+   "tile": 228,
+   "note": "arena borde abajo"
+  },
+  "]": {
+   "ts": "ext",
+   "tile": 229,
+   "note": "arena borde abajo-der"
+  },
+  "{": {
+   "ts": "ext",
+   "tile": 258,
+   "note": "arena, hierba en la diagonal arriba-izq"
+  },
+  "}": {
+   "ts": "ext",
+   "tile": 259,
+   "note": "arena, hierba en la diagonal arriba-der"
+  },
+  "|": {
+   "ts": "ext",
+   "tile": 260,
+   "note": "arena, hierba en la diagonal abajo-izq"
+  },
+  "/": {
+   "ts": "ext",
+   "tile": 261,
+   "note": "arena, hierba en la diagonal abajo-der"
+  },
+  "7": {
+   "ts": "ext",
+   "tile": 421,
    "solid": true,
-   "note": "pared interior (viga superior)"
+   "note": "estanque arriba-izq"
+  },
+  "8": {
+   "ts": "ext",
+   "tile": 422,
+   "solid": true,
+   "note": "estanque arriba"
+  },
+  "9": {
+   "ts": "ext",
+   "tile": 423,
+   "solid": true,
+   "note": "estanque arriba-der"
+  },
+  "4": {
+   "ts": "ext",
+   "tile": 429,
+   "solid": true,
+   "note": "estanque izq"
+  },
+  "~": {
+   "ts": "ext",
+   "tile": 430,
+   "solid": true,
+   "note": "agua"
+  },
+  "6": {
+   "ts": "ext",
+   "tile": 431,
+   "solid": true,
+   "note": "estanque der"
+  },
+  "2": {
+   "ts": "ext",
+   "tile": 307,
+   "solid": true,
+   "note": "estanque abajo"
+  },
+  "q": {
+   "ts": "ext",
+   "tile": 678,
+   "note": "marco arriba-izq"
   },
   "w": {
-   "ts": "house",
-   "atlas": [
-    23,
-    5
-   ],
-   "solid": true,
-   "note": "pared interior (cara)"
+   "ts": "ext",
+   "tile": 654,
+   "note": "marco arriba / isla abajo"
   },
-  "X": {
-   "solid": true,
-   "note": "limite invisible, sin tile"
+  "e": {
+   "ts": "ext",
+   "tile": 655,
+   "note": "marco arriba-der"
   },
-  "P": {
-   "ts": "nature",
-   "atlas": [
-    2,
-    0
-   ],
-   "size": [
-    2,
-    2
+  "r": {
+   "ts": "ext",
+   "tile": 686,
+   "note": "marco izq"
+  },
+  "y": {
+   "ts": "ext",
+   "tile": 663,
+   "note": "marco der / isla izq"
+  },
+  "u": {
+   "ts": "ext",
+   "tile": 694,
+   "note": "marco abajo-izq"
+  },
+  "i": {
+   "ts": "ext",
+   "tile": 670,
+   "note": "marco abajo / isla arriba"
+  },
+  "o": {
+   "ts": "ext",
+   "tile": 671,
+   "note": "marco abajo-der"
+  },
+  "Q": {
+   "ts": "ext",
+   "tile": 711,
+   "note": "isla arriba-izq"
+  },
+  "R": {
+   "ts": "ext",
+   "tile": 710,
+   "note": "isla arriba-der"
+  },
+  "U": {
+   "ts": "ext",
+   "tile": 661,
+   "note": "isla der"
+  },
+  "I": {
+   "ts": "ext",
+   "tile": 703,
+   "note": "isla abajo-izq"
+  },
+  "O": {
+   "ts": "ext",
+   "tile": 702,
+   "note": "isla abajo-der"
+  },
+  "T": {
+   "ts": "ext",
+   "tiles": [
+    [
+     14,
+     15
+    ],
+    [
+     38,
+     39
+    ]
    ],
    "solid": true,
    "note": "pino 2x2"
   },
-  "b": {
-   "ts": "nature",
-   "atlas": [
-    1,
-    10
+  "P": {
+   "ts": "ext",
+   "tiles": [
+    [
+     28,
+     29
+    ],
+    [
+     36,
+     37
+    ]
    ],
+   "solid": true,
+   "note": "arbol redondo 2x2"
+  },
+  "H": {
+   "ts": "ext",
+   "tiles": [
+    [
+     641,
+     642,
+     642,
+     642,
+     643
+    ],
+    [
+     649,
+     650,
+     650,
+     650,
+     651
+    ],
+    [
+     657,
+     659,
+     658,
+     658,
+     660
+    ],
+    [
+     664,
+     665,
+     666,
+     667,
+     668
+    ],
+    [
+     672,
+     675,
+     674,
+     673,
+     676
+    ]
+   ],
+   "solid": true,
+   "open": [
+    [
+     1,
+     4
+    ]
+   ],
+   "note": "casa del pueblo con puerta (dx1,dy4)"
+  },
+  "h": {
+   "ts": "ext",
+   "tiles": [
+    [
+     641,
+     642,
+     642,
+     642,
+     643
+    ],
+    [
+     649,
+     650,
+     650,
+     650,
+     651
+    ],
+    [
+     657,
+     659,
+     658,
+     658,
+     660
+    ],
+    [
+     664,
+     665,
+     666,
+     667,
+     668
+    ],
+    [
+     672,
+     675,
+     674,
+     673,
+     676
+    ]
+   ],
+   "solid": true,
+   "note": "casa del pueblo sin puerta"
+  },
+  "C": {
+   "ts": "ext2",
+   "tiles": [
+    [
+     688,
+     689,
+     690,
+     691,
+     692
+    ],
+    [
+     72,
+     73,
+     74,
+     75,
+     391
+    ],
+    [
+     80,
+     81,
+     82,
+     83,
+     399
+    ],
+    [
+     88,
+     89,
+     90,
+     91,
+     407
+    ],
+    [
+     96,
+     97,
+     98,
+     390,
+     415
+    ]
+   ],
+   "solid": true,
+   "open": [
+    [
+     2,
+     4
+    ]
+   ],
+   "note": "Centro Pokemon exterior con puerta (dx2,dy4)"
+  },
+  "K": {
+   "ts": "ext2",
+   "tiles": [
+    [
+     40,
+     41,
+     42,
+     43
+    ],
+    [
+     48,
+     49,
+     50,
+     51
+    ],
+    [
+     56,
+     57,
+     58,
+     59
+    ],
+    [
+     64,
+     65,
+     98,
+     99
+    ]
+   ],
+   "solid": true,
+   "open": [
+    [
+     2,
+     3
+    ]
+   ],
+   "note": "Tienda exterior con puerta (dx2,dy3)"
+  },
+  "m": {
+   "ts": "ext",
+   "tiles": [
+    [
+     677
+    ],
+    [
+     685
+    ]
+   ],
+   "solid": true,
+   "note": "buzon 1x2"
+  },
+  "S": {
+   "ts": "ext",
+   "tile": 3,
    "under": ",",
    "solid": true,
-   "note": "arbusto (valla)"
+   "note": "cartel de madera"
   },
-  "f": {
-   "ts": "nature",
-   "atlas": [
-    0,
-    11
-   ],
-   "under": ",",
-   "note": "girasol"
-  },
-  "g": {
-   "ts": "nature",
-   "atlas": [
-    1,
-    11
-   ],
-   "under": ",",
-   "note": "girasol 2"
-  },
-  "c": {
-   "ts": "nature",
-   "atlas": [
-    2,
-    11
-   ],
-   "under": ",",
-   "note": "trebol"
-  },
-  "t": {
-   "ts": "house",
-   "atlas": [
-    7,
-    3
-   ],
+  "F": {
+   "ts": "ext",
+   "tile": 231,
    "solid": true,
-   "note": "tele / ordenador (mueble marron con pantalla)"
+   "note": "valla"
   },
-  "e": {
+  "Ā": {
    "ts": "house",
-   "atlas": [
-    1,
-    3
-   ],
+   "tile": 8,
    "solid": true,
-   "note": "estanteria"
+   "note": "interior house #8 (solido)"
   },
-  "a": {
+  "ā": {
    "ts": "house",
-   "atlas": [
-    2,
-    3
-   ],
+   "tile": 32,
    "solid": true,
-   "note": "armario"
+   "note": "interior house #32 (solido)"
   },
-  "o": {
+  "Ă": {
    "ts": "house",
-   "atlas": [
-    2,
-    4
-   ],
-   "size": [
-    2,
-    1
-   ],
+   "tile": 46,
    "solid": true,
-   "note": "sofa rojo 2x1"
+   "note": "interior house #46 (solido)"
   },
-  "M": {
+  "ă": {
    "ts": "house",
-   "atlas": [
-    16,
-    16
-   ],
-   "size": [
-    3,
-    1
-   ],
+   "tile": 47,
    "solid": true,
-   "note": "mostrador 3x1"
+   "note": "interior house #47 (solido)"
   },
-  "u": {
+  "Ą": {
    "ts": "house",
-   "atlas": [
-    21,
-    12
-   ],
+   "tile": 45,
    "solid": true,
-   "note": "pocion roja (estante)"
+   "note": "interior house #45 (solido)"
   },
-  "v": {
+  "ą": {
    "ts": "house",
-   "atlas": [
-    21,
-    14
-   ],
+   "tile": 33,
    "solid": true,
-   "note": "pocion verde (estante)"
+   "note": "interior house #33 (solido)"
   },
-  "q": {
+  "Ć": {
    "ts": "house",
-   "atlas": [
-    16,
-    13
-   ],
+   "tile": 34,
    "solid": true,
-   "note": "cesta de pescado"
+   "note": "interior house #34 (solido)"
   },
-  "Q": {
+  "ć": {
    "ts": "house",
-   "atlas": [
-    18,
-    13
-   ],
+   "tile": 49,
    "solid": true,
-   "note": "cesta de manzanas"
+   "note": "interior house #49 (solido)"
+  },
+  "Ĉ": {
+   "ts": "house",
+   "tile": 50,
+   "solid": true,
+   "note": "interior house #50 (solido)"
+  },
+  "ĉ": {
+   "ts": "house",
+   "tile": 54,
+   "solid": true,
+   "note": "interior house #54 (solido)"
+  },
+  "Ċ": {
+   "ts": "house",
+   "tile": 55,
+   "solid": true,
+   "note": "interior house #55 (solido)"
+  },
+  "ċ": {
+   "ts": "house",
+   "tile": 40,
+   "solid": true,
+   "note": "interior house #40 (solido)"
+  },
+  "Č": {
+   "ts": "house",
+   "tile": 53,
+   "solid": true,
+   "note": "interior house #53 (solido)"
+  },
+  "č": {
+   "ts": "house",
+   "tile": 41,
+   "solid": true,
+   "note": "interior house #41 (solido)"
+  },
+  "Ď": {
+   "ts": "house",
+   "tile": 42,
+   "solid": true,
+   "note": "interior house #42 (solido)"
+  },
+  "ď": {
+   "ts": "house",
+   "tile": 22,
+   "solid": true,
+   "note": "interior house #22 (solido)"
+  },
+  "Đ": {
+   "ts": "house",
+   "tile": 23,
+   "solid": true,
+   "note": "interior house #23 (solido)"
+  },
+  "đ": {
+   "ts": "house",
+   "tile": 57,
+   "solid": true,
+   "note": "interior house #57 (solido)"
+  },
+  "Ē": {
+   "ts": "house",
+   "tile": 58,
+   "solid": true,
+   "note": "interior house #58 (solido)"
+  },
+  "ē": {
+   "ts": "house",
+   "tile": 62,
+   "solid": true,
+   "note": "interior house #62 (solido)"
+  },
+  "Ĕ": {
+   "ts": "house",
+   "tile": 63,
+   "solid": true,
+   "note": "interior house #63 (solido)"
+  },
+  "ĕ": {
+   "ts": "house",
+   "tile": 9,
+   "note": "interior house #9"
+  },
+  "Ė": {
+   "ts": "house",
+   "tile": 61,
+   "solid": true,
+   "note": "interior house #61 (solido)"
+  },
+  "ė": {
+   "ts": "house",
+   "tile": 29,
+   "note": "interior house #29"
+  },
+  "Ę": {
+   "ts": "house",
+   "tile": 30,
+   "solid": true,
+   "note": "interior house #30 (solido)"
+  },
+  "ę": {
+   "ts": "house",
+   "tile": 31,
+   "solid": true,
+   "note": "interior house #31 (solido)"
+  },
+  "Ě": {
+   "ts": "house",
+   "tile": 1,
+   "note": "interior house #1"
+  },
+  "ě": {
+   "ts": "house",
+   "tile": 67,
+   "note": "interior house #67"
+  },
+  "Ĝ": {
+   "ts": "house",
+   "tile": 68,
+   "note": "interior house #68"
+  },
+  "ĝ": {
+   "ts": "house",
+   "tile": 70,
+   "note": "interior house #70"
+  },
+  "Ğ": {
+   "ts": "house",
+   "tile": 37,
+   "note": "interior house #37"
+  },
+  "ğ": {
+   "ts": "house",
+   "tile": 38,
+   "note": "interior house #38"
+  },
+  "Ġ": {
+   "ts": "house",
+   "tile": 39,
+   "note": "interior house #39"
+  },
+  "ġ": {
+   "ts": "house",
+   "tile": 83,
+   "note": "interior house #83"
+  },
+  "Ģ": {
+   "ts": "house",
+   "tile": 75,
+   "note": "interior house #75"
+  },
+  "ģ": {
+   "ts": "house",
+   "tile": 76,
+   "solid": true,
+   "note": "interior house #76 (solido)"
+  },
+  "Ĥ": {
+   "ts": "house",
+   "tile": 77,
+   "solid": true,
+   "note": "interior house #77 (solido)"
+  },
+  "ĥ": {
+   "ts": "house",
+   "tile": 78,
+   "note": "interior house #78"
+  },
+  "Ħ": {
+   "ts": "house",
+   "tile": 86,
+   "note": "interior house #86"
+  },
+  "ħ": {
+   "ts": "house",
+   "tile": 84,
+   "solid": true,
+   "note": "interior house #84 (solido)"
+  },
+  "Ĩ": {
+   "ts": "house",
+   "tile": 85,
+   "solid": true,
+   "note": "interior house #85 (solido)"
+  },
+  "ĩ": {
+   "ts": "house",
+   "tile": 87,
+   "note": "interior house #87"
+  },
+  "Ī": {
+   "ts": "house",
+   "tile": 91,
+   "note": "interior house #91"
+  },
+  "ī": {
+   "ts": "house",
+   "tile": 92,
+   "note": "interior house #92"
+  },
+  "Ĭ": {
+   "ts": "house",
+   "tile": 94,
+   "note": "interior house #94"
+  },
+  "ĭ": {
+   "ts": "house",
+   "tile": 71,
+   "note": "interior house #71"
+  },
+  "Į": {
+   "ts": "house",
+   "tile": 95,
+   "solid": true,
+   "note": "interior house #95 (solido)"
+  },
+  "į": {
+   "ts": "house",
+   "tile": 79,
+   "solid": true,
+   "note": "interior house #79 (solido)"
+  },
+  "İ": {
+   "ts": "house",
+   "tile": 18,
+   "note": "interior house #18"
+  },
+  "ı": {
+   "ts": "house",
+   "tile": 19,
+   "note": "interior house #19"
+  },
+  "Ĳ": {
+   "ts": "house",
+   "tile": 20,
+   "note": "interior house #20"
+  },
+  "ĳ": {
+   "ts": "house",
+   "tile": 26,
+   "solid": true,
+   "note": "interior house #26 (solido)"
+  },
+  "Ĵ": {
+   "ts": "house",
+   "tile": 27,
+   "solid": true,
+   "note": "interior house #27 (solido)"
+  },
+  "ĵ": {
+   "ts": "house",
+   "tile": 28,
+   "solid": true,
+   "note": "interior house #28 (solido)"
+  },
+  "Ķ": {
+   "ts": "pc",
+   "tile": 8,
+   "solid": true,
+   "note": "interior pc #8 (solido)"
+  },
+  "ķ": {
+   "ts": "pc",
+   "tile": 672,
+   "solid": true,
+   "note": "interior pc #672 (solido)"
+  },
+  "ĸ": {
+   "ts": "pc",
+   "tile": 723,
+   "note": "interior pc #723"
+  },
+  "Ĺ": {
+   "ts": "pc",
+   "tile": 713,
+   "solid": true,
+   "note": "interior pc #713 (solido)"
+  },
+  "ĺ": {
+   "ts": "pc",
+   "tile": 714,
+   "solid": true,
+   "note": "interior pc #714 (solido)"
+  },
+  "Ļ": {
+   "ts": "pc",
+   "tile": 644,
+   "solid": true,
+   "note": "interior pc #644 (solido)"
+  },
+  "ļ": {
+   "ts": "pc",
+   "tile": 646,
+   "solid": true,
+   "note": "interior pc #646 (solido)"
+  },
+  "Ľ": {
+   "ts": "pc",
+   "tile": 647,
+   "solid": true,
+   "note": "interior pc #647 (solido)"
+  },
+  "ľ": {
+   "ts": "pc",
+   "tile": 645,
+   "solid": true,
+   "note": "interior pc #645 (solido)"
+  },
+  "Ŀ": {
+   "ts": "pc",
+   "tile": 662,
+   "solid": true,
+   "note": "interior pc #662 (solido)"
+  },
+  "ŀ": {
+   "ts": "pc",
+   "tile": 663,
+   "solid": true,
+   "note": "interior pc #663 (solido)"
+  },
+  "Ł": {
+   "ts": "pc",
+   "tile": 678,
+   "solid": true,
+   "note": "interior pc #678 (solido)"
+  },
+  "ł": {
+   "ts": "pc",
+   "tile": 680,
+   "solid": true,
+   "note": "interior pc #680 (solido)"
+  },
+  "Ń": {
+   "ts": "pc",
+   "tile": 653,
+   "solid": true,
+   "note": "interior pc #653 (solido)"
+  },
+  "ń": {
+   "ts": "pc",
+   "tile": 715,
+   "solid": true,
+   "note": "interior pc #715 (solido)"
+  },
+  "Ņ": {
+   "ts": "pc",
+   "tile": 716,
+   "solid": true,
+   "note": "interior pc #716 (solido)"
+  },
+  "ņ": {
+   "ts": "pc",
+   "tile": 681,
+   "solid": true,
+   "note": "interior pc #681 (solido)"
+  },
+  "Ň": {
+   "ts": "pc",
+   "tile": 682,
+   "solid": true,
+   "note": "interior pc #682 (solido)"
+  },
+  "ň": {
+   "ts": "pc",
+   "tile": 683,
+   "solid": true,
+   "note": "interior pc #683 (solido)"
+  },
+  "ŉ": {
+   "ts": "pc",
+   "tile": 654,
+   "solid": true,
+   "note": "interior pc #654 (solido)"
+  },
+  "Ŋ": {
+   "ts": "pc",
+   "tile": 655,
+   "solid": true,
+   "note": "interior pc #655 (solido)"
+  },
+  "ŋ": {
+   "ts": "pc",
+   "tile": 684,
+   "solid": true,
+   "note": "interior pc #684 (solido)"
+  },
+  "Ō": {
+   "ts": "pc",
+   "tile": 685,
+   "solid": true,
+   "note": "interior pc #685 (solido)"
+  },
+  "ō": {
+   "ts": "pc",
+   "tile": 98,
+   "solid": true,
+   "note": "interior pc #98 (solido)"
+  },
+  "Ŏ": {
+   "ts": "pc",
+   "tile": 670,
+   "solid": true,
+   "note": "interior pc #670 (solido)"
+  },
+  "ŏ": {
+   "ts": "pc",
+   "tile": 671,
+   "solid": true,
+   "note": "interior pc #671 (solido)"
+  },
+  "Ő": {
+   "ts": "pc",
+   "tile": 686,
+   "solid": true,
+   "note": "interior pc #686 (solido)"
+  },
+  "ő": {
+   "ts": "pc",
+   "tile": 688,
+   "note": "interior pc #688"
+  },
+  "Œ": {
+   "ts": "pc",
+   "tile": 660,
+   "note": "interior pc #660"
+  },
+  "œ": {
+   "ts": "pc",
+   "tile": 717,
+   "note": "interior pc #717"
+  },
+  "Ŕ": {
+   "ts": "pc",
+   "tile": 718,
+   "note": "interior pc #718"
+  },
+  "ŕ": {
+   "ts": "pc",
+   "tile": 689,
+   "solid": true,
+   "note": "interior pc #689 (solido)"
+  },
+  "Ŗ": {
+   "ts": "pc",
+   "tile": 690,
+   "solid": true,
+   "note": "interior pc #690 (solido)"
+  },
+  "ŗ": {
+   "ts": "pc",
+   "tile": 691,
+   "solid": true,
+   "note": "interior pc #691 (solido)"
+  },
+  "Ř": {
+   "ts": "pc",
+   "tile": 656,
+   "note": "interior pc #656"
+  },
+  "ř": {
+   "ts": "pc",
+   "tile": 867,
+   "note": "interior pc #867"
+  },
+  "Ś": {
+   "ts": "pc",
+   "tile": 692,
+   "solid": true,
+   "note": "interior pc #692 (solido)"
+  },
+  "ś": {
+   "ts": "pc",
+   "tile": 693,
+   "solid": true,
+   "note": "interior pc #693 (solido)"
+  },
+  "Ŝ": {
+   "ts": "pc",
+   "tile": 661,
+   "solid": true,
+   "note": "interior pc #661 (solido)"
+  },
+  "ŝ": {
+   "ts": "pc",
+   "tile": 710,
+   "note": "interior pc #710"
+  },
+  "Ş": {
+   "ts": "pc",
+   "tile": 695,
+   "note": "interior pc #695"
+  },
+  "ş": {
+   "ts": "pc",
+   "tile": 694,
+   "note": "interior pc #694"
+  },
+  "Š": {
+   "ts": "pc",
+   "tile": 696,
+   "note": "interior pc #696"
+  },
+  "š": {
+   "ts": "pc",
+   "tile": 641,
+   "note": "interior pc #641"
+  },
+  "Ţ": {
+   "ts": "pc",
+   "tile": 697,
+   "solid": true,
+   "note": "interior pc #697 (solido)"
+  },
+  "ţ": {
+   "ts": "pc",
+   "tile": 700,
+   "solid": true,
+   "note": "interior pc #700 (solido)"
+  },
+  "Ť": {
+   "ts": "pc",
+   "tile": 664,
+   "solid": true,
+   "note": "interior pc #664 (solido)"
+  },
+  "ť": {
+   "ts": "pc",
+   "tile": 701,
+   "solid": true,
+   "note": "interior pc #701 (solido)"
+  },
+  "Ŧ": {
+   "ts": "pc",
+   "tile": 709,
+   "note": "interior pc #709"
+  },
+  "ŧ": {
+   "ts": "pc",
+   "tile": 702,
+   "note": "interior pc #702"
+  },
+  "Ũ": {
+   "ts": "pc",
+   "tile": 675,
+   "note": "interior pc #675"
+  },
+  "ũ": {
+   "ts": "pc",
+   "tile": 703,
+   "note": "interior pc #703"
+  },
+  "Ū": {
+   "ts": "pc",
+   "tile": 720,
+   "note": "interior pc #720"
+  },
+  "ū": {
+   "ts": "pc",
+   "tile": 721,
+   "note": "interior pc #721"
+  },
+  "Ŭ": {
+   "ts": "pc",
+   "tile": 649,
+   "note": "interior pc #649"
+  },
+  "ŭ": {
+   "ts": "pc",
+   "tile": 650,
+   "note": "interior pc #650"
+  },
+  "Ů": {
+   "ts": "pc",
+   "tile": 651,
+   "note": "interior pc #651"
+  },
+  "ů": {
+   "ts": "pc",
+   "tile": 757,
+   "note": "interior pc #757"
+  },
+  "Ű": {
+   "ts": "pc",
+   "tile": 765,
+   "note": "interior pc #765"
+  },
+  "ű": {
+   "ts": "pc",
+   "tile": 728,
+   "solid": true,
+   "note": "interior pc #728 (solido)"
+  },
+  "Ų": {
+   "ts": "pc",
+   "tile": 729,
+   "note": "interior pc #729"
+  },
+  "ų": {
+   "ts": "pc",
+   "tile": 657,
+   "note": "interior pc #657"
+  },
+  "Ŵ": {
+   "ts": "pc",
+   "tile": 658,
+   "note": "interior pc #658"
+  },
+  "ŵ": {
+   "ts": "pc",
+   "tile": 659,
+   "note": "interior pc #659"
+  },
+  "Ŷ": {
+   "ts": "pc",
+   "tile": 668,
+   "solid": true,
+   "note": "interior pc #668 (solido)"
+  },
+  "ŷ": {
+   "ts": "pc",
+   "tile": 669,
+   "solid": true,
+   "note": "interior pc #669 (solido)"
+  },
+  "Ÿ": {
+   "ts": "pc",
+   "tile": 719,
+   "note": "interior pc #719"
+  },
+  "Ź": {
+   "ts": "pc",
+   "tile": 736,
+   "note": "interior pc #736"
+  },
+  "ź": {
+   "ts": "pc",
+   "tile": 737,
+   "note": "interior pc #737"
+  },
+  "Ż": {
+   "ts": "pc",
+   "tile": 665,
+   "note": "interior pc #665"
+  },
+  "ż": {
+   "ts": "pc",
+   "tile": 666,
+   "note": "interior pc #666"
+  },
+  "Ž": {
+   "ts": "pc",
+   "tile": 667,
+   "note": "interior pc #667"
+  },
+  "ž": {
+   "ts": "pc",
+   "tile": 676,
+   "solid": true,
+   "note": "interior pc #676 (solido)"
+  },
+  "ſ": {
+   "ts": "pc",
+   "tile": 677,
+   "solid": true,
+   "note": "interior pc #677 (solido)"
+  },
+  "ƀ": {
+   "ts": "pc",
+   "tile": 673,
+   "note": "interior pc #673"
+  },
+  "Ɓ": {
+   "ts": "pc",
+   "tile": 706,
+   "note": "interior pc #706"
+  },
+  "Ƃ": {
+   "ts": "pc",
+   "tile": 707,
+   "note": "interior pc #707"
+  },
+  "ƃ": {
+   "ts": "pc",
+   "tile": 708,
+   "note": "interior pc #708"
+  },
+  "Ƅ": {
+   "ts": "pc",
+   "tile": 674,
+   "note": "interior pc #674"
+  },
+  "ƅ": {
+   "ts": "pc",
+   "tile": 26,
+   "solid": true,
+   "note": "interior pc #26 (solido)"
+  },
+  "Ɔ": {
+   "ts": "pc",
+   "tile": 27,
+   "solid": true,
+   "note": "interior pc #27 (solido)"
+  },
+  "Ƈ": {
+   "ts": "pc",
+   "tile": 28,
+   "solid": true,
+   "note": "interior pc #28 (solido)"
+  },
+  "ƈ": {
+   "ts": "mart",
+   "tile": 8,
+   "solid": true,
+   "note": "interior mart #8 (solido)"
+  },
+  "Ɖ": {
+   "ts": "mart",
+   "tile": 656,
+   "solid": true,
+   "note": "interior mart #656 (solido)"
+  },
+  "Ɗ": {
+   "ts": "mart",
+   "tile": 645,
+   "solid": true,
+   "note": "interior mart #645 (solido)"
+  },
+  "Ƌ": {
+   "ts": "mart",
+   "tile": 646,
+   "solid": true,
+   "note": "interior mart #646 (solido)"
+  },
+  "ƌ": {
+   "ts": "mart",
+   "tile": 647,
+   "solid": true,
+   "note": "interior mart #647 (solido)"
+  },
+  "ƍ": {
+   "ts": "mart",
+   "tile": 658,
+   "solid": true,
+   "note": "interior mart #658 (solido)"
+  },
+  "Ǝ": {
+   "ts": "mart",
+   "tile": 659,
+   "solid": true,
+   "note": "interior mart #659 (solido)"
+  },
+  "Ə": {
+   "ts": "mart",
+   "tile": 660,
+   "solid": true,
+   "note": "interior mart #660 (solido)"
+  },
+  "Ɛ": {
+   "ts": "mart",
+   "tile": 657,
+   "solid": true,
+   "note": "interior mart #657 (solido)"
+  },
+  "Ƒ": {
+   "ts": "mart",
+   "tile": 664,
+   "solid": true,
+   "note": "interior mart #664 (solido)"
+  },
+  "ƒ": {
+   "ts": "mart",
+   "tile": 693,
+   "solid": true,
+   "note": "interior mart #693 (solido)"
+  },
+  "Ɠ": {
+   "ts": "mart",
+   "tile": 654,
+   "solid": true,
+   "note": "interior mart #654 (solido)"
+  },
+  "Ɣ": {
+   "ts": "mart",
+   "tile": 661,
+   "solid": true,
+   "note": "interior mart #661 (solido)"
+  },
+  "ƕ": {
+   "ts": "mart",
+   "tile": 655,
+   "solid": true,
+   "note": "interior mart #655 (solido)"
+  },
+  "Ɩ": {
+   "ts": "mart",
+   "tile": 666,
+   "solid": true,
+   "note": "interior mart #666 (solido)"
+  },
+  "Ɨ": {
+   "ts": "mart",
+   "tile": 667,
+   "solid": true,
+   "note": "interior mart #667 (solido)"
+  },
+  "Ƙ": {
+   "ts": "mart",
+   "tile": 668,
+   "solid": true,
+   "note": "interior mart #668 (solido)"
+  },
+  "ƙ": {
+   "ts": "mart",
+   "tile": 665,
+   "solid": true,
+   "note": "interior mart #665 (solido)"
+  },
+  "ƚ": {
+   "ts": "mart",
+   "tile": 672,
+   "solid": true,
+   "note": "interior mart #672 (solido)"
+  },
+  "ƛ": {
+   "ts": "mart",
+   "tile": 694,
+   "solid": true,
+   "note": "interior mart #694 (solido)"
+  },
+  "Ɯ": {
+   "ts": "mart",
+   "tile": 644,
+   "note": "interior mart #644"
+  },
+  "Ɲ": {
+   "ts": "mart",
+   "tile": 669,
+   "solid": true,
+   "note": "interior mart #669 (solido)"
+  },
+  "ƞ": {
+   "ts": "mart",
+   "tile": 643,
+   "note": "interior mart #643"
+  },
+  "Ɵ": {
+   "ts": "mart",
+   "tile": 674,
+   "note": "interior mart #674"
+  },
+  "Ơ": {
+   "ts": "mart",
+   "tile": 675,
+   "note": "interior mart #675"
+  },
+  "ơ": {
+   "ts": "mart",
+   "tile": 676,
+   "note": "interior mart #676"
+  },
+  "Ƣ": {
+   "ts": "mart",
+   "tile": 673,
+   "solid": true,
+   "note": "interior mart #673 (solido)"
+  },
+  "ƣ": {
+   "ts": "mart",
+   "tile": 680,
+   "note": "interior mart #680"
+  },
+  "Ƥ": {
+   "ts": "mart",
+   "tile": 681,
+   "note": "interior mart #681"
+  },
+  "ƥ": {
+   "ts": "mart",
+   "tile": 682,
+   "note": "interior mart #682"
+  },
+  "Ʀ": {
+   "ts": "mart",
+   "tile": 677,
+   "solid": true,
+   "note": "interior mart #677 (solido)"
+  },
+  "Ƨ": {
+   "ts": "mart",
+   "tile": 651,
+   "note": "interior mart #651"
+  },
+  "ƨ": {
+   "ts": "mart",
+   "tile": 641,
+   "note": "interior mart #641"
+  },
+  "Ʃ": {
+   "ts": "mart",
+   "tile": 662,
+   "note": "interior mart #662"
+  },
+  "ƪ": {
+   "ts": "mart",
+   "tile": 663,
+   "note": "interior mart #663"
+  },
+  "ƫ": {
+   "ts": "mart",
+   "tile": 688,
+   "solid": true,
+   "note": "interior mart #688 (solido)"
+  },
+  "Ƭ": {
+   "ts": "mart",
+   "tile": 689,
+   "solid": true,
+   "note": "interior mart #689 (solido)"
+  },
+  "ƭ": {
+   "ts": "mart",
+   "tile": 690,
+   "solid": true,
+   "note": "interior mart #690 (solido)"
+  },
+  "Ʈ": {
+   "ts": "mart",
+   "tile": 685,
+   "solid": true,
+   "note": "interior mart #685 (solido)"
+  },
+  "Ư": {
+   "ts": "mart",
+   "tile": 670,
+   "solid": true,
+   "note": "interior mart #670 (solido)"
+  },
+  "ư": {
+   "ts": "mart",
+   "tile": 671,
+   "solid": true,
+   "note": "interior mart #671 (solido)"
+  },
+  "Ʊ": {
+   "ts": "mart",
+   "tile": 642,
+   "note": "interior mart #642"
+  },
+  "Ʋ": {
+   "ts": "mart",
+   "tile": 695,
+   "note": "interior mart #695"
+  },
+  "Ƴ": {
+   "ts": "mart",
+   "tile": 700,
+   "note": "interior mart #700"
+  },
+  "ƴ": {
+   "ts": "mart",
+   "tile": 652,
+   "note": "interior mart #652"
+  },
+  "Ƶ": {
+   "ts": "mart",
+   "tile": 678,
+   "solid": true,
+   "note": "interior mart #678 (solido)"
+  },
+  "ƶ": {
+   "ts": "mart",
+   "tile": 679,
+   "solid": true,
+   "note": "interior mart #679 (solido)"
+  },
+  "Ʒ": {
+   "ts": "mart",
+   "tile": 705,
+   "solid": true,
+   "note": "interior mart #705 (solido)"
+  },
+  "Ƹ": {
+   "ts": "mart",
+   "tile": 706,
+   "solid": true,
+   "note": "interior mart #706 (solido)"
+  },
+  "ƹ": {
+   "ts": "mart",
+   "tile": 686,
+   "solid": true,
+   "note": "interior mart #686 (solido)"
+  },
+  "ƺ": {
+   "ts": "mart",
+   "tile": 687,
+   "solid": true,
+   "note": "interior mart #687 (solido)"
+  },
+  "ƻ": {
+   "ts": "mart",
+   "tile": 701,
+   "note": "interior mart #701"
+  },
+  "Ƽ": {
+   "ts": "mart",
+   "tile": 650,
+   "note": "interior mart #650"
+  },
+  "ƽ": {
+   "ts": "mart",
+   "tile": 696,
+   "note": "interior mart #696"
+  },
+  "ƾ": {
+   "ts": "mart",
+   "tile": 697,
+   "note": "interior mart #697"
+  },
+  "ƿ": {
+   "ts": "mart",
+   "tile": 698,
+   "note": "interior mart #698"
+  },
+  "ǀ": {
+   "ts": "mart",
+   "tile": 702,
+   "note": "interior mart #702"
+  },
+  "ǁ": {
+   "ts": "mart",
+   "tile": 26,
+   "solid": true,
+   "note": "interior mart #26 (solido)"
+  },
+  "ǂ": {
+   "ts": "mart",
+   "tile": 27,
+   "solid": true,
+   "note": "interior mart #27 (solido)"
+  },
+  "ǃ": {
+   "ts": "mart",
+   "tile": 28,
+   "solid": true,
+   "note": "interior mart #28 (solido)"
   }
  }
 }

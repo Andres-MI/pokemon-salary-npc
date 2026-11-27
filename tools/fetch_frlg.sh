@@ -10,7 +10,8 @@ SECONDARY_IN=(pokemon_center mart generic_building_1)
 if [ ! -d "$CACHE/.git" ]; then
   git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/pret/pokefirered "$CACHE"
 fi
-PATHS=('/data/tilesets/primary/' '/graphics/object_events/pics/people/')
+# layouts: los usa tools/gen_maps.py para importar los interiores (casa, Centro Pokemon, tienda)
+PATHS=('/data/tilesets/primary/' '/graphics/object_events/pics/people/' '/data/layouts/layouts.json' '/data/layouts/PalletTown_PlayersHouse_1F/' '/data/layouts/PokemonCenter_1F/' '/data/layouts/Mart/')
 for s in "${SECONDARY_OUT[@]}" "${SECONDARY_IN[@]}"; do PATHS+=("/data/tilesets/secondary/$s/"); done
 git -C "$CACHE" sparse-checkout set --no-cone "${PATHS[@]}"
 git -C "$CACHE" checkout -q
