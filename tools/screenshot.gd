@@ -16,6 +16,7 @@ func _run(kind: String, out: String, args: PackedStringArray) -> void:
 	gs.new_game(StringName(cls["id"]), &"f", StringName(cls["starters"][0]))
 	var router: Node = root.get_node("SceneRouter")
 	var path: String = kind
+	router.set_args({"class_id": cls["id"], "gender": &"m", "trainer_id": &"elegido_prueba"})
 	match kind:
 		"battle":
 			path = String(router.SCENES[&"battle"])
