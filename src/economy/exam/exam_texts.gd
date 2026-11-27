@@ -5,8 +5,9 @@ extends RefCounted
 
 ## 0 -> "x0", 0.5 -> "x0,5", 1 -> "x1", 2 -> "x2".
 static func mult_text(v: float) -> String:
-	var s: String = str(snappedf(v, 0.01))
-	return "x" + s.replace(".", ",")
+	if is_equal_approx(v, roundf(v)):
+		return "x%d" % int(roundf(v))
+	return "x" + str(snappedf(v, 0.01)).replace(".", ",")
 
 
 ## Nombre del aspirante n (determinista por dia y posicion, sin RNG: el reanudar tras un combate lo repite).

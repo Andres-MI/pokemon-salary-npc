@@ -205,3 +205,74 @@ func test_route_is_connected_and_trainers_are_reachable() -> void:
 		for i: int in range(1, int(t["sight"]) + 1):
 			seen_any = seen_any or reach.has(MapData.cell_of(t["at"]) + f * i)
 		assert_true(seen_any, "%s ve alguna casilla transitable" % t["id"])
+
+
+# ---------------------------------------------------------------- fase 3: ayuntamiento, sala, almazara, cama
+
+func test_locked_warps_have_flag_text_and_the_room_cells_are_walkable() -> void:
+	var table: Dictionary = DataDB.data.world_text()
+	var locked: int = 0
+	for id: String in MapData.map_ids():
+		var m: MapData = MapData.load_map(StringName(id))
+		for w: Dictionary in m.warps:
+			if w.has("if_flag"):
+				locked += 1
+				_check_text(table, String(w.get("locked_text", "")), "%s: warp con candado" % id)
+	assert_gte(locked, 2, "almazara y sala de examen")
+	var exam: Dictionary = DataDB.data.exam()
+	var room: MapData = MapData.load_map(StringName(exam["room"]["map"]))
+	var back: Dictionary = exam["room"]["leave"]
+	var home: MapData = MapData.load_map(StringName(back["map"]))
+	assert_eq(room.errors.size() + home.errors.size(), 0)
+	for c: Array in [exam["room"]["at"], exam["room"]["aspirant_at"]]:
+		assert_false(room.is_solid(MapData.cell_of(c)), "casilla de la sala")
+	assert_false(home.is_solid(MapData.cell_of(back["at"])), "casilla frente al Jefe")
+	var boss: Vector2i = MapData.cell_of(back["at"]) + Vector2i(0, -1)
+	var has_boss: bool = false
+	for n: Dictionary in home.npcs:
+		has_boss = has_boss or (MapData.cell_of(n["at"]) == boss and String(n.get("script", "")).begins_with(ExamNpcScript.PREFIX))
+	assert_true(has_boss, "el Jefe esta justo encima del punto de regreso")
+	assert_false(room.outdoor)
+
+
+func test_pueblo_new_buildings_are_reachable_and_outdoor_flags_are_right() -> void:
+	var m: MapData = MapData.load_map(&"pueblo")
+	assert_true(m.outdoor)
+	var grid := MapGrid.new(m)
+	var reach: Dictionary = _flood(m, grid, Vector2i(14, 3))
+	var dests: Array[String] = []
+	for w: Dictionary in m.warps:
+		dests.append(String(w["to"]))
+		if String(w["to"]) != "ruta3":
+			var at: Vector2i = MapData.cell_of(w["at"])
+			var near: bool = false
+			for v: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+				near = near or reach.has(at + v)
+			assert_true(near, "puerta a %s alcanzable" % w["to"])
+	assert_true(dests.has("ayuntamiento") and dests.has("almazara"))
+	for id: String in ["ayuntamiento", "ayuntamiento_sala", "almazara", "casa"]:
+		assert_false(MapData.load_map(StringName(id)).outdoor, id)
+	for n: Dictionary in m.npcs:
+		if String(n["id"]) == "agente_inmo":
+			var at: Vector2i = MapData.cell_of(n["at"])
+			var near: bool = false
+			for v: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+				near = near or reach.has(at + v)
+			assert_true(near, "se puede hablar con el agente")
+
+
+func test_home_has_a_bed_you_can_reach() -> void:
+	var m: MapData = MapData.load_map(&"casa")
+	var home: Dictionary = DataDB.balance(&"overworld")["home"]
+	assert_eq(String(home["map"]), "casa")
+	var spot: Vector2i = MapData.cell_of(home["cell"])
+	assert_false(m.is_solid(spot))
+	var beds: int = 0
+	for s: Dictionary in m.signs:
+		if String(s.get("script", "")) == "cama":
+			beds += 1
+			assert_true(m.is_solid(MapData.cell_of(s["at"])), "la cama es solida")
+	assert_gte(beds, 2)
+	var grid := MapGrid.new(m)
+	var reach: Dictionary = _flood(m, grid, Vector2i(4, 7))
+	assert_true(reach.has(spot), "el punto de despertar se alcanza desde la puerta")

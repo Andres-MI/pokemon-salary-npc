@@ -179,7 +179,7 @@
     "¿Multiplicador de {atk} contra {def}?"
   ],
   "ui_examen_respuesta": [
-    "Respuesta del aspirante: {answer}"
+    "Respuesta del aspirante:"
   ],
   "ui_recibo_titulo": [
     "RECIBO DE NÓMINA"

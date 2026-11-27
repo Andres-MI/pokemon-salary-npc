@@ -58,6 +58,9 @@ func run_quiz(shift: ExamShift, n: int, aspirant_name: String) -> Array[bool]:
 	statement.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	statement.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	content.add_child(statement)
+	var caption: Label = UIKit.label("", UITheme.FONT_SIZE, UITheme.TEXT_DIM, true)
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(caption)
 	var answer: Label = UIKit.label("", UITheme.FONT_BIG, UITheme.FOCUS)
 	answer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(answer)
@@ -77,7 +80,8 @@ func run_quiz(shift: ExamShift, n: int, aspirant_name: String) -> Array[bool]:
 		var v: Dictionary = ExamTexts.question_vars(qs[i], i + 1, qs.size(), UIKit.type_name)
 		counter.text = UIKit.text("ui_examen_pregunta", v)
 		statement.text = UIKit.text("ui_examen_enunciado", v)
-		answer.text = UIKit.text("ui_examen_respuesta", v)
+		caption.text = UIKit.text("ui_examen_respuesta", v)
+		answer.text = String(v["answer"])
 		_guard_until = Time.get_ticks_msec() + 250
 		UIKit.focus_first(row)
 		var verdict: bool = await answered

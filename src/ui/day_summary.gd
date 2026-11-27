@@ -34,7 +34,7 @@ func show_summary(summary: Dictionary) -> void:
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6 * UITheme.S)
 	add_child(box)
-	var t: Label = UIKit.label(UIKit.text("ui_resumen_titulo"), UITheme.FONT_TITLE, UITheme.FOCUS)
+	var t: Label = UIKit.label(UIKit.text("ui_resumen_titulo"), UITheme.FONT_SIZE, UITheme.FOCUS)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(t)
 	var d: Label = UIKit.label("%s -> %s" % [summary.get("from_text", ""), summary.get("to_text", "")], UITheme.FONT_SIZE, UITheme.TEXT)
@@ -51,7 +51,7 @@ func show_summary(summary: Dictionary) -> void:
 		var rows: Array = parts[sec[1]]
 		if rows.is_empty():
 			continue
-		list.add_child(UIKit.label(UIKit.text(String(sec[0])), UITheme.FONT_SIZE, UITheme.FOCUS))
+		list.add_child(UIKit.label(UIKit.text(String(sec[0])), UITheme.FONT_SMALL, UITheme.FOCUS))
 		for r: Dictionary in rows:
 			list.add_child(_row(String(r["label"]), int(r["amount"])))
 	for e: Dictionary in summary.get("rent", []):
@@ -68,7 +68,7 @@ func show_summary(summary: Dictionary) -> void:
 
 func _row(label: String, amount: int, big: bool = false) -> HBoxContainer:
 	var h := HBoxContainer.new()
-	var size: int = UITheme.FONT_TITLE if big else UITheme.FONT_SIZE
+	var size: int = UITheme.FONT_TITLE if big else UITheme.FONT_SMALL
 	var l: Label = UIKit.label(label, size, UITheme.TEXT)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(l)

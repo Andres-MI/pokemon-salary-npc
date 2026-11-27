@@ -574,7 +574,7 @@ func exam_cmds(who: String, resuming: bool) -> Array:
 	var avail: Dictionary = {"open": true, "reason": ""} if resuming else GameState.shift_availability(StringName(cfg_exam.get("shift_id", "")))
 	var shift: ExamShift = null
 	if bool(avail["open"]):
-		shift = GameState.shift if resuming else GameState.begin_shift()
+		shift = GameState.shift if resuming else GameState.begin_shift(rng)
 	return ExamNpcScript.build(avail, cfg_exam, shift, who)
 
 
