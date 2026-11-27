@@ -455,10 +455,15 @@ func _finish() -> void:
 	var delta: int = int(result.get("money_delta", 0))
 	match st.outcome:
 		BattleState.Outcome.WIN:
-			if not st.is_wild:
+			if st.rental:
+				await _say(UIKit.msg("battle_won_rental"))
+			elif not st.is_wild:
 				await _say(UIKit.msg("battle_won_prize", {"money": delta}))
 		BattleState.Outcome.LOSE:
-			await _say(UIKit.msg("battle_lost_wild" if st.is_wild else "battle_lost_fine", {"money": -delta}))
+			if st.rental:
+				await _say(UIKit.msg("battle_lost_rental"))
+			else:
+				await _say(UIKit.msg("battle_lost_wild" if st.is_wild else "battle_lost_fine", {"money": -delta}))
 		BattleState.Outcome.CAPTURED:
 			if String(result.get("captured", "")) == "box" and st.captured != null:
 				await _say(UIKit.msg("sent_to_box", {"name": st.captured.name_es(db)}))

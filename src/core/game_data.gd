@@ -18,6 +18,7 @@ var _trainers: Dictionary = {}
 var _shops: Dictionary = {}
 var _balance: Dictionary = {}
 var _dialogue: Dictionary = {}
+var _world_text: Dictionary = {}
 var _gym_rules: Dictionary = {}
 var _gym_rules_loaded: bool = false
 var _exam: Dictionary = {}
@@ -208,6 +209,17 @@ func dialogue(file: StringName) -> Dictionary:
 		if row is Dictionary:
 			_dialogue[key] = row
 	return _dialogue.get(key, {})
+
+
+## Textos del overworld: overworld_es + fase3_es en una sola tabla (los ids no se repiten).
+func world_text() -> Dictionary:
+	if _world_text.is_empty():
+		var t: Dictionary = (dialogue(&"overworld_es") as Dictionary).duplicate()
+		for k: Variant in dialogue(&"fase3_es"):
+			if not String(k).begins_with("_"):
+				t[k] = dialogue(&"fase3_es")[k]
+		_world_text = t
+	return _world_text
 
 
 func gym_rules() -> Dictionary:

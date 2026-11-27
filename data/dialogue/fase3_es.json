@@ -168,6 +168,25 @@
   "ui_dormir_fecha": [
     "{weekday} {day} -> {next_weekday} {next_day}"
   ],
+  "dlg_cartel_ayuntamiento": [
+    "AYUNTAMIENTO DE VILLANUEVA DEL CUPO. Negociado de Convalidaciones.",
+    "Horario: de lunes a sábado. Pida cita para pedir cita."
+  ],
+  "ui_examen_pregunta": [
+    "Pregunta {n}/{total}"
+  ],
+  "ui_examen_enunciado": [
+    "¿Multiplicador de {atk} contra {def}?"
+  ],
+  "ui_examen_respuesta": [
+    "Respuesta del aspirante: {answer}"
+  ],
+  "ui_recibo_titulo": [
+    "RECIBO DE NÓMINA"
+  ],
+  "ui_resumen_titulo": [
+    "RESUMEN DEL DÍA"
+  ],
   "_notas": {
     "formato": "Mismo formato que overworld_es.json: id -> lista de páginas; página que empieza por '?' es pregunta Sí/No (sin el '?').",
     "preguntas": [
@@ -196,7 +215,8 @@
       "dlg_jefe_sin_solicitud (intenta iniciar turno sin solicitud)",
       "dlg_examen_pregunta",
       "dlg_examen_elegido",
-      "ui_deuda, ui_fecha, ui_dormir_fecha"
+      "ui_deuda, ui_fecha, ui_dormir_fecha",
+      "dlg_cartel_ayuntamiento, ui_examen_*, ui_recibo_titulo, ui_resumen_titulo (añadidos por programación)"
     ],
     "nota_longitud": "Varias páginas superan 2x44 caracteres (como en overworld_es.json); la caja las parte por ajuste de línea. Acortar si se desborda."
   }

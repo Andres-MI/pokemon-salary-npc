@@ -15,6 +15,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'data', 'maps') + '/'
 LAYOUTS = os.path.join(HERE, '.cache', 'pokefirered', 'data', 'layouts') + '/'
 
+# ---------------------------------------------------------------- datos de los que dependen los mapas (se leen, no se copian)
+_data = os.path.join(HERE, '..', 'data')
+_b = json.load(open(os.path.join(_data, 'buildings.json')))
+RENT_ID = next(iter(_b))
+RENT_COST = _b[RENT_ID]['deposit'] + _b[RENT_ID]['weekly_rent']  # fianza + 1a semana
+EXAM_SHIFT = json.load(open(os.path.join(_data, 'exam', 'exam.json')))['shift_id']
+
 # ---------------------------------------------------------------- leyenda
 LEGEND = {
     'root': 'res://assets/ripped/frlg/tilesets/',
@@ -24,6 +31,8 @@ LEGEND = {
         'house': 'building+generic_building_1.png',
         'pc': 'building+pokemon_center.png',
         'mart': 'building+mart.png',
+        'lab': 'building+lab.png',              # ayuntamiento (laboratorio de Pueblo Paleta)
+        'school': 'building+school.png',        # sala de examen (escuela de Ciudad Verde)
     },
     'chars': {},
 }
@@ -108,6 +117,11 @@ E('C', 'ext2', 'Centro Pokemon exterior con puerta (dx2,dy4)', tiles=[[688, 689,
   [80, 81, 82, 83, 399], [88, 89, 90, 91, 407], [96, 97, 98, 390, 415]], solid=True, open=[[2, 4]])
 E('K', 'ext2', 'Tienda exterior con puerta (dx2,dy3)', tiles=[[40, 41, 42, 43], [48, 49, 50, 51], [56, 57, 58, 59],
   [64, 65, 98, 99]], solid=True, open=[[2, 3]])
+E('L', 'ext', 'Ayuntamiento exterior con puerta (dx2,dy4)', tiles=[[680, 681, 681, 681, 681, 701, 693], [688, 689, 689, 689, 689, 691, 692],
+  [696, 697, 697, 697, 697, 699, 700], [704, 705, 720, 706, 707, 708, 709], [712, 713, 728, 684, 715, 716, 717]], solid=True, open=[[2, 4]])
+E('Z', 'ext2', 'Almazara exterior (casa verde) con puerta (dx1,dy3)', tiles=[[680, 681, 682, 683, 684], [648, 649, 650, 651, 652],
+  [656, 657, 658, 659, 660], [669, 665, 677, 678, 679]], solid=True, open=[[1, 3]])
+E('B', 'house', 'cama 3x3', tiles=[[643, 644, 645], [651, 652, 653], [659, 660, 661]])
 E('m', 'ext', 'buzon 1x2', tiles=[[677], [685]], solid=True)
 E('S', 'ext', 'cartel de madera', tile=3, under=',', solid=True)
 E('F', 'ext', 'valla', tile=231, solid=True)
@@ -296,19 +310,22 @@ def interior(folder, w, h, ts, extra_solid=()):
 # ---------------------------------------------------------------- casa (FRLG: planta baja de la casa del jugador, 13x10)
 def casa():
     m = interior('PalletTown_PlayersHouse_1F', 13, 10, 'house',
-                 extra_solid=[(1, 2), (2, 2), (3, 2), (4, 2), (6, 2), (11, 2), (12, 2)])
+                 extra_solid=[(1, 2), (2, 2), (3, 2), (4, 2), (6, 2), (11, 2), (12, 2), (1, 4), (2, 4), (1, 5), (2, 5)])
+    m.stamp(1, 3, 'B')  # cama contra la pared norte; se duerme desde las casillas de delante y de la derecha
     save('casa', m, {
         'name_es': 'Casa', 'outdoor': False,
         'warps': [{'at': [x, 8], 'to': 'pueblo', 'to_at': [6, 9], 'facing': 'down'} for x in (3, 4, 5)],
         'npcs': [npc('madre', 'mom', (4, 4), 'down', talk='', script='madre')],
-        'signs': [{'at': [6, 2], 'text': 'dlg_cartel_casa'}, {'at': [1, 2], 'text': 'dlg_cartel_casa'}, {'at': [3, 2], 'text': 'dlg_cartel_casa'}],
+        'signs': [{'at': [6, 2], 'text': 'dlg_cartel_casa'}] + [{'at': [x, y], 'script': 'cama'} for x in (1, 2) for y in (4, 5)],
         'triggers': [{'rect': [3, 7, 3, 1], 'script': 'madre', 'if_not_flag': 'got_start_kit'}],
         'scripts': {'madre': [
             {'cmd': 'if_flag', 'flag': 'got_start_kit', 'goto': 'vuelta'},
             say('dlg_madre_inicio', 'madre'), {'cmd': 'start_kit'}, {'cmd': 'set_flag', 'flag': 'got_start_kit'},
             {'cmd': 'goto', 'goto': 'fin'},
             {'cmd': 'label', 'name': 'vuelta'}, say('dlg_madre_vuelta', 'madre'),
-            {'cmd': 'label', 'name': 'fin'}]}})
+            {'cmd': 'label', 'name': 'fin'}],
+            'cama': [{'cmd': 'ask', 'text': 'dlg_cama_confirmar', 'yes': 'dormir', 'no': 'fin'},
+                     {'cmd': 'label', 'name': 'dormir'}, {'cmd': 'sleep'}, {'cmd': 'label', 'name': 'fin'}]}})
 
 
 # ---------------------------------------------------------------- centro (FRLG: Centro Pokemon 1F, 15x10)
@@ -341,9 +358,69 @@ def tienda():
             say('dlg_dependiente_adios', 'dependiente')]}})
 
 
+# ---------------------------------------------------------------- ayuntamiento (FRLG: laboratorio de Oak, 13x14)
+def ayuntamiento():
+    m = interior('PalletTown_ProfessorOaksLab', 13, 14, 'lab',
+                 extra_solid=[(x, 2) for x in range(2, 6)] + [(1, 3), (2, 3)] + [(x, 5) for x in (8, 9, 10)] + [(x, 2) for x in range(9, 13)])
+    # puerta a la sala de examen: hueco oscuro en la pared norte con alfombrilla (bloqueada fuera de turno)
+    for x in (6, 7):
+        m.g[1][x] = raw('lab', 665, True)
+        m.g[2][x] = raw('lab', 657)
+    save('ayuntamiento', m, {
+        'name_es': 'Ayuntamiento', 'outdoor': False,
+        'warps': [{'at': [x, 12], 'to': 'pueblo', 'to_at': [20, 9], 'facing': 'down'} for x in (5, 6, 7)] +
+                 [{'at': [x, 2], 'to': 'ayuntamiento_sala', 'to_at': [4, 5], 'facing': 'up', 'if_flag': 'exam_room_open',
+                   'locked_text': 'dlg_sala_ocupada'} for x in (6, 7)],
+        'npcs': [npc('jefe', 'balding_man', (4, 3), 'down', script='exam:' + EXAM_SHIFT),
+                 npc('ventanilla', 'woman_2', (9, 3), 'down', talk='dlg_ventanilla'),
+                 npc('ciudadano_1', 'fat_man', (9, 6), 'up', talk='dlg_ciudadano_1'),
+                 npc('ciudadano_2', 'old_woman', (10, 6), 'left', talk='dlg_ciudadano_2', behavior='look_around')],
+        'scripts': {}})
+
+
+# ---------------------------------------------------------------- sala de examen (FRLG: escuela de Ciudad Verde, 10x9)
+def sala():
+    m = interior('ViridianCity_School', 10, 9, 'school', extra_solid=[(4, 3), (5, 3)])
+    save('ayuntamiento_sala', m, {
+        'name_es': 'Sala de exámenes', 'outdoor': False,
+        'warps': [{'at': [x, 7], 'to': 'ayuntamiento', 'to_at': [6, 3], 'facing': 'down'} for x in (3, 4, 5)],
+        'scripts': {'orphan': [{'cmd': 'say', 'text': 'dlg_sala_ocupada'},
+                               {'cmd': 'warp', 'to': 'ayuntamiento', 'to_at': [4, 4], 'facing': 'up'}]}})
+
+
+# ---------------------------------------------------------------- almazara (10x8, ruinosa; casa vacia con ventanas)
+def almazara():
+    W, H = 10, 8
+    m = M(W, H, raw('house', 8, True))
+    for x in range(1, W - 1):
+        m.g[0][x] = raw('house', 32, True)
+        m.g[1][x] = raw('house', 40, True)
+        for y in range(2, 7):
+            m.g[y][x] = raw('house', 9 if x == 1 else 1)
+    for x0 in (2, 6):  # dos ventanas
+        for dx, (t0, t1) in enumerate(((33, 41), (34, 42))):
+            m.g[0][x0 + dx] = raw('house', t0, True)
+            m.g[1][x0 + dx] = raw('house', t1, True)
+    for dx, (t0, t1) in enumerate(((18, 26), (19, 27), (20, 28))):
+        m.g[6][4 + dx] = raw('house', t0)
+        m.g[7][4 + dx] = raw('house', t1, True)
+    gag = lambda x, y, t: {'at': [x, y], 'text': t}
+    save('almazara', m, {
+        'name_es': 'Almazara en ruinas', 'outdoor': False,
+        'warps': [{'at': [x, 6], 'to': 'pueblo', 'to_at': [PUEBLO_ALMAZARA_EXIT[0], PUEBLO_ALMAZARA_EXIT[1]], 'facing': 'down'} for x in (4, 5, 6)],
+        'npcs': [],
+        # sin sprites de pajaro en FRLG: las palomas y las goteras son puntos de interaccion en el suelo
+        'signs': [gag(2, 3, 'dlg_almazara_palomas'), gag(7, 4, 'dlg_almazara_palomas'), gag(5, 2, 'dlg_almazara_goteras'),
+                  gag(3, 5, 'dlg_almazara_goteras')],
+        'scripts': {}})
+
+
 # ---------------------------------------------------------------- pueblo (estilo Pueblo Paleta / Ciudad Verde)
+PUEBLO_ALMAZARA_EXIT = (27, 15)
+
+
 def pueblo():
-    W, H = 30, 24
+    W, H = 36, 24
     m = M(W, H, 'l')
     rnd = random.Random(3)
     # suelo claro con marco de hierba oscura (como Pueblo Paleta); fuera del marco, hierba bajo los arboles
@@ -359,19 +436,24 @@ def pueblo():
     m.gset(14, 2, 'l'); m.gset(14, 0, 'l'); m.gset(14, 1, 'l')  # paso norte (1 casilla)
     # arboles del borde, con el paso norte en x=14
     for x in range(0, 14, 2): m.stamp(x, 0, 'T' if (x // 2) % 3 else 'P')
-    for x in range(15, 27, 2): m.stamp(x, 0, 'T' if (x // 2) % 3 else 'P')
-    m.oset(27, 0, 'b'); m.oset(27, 1, 'b')
-    m.stamp(28, 0, 'P')
+    for x in range(15, W - 3, 2): m.stamp(x, 0, 'T' if (x // 2) % 3 else 'P')
+    m.oset(W - 3, 0, 'b'); m.oset(W - 3, 1, 'b')
+    m.stamp(W - 2, 0, 'P')
     for y in range(2, H - 2, 2):
-        m.stamp(0, y, 'T' if (y // 2) % 3 else 'P'); m.stamp(28, y, 'P' if (y // 2) % 3 else 'T')
+        m.stamp(0, y, 'T' if (y // 2) % 3 else 'P'); m.stamp(W - 2, y, 'P' if (y // 2) % 3 else 'T')
     for x in range(0, W, 2): m.stamp(x, H - 2, 'T' if (x // 2) % 3 else 'P')
-    # casas con isla de hierba y buzon
+    # casa del jugador con isla de hierba y buzon
     island(m, rnd, 3, 5, 10, 9); m.stamp(5, 4, 'H'); m.stamp(4, 7, 'm')
-    island(m, rnd, 17, 5, 24, 9); m.stamp(19, 4, 'h'); m.stamp(18, 7, 'm')
+    # Ayuntamiento (antes la casa gemela): isla mas ancha, puerta en (20,8)
+    island(m, rnd, 17, 5, 25, 9); m.stamp(18, 4, 'L')
     # Centro Pokemon y tienda
     m.rect(4, 11, 7, 2, '_')  # el borde superior del tejado trae fondo de pavimento
     island(m, rnd, 4, 13, 10, 17); m.stamp(5, 12, 'C')
     island(m, rnd, 17, 13, 22, 16); m.stamp(18, 12, 'K')
+    # Almazara en alquiler (casa verde): puerta en (27,14), cartel en (26,15)
+    island(m, rnd, 25, 12, 31, 15); m.stamp(26, 11, 'Z')
+    m.rect(26, 11, 5, 1, '_')  # el borde superior del tejado trae fondo de pavimento
+    m.oset(26, 15, 'S')
     # jardin de flores
     island(m, rnd, 12, 17, 18, 20)
     for y in (18, 19):
@@ -380,20 +462,47 @@ def pueblo():
     pond(m, 22, 18, 5, 3)
     # cartel del pueblo, junto al jardin (se lee desde la casilla de arriba)
     m.oset(13, 18, 'S')
+    # cartel del Ayuntamiento, a la derecha de la puerta
+    m.oset(23, 9, 'S')
+    reach = bfs(m, (14, 3))
+    for at in ((6, 9), (7, 17), (20, 16), (20, 9), (27, 15), (28, 16), (14, 3), (24, 10), (26, 16)):
+        assert at in reach, at
+    assert (4, 10) in reach
+    inmo = [
+        {'cmd': 'if_flag', 'flag': 'gym_rented', 'goto': 'firmado'},
+        {'cmd': 'rent_info', 'contract': RENT_ID},
+        {'cmd': 'if_flag', 'flag': 'inmo_met', 'goto': 'oferta'},
+        say('dlg_inmo_info', 'agente_inmo'), {'cmd': 'set_flag', 'flag': 'inmo_met'},
+        {'cmd': 'label', 'name': 'oferta'},
+        {'cmd': 'if_money', 'amount': RENT_COST, 'goto': 'firmar'},
+        say('dlg_inmo_sin_dinero', 'agente_inmo'), {'cmd': 'goto', 'goto': 'fin'},
+        {'cmd': 'label', 'name': 'firmar'},
+        {'cmd': 'ask', 'text': 'dlg_inmo_firmar', 'yes': 'si', 'no': 'fin'},
+        {'cmd': 'label', 'name': 'si'}, {'cmd': 'rent', 'contract': RENT_ID}, {'cmd': 'if_flag', 'flag': 'gym_rented', 'goto': 'ok'},
+        say('dlg_inmo_sin_dinero', 'agente_inmo'), {'cmd': 'goto', 'goto': 'fin'},
+        {'cmd': 'label', 'name': 'ok'}, say('dlg_inmo_firmado', 'agente_inmo'), {'cmd': 'goto', 'goto': 'fin'},
+        {'cmd': 'label', 'name': 'firmado'}, say('dlg_inmo_firmado', 'agente_inmo'),
+        {'cmd': 'label', 'name': 'fin'}]
     save('pueblo', m, {
         'name_es': 'Villanueva del Cupo', 'outdoor': True,
         'warps': [{'at': [6, 8], 'to': 'casa', 'to_at': [4, 7], 'facing': 'up'},
                   {'at': [7, 16], 'to': 'centro', 'to_at': [7, 7], 'facing': 'up'},
                   {'at': [20, 15], 'to': 'tienda', 'to_at': [4, 6], 'facing': 'up'},
+                  {'at': [20, 8], 'to': 'ayuntamiento', 'to_at': [6, 11], 'facing': 'up'},
+                  {'at': [27, 14], 'to': 'almazara', 'to_at': [5, 5], 'facing': 'up', 'if_flag': 'gym_rented',
+                   'locked_text': 'dlg_almazara_cerrada'},
                   {'at': [14, 0], 'to': 'ruta3', 'to_at': [10, 38], 'facing': 'up'}],
         'npcs': [npc('sindicalista', 'gym_guy', (13, 13), 'up', script='sindicalista', behavior='look_around'),
                  npc('agente', 'policeman', (14, 1), 'down', script='agente', hide_if_flag='free_movement'),
                  npc('anciano', 'old_man_2', (21, 20), 'down', talk='dlg_anciano', behavior='look_around'),
-                 npc('nino', 'little_boy', (20, 18), 'up', talk='dlg_nino')],
-        'signs': [{'at': [13, 18], 'text': 'dlg_cartel_pueblo'}],
+                 npc('nino', 'little_boy', (20, 18), 'up', talk='dlg_nino'),
+                 npc('agente_inmo', 'gentleman', (28, 16), 'left', script='inmo')],
+        'signs': [{'at': [13, 18], 'text': 'dlg_cartel_pueblo'}, {'at': [23, 9], 'text': 'dlg_cartel_ayuntamiento'},
+                  {'at': [26, 15], 'text': 'dlg_cartel_almazara'}],
         'items': [{'id': 'pocion', 'at': [4, 10], 'item': 'potion', 'qty': 1}],
         'triggers': [{'rect': [14, 2, 1, 1], 'script': 'agente', 'if_not_flag': 'free_movement'}],
         'scripts': {
+            'inmo': inmo,
             'sindicalista': [
                 {'cmd': 'if_flag', 'flag': 'met_union', 'goto': 'despues'},
                 say('dlg_sindicalista', 'sindicalista'), {'cmd': 'set_flag', 'flag': 'met_union'},
@@ -504,7 +613,7 @@ def ruta3():
         'scripts': {'elegido_intro': elegido}})
 
 
-casa(); centro(); tienda(); pueblo(); ruta3()
+casa(); centro(); tienda(); ayuntamiento(); sala(); almazara(); pueblo(); ruta3()
 # la leyenda al final: incluye los caracteres automaticos de los interiores
 open(OUT + 'legend.json', 'w').write(json.dumps(LEGEND, ensure_ascii=False, indent=1) + '\n')
 print('ok: %d entradas de leyenda' % len(LEG))

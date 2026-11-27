@@ -1,0 +1,158 @@
+{
+ "id": "ayuntamiento",
+ "name_es": "Ayuntamiento",
+ "encounter_zone": "",
+ "outdoor": false,
+ "fill": "ǆ",
+ "layers": {
+  "ground": [
+   "ǇǈǈǉǊǊǋǋǌǍǎǍǎ",
+   "ǏǐǑǒǓǔǽǽǖǗǘǗǘ",
+   "ǙǚǛǜǛǜǹǹǝǞǟǞǟ",
+   "ǠǡǢǣǣǣǣǣǣǣǣǣǣ",
+   "ǠǤǥǣǣǣǣǣǦǧǨǣǣ",
+   "ǩǪǫǣǣǣǣǣǬǭǮǣǣ",
+   "ǩǣǣǣǣǣǣǣǣǣǣǣǣ",
+   "ǯǰǱǰǱǣǣǣǰǱǰǱǱ",
+   "ǗǗǘǗǘǣǣǣǗǘǗǘǘ",
+   "ǲǳǴǳǴǣǣǣǳǴǳǴǴ",
+   "ǩǣǣǣǣǣǣǣǣǣǣǣǣ",
+   "ǵǣǣǣǣǣǣǣǣǣǣǣǶ",
+   "ǷǣǣǣǣǸǹǺǣǣǣǣǻ",
+   "ǆǆǆǆǆǼǽǾǆǆǆǆǆ"
+  ],
+  "over": [
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   "............."
+  ]
+ },
+ "warps": [
+  {
+   "at": [
+    5,
+    12
+   ],
+   "to": "pueblo",
+   "to_at": [
+    20,
+    9
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    6,
+    12
+   ],
+   "to": "pueblo",
+   "to_at": [
+    20,
+    9
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    7,
+    12
+   ],
+   "to": "pueblo",
+   "to_at": [
+    20,
+    9
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    6,
+    2
+   ],
+   "to": "ayuntamiento_sala",
+   "to_at": [
+    4,
+    5
+   ],
+   "facing": "up",
+   "if_flag": "exam_room_open",
+   "locked_text": "dlg_sala_ocupada"
+  },
+  {
+   "at": [
+    7,
+    2
+   ],
+   "to": "ayuntamiento_sala",
+   "to_at": [
+    4,
+    5
+   ],
+   "facing": "up",
+   "if_flag": "exam_room_open",
+   "locked_text": "dlg_sala_ocupada"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "jefe",
+   "sprite": "balding_man",
+   "at": [
+    4,
+    3
+   ],
+   "facing": "down",
+   "behavior": "still",
+   "script": "exam:ayuntamiento"
+  },
+  {
+   "id": "ventanilla",
+   "sprite": "woman_2",
+   "at": [
+    9,
+    3
+   ],
+   "facing": "down",
+   "behavior": "still",
+   "talk": "dlg_ventanilla"
+  },
+  {
+   "id": "ciudadano_1",
+   "sprite": "fat_man",
+   "at": [
+    9,
+    6
+   ],
+   "facing": "up",
+   "behavior": "still",
+   "talk": "dlg_ciudadano_1"
+  },
+  {
+   "id": "ciudadano_2",
+   "sprite": "old_woman",
+   "at": [
+    10,
+    6
+   ],
+   "facing": "left",
+   "behavior": "look_around",
+   "talk": "dlg_ciudadano_2"
+  }
+ ],
+ "trainers": [],
+ "signs": [],
+ "items": [],
+ "triggers": [],
+ "scripts": {}
+}

@@ -67,6 +67,8 @@
     "invalid_action": "Esa acción no es posible ahora.",
     "battle_won_prize": "Ganaste {money} de premio. Hacienda ya ha tomado nota.",
     "battle_lost_fine": "Perdiste el combate y te multan con {money}. Sin recurso de alzada.",
+    "battle_won_rental": "Victoria con el equipo de alquiler. Se anota en el expediente del aspirante.",
+    "battle_lost_rental": "Derrota con el equipo de alquiler. Sin multa: los bichos no son tuyos.",
     "battle_lost_wild": "Te derrotó un salvaje. Pagas {money} de multa por 'conducta indecorosa'.",
     "center_welcome": "Bienvenido al Centro Pokémon. Tarifa por equipo: {cost}.",
     "center_charged": "Le cobramos {cost}. ¡Esperamos volver a verle!",
