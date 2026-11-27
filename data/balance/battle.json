@@ -1,0 +1,43 @@
+{
+  "iv": 15,
+  "max_level": 100,
+  "max_party": 6,
+  "stage_max": 6,
+  "crit_stage_probs": [0.0416667, 0.125, 0.5, 1],
+  "crit_mult": 1.5,
+  "stab": 1.5,
+  "roll_min": 0.85,
+  "burn_physical_mult": 0.5,
+  "excluded_targets": ["adjacentAlly", "adjacentAllyOrSelf", "allies", "allyTeam"],
+  "excluded_volatiles": ["helpinghand", "followme", "ragepowder"],
+  "supported_volatiles": ["confusion", "flinch"],
+  "struggle": {"id": "struggle", "name_es": "Forcejeo", "type": "none", "category": "physical", "power": 50, "recoil": [1, 4], "recoil_of": "max_hp"},
+  "center": {"per_level": 10, "min": 50},
+  "wild_fine_pct": 10,
+  "start": {"money": 1000, "items": {"poke_ball": 8, "potion": 5}},
+  "multihit_weights": {"2": 35, "3": 35, "4": 15, "5": 15},
+  "status": {
+    "par_speed_mult": 0.5,
+    "par_skip_chance": 0.25,
+    "brn_damage": [1, 16],
+    "psn_damage": [1, 8],
+    "tox_denominator": 16,
+    "slp_turns": [1, 3],
+    "frz_thaw_chance": 0.2,
+    "immunities": {"brn": ["fire"], "psn": ["poison", "steel"], "tox": ["poison", "steel"], "par": ["electric"], "frz": ["ice"]},
+    "confusion_turns": [2, 5],
+    "confusion_self_chance": [1, 3],
+    "confusion_power": 40
+  },
+  "capture": {
+    "auto_threshold": 255,
+    "numerator": 1048560,
+    "denominator": 16711680,
+    "shakes": 4,
+    "shake_max": 65535,
+    "status_bonus": {"slp": 2, "frz": 2, "par": 1.5, "brn": 1.5, "psn": 1.5, "tox": 1.5}
+  },
+  "flee": {"speed_mult": 128, "attempt_bonus": 30, "roll_max": 255},
+  "exp": {"divisor": 7, "trainer_mult": 1.5},
+  "ai": {"heal_below": 0.5}
+}

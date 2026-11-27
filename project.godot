@@ -5,8 +5,14 @@ config_version=5
 
 config/name="Ruta 3"
 config/description="Eres un NPC que ahorra para abrir su gimnasio."
-run/main_scene="res://src/ui/boot.tscn"
+run/main_scene="res://src/ui/title.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+DataDB="*res://src/core/data_db.gd"
+GameState="*res://src/core/game_state.gd"
+SceneRouter="*res://src/core/scene_router.gd"
 
 [display]
 
@@ -21,6 +27,13 @@ window/handheld/orientation=0
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true
+
+[gui]
+
+theme/custom="res://src/ui/theme.tres"
+theme/default_font_antialiasing=0
+theme/default_font_hinting=2
+theme/default_font_subpixel_positioning=0
 
 [rendering]
 

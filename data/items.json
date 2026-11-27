@@ -1,0 +1,5 @@
+{
+  "poke_ball": {"name_es": "Poké Ball", "type": "ball", "catch_mult": 1},
+  "potion": {"name_es": "Poción", "type": "heal", "amount": 20},
+  "hyper_potion": {"name_es": "Hiperpoción", "type": "heal", "amount": 200}
+}

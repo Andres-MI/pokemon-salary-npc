@@ -1,0 +1,203 @@
+class_name GameData
+extends RefCounted
+## Datos de juego cargados de data/ (puro, sin nodos). Carga perezosa desde disco o
+## construido desde diccionarios (tests). Todas las filas son el JSON tal cual.
+
+const DATA_ROOT := "res://data/"
+
+var _from_disk: bool = false
+var _species: Dictionary = {}
+var _moves: Dictionary = {}
+var _moves_loaded: bool = false
+var _types: Dictionary = {}
+var _types_loaded: bool = false
+var _items: Dictionary = {}
+var _items_loaded: bool = false
+var _encounters: Dictionary = {}
+var _trainers: Dictionary = {}
+var _balance: Dictionary = {}
+var _dialogue: Dictionary = {}
+var _gym_rules: Dictionary = {}
+var _gym_rules_loaded: bool = false
+var _classes: Array = []
+var _classes_loaded: bool = false
+
+
+static func from_disk() -> GameData:
+	var g := GameData.new()
+	g._from_disk = true
+	return g
+
+
+## d admite: species, moves, types (con "chart"), items, encounters, trainers,
+## balance {file: dict}, dialogue {file: dict}, gym_rules, classes (Array).
+static func from_dicts(d: Dictionary) -> GameData:
+	var g := GameData.new()
+	g._species = d.get("species", {})
+	g._moves = d.get("moves", {})
+	g._moves_loaded = true
+	g._types = d.get("types", {})
+	g._types_loaded = true
+	g._items = d.get("items", {})
+	g._items_loaded = true
+	g._encounters = d.get("encounters", {})
+	g._trainers = d.get("trainers", {})
+	g._balance = d.get("balance", {})
+	g._dialogue = d.get("dialogue", {})
+	g._gym_rules = d.get("gym_rules", {})
+	g._gym_rules_loaded = true
+	g._classes = d.get("classes", [])
+	g._classes_loaded = true
+	return g
+
+
+static func read_json(path: String) -> Variant:
+	if not FileAccess.file_exists(path):
+		return null
+	return JSON.parse_string(FileAccess.get_file_as_string(path))
+
+
+func species(id: StringName) -> Dictionary:
+	var key := String(id)
+	if _species.has(key):
+		return _species[key]
+	if _from_disk:
+		var row: Variant = read_json("%sspecies/%s.json" % [DATA_ROOT, key])
+		if row is Dictionary:
+			_species[key] = row
+			return row
+	return {}
+
+
+func species_ids() -> Array[String]:
+	var out: Array[String] = []
+	if _from_disk:
+		for f: String in DirAccess.get_files_at(DATA_ROOT + "species/"):
+			if f.ends_with(".json"):
+				out.append(f.trim_suffix(".json"))
+	else:
+		for k: String in _species.keys():
+			out.append(k)
+	out.sort()
+	return out
+
+
+func move(id: StringName) -> Dictionary:
+	_ensure_moves()
+	return _moves.get(String(id), {})
+
+
+func has_move(id: StringName) -> bool:
+	_ensure_moves()
+	return _moves.has(String(id))
+
+
+func item(id: StringName) -> Dictionary:
+	if not _items_loaded:
+		var row: Variant = read_json(DATA_ROOT + "items.json")
+		_items = row if row is Dictionary else {}
+		_items_loaded = true
+	return _items.get(String(id), {})
+
+
+## Ids de objetos con ese `type` (ball, heal...).
+func items_by_type(kind: String) -> Array[String]:
+	item(&"")  # fuerza la carga
+	var out: Array[String] = []
+	for id: Variant in _items.keys():
+		if String((_items[id] as Dictionary).get("type", "")) == kind:
+			out.append(String(id))
+	return out
+
+
+func classes() -> Array:
+	if not _classes_loaded:
+		var row: Variant = read_json(DATA_ROOT + "classes.json")
+		_classes = row["classes"] if row is Dictionary else []
+		_classes_loaded = true
+	return _classes
+
+
+func encounters(zone: StringName) -> Dictionary:
+	var key := String(zone)
+	if not _encounters.has(key) and _from_disk:
+		var row: Variant = read_json("%sencounters/%s.json" % [DATA_ROOT, key])
+		if row is Dictionary:
+			_encounters[key] = row
+	return _encounters.get(key, {})
+
+
+func trainer(id: StringName) -> Dictionary:
+	var key := String(id)
+	if not _trainers.has(key) and _from_disk:
+		var row: Variant = read_json("%strainers/%s.json" % [DATA_ROOT, key])
+		if row is Dictionary:
+			_trainers[key] = row
+	return _trainers.get(key, {})
+
+
+## data/balance/<file>.json
+func balance(file: StringName) -> Dictionary:
+	var key := String(file)
+	if not _balance.has(key) and _from_disk:
+		var row: Variant = read_json("%sbalance/%s.json" % [DATA_ROOT, key])
+		if row is Dictionary:
+			_balance[key] = row
+	return _balance.get(key, {})
+
+
+## Constantes de combate (data/balance/battle.json).
+func battle_cfg() -> Dictionary:
+	return balance(&"battle")
+
+
+## data/dialogue/<file>.json
+func dialogue(file: StringName) -> Dictionary:
+	var key := String(file)
+	if not _dialogue.has(key) and _from_disk:
+		var row: Variant = read_json("%sdialogue/%s.json" % [DATA_ROOT, key])
+		if row is Dictionary:
+			_dialogue[key] = row
+	return _dialogue.get(key, {})
+
+
+func gym_rules() -> Dictionary:
+	if not _gym_rules_loaded:
+		var row: Variant = read_json(DATA_ROOT + "gym_rules.json")
+		_gym_rules = row if row is Dictionary else {}
+		_gym_rules_loaded = true
+	return _gym_rules
+
+
+## Limite de equipo en combates de entrenador (gym_rules.team_size_by_reputation).
+func team_size_for_reputation(reputation: int) -> int:
+	var best_rep: int = -1
+	var size: int = 1
+	for row: Dictionary in gym_rules().get("team_size_by_reputation", []):
+		var min_rep: int = int(row["min_reputation"])
+		if reputation >= min_rep and min_rep > best_rep:
+			best_rep = min_rep
+			size = int(row["team_size"])
+	return size
+
+
+## Producto de la efectividad del tipo atacante sobre cada tipo defensor (1.0 si desconocido).
+func type_multiplier(atk_type: StringName, def_types: Array) -> float:
+	if not _types_loaded:
+		var row: Variant = read_json(DATA_ROOT + "types.json")
+		_types = row if row is Dictionary else {}
+		_types_loaded = true
+	var chart: Dictionary = _types.get("chart", {})
+	var row_atk: Dictionary = chart.get(String(atk_type), {})
+	var mult: float = 1.0
+	for t: Variant in def_types:
+		mult *= float(row_atk.get(String(t), 1.0))
+	return mult
+
+
+func _ensure_moves() -> void:
+	if _moves_loaded:
+		return
+	var row: Variant = read_json(DATA_ROOT + "moves.json")
+	_moves = row if row is Dictionary else {}
+	_moves_loaded = true
