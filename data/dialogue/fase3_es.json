@@ -1,0 +1,203 @@
+{
+  "dlg_cama_confirmar": [
+    "?¿Dormir? Mañana será {next_weekday} {next_day}. Sin cura, que eso lo cobra el Centro."
+  ],
+  "dlg_dormir": [
+    "Zzz... Los NPC sueñan con ser protagonistas.",
+    "Amanece. Hoy es {weekday} {day}. El Elegido ya va por la tercera medalla."
+  ],
+  "dlg_sueno_forzado": [
+    "Tu madre te arrastra de la oreja hasta la cama.",
+    "'¿Estas horas? El Elegido a tu edad ya dormía en el Centro.'",
+    "Y eso que él no paga. Amanece: {weekday} {day}."
+  ],
+  "dlg_franja_tarde": [
+    "Es de tarde. Se nota en la luz y en el bocadillo."
+  ],
+  "dlg_franja_noche": [
+    "Es de noche. Los Zubat fichan turno nocturno."
+  ],
+  "dlg_jefe_saludo": [
+    "Negociado de Convalidaciones. Dígame, {player_title}.",
+    "Atiendo de lunes a sábado. Los domingos soy una leyenda."
+  ],
+  "dlg_jefe_solicitud": [
+    "¿Oposición interina de examinador? Rellene el impreso 3-C.",
+    "Por triplicado. El original es para mí, la copia es para mí.",
+    "Y el tercero... también es para mí. Es burocracia circular.",
+    "?¿Presenta usted la solicitud? Es gratis, pero no se arrepiente."
+  ],
+  "dlg_jefe_tramite_manana": [
+    "Solicitud registrada. Sello, sello y otro sello.",
+    "El trámite tarda un día. Vuelva usted mañana, {player_title}."
+  ],
+  "dlg_jefe_iniciar": [
+    "?¿Iniciar turno de examinador? No se puede cancelar.",
+    "Ni por enfermedad, ni por vocación."
+  ],
+  "dlg_jefe_domingo": [
+    "Hoy es domingo. El Ayuntamiento no abre los domingos.",
+    "Usted y yo sabemos que estoy aquí. Pero no consta."
+  ],
+  "dlg_jefe_noche": [
+    "¿A estas horas? El turno solo es de mañana o de tarde.",
+    "De noche examina el que duerme. Vuelva con luz."
+  ],
+  "dlg_jefe_ya_hoy": [
+    "Hoy ya ha fichado, {player_title}. Su turno consta.",
+    "Si examina dos veces, el sindicato me pide explicaciones."
+  ],
+  "dlg_jefe_sin_tramite": [
+    "Su solicitud sigue en tramitación. Dos o tres sellos más.",
+    "Vuelva usted mañana. Es lo más rápido que tenemos."
+  ],
+  "dlg_jefe_sin_solicitud": [
+    "Sin solicitud presentada no hay turno. Hable conmigo antes."
+  ],
+  "dlg_ventanilla": [
+    "Ventanilla 2. Para ventanilla 1, vaya a ventanilla 3.",
+    "Cierro a las once y media. Por el café, no por otra cosa.",
+    "Es mi trabajo repetir esto. Gracias por no saltárselo."
+  ],
+  "dlg_ciudadano_1": [
+    "Llevo en esta cola desde antes de que naciera el Elegido.",
+    "Bueno, desde la última Liga. Que es lo mismo."
+  ],
+  "dlg_ciudadano_2": [
+    "Vengo a sellar un papel que me pidieron sellar.",
+    "No sé qué dice. Ya pregunté: dicen que lo mire en ventanilla."
+  ],
+  "dlg_sala_ocupada": [
+    "Sala de exámenes. Solo personal en turno.",
+    "Pida cita al Jefe. Tardará un día, como todo."
+  ],
+  "dlg_examen_intro": [
+    "Aspirante {name}, siéntese. La Prueba de Convalidación.",
+    "Cinco preguntas tipo test. Usted marca Correcta o Incorrecta."
+  ],
+  "dlg_examen_pregunta": [
+    "Pregunta {n}/{total}. ¿Multiplicador de {atk} contra {def}?",
+    "Responde: {answer}"
+  ],
+  "dlg_examen_correcta": [
+    "Correcta. Marcada. Sellada. Archivada en un cajón.",
+    "Marcada como correcta. Un punto para la burocracia."
+  ],
+  "dlg_examen_incorrecta": [
+    "Incorrecta. El aspirante suspira con dignidad.",
+    "Marcada como incorrecta. Se anota con boli rojo."
+  ],
+  "dlg_examen_resultado": [
+    "Resultado de {name}: {correct} de {total} marcadas válidas.",
+    "{result}"
+  ],
+  "dlg_examen_elegido": [
+    "El aspirante no dice nada. Lleva gorra. Señala el papel.",
+    "'...' Respuesta: todas. El Elegido no sabe de tipos.",
+    "Pero aprueba igual. Es un hecho administrativo."
+  ],
+  "dlg_aprobado_indebido": [
+    "Ha aprobado a quien no sabía lo que firmaba.",
+    "Error administrativo: multa de {amount} ₽. Sin reputación."
+  ],
+  "dlg_reclamacion": [
+    "El aspirante exige hoja de reclamaciones. Sabía más que usted.",
+    "Se archiva. Sin multa, sin bonus. Los papeles mandan."
+  ],
+  "dlg_recibo": [
+    "RECIBO DE NÓMINA\nBase: {base} ₽  Perfectos: {perfect} ₽",
+    "Victorias: {wins} ₽  Aprobados indebidos: -{penalty} ₽",
+    "Total: {amount} ₽. Firme aquí, aquí y aquí.",
+    "Tiene {money} ₽ en mano. Gracias por su servicio."
+  ],
+  "dlg_inmo_info": [
+    "¡Loft con encanto! Antigua almazara. Mucha historia.",
+    "Algo de goteras. Y palomas. Mucho carácter, vaya.",
+    "Fianza 2400 ₽ más primera semana: {price} ₽ en total.",
+    "Luego {amount} ₽ cada semana. Vuelva con el dinero."
+  ],
+  "dlg_inmo_firmar": [
+    "?Ya tiene {money} ₽. ¿Firmamos por {price} ₽?",
+    "Fianza y primera semana. Es una oportunidad."
+  ],
+  "dlg_inmo_sin_dinero": [
+    "Le faltan {missing} ₽ para firmar. Tiene {money} ₽.",
+    "Pida a su madre. Ella siempre dice que el Elegido ya tenía casa."
+  ],
+  "dlg_inmo_firmado": [
+    "¡Enhorabuena! Aquí tiene las llaves. Algo oxidadas.",
+    "Almazara suya. Las palomas vienen incluidas. No hay devoluciones."
+  ],
+  "dlg_cartel_almazara": [
+    "SE ALQUILA. Loft con encanto. Razón: aquí al lado.",
+    "Letra pequeña: 'sin garantía de techo'."
+  ],
+  "dlg_almazara_cerrada": [
+    "Puerta cerrada. Cartel: 'Se alquila'.",
+    "Huele a aceite viejo y a promesas de agente inmobiliario."
+  ],
+  "dlg_almazara_palomas": [
+    "Una paloma te mira. Tiene escritura de propiedad.",
+    "Dice 'arrullo' en tono jurídico. Mejor no discutir."
+  ],
+  "dlg_almazara_goteras": [
+    "Plic. Plof. Una gotera se ha instalado en tu futuro gimnasio.",
+    "Ya la llamo 'estanque interior'. Aporta valor."
+  ],
+  "dlg_alquiler_cobrado": [
+    "Se cobra el alquiler semanal de la almazara: {amount} ₽.",
+    "Domiciliado. No se admite protesta, solo palomas."
+  ],
+  "dlg_alquiler_impago": [
+    "Aviso: no llegaba para el alquiler. Te quedas en {money} ₽.",
+    "Deuda acumulada: {debt} ₽. El agente ya te manda una carta.",
+    "Con muy buena letra. Y muy mala intención."
+  ],
+  "ui_meta_almazara": [
+    "Almazara: {money} / {price}"
+  ],
+  "ui_proximo_alquiler": [
+    "Próximo alquiler: en {n} días ({amount})"
+  ],
+  "ui_deuda": [
+    "Deuda: {debt} ₽"
+  ],
+  "ui_fecha": [
+    "{weekday} {day} de {season} - {period}"
+  ],
+  "ui_dormir_fecha": [
+    "{weekday} {day} -> {next_weekday} {next_day}"
+  ],
+  "_notas": {
+    "formato": "Mismo formato que overworld_es.json: id -> lista de páginas; página que empieza por '?' es pregunta Sí/No (sin el '?').",
+    "preguntas": [
+      "dlg_cama_confirmar",
+      "dlg_jefe_solicitud (última página)",
+      "dlg_jefe_iniciar",
+      "dlg_inmo_firmar"
+    ],
+    "variables_existentes": "{player_title}, {money}, {price}, {amount}, {day}, {weekday}, {period}, {debt}",
+    "variables_nuevas": {
+      "{next_weekday}, {next_day}": "día de la semana y número de día de mañana (dormir, fecha)",
+      "{season}": "nombre de estación en español",
+      "{missing}": "dinero que falta para firmar (price - money)",
+      "{n}": "número de pregunta (dlg_examen_pregunta) o días hasta alquiler (ui_proximo_alquiler)",
+      "{total}": "total de preguntas (5)",
+      "{name}": "nombre del aspirante (exam_es.json aspirant_names)",
+      "{atk}, {def}": "tipos en español (types_es.json)",
+      "{answer}": "respuesta del aspirante (x0, x0,5, x1, x2)",
+      "{correct}": "marcas correctas del jugador",
+      "{result}": "texto de resultado compuesto por código (aprobado/suspendido)",
+      "{base}, {perfect}, {wins}, {penalty}": "desglose del recibo (importes en ₽)"
+    },
+    "saltos_de_linea": "dlg_recibo primera página usa '\\n' para separar título y primera línea.",
+    "extras_no_en_spec": [
+      "dlg_jefe_sin_tramite (solicitud presentada, trámite pendiente)",
+      "dlg_jefe_sin_solicitud (intenta iniciar turno sin solicitud)",
+      "dlg_examen_pregunta",
+      "dlg_examen_elegido",
+      "ui_deuda, ui_fecha, ui_dormir_fecha"
+    ],
+    "nota_longitud": "Varias páginas superan 2x44 caracteres (como en overworld_es.json); la caja las parte por ajuste de línea. Acortar si se desborda."
+  }
+}
