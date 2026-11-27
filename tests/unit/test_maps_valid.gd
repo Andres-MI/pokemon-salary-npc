@@ -71,6 +71,10 @@ func _check_text(table: Dictionary, id: String, where: String) -> void:
 
 
 func _script_cmds_ok(m: MapData, script_name: String, where: String, table: Dictionary) -> void:
+	if script_name.begins_with(ExamNpcScript.PREFIX):  # lo genera el codigo desde data/exam/exam.json
+		var shift_id: String = script_name.trim_prefix(ExamNpcScript.PREFIX)
+		assert_eq(shift_id, String(DataDB.data.exam().get("shift_id", "")), "%s: turno de examen existente" % where)
+		return
 	assert_true(m.scripts.has(script_name), "%s: script inexistente '%s'" % [where, script_name])
 	var cmds: Array = m.scripts.get(script_name, [])
 	var labels: Array[String] = []
@@ -80,7 +84,8 @@ func _script_cmds_ok(m: MapData, script_name: String, where: String, table: Dict
 	for c: Dictionary in cmds:
 		var cmd: String = String(c.get("cmd", ""))
 		assert_true(["say", "ask", "move", "face", "wait", "battle", "set_flag", "if_flag", "if_won", "if_lost", "goto", "label",
-			"give_item", "money", "reputation", "heal", "shop", "pc", "warp", "hide", "start_kit", "alert", "approach"].has(cmd),
+			"give_item", "money", "reputation", "heal", "shop", "pc", "warp", "hide", "start_kit", "alert", "approach",
+			"if_money", "if_period", "rent_info", "rent", "sleep"].has(cmd),
 			"%s/%s: comando desconocido '%s'" % [m.id, script_name, cmd])
 		if c.has("text"):
 			_check_text(table, String(c["text"]), "%s/%s" % [m.id, script_name])
@@ -96,7 +101,7 @@ func _script_cmds_ok(m: MapData, script_name: String, where: String, table: Dict
 
 
 func test_all_referenced_dialogues_scripts_and_data_exist() -> void:
-	var table: Dictionary = DataDB.data.dialogue(&"overworld_es")
+	var table: Dictionary = DataDB.data.world_text()
 	assert_gt(DialogueText.ids(table).size(), 40)
 	for id: String in MapData.map_ids():
 		var m: MapData = MapData.load_map(StringName(id))

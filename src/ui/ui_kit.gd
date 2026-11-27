@@ -31,6 +31,14 @@ static func label(text: String, size: int = UITheme.FONT_SIZE, color: Color = UI
 	return l
 
 
+## Texto de fase 3 / overworld por id (paginas unidas con salto de linea, sin el "?" de pregunta).
+static func text(id: String, vars: Dictionary = {}) -> String:
+	var out: PackedStringArray = []
+	for p: String in DialogueText.resolve(db().world_text(), id, vars):
+		out.append(DialogueText.clean(p))
+	return "\n".join(out)
+
+
 static func texture(path: String) -> Texture2D:
 	if path != "" and ResourceLoader.exists(path):
 		return load(path) as Texture2D

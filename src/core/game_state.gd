@@ -21,6 +21,7 @@ var world: WorldState:
 ## Partida nueva. Sin dinero ni mochila: los entrega la madre en la casa (comando start_kit).
 func new_game(class_id: StringName, gender: StringName, starter_id: StringName) -> void:
 	player = PlayerState.new_game(DataDB.data, class_id, gender, starter_id, RandomNumberGenerator.new(), false)
+	shift = null
 	money_changed.emit(player.money)
 	party_changed.emit()
 	bag_changed.emit()
@@ -170,6 +171,46 @@ func sleep() -> Dictionary:
 		"ledger": closed, "rent": events}
 
 
+## Donde despiertas al dormir: overworld.json -> home (o start). {map: StringName, cell: Vector2i, facing: Dir.D}.
+func home_spot() -> Dictionary:
+	var ow: Dictionary = DataDB.balance(&"overworld")
+	var h: Dictionary = ow.get("home", ow.get("start", {}))
+	var c: Array = h.get("cell", [0, 0])
+	return {"map": StringName(h.get("map", "")), "cell": Vector2i(int(c[0]), int(c[1])), "facing": Dir.from_name(String(h.get("facing", "down")))}
+
+
+# ---- opciones de prueba del tiempo
+
+## +1 franja: pasa a la siguiente; de noche llena la franja (el overworld dormira al volver).
+func debug_next_slot() -> void:
+	var cfg: Dictionary = calendar_cfg()
+	var before: int = player.calendar.slot
+	player.calendar.consume_slot(cfg)
+	if player.calendar.slot != before:
+		slot_changed.emit(player.calendar.slot_id(cfg))
+	else:
+		player.calendar.points = maxi(player.calendar.points, int(cfg.get("points_per_slot", 12)))
+		forced_sleep_due.emit()
+
+
+## Dormir ya: amanece al dia siguiente y te coloca en casa (sin pasar por la cama). Devuelve el resumen.
+func debug_sleep_now() -> Dictionary:
+	var summary: Dictionary = sleep()
+	var h: Dictionary = home_spot()
+	var cell: Vector2i = h["cell"]
+	world.map_id = h["map"]
+	world.cell = cell
+	world.facing = h["facing"]
+	return summary
+
+
+## Desbloquear funcionario: licencia, solicitud presentada y tramite cumplido.
+func debug_unlock_civil_service() -> void:
+	set_flag("free_movement")
+	set_flag("civil_applied")
+	player.counters["civil_start_day"] = player.calendar.day_index
+
+
 func building(id: StringName) -> Dictionary:
 	return DataDB.data.buildings().get(String(id), {})
 
@@ -234,6 +275,7 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	player = PlayerState.from_dict(d, DataDB.data)
+	shift = null
 	money_changed.emit(player.money)
 	party_changed.emit()
 	bag_changed.emit()

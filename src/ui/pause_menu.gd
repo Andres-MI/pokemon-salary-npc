@@ -10,6 +10,10 @@ const RETURN_TO: StringName = &"overworld"
 var dialogue: DialogueBox
 var panel: PanelContainer
 var box: VBoxContainer
+var info_panel: PanelContainer
+var date_label: Label
+var money_label: Label
+var savings: SavingsBar
 var is_open: bool = false
 var busy: bool = false
 var _opened_frame: int = -1
@@ -33,6 +37,7 @@ func _ready() -> void:
 	add_child(panel)
 	box = VBoxContainer.new()
 	panel.add_child(box)
+	_build_info()
 	box.add_child(UIKit.label("Menú", UITheme.FONT_TITLE, UITheme.FOCUS))
 	_add("Pokémon", func() -> void: _goto(&"team_view"))
 	_add("Mochila", func() -> void: _goto(&"bag"))
@@ -41,6 +46,33 @@ func _ready() -> void:
 	_add("Salir al título", _exit_to_title)
 	_add("Cerrar", close)
 	visible = false
+
+
+## Tarjeta de la izquierda: fecha y franja, dinero y barra de ahorro (meta o proximo alquiler).
+func _build_info() -> void:
+	info_panel = PanelContainer.new()
+	info_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	info_panel.offset_left = 8
+	info_panel.offset_top = 8
+	info_panel.offset_right = 8 + 232
+	add_child(info_panel)
+	var v := VBoxContainer.new()
+	info_panel.add_child(v)
+	date_label = UIKit.label("", UITheme.FONT_SIZE, UITheme.FOCUS, true)
+	v.add_child(date_label)
+	money_label = UIKit.label("", UITheme.FONT_SIZE, UITheme.TEXT)
+	v.add_child(money_label)
+	savings = SavingsBar.new()
+	v.add_child(savings)
+	GameState.money_changed.connect(func(_m: int) -> void: refresh_info())
+	GameState.slot_changed.connect(func(_s: StringName) -> void: refresh_info())
+	GameState.day_changed.connect(func(_d: int) -> void: refresh_info())
+
+
+func refresh_info() -> void:
+	date_label.text = GameState.date_text()
+	money_label.text = "%d ₽" % GameState.player.money
+	savings.refresh()
 
 
 func _add(text: String, cb: Callable) -> Button:
@@ -53,6 +85,7 @@ func _add(text: String, cb: Callable) -> Button:
 func open() -> void:
 	is_open = true
 	visible = true
+	refresh_info()
 	_opened_frame = Engine.get_process_frames()
 	UIKit.focus_first(box)
 

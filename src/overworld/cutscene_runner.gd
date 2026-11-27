@@ -16,8 +16,12 @@ var _table: Dictionary = {}
 
 func pages(id: String) -> PackedStringArray:
 	if _table.is_empty():
-		_table = DataDB.data.dialogue(&"overworld_es")
+		_table = DataDB.data.world_text()
 	var v: Dictionary = DialogueText.base_vars(GameState.player, DataDB.data)
+	v.merge(GameState.player.calendar.text_vars(GameState.calendar_cfg()), true)
+	v["debt"] = GameState.player.rent.debt if GameState.player.rent != null else 0
+	if GameState.shift != null:
+		v["name"] = _aspirant_name(0)
 	v["price"] = PokeCenter.cost(GameState.player.party, DataDB.data.battle_cfg())  # precio del Centro por defecto
 	v.merge(vars, true)
 	return DialogueText.resolve(_table, id, v)
@@ -79,6 +83,31 @@ func _exec(c: Dictionary, meta: Dictionary) -> bool:
 			await _heal()
 		"shop":
 			await scene.open_shop(StringName(c.get("shop", "")))
+		"rent_info":
+			_rent_vars(StringName(c.get("contract", "")))
+		"rent":
+			GameState.sign_rent(StringName(c.get("contract", "")))
+			_rent_vars(StringName(c.get("contract", "")))
+		"sleep":
+			await _sleep(bool(c.get("forced", false)))
+		"civil_apply":
+			GameState.apply_civil_service()
+		"shift_cancel":
+			GameState.shift = null
+		"exam_quiz":
+			await _exam_quiz(int(c.get("n", 0)))
+		"rental_battle":
+			if GameState.shift == null:
+				return true  # turno perdido al recargar: se salta
+			w.pending = {"map": String(scene.map.id), "script": String(meta.get("script", "")), "index": queue.index,
+				"steps": 0, "alert": false, "cmd": {}}
+			w.cell = scene.player.cell
+			w.facing = scene.player.facing
+			if scene.navigate_on_encounter:
+				SceneRouter.goto(&"battle", {"mode": "rental", "n": int(c.get("n", 0)), "return_to": &"overworld"})
+			return false
+		"exam_pay":
+			await _exam_pay()
 		"pc":
 			SceneRouter.goto(&"pc", {"return_to": &"overworld"})
 			return false
@@ -106,3 +135,67 @@ func _heal() -> void:
 	await scene.dialogue.say_pages(pages("dlg_enfermera_sin_dinero" if broke else "dlg_enfermera_curando"))
 	GameState.visit_center()
 	scene.set_respawn_here()
+
+
+## Variables del alquiler para el casero: price (fianza + 1a semana), amount (semanal), missing.
+func _rent_vars(contract: StringName) -> void:
+	var row: Dictionary = GameState.building(contract)
+	var price: int = RentContract.sign_cost(row)
+	vars["price"] = price
+	vars["amount"] = int(row.get("weekly_rent", 0))
+	vars["missing"] = maxi(0, price - GameState.player.money)
+
+
+func _aspirant_name(n: int) -> String:
+	var names: Array = DataDB.data.dialogue(StringName(DataDB.data.exam().get("names_table", "exam_es"))).get("aspirant_names", [])
+	return ExamTexts.aspirant_name(names, GameState.player.calendar.day_index, n)
+
+
+## Dormir (cama o sueno forzado): fundido + resumen del dia + textos de despertar y de alquiler.
+func _sleep(forced: bool) -> void:
+	var summary: Dictionary = await scene.do_sleep()
+	await scene.dialogue.say_pages(pages("dlg_sueno_forzado" if forced else "dlg_dormir"))
+	for e: Dictionary in summary.get("rent", []):
+		if bool(e.get("paid", true)):
+			vars["amount"] = int(e.get("amount", 0))
+			await scene.dialogue.say_pages(pages("dlg_alquiler_cobrado"))
+		else:
+			await scene.dialogue.say_pages(pages("dlg_alquiler_impago"))
+
+
+## Examen del aspirante n: pantalla de preguntas y veredicto (aprobado indebido / reclamacion).
+func _exam_quiz(n: int) -> void:
+	var shift: ExamShift = GameState.shift
+	if shift == null or n >= shift.aspirant_count():
+		return
+	var cfg_exam: Dictionary = DataDB.data.exam()
+	var texts: Dictionary = cfg_exam.get("texts", {})
+	var a: Dictionary = shift.aspirants[n]
+	var aname: String = _aspirant_name(n)
+	vars["name"] = aname
+	var sprite: String = String(cfg_exam.get("elegido", {}).get("sprite", a["sprite"])) if bool(a["elegido"]) else String(a["sprite"])
+	scene.show_aspirant(sprite)
+	if bool(a["elegido"]):
+		await scene.dialogue.say_pages(pages(String(texts.get("elegido", ""))))
+	var verdicts: Array[bool] = await scene.open_exam_quiz(shift, n, aname)
+	var r: Dictionary = shift.record_quiz(n, verdicts, cfg_exam)
+	var names_table: Dictionary = DataDB.data.dialogue(StringName(cfg_exam.get("names_table", "exam_es")))
+	vars.merge(ExamTexts.result_vars(aname, r, shift.questions(n).size(), names_table), true)
+	await scene.dialogue.say_pages(pages(String(texts.get("result", ""))))
+	if bool(r["wrong_pass"]):
+		vars["amount"] = int(cfg_exam.get("pay", {}).get("wrong_pass_penalty", 0))
+		await scene.dialogue.say_pages(pages(String(texts.get("wrong_pass", ""))))
+	elif not bool(r["declared_pass"]) and bool(r["real_pass"]):
+		await scene.dialogue.say_pages(pages(String(texts.get("claim", ""))))
+
+
+## Recibo del turno: pantalla con desglose, cobro y consumo de la franja.
+func _exam_pay() -> void:
+	var shift: ExamShift = GameState.shift
+	if shift == null:
+		return
+	var b: Dictionary = shift.breakdown(DataDB.data.exam())
+	scene.clear_aspirant()
+	await scene.open_receipt(b)
+	GameState.finish_shift()
+	vars.merge(ExamTexts.receipt_vars(b), true)

@@ -83,6 +83,15 @@ func day_text(cfg: Dictionary) -> String:
 	return "%s %d de %s" % [_name(cfg, "weekday_names_es", weekday(cfg)), day_of_month(cfg), _name(cfg, "season_names_es", season(cfg))]
 
 
+## Variables de dialogo de la fecha: weekday, day, season, period, next_weekday, next_day.
+func text_vars(cfg: Dictionary) -> Dictionary:
+	var nxt := Calendar.new()
+	nxt.day_index = day_index + 1
+	return {"weekday": _name(cfg, "weekday_names_es", weekday(cfg)), "day": day_of_month(cfg),
+		"season": _name(cfg, "season_names_es", season(cfg)), "period": _name(cfg, "slot_names_es", slot),
+		"next_weekday": _name(cfg, "weekday_names_es", nxt.weekday(cfg)), "next_day": nxt.day_of_month(cfg)}
+
+
 ## Texto corto de un dia cualquiera: "Martes 4".
 static func short_day_text(cfg: Dictionary, day: int) -> String:
 	var c := Calendar.new()

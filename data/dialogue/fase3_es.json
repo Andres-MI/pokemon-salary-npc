@@ -187,6 +187,57 @@
   "ui_resumen_titulo": [
     "RESUMEN DEL DÍA"
   ],
+  "ui_recibo_base": [
+    "Base"
+  ],
+  "ui_recibo_perfect": [
+    "Exámenes perfectos"
+  ],
+  "ui_recibo_wins": [
+    "Victorias"
+  ],
+  "ui_recibo_penalty": [
+    "Aprobados indebidos"
+  ],
+  "ui_total": [
+    "Total"
+  ],
+  "ui_firmar": [
+    "Firmar"
+  ],
+  "ui_correcta": [
+    "Correcta"
+  ],
+  "ui_incorrecta": [
+    "Incorrecta"
+  ],
+  "ui_continuar": [
+    "Continuar"
+  ],
+  "ui_ingresos": [
+    "Ingresos"
+  ],
+  "ui_gastos": [
+    "Gastos"
+  ],
+  "ui_balance": [
+    "Balance del día"
+  ],
+  "ui_sin_movimientos": [
+    "Hoy no ha habido movimientos de dinero."
+  ],
+  "ui_alquiler_impagado": [
+    "Alquiler sin pagar: deuda {debt} ₽"
+  ],
+  "ui_aspirante": [
+    "Aspirante {i}/{count}: {name}"
+  ],
+  "ui_pausa_ahorro": [
+    "Ahorro"
+  ],
+  "ui_sin_meta": [
+    "Sin metas de ahorro por ahora."
+  ],
   "_notas": {
     "formato": "Mismo formato que overworld_es.json: id -> lista de páginas; página que empieza por '?' es pregunta Sí/No (sin el '?').",
     "preguntas": [
@@ -216,7 +267,8 @@
       "dlg_examen_pregunta",
       "dlg_examen_elegido",
       "ui_deuda, ui_fecha, ui_dormir_fecha",
-      "dlg_cartel_ayuntamiento, ui_examen_*, ui_recibo_titulo, ui_resumen_titulo (añadidos por programación)"
+      "dlg_cartel_ayuntamiento, ui_examen_*, ui_recibo_titulo, ui_resumen_titulo (añadidos por programación)",
+      "ui_recibo_*, ui_total, ui_firmar, ui_correcta, ui_incorrecta, ui_continuar, ui_ingresos, ui_gastos, ui_balance, ui_aspirante, ui_pausa_ahorro (etiquetas de UI)"
     ],
     "nota_longitud": "Varias páginas superan 2x44 caracteres (como en overworld_es.json); la caja las parte por ajuste de línea. Acortar si se desborda."
   }

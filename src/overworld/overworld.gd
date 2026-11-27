@@ -26,6 +26,7 @@ var dialogue: DialogueBox
 var pause: PauseMenu
 var touch: TouchControls
 var runner: CutsceneRunner
+var day_tint: DayTint
 var npc_actors: Dictionary = {}  # id -> Actor
 var trainer_actors: Dictionary = {}  # id -> Actor
 var item_nodes: Dictionary = {}  # id -> ItemMarker
@@ -35,6 +36,8 @@ var transitioning: bool = false
 var grace: bool = true  # sin encuentro en la primera casilla tras un warp o un combate
 var fade_enabled: bool = true
 var navigate_on_encounter: bool = true
+var _notice: StringName = &""  # franja recien empezada: aviso breve cuando haya control
+var _sleeping: bool = false
 
 
 func _ready() -> void:
@@ -75,6 +78,10 @@ func _ready() -> void:
 	runner.name = "CutsceneRunner"
 	runner.scene = self
 	add_child(runner)
+	day_tint = DayTint.new()
+	day_tint.name = "DayTint"
+	add_child(day_tint)
+	GameState.slot_changed.connect(_on_slot_changed)
 	_make_player()
 	var w: WorldState = GameState.world
 	load_map(w.map_id, w.cell, w.facing as Dir.D)
@@ -129,6 +136,7 @@ func load_map(map_id: StringName, cell: Vector2i, facing: Dir.D) -> void:
 	grid = MapGrid.new(map)
 	grid.place(PLAYER_ID, cell)
 	_block_signs()
+	_block_locks()
 	_spawn_npcs()
 	_spawn_trainers_and_items()
 	player.teleport(cell, facing)
@@ -139,6 +147,7 @@ func load_map(map_id: StringName, cell: Vector2i, facing: Dir.D) -> void:
 	w.cell = cell
 	w.facing = facing
 	_setup_camera()
+	day_tint.apply(GameState.calendar_cfg(), GameState.player.calendar.slot_id(GameState.calendar_cfg()), map.outdoor, true)
 	grace = true
 	map_loaded.emit(map_id)
 
@@ -174,6 +183,7 @@ func _on_step_finished(cell: Vector2i) -> void:
 	match int(res["kind"]):
 		StepResolver.Kind.WARP:
 			controller.locked = true
+			GameState.advance_time(&"warp")  # puertas y bordes cuentan; los warps de script no
 			warp_to(res["warp"])
 		StepResolver.Kind.ENCOUNTER:
 			controller.locked = true
@@ -209,7 +219,7 @@ func warp_to(warp: Dictionary) -> void:
 	transitioning = false
 	_refresh_lock()
 	if not runner.running:
-		_check_sight()
+		_idle_checks()
 
 
 func _fade(target: float, seconds: float) -> void:
@@ -222,6 +232,70 @@ func start_wild_battle(zone: StringName, slot_id: StringName = &"") -> void:
 	if not navigate_on_encounter:
 		return
 	SceneRouter.goto(&"battle", {"mode": "wild", "zone": zone, "slot": slot_id, "return_to": &"overworld"})
+
+
+# ---------------------------------------------------------------- tiempo: franjas, sueno, candados
+
+func _on_slot_changed(slot_id: StringName) -> void:
+	day_tint.apply(GameState.calendar_cfg(), slot_id, map.outdoor, false)
+	if not _sleeping:
+		_notice = slot_id
+
+
+## Tras volver el control: sueno forzado > aviso de franja > entrenadores a la vista.
+func _idle_checks() -> void:
+	if busy():
+		return
+	if GameState.player.calendar.forced_sleep_due(GameState.calendar_cfg()):
+		_notice = &""
+		run_cmds([{"cmd": "sleep", "forced": true}])
+		return
+	var id: String = "dlg_franja_" + String(_notice)
+	if _notice != &"" and DataDB.data.world_text().has(id):
+		_notice = &""
+		run_cmds([{"cmd": "say", "text": id}])
+		return
+	_notice = &""
+	_check_sight()
+
+
+## Dormir: fundido, GameState.sleep(), despiertas en casa con el resumen del dia. Devuelve el resumen.
+func do_sleep() -> Dictionary:
+	_sleeping = true
+	transitioning = true
+	controller.locked = true
+	var t: float = float(cfg.get("fade_s", 0.2)) if fade_enabled else 0.0
+	if t > 0.0:
+		await _fade(1.0, t)
+	var summary: Dictionary = GameState.sleep()
+	var home: Dictionary = GameState.home_spot()
+	load_map(home["map"], home["cell"], home["facing"])
+	var ds := DaySummary.new()
+	ui.add_child(ds)
+	ui.move_child(ds, fade.get_index())  # por debajo del fundido a negro, por encima del resto
+	_set_touch(false)
+	await ds.show_summary(summary)
+	if is_instance_valid(ds):
+		ds.queue_free()
+	_set_touch(true)
+	if t > 0.0:
+		await _fade(0.0, t)
+	transitioning = false
+	_sleeping = false
+	_refresh_lock()
+	return summary
+
+
+## Ocupa con `lock:<i>` la casilla de cada warp cerrado (if_flag sin cumplir): no se pisa, A dice locked_text.
+func _block_locks() -> void:
+	for i: int in map.warps.size():
+		var id := StringName("%s%d" % [Interaction.LOCK_PREFIX, i])
+		var at: Vector2i = MapData.cell_of(map.warps[i].get("at", []))
+		if not MapData.warp_open(map.warps[i], GameState.world):
+			if grid.occupant(at) == &"":
+				grid.place(id, at)
+		elif grid.has(id):
+			grid.remove(id)
 
 
 # ---------------------------------------------------------------- entidades del mapa
@@ -449,13 +523,16 @@ func interact() -> void:
 				run_cmds([{"cmd": "say", "text": String(sg.get("text", ""))}])
 		"occupant":
 			var id: String = String(r["id"])
-			if id.begins_with(Interaction.ITEM_PREFIX):
+			if id.begins_with(Interaction.LOCK_PREFIX):
+				var w: Dictionary = map.warps[int(id.trim_prefix(Interaction.LOCK_PREFIX))]
+				run_cmds([{"cmd": "say", "text": String(w.get("locked_text", ""))}])
+			elif id.begins_with(Interaction.ITEM_PREFIX):
 				collect_item(id.trim_prefix(Interaction.ITEM_PREFIX))
 			elif npc_actors.has(id):
 				var e: Dictionary = npc_entry(id)
 				face_towards_player(StringName(id))
 				if String(e.get("script", "")) != "":
-					run_script(String(e["script"]))
+					run_script(String(e["script"]), id)
 				else:
 					run_cmds([{"cmd": "say", "text": String(e.get("talk", "")), "who": id}])
 			elif trainer_actors.has(id):
@@ -483,8 +560,59 @@ func collect_item(id: String) -> void:
 		return
 
 
-func run_script(script_name: String) -> void:
+func run_script(script_name: String, who: String = "") -> void:
+	if script_name.begins_with(ExamNpcScript.PREFIX):
+		run_cmds(exam_cmds(who, false), {"script": script_name})
+		return
 	run_cmds(map.scripts.get(script_name, []), {"script": script_name})
+
+
+## Cutscene del NPC de los turnos de examen. En el primer intento sortea el turno (si esta abierto);
+## al reanudar tras un combate reutiliza GameState.shift y regenera exactamente la misma lista.
+func exam_cmds(who: String, resuming: bool) -> Array:
+	var cfg_exam: Dictionary = DataDB.data.exam()
+	var avail: Dictionary = {"open": true, "reason": ""} if resuming else GameState.shift_availability(StringName(cfg_exam.get("shift_id", "")))
+	var shift: ExamShift = null
+	if bool(avail["open"]):
+		shift = GameState.shift if resuming else GameState.begin_shift()
+	return ExamNpcScript.build(avail, cfg_exam, shift, who)
+
+
+## Aspirante sentado frente a la mesa (sprite del sorteo; el Elegido lleva el suyo).
+func show_aspirant(sprite: String) -> void:
+	clear_aspirant()
+	var room: Dictionary = DataDB.data.exam().get("room", {})
+	var at: Vector2i = MapData.cell_of(room.get("aspirant_at", []))
+	if map.in_bounds(at):
+		npc_actors["aspirante"] = _make_actor("aspirante", sprite, at, Dir.from_variant(room.get("aspirant_facing", "up")))
+
+
+func clear_aspirant() -> void:
+	hide_actor(&"aspirante")
+
+
+## Pantalla de preguntas del aspirante n: devuelve las marcas del jugador.
+func open_exam_quiz(shift: ExamShift, n: int, aspirant_name: String) -> Array[bool]:
+	var o := ExamOverlay.new()
+	ui.add_child(o)
+	ui.move_child(o, dialogue.get_index())
+	_set_touch(false)
+	var verdicts: Array[bool] = await o.run_quiz(shift, n, aspirant_name)
+	_set_touch(true)
+	if is_instance_valid(o):
+		o.queue_free()
+	return verdicts
+
+
+func open_receipt(breakdown: Dictionary) -> void:
+	var o := ExamOverlay.new()
+	ui.add_child(o)
+	ui.move_child(o, dialogue.get_index())
+	_set_touch(false)
+	await o.show_receipt(breakdown)
+	_set_touch(true)
+	if is_instance_valid(o):
+		o.queue_free()
 
 
 func run_trainer(entry: Dictionary, steps: int, alert: bool) -> void:
@@ -504,12 +632,13 @@ func run_cmds(cmds: Array, meta: Dictionary = {}, start: int = 0) -> void:
 		return
 	if _npc_signature() != sig:
 		refresh_npcs()
+	_block_locks()
 	_refresh_lock()
 	if menu_queued:
 		menu_queued = false
 		open_pause()
 	else:
-		_check_sight()
+		_idle_checks()
 
 
 ## Entrenador sin derrotar que ya ve al jugador (al cargar el mapa o tras una cutscene).
@@ -528,6 +657,7 @@ func _resume() -> void:
 	var lb: Dictionary = w.last_battle
 	var pend: Dictionary = w.pending
 	var lost: bool = bool(lb.get("lost", false))
+	var rental: bool = bool(lb.get("rental", false))  # combate de alquiler: sin derrota ni regreso al Centro
 	if not lb.is_empty() and not pend.is_empty():
 		var cmd: Dictionary = pend.get("cmd", {})
 		if not cmd.is_empty():
@@ -539,10 +669,12 @@ func _resume() -> void:
 			int(pend.get("index", 0)))
 	w.pending = {}
 	w.last_battle = {}
-	if lost or not GameState.player.has_able_pokemon():
+	if not rental and (lost or not GameState.player.has_able_pokemon()):
 		await defeat_respawn()
+	elif map.scripts.has("orphan") and GameState.shift == null:
+		await run_cmds(map.scripts["orphan"], {"script": "orphan"})  # recargaste dentro de la sala: no hay turno vivo
 	else:
-		_check_sight()
+		_idle_checks()
 
 
 func _pending_cmds(pend: Dictionary) -> Array:
@@ -550,6 +682,8 @@ func _pending_cmds(pend: Dictionary) -> Array:
 	if script_name.begins_with("trainer:"):
 		var e: Dictionary = trainer_entry(script_name.trim_prefix("trainer:"))
 		return TrainerScript.build(e, int(pend.get("steps", 0)), bool(pend.get("alert", true)))
+	if script_name.begins_with(ExamNpcScript.PREFIX):
+		return exam_cmds("", true)
 	return map.scripts.get(script_name, [])
 
 

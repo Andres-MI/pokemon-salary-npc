@@ -81,7 +81,7 @@ func test_walk_and_run_durations() -> void:
 	assert_true(sc.player.moving, "andar: 0,25 s por casilla")
 	sc.player._advance(0.02)
 	assert_false(sc.player.moving)
-	assert_true(sc.controller.try_step(Dir.D.LEFT, true))
+	assert_true(sc.controller.try_step(Dir.D.RIGHT, true), "vuelve por donde vino (la cama bloquea mas a la izquierda)")
 	sc.player._advance(0.124)
 	assert_true(sc.player.moving, "correr: 0,125 s por casilla")
 	sc.player._advance(0.002)
