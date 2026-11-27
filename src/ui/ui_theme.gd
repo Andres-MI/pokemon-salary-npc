@@ -32,6 +32,7 @@ static func _box(color: Color, border: Color, border_w: int, margin: int = 4) ->
 
 static func build() -> Theme:
 	var t := Theme.new()
+	t.default_font = load("res://assets/fonts/PixelifySans.ttf") as Font
 	t.default_font_size = FONT_SIZE
 	t.set_font_size("font_size", "Label", FONT_SIZE)
 	t.set_color("font_color", "Label", TEXT)
