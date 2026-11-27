@@ -37,15 +37,20 @@ data/maps/legend.json  data/maps/<map_id>.json  data/dialogue/<map_id>_es.json  
 `MapGrid`, no `GridMap`: `GridMap` ya es una clase 3D de Godot.
 
 ## 4. Formato de mapas (texto, lo escribe un agente)
-`data/maps/legend.json` (compartida). Coords de atlas en **casillas de 16 px** `[col, fila]`; `size` = sello multi-casilla
-colocado con su esquina superior izquierda en el carácter (las casillas que cubre van con `.` en la capa).
+`data/maps/legend.json` (compartida, generada por `tools/gen_maps.py`). Pack gráfico = **hojas de metatiles 16×16 de Rojo Fuego**
+(`assets/ripped/frlg/tilesets/`, 16 por fila: metatile N = columna `N % 16`, fila `N // 16`). `root` = carpeta de las hojas; `tilesets`
+= clave → PNG. Todas las hojas (exterior e interior) son fuentes del mismo `TileSet`: el «tileset por mapa» lo elige cada entrada con
+`ts`. Una entrada se describe con `LegendEntry`: `"tile": N` (un metatile), `"tiles": [[N,…],…]` (sello de metatiles sueltos, `-1` =
+hueco, tamaño = el de la matriz) o el formato antiguo `"atlas":[col,fila]` + `"size"`. `solid`, `open` (casillas transitables del
+sello, `[dx,dy]`), `under` (carácter de suelo que se pinta debajo) y `tall_grass` como siempre.
 ```jsonc
-{ "tilesets": { "field":"TilesetField.png", "nature":"TilesetNature.png", "house":"TilesetHouse.png",
-                "floor":"TilesetFloor.png", "water":"TilesetWater.png" },   // en assets/third_party/ninja_adventure/tilesets/
-  "chars": { ",": {"ts":"field","atlas":[1,4]},                         // hierba (relleno)
-             "#": {"ts":"nature","atlas":[0,10],"tall_grass":true},     // hierba alta → encuentro
-             "T": {"ts":"nature","atlas":[0,0],"size":[2,2],"solid":true} } }
+{ "root": "res://assets/ripped/frlg/tilesets/",
+  "tilesets": { "ext": "general+pallet_town.png", "pc": "building+pokemon_center.png", "mart": "building+mart.png" },
+  "chars": { ",": {"ts":"ext","tile":8},                                  // hierba (relleno)
+             "#": {"ts":"ext","tile":13,"under":",","tall_grass":true},  // hierba alta → encuentro
+             "T": {"ts":"ext","tiles":[[14,15],[38,39]],"solid":true} } }
 ```
+Los interiores se importan de los layouts de pret con su colisión (un carácter automático por pareja metatile+sólido).
 `data/maps/<id>.json`:
 ```jsonc
 { "id":"pueblo", "name_es":"Pueblo", "encounter_zone":"", "outdoor":true, "fill":",",
@@ -86,11 +91,13 @@ Tilesets (px → casillas): Field 80×240 (5×15), Nature 384×336 (24×21), Hou
 Floor 352×416 (22×26, alternativa para caminos/arena), Water 448×272 (28×17).
 
 ## 5. Sprites de personaje
-`characters/<Name>.png` 64×112 = 4 columnas × 7 filas de 16×16. **Columnas = dirección** (0 abajo, 1 arriba, 2 izquierda,
-3 derecha); **filas = frames**: 0-3 andar (fila 0 = quieto), 4 ataque, 5 salto, 6 extra (verificar 4-6, no se usan).
-`CharFrames.build(path) -> SpriteFrames` (cacheado por ruta): animaciones `idle_<dir>` (fila 0) y `walk_<dir>`
-(filas 0-3, 8 fps; correr = `speed_scale` 1.5). Rect por frame: `CharFrames.frame_rect(dir, frame) -> Rect2i` (pura).
-El jugador usa el sprite de su clase/género (campo `overworld_sprite` en `classes.json`, lo fija la spec).
+El formato de hoja vive en `data/characters.json` (`root`, `frame_size` 16×32, `fps`, `idle` y `walk` = fotogramas por dirección, `mirror`
+= direcciones obtenidas reflejando otra: derecha = izquierda). Hojas de Rojo Fuego en `assets/ripped/frlg/people/<nombre>.png`
+(tira horizontal; si la hoja es más baja que `frame_size`, p. ej. 16×16, se usa su alto). Los pies quedan en la casilla: el sprite se
+sube `alto - 16` px (`meta "offset"` del `SpriteFrames`). Hojas sin fotogramas de andar (mom, nurse…) caminan sin animar.
+`CharFrames.build(path) -> SpriteFrames` (cacheado por ruta): `idle_<dir>` y `walk_<dir>`; `CharFrames.sprite_path(nombre)`,
+`layout(tex_size, def)`, `frame_rect(indice, frame)` y `frames_for(def, dir, andando, n)` son puras. El jugador usa el sprite de su
+clase/género (`sprite.m/f` en `classes.json`). `OverworldScene.actors` ordena por Y (sprites altos solapan bien).
 
 ## 6. API pública (firmas)
 ```gdscript

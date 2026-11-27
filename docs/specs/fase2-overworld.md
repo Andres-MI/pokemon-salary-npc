@@ -17,7 +17,7 @@ Dejar de elegir en un menú y **pasear**: sales de casa, compras, te curas (cobr
 - Teclado: flechas/WASD mover; Z/Enter = A (interactuar/aceptar); X/Esc = B (atrás; mantenido = correr); Enter/Esc en mapa = menú. Mando equivalente. Cruceta virtual + A/B/Menú solo si `DisplayServer.is_touchscreen_available()`.
 
 ## Movimiento
-- Por casillas, 4 direcciones. Andar: 4 casillas/s (0,25 s por casilla); correr (B mantenido): 8 casillas/s. Animación de andar de 4 fotogramas por dirección (Ninja Adventure).
+- Por casillas, 4 direcciones. Andar: 4 casillas/s (0,25 s por casilla); correr (B mantenido): 8 casillas/s. Animación de andar de 4 fotogramas por dirección (sprites de Rojo Fuego; ver `data/characters.json`).
 - Pulsar una dirección distinta a la actual primero gira (sin avanzar) si la pulsación dura < 0,1 s; si se mantiene, avanza. Entrada mantenida encadena casillas sin pausa.
 - Colisión: casillas sólidas del mapa y NPC/objetos. Sin diagonales. Sin movimiento durante diálogo, combate, menú o transición.
 - Warps: puerta/borde -> mapa destino + casilla + orientación; fundido 0,2 s. Entrar a un interior por puerta: sin correr dentro (solo andar).
@@ -76,8 +76,8 @@ Pokémon (lista; detalle fase 1: stats, tipos, movimientos/PP; reordenar: elegir
 16. Táctil: cruceta solo visible con pantalla táctil (prueba manual); resto de UI a 512x384.
 
 ## Datos nuevos
-- `data/classes.json`: añadir `"sprite": {"m":"X","f":"Y"}` por clase. Propuesta (m/f): bug_catcher Boy/EggGirl; black_belt FighterRed/Villager6; medium Shaman/SorcererOrange; fisher Villager/Villager2; biker GladiatorBlue/Cavegirl2; bird_keeper Tengu/Tengu2; hiker Caveman/Cavegirl; scientist OldMan3/Villager3; gambler Noble/Villager4; burglar NinjaDark/Woman; gardener ManGreen/Villager5; skier Eskimo/NinjaEskimo; dragon_tamer Samurai/SamuraiBlue; worker Knight/OldWoman; punk NinjaGray/NinjaRed2; dancer NinjaYellow/Village6.
-- `data/npcs.json`: sprites de rol: madre Woman; enfermera Princess; dependiente OldMan2; sindicalista Inspector; agente de movimiento Master; anciano OldMan; niño Child; elegido NinjaBlue; entrenadores arriba.
+- `data/classes.json`: `"sprite": {"m":"X","f":"Y"}` por clase = nombre de hoja en `assets/ripped/frlg/people/` (p. ej. bug_catcher bug_catcher/picnicker; black_belt black_belt/crush_girl; medium old_man_2/channeler; worker worker_m/worker_f; punk rocket_m/rocket_f).
+- Sprites de rol (en los mapas): madre mom; enfermera nurse (4 fotogramas, estática); dependiente clerk; sindicalista gym_guy; agente de movimiento policeman; anciano old_man_2; niño little_boy; elegido red_normal; entrenadores de la Ruta 3 hiker, little_boy, channeler, camper.
 - `data/maps/`: casa, pueblo, centro, tienda, ruta3 (formato: arquitecto).
 - `data/trainers/t_ruta3_1..4.json` (equipo, nivel, sight, premio, rep) y `elegido_prueba.json` reutilizado como miniboss (sin escalar: mismo nivel+2).
 - `data/shops/tienda_pueblo.json`: `{"poke_ball":200,"potion":100,"hyper_potion":600}`.
