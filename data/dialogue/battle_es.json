@@ -75,6 +75,7 @@
     "no_able_pokemon": "No tienes Pokémon en condiciones de combatir.",
     "evolving": "¿Qué? ¡{name} está evolucionando!",
     "evolved": "¡{name} evolucionó!",
+    "evolved_into": "¡{name} evolucionó en {to}!",
     "evolve_cancel": "{name} dejó de evolucionar."
   }
 }

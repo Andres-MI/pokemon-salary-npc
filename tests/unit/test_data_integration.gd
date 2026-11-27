@@ -66,7 +66,7 @@ func test_every_message_key_used_in_src_exists_in_dialogue() -> void:
 
 
 func test_dialogue_templates_use_known_placeholders() -> void:
-	var known: Array[String] = ["name", "move", "n", "item", "trainer", "stat", "old_move", "cost", "money"]
+	var known: Array[String] = ["name", "move", "n", "item", "trainer", "stat", "old_move", "cost", "money", "to"]
 	var re := RegEx.new()
 	re.compile("\\{([a-z_]+)\\}")
 	var tpl: Dictionary = real.dialogue(&"battle_es")["messages"]

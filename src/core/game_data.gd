@@ -100,6 +100,16 @@ func item(id: StringName) -> Dictionary:
 	return _items.get(String(id), {})
 
 
+## Ids de objetos con ese `type` (ball, heal...).
+func items_by_type(kind: String) -> Array[String]:
+	item(&"")  # fuerza la carga
+	var out: Array[String] = []
+	for id: Variant in _items.keys():
+		if String((_items[id] as Dictionary).get("type", "")) == kind:
+			out.append(String(id))
+	return out
+
+
 func classes() -> Array:
 	if not _classes_loaded:
 		var row: Variant = read_json(DATA_ROOT + "classes.json")

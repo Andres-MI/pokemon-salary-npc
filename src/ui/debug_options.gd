@@ -1,0 +1,110 @@
+class_name DebugOptionsScreen
+extends Screen
+## OPCIONES DE PRUEBA (debug): atajos para probar el prototipo. No forman parte del juego.
+
+const REP_STEP := 20
+
+var info: Label
+var status: Label
+
+
+func _build() -> void:
+	var t: Label = UIKit.label("[PRUEBA] Opciones de depuración", 10, Color(1.0, 0.6, 0.3))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root_box.add_child(t)
+	status = UIKit.label("", 8, UITheme.TEXT)
+	root_box.add_child(status)
+	var sl: Array = UIKit.scroll_list()
+	root_box.add_child(sl[0])
+	var list: VBoxContainer = sl[1]
+	var ball := _first_item_of_type("ball")
+	var heal := _first_item_of_type("heal")
+	list.add_child(UIKit.button("+%d reputación" % REP_STEP, _add_rep.bind(REP_STEP)))
+	list.add_child(UIKit.button("-%d reputación" % REP_STEP, _add_rep.bind(-REP_STEP)))
+	list.add_child(UIKit.button("+1000 dinero", _add_money.bind(1000)))
+	list.add_child(UIKit.button("+5 %s" % _item_name(ball), _add_item.bind(ball, 5)))
+	list.add_child(UIKit.button("+5 %s" % _item_name(heal), _add_item.bind(heal, 5)))
+	list.add_child(UIKit.button("Curar equipo gratis", _heal))
+	list.add_child(UIKit.button("+5 niveles al primero", _level_up))
+	list.add_child(UIKit.button("Reiniciar partida", _reset))
+	info = UIKit.label("", 8, UITheme.TEXT, true)
+	root_box.add_child(info)
+	root_box.add_child(UIKit.button("Volver", _on_back))
+	_refresh()
+
+
+func _first_item_of_type(kind: String) -> StringName:
+	var best: String = ""
+	for id: String in UIKit.db().items_by_type(kind):
+		if best == "" or id < best:
+			best = id
+	return StringName(best)
+
+
+func _item_name(id: StringName) -> String:
+	return String(UIKit.db().item(id).get("name_es", String(id)))
+
+
+func _refresh() -> void:
+	var pl: PlayerState = GameState.player
+	status.text = "Dinero %d  Rep. %d  Límite de equipo %d" % [pl.money, pl.reputation, GameState.trainer_team_limit()]
+
+
+func _add_rep(delta: int) -> void:
+	GameState.player.reputation = maxi(0, GameState.player.reputation + delta)
+	info.text = "Reputación: %d (límite de equipo %d)" % [GameState.player.reputation, GameState.trainer_team_limit()]
+	_refresh()
+
+
+func _add_money(delta: int) -> void:
+	GameState.add_money(delta)
+	info.text = "+%d de dinero." % delta
+	_refresh()
+
+
+func _add_item(id: StringName, qty: int) -> void:
+	GameState.add_item(id, qty)
+	info.text = "+%d %s." % [qty, _item_name(id)]
+
+
+func _heal() -> void:
+	GameState.heal_party_free()
+	info.text = "Equipo curado."
+
+
+func _level_up() -> void:
+	var db: GameData = UIKit.db()
+	var party: Array[PokemonInstance] = GameState.player.party
+	if party.is_empty():
+		return
+	var p: PokemonInstance = party[0]
+	var max_level: int = int(db.battle_cfg().get("max_level", 100))
+	var target: int = mini(p.level + 5, max_level)
+	if target <= p.level:
+		info.text = "Ya está al nivel máximo."
+		return
+	var growth := StringName(db.species(p.species_id).get("growth_rate", "medium"))
+	var lines: PackedStringArray = []
+	var events: Array[BattleEvent] = Progression.apply_exp(p, ExpCalc.exp_for_level(growth, target) - p.exp, db)
+	for e: BattleEvent in events:
+		if e.type == BattleEvent.Type.MOVE_LEARN_PROMPT:
+			for r: BattleEvent in await Dialogs.learn_move(self, p, StringName(e.data["move_id"])):
+				lines.append(BattleMessages.text(r, db.dialogue(&"battle_es")))
+		elif e.type != BattleEvent.Type.EXP_GAIN:
+			lines.append(BattleMessages.text(e, db.dialogue(&"battle_es")))
+	var to: StringName = Progression.pending_evolution(p, db)
+	if to != &"":
+		await Dialogs.evolve(self, p, to)
+	GameState.party_changed.emit()
+	info.text = "\n".join(lines)
+	_refresh()
+
+
+func _reset() -> void:
+	var ok: bool = await Dialogs.confirm(self, "¿Reiniciar la partida? Se pierde todo el progreso.", "Reiniciar", "Cancelar")
+	if ok:
+		SceneRouter.goto(&"title")
+
+
+func _on_back() -> void:
+	SceneRouter.goto(&"hub")
