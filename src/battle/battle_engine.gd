@@ -226,14 +226,19 @@ func _turn_order(pa: BattleAction, ea: BattleAction) -> Array[int]:
 	var p0: int = _action_priority(0, pa)
 	var p1: int = _action_priority(1, ea)
 	if p0 != p1:
-		return [0, 1] if p0 > p1 else [1, 0]
+		return _first(0 if p0 > p1 else 1)
 	if pa.kind != BattleAction.Kind.FIGHT:
-		return [0, 1]  # ambos no-movimiento: jugador primero
+		return _first(0)  # ambos no-movimiento: jugador primero
 	var s0: int = effective_speed(0)
 	var s1: int = effective_speed(1)
 	if s0 != s1:
-		return [0, 1] if s0 > s1 else [1, 0]
-	return [0, 1] if rng.randi_range(0, 1) == 0 else [1, 0]
+		return _first(0 if s0 > s1 else 1)
+	return _first(rng.randi_range(0, 1))
+
+
+func _first(side: int) -> Array[int]:
+	var out: Array[int] = [side, 1 - side]
+	return out
 
 
 ## Dict del movimiento (Forcejeo si index < 0).
@@ -436,6 +441,8 @@ func _throw_ball(side: int, item: Dictionary, events: Array[BattleEvent]) -> voi
 func _do_switch(side: int, action: BattleAction, events: Array[BattleEvent]) -> void:
 	var sd: BattleSide = state.side(side)
 	_msg("withdrew", {"side": side, "name": sd.mon().name_es(db), "trainer": sd.trainer_name}, events)
+	if sd.mon().status == &"tox":
+		sd.mon().status_counter = 0
 	_send_out(side, action.party_index, events)
 
 
