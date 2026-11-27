@@ -59,6 +59,42 @@ func add_pokemon(p: PokemonInstance, max_party: int = MAX_PARTY) -> bool:
 	return false
 
 
+## Equipo -> PC. false si es el ultimo del equipo o el indice no existe.
+func deposit(party_index: int) -> bool:
+	if party.size() <= 1 or party_index < 0 or party_index >= party.size():
+		return false
+	box.append(party.pop_at(party_index))
+	return true
+
+
+## PC -> equipo. false si el equipo esta lleno o el indice no existe.
+func withdraw(box_index: int, max_party: int = MAX_PARTY) -> bool:
+	if party.size() >= max_party or box_index < 0 or box_index >= box.size():
+		return false
+	party.append(box.pop_at(box_index))
+	return true
+
+
+## Intercambia un Pokemon del equipo con uno de la PC (el tamano del equipo no cambia).
+func swap_with_box(party_index: int, box_index: int) -> bool:
+	if party_index < 0 or party_index >= party.size() or box_index < 0 or box_index >= box.size():
+		return false
+	var tmp: PokemonInstance = party[party_index]
+	party[party_index] = box[box_index]
+	box[box_index] = tmp
+	return true
+
+
+## Intercambia dos posiciones del equipo (el primero sale primero).
+func swap_party(a: int, b: int) -> bool:
+	if a < 0 or b < 0 or a >= party.size() or b >= party.size():
+		return false
+	var tmp: PokemonInstance = party[a]
+	party[a] = party[b]
+	party[b] = tmp
+	return true
+
+
 func trainer_team_limit(db: GameData) -> int:
 	return db.team_size_for_reputation(reputation)
 

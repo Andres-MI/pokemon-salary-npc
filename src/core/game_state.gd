@@ -41,6 +41,41 @@ func add_pokemon(p: PokemonInstance) -> bool:
 	return in_party
 
 
+func _max_party() -> int:
+	return int(DataDB.data.battle_cfg().get("max_party", 6))
+
+
+func deposit(party_index: int) -> bool:
+	var ok: bool = player.deposit(party_index)
+	party_changed.emit()
+	return ok
+
+
+func withdraw(box_index: int) -> bool:
+	var ok: bool = player.withdraw(box_index, _max_party())
+	party_changed.emit()
+	return ok
+
+
+func swap_with_box(party_index: int, box_index: int) -> bool:
+	var ok: bool = player.swap_with_box(party_index, box_index)
+	party_changed.emit()
+	return ok
+
+
+func swap_party(a: int, b: int) -> bool:
+	var ok: bool = player.swap_party(a, b)
+	party_changed.emit()
+	return ok
+
+
+## Cura gratis a todo el equipo (opciones de prueba).
+func heal_party_free() -> void:
+	for p: PokemonInstance in player.party:
+		p.heal_full()
+	party_changed.emit()
+
+
 func trainer_team_limit() -> int:
 	return player.trainer_team_limit(DataDB.data)
 
