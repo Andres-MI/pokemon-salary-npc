@@ -1,0 +1,39 @@
+{
+ "id": "casa",
+ "name_es": "Casa",
+ "encounter_zone": "",
+ "outdoor": false,
+ "fill": "_",
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "wwwwwwwwww",
+   "__________",
+   "__________",
+   "__________",
+   "__________",
+   "__________",
+   "__________"
+  ]
+ },
+ "warps": [
+  {
+   "at": [
+    4,
+    7
+   ],
+   "to": "pueblo",
+   "to_at": [
+    4,
+    9
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [],
+ "trainers": [],
+ "signs": [],
+ "items": [],
+ "triggers": [],
+ "scripts": {}
+}

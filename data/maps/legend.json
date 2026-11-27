@@ -1,0 +1,248 @@
+{
+ "tilesets": {
+  "field": "TilesetField.png",
+  "nature": "TilesetNature.png",
+  "house": "TilesetHouse.png",
+  "floor": "TilesetFloor.png",
+  "water": "TilesetWater.png"
+ },
+ "chars": {
+  ",": {
+   "ts": "field",
+   "atlas": [
+    1,
+    4
+   ],
+   "note": "hierba (relleno)"
+  },
+  ";": {
+   "ts": "field",
+   "atlas": [
+    1,
+    7
+   ],
+   "note": "hierba oscura"
+  },
+  "=": {
+   "ts": "floor",
+   "atlas": [
+    1,
+    1
+   ],
+   "note": "camino de tierra"
+  },
+  "#": {
+   "ts": "nature",
+   "atlas": [
+    4,
+    10
+   ],
+   "under": ",",
+   "tall_grass": true,
+   "note": "hierba alta (sobre hierba)"
+  },
+  "*": {
+   "ts": "nature",
+   "atlas": [
+    3,
+    11
+   ],
+   "under": ",",
+   "note": "flor decorativa"
+  },
+  "~": {
+   "ts": "water",
+   "atlas": [
+    1,
+    1
+   ],
+   "solid": true,
+   "note": "agua (centro)"
+  },
+  "7": {
+   "ts": "water",
+   "atlas": [
+    0,
+    0
+   ],
+   "solid": true,
+   "note": "orilla arriba-izq"
+  },
+  "8": {
+   "ts": "water",
+   "atlas": [
+    1,
+    0
+   ],
+   "solid": true,
+   "note": "orilla arriba"
+  },
+  "9": {
+   "ts": "water",
+   "atlas": [
+    2,
+    0
+   ],
+   "solid": true,
+   "note": "orilla arriba-der"
+  },
+  "4": {
+   "ts": "water",
+   "atlas": [
+    0,
+    1
+   ],
+   "solid": true,
+   "note": "orilla izq"
+  },
+  "6": {
+   "ts": "water",
+   "atlas": [
+    2,
+    1
+   ],
+   "solid": true,
+   "note": "orilla der"
+  },
+  "1": {
+   "ts": "water",
+   "atlas": [
+    0,
+    2
+   ],
+   "solid": true,
+   "note": "orilla abajo-izq"
+  },
+  "2": {
+   "ts": "water",
+   "atlas": [
+    1,
+    2
+   ],
+   "solid": true,
+   "note": "orilla abajo"
+  },
+  "3": {
+   "ts": "water",
+   "atlas": [
+    2,
+    2
+   ],
+   "solid": true,
+   "note": "orilla abajo-der"
+  },
+  "T": {
+   "ts": "nature",
+   "atlas": [
+    0,
+    0
+   ],
+   "size": [
+    2,
+    2
+   ],
+   "solid": true,
+   "note": "arbol 2x2"
+  },
+  "Y": {
+   "ts": "nature",
+   "atlas": [
+    3,
+    18
+   ],
+   "size": [
+    3,
+    3
+   ],
+   "solid": true,
+   "note": "arbol grande 3x3"
+  },
+  "H": {
+   "ts": "house",
+   "atlas": [
+    0,
+    0
+   ],
+   "size": [
+    4,
+    3
+   ],
+   "solid": true,
+   "open": [
+    [
+     1,
+     2
+    ]
+   ],
+   "note": "casa naranja; puerta = [1,2] del sello (transitable, warp encima)"
+  },
+  "C": {
+   "ts": "house",
+   "atlas": [
+    12,
+    0
+   ],
+   "size": [
+    4,
+    3
+   ],
+   "solid": true,
+   "open": [
+    [
+     1,
+     2
+    ]
+   ],
+   "note": "Centro: tejado rojo"
+  },
+  "S": {
+   "ts": "house",
+   "atlas": [
+    4,
+    0
+   ],
+   "size": [
+    4,
+    3
+   ],
+   "solid": true,
+   "open": [
+    [
+     1,
+     2
+    ]
+   ],
+   "note": "Tienda: fachada crema"
+  },
+  "_": {
+   "ts": "water",
+   "atlas": [
+    1,
+    13
+   ],
+   "note": "suelo interior de tablones"
+  },
+  "W": {
+   "ts": "house",
+   "atlas": [
+    23,
+    4
+   ],
+   "solid": true,
+   "note": "pared interior (viga superior)"
+  },
+  "w": {
+   "ts": "house",
+   "atlas": [
+    23,
+    5
+   ],
+   "solid": true,
+   "note": "pared interior (cara)"
+  },
+  "X": {
+   "solid": true,
+   "note": "limite invisible, sin tile"
+  }
+ }
+}

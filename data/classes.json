@@ -1,21 +1,21 @@
 {
   "_doc": "Clases iniciales. Solo deciden el Pokémon inicial (1 de 3). Ver docs/gdd/02-clases.md",
   "classes": [
-    {"id": "bug_catcher",  "name": {"m": "Cazabichos",   "f": "Cazabichos"},   "type_theme": ["bug"],             "starters": ["caterpie", "weedle", "venonat"]},
-    {"id": "black_belt",   "name": {"m": "Karateka",     "f": "Karateka"},     "type_theme": ["fighting"],        "starters": ["mankey", "machop", "tyrogue"]},
-    {"id": "medium",       "name": {"m": "Médium",       "f": "Médium"},       "type_theme": ["ghost", "psychic"], "starters": ["gastly", "abra", "drowzee"]},
-    {"id": "fisher",       "name": {"m": "Pescador",     "f": "Pescadora"},    "type_theme": ["water"],           "starters": ["magikarp", "goldeen", "poliwag"]},
-    {"id": "biker",        "name": {"m": "Motorista",    "f": "Motorista"},    "type_theme": ["poison"],          "starters": ["koffing", "grimer", "ekans"]},
-    {"id": "bird_keeper",  "name": {"m": "Ornitólogo",   "f": "Ornitóloga"},   "type_theme": ["flying"],          "starters": ["pidgey", "spearow", "doduo"]},
-    {"id": "hiker",        "name": {"m": "Montañero",    "f": "Montañera"},    "type_theme": ["rock", "ground"],  "starters": ["geodude", "onix", "sandshrew"]},
-    {"id": "scientist",    "name": {"m": "Científico",   "f": "Científica"},   "type_theme": ["electric"],        "starters": ["pikachu", "magnemite", "voltorb"]},
-    {"id": "gambler",      "name": {"m": "Jugador",      "f": "Jugadora"},     "type_theme": ["normal"],          "starters": ["meowth", "rattata", "eevee"]},
-    {"id": "burglar",      "name": {"m": "Ladrón",       "f": "Ladrona"},      "type_theme": ["fire"],            "starters": ["growlithe", "vulpix", "ponyta"]},
-    {"id": "gardener",     "name": {"m": "Jardinero",    "f": "Jardinera"},    "type_theme": ["grass"],           "starters": ["oddish", "bellsprout", "exeggcute"]},
-    {"id": "skier",        "name": {"m": "Esquiador",    "f": "Esquiadora"},   "type_theme": ["ice"],             "starters": ["smoochum", "swinub", "snorunt"]},
-    {"id": "dragon_tamer", "name": {"m": "Domadragones", "f": "Domadragones"}, "type_theme": ["dragon"],          "starters": ["dratini", "bagon", "swablu"]},
-    {"id": "worker",       "name": {"m": "Operario",     "f": "Operaria"},     "type_theme": ["steel"],           "starters": ["aron", "mawile", "magnemite"]},
-    {"id": "punk",         "name": {"m": "Pandillero",   "f": "Pandillera"},   "type_theme": ["dark"],            "starters": ["poochyena", "houndour", "murkrow"]},
-    {"id": "dancer",       "name": {"m": "Bailarín",     "f": "Bailarina"},    "type_theme": ["fairy"],           "starters": ["clefairy", "jigglypuff", "snubbull"]}
+    {"id": "bug_catcher",  "name": {"m": "Cazabichos",   "f": "Cazabichos"},   "type_theme": ["bug"],             "starters": ["caterpie", "weedle", "venonat"], "sprite": {"m": "Boy", "f": "EggGirl"}},
+    {"id": "black_belt",   "name": {"m": "Karateka",     "f": "Karateka"},     "type_theme": ["fighting"],        "starters": ["mankey", "machop", "tyrogue"], "sprite": {"m": "FighterRed", "f": "Villager6"}},
+    {"id": "medium",       "name": {"m": "Médium",       "f": "Médium"},       "type_theme": ["ghost", "psychic"], "starters": ["gastly", "abra", "drowzee"], "sprite": {"m": "Shaman", "f": "SorcererOrange"}},
+    {"id": "fisher",       "name": {"m": "Pescador",     "f": "Pescadora"},    "type_theme": ["water"],           "starters": ["magikarp", "goldeen", "poliwag"], "sprite": {"m": "Villager", "f": "Villager2"}},
+    {"id": "biker",        "name": {"m": "Motorista",    "f": "Motorista"},    "type_theme": ["poison"],          "starters": ["koffing", "grimer", "ekans"], "sprite": {"m": "GladiatorBlue", "f": "Cavegirl2"}},
+    {"id": "bird_keeper",  "name": {"m": "Ornitólogo",   "f": "Ornitóloga"},   "type_theme": ["flying"],          "starters": ["pidgey", "spearow", "doduo"], "sprite": {"m": "Tengu", "f": "Tengu2"}},
+    {"id": "hiker",        "name": {"m": "Montañero",    "f": "Montañera"},    "type_theme": ["rock", "ground"],  "starters": ["geodude", "onix", "sandshrew"], "sprite": {"m": "Caveman", "f": "Cavegirl"}},
+    {"id": "scientist",    "name": {"m": "Científico",   "f": "Científica"},   "type_theme": ["electric"],        "starters": ["pikachu", "magnemite", "voltorb"], "sprite": {"m": "OldMan3", "f": "Villager3"}},
+    {"id": "gambler",      "name": {"m": "Jugador",      "f": "Jugadora"},     "type_theme": ["normal"],          "starters": ["meowth", "rattata", "eevee"], "sprite": {"m": "Noble", "f": "Villager4"}},
+    {"id": "burglar",      "name": {"m": "Ladrón",       "f": "Ladrona"},      "type_theme": ["fire"],            "starters": ["growlithe", "vulpix", "ponyta"], "sprite": {"m": "NinjaDark", "f": "Woman"}},
+    {"id": "gardener",     "name": {"m": "Jardinero",    "f": "Jardinera"},    "type_theme": ["grass"],           "starters": ["oddish", "bellsprout", "exeggcute"], "sprite": {"m": "ManGreen", "f": "Villager5"}},
+    {"id": "skier",        "name": {"m": "Esquiador",    "f": "Esquiadora"},   "type_theme": ["ice"],             "starters": ["smoochum", "swinub", "snorunt"], "sprite": {"m": "Eskimo", "f": "NinjaEskimo"}},
+    {"id": "dragon_tamer", "name": {"m": "Domadragones", "f": "Domadragones"}, "type_theme": ["dragon"],          "starters": ["dratini", "bagon", "swablu"], "sprite": {"m": "Samurai", "f": "SamuraiBlue"}},
+    {"id": "worker",       "name": {"m": "Operario",     "f": "Operaria"},     "type_theme": ["steel"],           "starters": ["aron", "mawile", "magnemite"], "sprite": {"m": "Knight", "f": "OldWoman"}},
+    {"id": "punk",         "name": {"m": "Pandillero",   "f": "Pandillera"},   "type_theme": ["dark"],            "starters": ["poochyena", "houndour", "murkrow"], "sprite": {"m": "NinjaGray", "f": "NinjaRed2"}},
+    {"id": "dancer",       "name": {"m": "Bailarín",     "f": "Bailarina"},    "type_theme": ["fairy"],           "starters": ["clefairy", "jigglypuff", "snubbull"], "sprite": {"m": "NinjaYellow", "f": "Village6"}}
   ]
 }
