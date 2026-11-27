@@ -8,7 +8,7 @@ Comedia meta. Uso personal; el código debe poder cambiar a criaturas propias si
 - **Lee solo lo que necesitas**: la spec de tu tarea en `docs/specs/` y la sección del GDD que cite. No leas todo `docs/gdd/`.
 - **Datos grandes**: consulta con `jq` o scripts, no abras los 191 JSON de especies.
 - Idioma: código e identificadores en inglés; textos de juego, docs y commits en español.
-- Resolución base 240×160, pixel art, filtro `nearest`. Renderer `gl_compatibility` (web + Android).
+- Resolución base 256×192 (DS), pixel art, filtro `nearest`. Renderer `gl_compatibility` (web + Android).
 
 ## Estructura
 ```
