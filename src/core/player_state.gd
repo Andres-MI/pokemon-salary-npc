@@ -1,0 +1,96 @@
+class_name PlayerState
+extends RefCounted
+## Estado del jugador (puro, serializable).
+
+const MAX_PARTY := 6
+
+var class_id: StringName = &""
+var gender: StringName = &"m"
+var money: int = 0
+var bag: Dictionary = {}  # item_id (String) -> cantidad
+var party: Array[PokemonInstance] = []
+var box: Array[PokemonInstance] = []
+var reputation: int = 0
+
+
+## Partida nueva: dinero y objetos de balance/battle.json -> start, inicial a nivel 5.
+static func new_game(db: GameData, class_id_value: StringName, gender_value: StringName,
+		starter_id: StringName, rng: RandomNumberGenerator) -> PlayerState:
+	var p := PlayerState.new()
+	var start: Dictionary = db.battle_cfg().get("start", {})
+	p.class_id = class_id_value
+	p.gender = gender_value
+	p.money = int(start.get("money", 0))
+	for id: String in start.get("items", {}):
+		p.bag[id] = int(start["items"][id])
+	p.party.append(PokemonInstance.create(db, starter_id, 5, rng))
+	return p
+
+
+## false si el dinero resultante seria negativo (no se aplica).
+func add_money(delta: int) -> bool:
+	if money + delta < 0:
+		return false
+	money += delta
+	return true
+
+
+func add_item(id: StringName, qty: int) -> void:
+	bag[String(id)] = maxi(0, int(bag.get(String(id), 0)) + qty)
+
+
+func item_count(id: StringName) -> int:
+	return int(bag.get(String(id), 0))
+
+
+func use_item(id: StringName) -> bool:
+	if item_count(id) <= 0:
+		return false
+	bag[String(id)] = item_count(id) - 1
+	return true
+
+
+## true si entra en el equipo; false si va a la PC (equipo lleno).
+func add_pokemon(p: PokemonInstance, max_party: int = MAX_PARTY) -> bool:
+	if party.size() < max_party:
+		party.append(p)
+		return true
+	box.append(p)
+	return false
+
+
+func trainer_team_limit(db: GameData) -> int:
+	return db.team_size_for_reputation(reputation)
+
+
+func has_able_pokemon() -> bool:
+	for p: PokemonInstance in party:
+		if not p.is_fainted():
+			return true
+	return false
+
+
+func to_dict() -> Dictionary:
+	var pa: Array = []
+	for p: PokemonInstance in party:
+		pa.append(p.to_dict())
+	var bx: Array = []
+	for p: PokemonInstance in box:
+		bx.append(p.to_dict())
+	return {"class_id": String(class_id), "gender": String(gender), "money": money, "bag": bag.duplicate(),
+		"party": pa, "box": bx, "reputation": reputation}
+
+
+static func from_dict(d: Dictionary, db: GameData) -> PlayerState:
+	var s := PlayerState.new()
+	s.class_id = StringName(d.get("class_id", ""))
+	s.gender = StringName(d.get("gender", "m"))
+	s.money = int(d.get("money", 0))
+	for k: String in d.get("bag", {}):
+		s.bag[k] = int(d["bag"][k])
+	for pd: Dictionary in d.get("party", []):
+		s.party.append(PokemonInstance.from_dict(pd, db))
+	for pd: Dictionary in d.get("box", []):
+		s.box.append(PokemonInstance.from_dict(pd, db))
+	s.reputation = int(d.get("reputation", 0))
+	return s
