@@ -3,8 +3,8 @@
   "classes": [
     {"id": "bug_catcher",  "name": {"m": "Cazabichos",   "f": "Cazabichos"},   "type_theme": ["bug"],             "starters": ["caterpie", "weedle", "venonat"], "sprite": {"m": "bug_catcher", "f": "picnicker"}},
     {"id": "black_belt",   "name": {"m": "Karateka",     "f": "Karateka"},     "type_theme": ["fighting"],        "starters": ["mankey", "machop", "tyrogue"], "sprite": {"m": "black_belt", "f": "crush_girl"}},
-    {"id": "medium",       "name": {"m": "Médium",       "f": "Médium"},       "type_theme": ["ghost", "psychic"], "starters": ["gastly", "abra", "drowzee"], "sprite": {"m": "old_man_2", "f": "channeler"}},
-    {"id": "fisher",       "name": {"m": "Pescador",     "f": "Pescadora"},    "type_theme": ["water"],           "starters": ["magikarp", "goldeen", "poliwag"], "sprite": {"m": "fisher", "f": "swimmer_f_land"}},
+    {"id": "medium",       "name": {"m": "Médium",       "f": "Médium"},       "type_theme": ["ghost", "psychic"], "starters": ["gastly", "gothita", "drowzee"], "sprite": {"m": "channeler", "f": "channeler"}},
+    {"id": "fisher",       "name": {"m": "Pescador",     "f": "Pescadora"},    "type_theme": ["water"],           "starters": ["horsea", "goldeen", "poliwag"], "sprite": {"m": "fisher", "f": "swimmer_f_land"}},
     {"id": "biker",        "name": {"m": "Motorista",    "f": "Motorista"},    "type_theme": ["poison"],          "starters": ["koffing", "grimer", "ekans"], "sprite": {"m": "rocker", "f": "woman_2"}},
     {"id": "bird_keeper",  "name": {"m": "Ornitólogo",   "f": "Ornitóloga"},   "type_theme": ["flying"],          "starters": ["pidgey", "spearow", "doduo"], "sprite": {"m": "boy", "f": "little_girl"}},
     {"id": "hiker",        "name": {"m": "Montañero",    "f": "Montañera"},    "type_theme": ["rock", "ground"],  "starters": ["geodude", "onix", "sandshrew"], "sprite": {"m": "hiker", "f": "woman_3"}},

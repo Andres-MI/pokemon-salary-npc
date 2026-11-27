@@ -39,7 +39,20 @@ static func initial_moves(species_id: StringName, level: int, db: GameData) -> A
 		if int(entry[0]) <= level and not known.has(id) and is_learnable(id, db):
 			known.append(id)
 	var start: int = maxi(0, known.size() - PokemonInstance.MAX_MOVES)
-	return known.slice(start)
+	var result: Array[StringName] = known.slice(start)
+	# Garantiza al menos un movimiento de daño si la especie conoce alguno a este nivel
+	# (si no, el combate no puede avanzar: ni debilitar ni capturar).
+	if not result.any(func(m: StringName) -> bool: return _deals_damage(m, db)):
+		for i: int in range(start - 1, -1, -1):
+			if _deals_damage(known[i], db):
+				result[0] = known[i]
+				break
+	return result
+
+
+static func _deals_damage(move_id: StringName, db: GameData) -> bool:
+	var mv: Dictionary = db.move(move_id)
+	return int(mv.get("power", 0) if mv.get("power") != null else 0) > 0 or mv.get("fixed_damage") != null
 
 
 static func _msg(key: String, params: Dictionary = {}, type: BattleEvent.Type = BattleEvent.Type.MESSAGE) -> BattleEvent:
