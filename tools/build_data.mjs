@@ -17,6 +17,9 @@ const writeJson = (f, obj) => {
 const lc = (s) => s.toLowerCase();
 const errors = [];
 
+// Movimientos de potencia variable (peso, velocidad, PS...): potencia fija aproximada hasta implementarlos.
+const VARIABLE_POWER = { lowkick: 60, heavyslam: 60, gyroball: 60, electroball: 60, flail: 60, reversal: 60, return: 102, beatup: 40 };
+
 // ---------- Roster ----------
 const roster = readJson('roster.json');
 const ids = [];
@@ -118,6 +121,14 @@ for (const [type, moves] of Object.entries(gymRules.signature_moves)) for (const
   else { if (lc(mv.type) !== type) errors.push(`gym_rules: "${m}" es ${mv.type}, no ${type}`); usedMoves.add(mv.id); }
 }
 
+// Cada inicial debe tener algún movimiento de daño a nivel 5 (si no, no puede debilitar ni capturar).
+const STARTER_LEVEL = 5;
+for (const c of classes) for (const st of c.starters) {
+  const sp = speciesOut.find((x) => x.id === st);
+  const hasDamage = sp?.learnset_level.some(([lv, m]) => lv <= STARTER_LEVEL && (Dex.moves.get(m).basePower > 0 || Dex.moves.get(m).damage || m in VARIABLE_POWER));
+  if (sp && !hasDamage) errors.push(`clase ${c.id}: inicial "${st}" no tiene movimientos de daño a nivel ${STARTER_LEVEL}`);
+}
+
 // ---------- Movimientos ----------
 const movesOut = {};
 for (const id of [...usedMoves].sort()) {
@@ -129,7 +140,8 @@ for (const id of [...usedMoves].sort()) {
     name_es: extract.moves[m.id]?.name_es ?? null,
     type: lc(m.type),
     category: lc(m.category),
-    power: m.basePower || null,
+    power: m.basePower || VARIABLE_POWER[m.id] || null,
+    variable_power: m.id in VARIABLE_POWER,
     fixed_damage: typeof m.damage === 'number' ? m.damage : (m.damage === 'level' ? 'level' : null),
     accuracy: m.accuracy === true ? null : m.accuracy,
     pp: m.pp,
