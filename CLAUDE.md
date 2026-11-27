@@ -33,7 +33,7 @@ docs/gdd      diseño   docs/specs  specs por feature   docs/arch  decisiones de
 - Comunicación entre sistemas por señales o autoloads, no por rutas `get_node("../../..")`.
 
 ## Comandos
-- Tests: `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`
+- Tests: `godot --headless --import && godot --headless -s addons/gut/gut_cmdln.gd` (config en `.gutconfig.json`)
 - Datos: `cd tools && npm ci && node build_data.mjs` (regenera `data/species`, `moves.json`, `types.json` desde `@pkmn/dex`; valida roster, clases y gym_rules)
 
 ## Git (gitflow)
