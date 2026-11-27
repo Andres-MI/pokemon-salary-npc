@@ -14,6 +14,16 @@
    "__________",
    "__________",
    "__________"
+  ],
+  "over": [
+   "..........",
+   "..........",
+   ".ea....te.",
+   "..........",
+   ".....M....",
+   "..........",
+   "..........",
+   ".........."
   ]
  },
  "warps": [
@@ -25,15 +35,98 @@
    "to": "pueblo",
    "to_at": [
     4,
-    9
+    16
    ],
    "facing": "down"
   }
  ],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "madre",
+   "sprite": "Woman",
+   "at": [
+    4,
+    4
+   ],
+   "facing": "down",
+   "behavior": "still",
+   "talk": "",
+   "script": "madre"
+  }
+ ],
  "trainers": [],
- "signs": [],
+ "signs": [
+  {
+   "at": [
+    7,
+    2
+   ],
+   "text": "dlg_cartel_casa"
+  },
+  {
+   "at": [
+    1,
+    2
+   ],
+   "text": "dlg_cartel_casa"
+  },
+  {
+   "at": [
+    8,
+    2
+   ],
+   "text": "dlg_cartel_casa"
+  }
+ ],
  "items": [],
- "triggers": [],
- "scripts": {}
+ "triggers": [
+  {
+   "rect": [
+    3,
+    6,
+    3,
+    1
+   ],
+   "script": "madre",
+   "if_not_flag": "got_start_kit"
+  }
+ ],
+ "scripts": {
+  "madre": [
+   {
+    "cmd": "if_flag",
+    "flag": "got_start_kit",
+    "goto": "vuelta"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_madre_inicio",
+    "who": "madre"
+   },
+   {
+    "cmd": "start_kit"
+   },
+   {
+    "cmd": "set_flag",
+    "flag": "got_start_kit"
+   },
+   {
+    "cmd": "goto",
+    "goto": "fin"
+   },
+   {
+    "cmd": "label",
+    "name": "vuelta"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_madre_vuelta",
+    "who": "madre"
+   },
+   {
+    "cmd": "label",
+    "name": "fin"
+   }
+  ]
+ }
 }

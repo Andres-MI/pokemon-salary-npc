@@ -1,0 +1,135 @@
+{
+ "id": "centro",
+ "name_es": "Centro Pokémon",
+ "encounter_zone": "",
+ "outdoor": false,
+ "fill": "_",
+ "respawn_at": [
+  5,
+  8
+ ],
+ "layers": {
+  "ground": [
+   "WWWWWWWWWWWW",
+   "wwwwwwwwwwww",
+   "____________",
+   "____________",
+   "____________",
+   "____________",
+   "____________",
+   "____________",
+   "____________",
+   "____________"
+  ],
+  "over": [
+   "............",
+   "............",
+   "..u......ut.",
+   "..XM..M..X..",
+   "............",
+   "............",
+   "........o...",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [
+  {
+   "at": [
+    5,
+    9
+   ],
+   "to": "pueblo",
+   "to_at": [
+    10,
+    11
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    6,
+    9
+   ],
+   "to": "pueblo",
+   "to_at": [
+    10,
+    11
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "enfermera",
+   "sprite": "Princess",
+   "at": [
+    5,
+    2
+   ],
+   "facing": "down",
+   "behavior": "still",
+   "script": "enfermera"
+  },
+  {
+   "id": "espera",
+   "sprite": "OldMan3",
+   "at": [
+    7,
+    6
+   ],
+   "facing": "right",
+   "behavior": "look_around",
+   "talk": "dlg_centro_espera"
+  }
+ ],
+ "trainers": [],
+ "signs": [
+  {
+   "at": [
+    10,
+    2
+   ],
+   "script": "pc"
+  }
+ ],
+ "items": [],
+ "triggers": [],
+ "scripts": {
+  "pc": [
+   {
+    "cmd": "pc"
+   }
+  ],
+  "enfermera": [
+   {
+    "cmd": "say",
+    "text": "dlg_enfermera_saludo",
+    "who": "enfermera"
+   },
+   {
+    "cmd": "ask",
+    "text": "dlg_enfermera_cobro",
+    "yes": "curar",
+    "no": "adios"
+   },
+   {
+    "cmd": "label",
+    "name": "curar"
+   },
+   {
+    "cmd": "heal"
+   },
+   {
+    "cmd": "label",
+    "name": "adios"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_enfermera_adios",
+    "who": "enfermera"
+   }
+  ]
+ }
+}

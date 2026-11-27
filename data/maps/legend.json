@@ -243,6 +243,145 @@
   "X": {
    "solid": true,
    "note": "limite invisible, sin tile"
+  },
+  "P": {
+   "ts": "nature",
+   "atlas": [
+    2,
+    0
+   ],
+   "size": [
+    2,
+    2
+   ],
+   "solid": true,
+   "note": "pino 2x2"
+  },
+  "b": {
+   "ts": "nature",
+   "atlas": [
+    1,
+    10
+   ],
+   "under": ",",
+   "solid": true,
+   "note": "arbusto (valla)"
+  },
+  "f": {
+   "ts": "nature",
+   "atlas": [
+    0,
+    11
+   ],
+   "under": ",",
+   "note": "girasol"
+  },
+  "g": {
+   "ts": "nature",
+   "atlas": [
+    1,
+    11
+   ],
+   "under": ",",
+   "note": "girasol 2"
+  },
+  "c": {
+   "ts": "nature",
+   "atlas": [
+    2,
+    11
+   ],
+   "under": ",",
+   "note": "trebol"
+  },
+  "t": {
+   "ts": "house",
+   "atlas": [
+    7,
+    3
+   ],
+   "solid": true,
+   "note": "tele / ordenador (mueble marron con pantalla)"
+  },
+  "e": {
+   "ts": "house",
+   "atlas": [
+    1,
+    3
+   ],
+   "solid": true,
+   "note": "estanteria"
+  },
+  "a": {
+   "ts": "house",
+   "atlas": [
+    2,
+    3
+   ],
+   "solid": true,
+   "note": "armario"
+  },
+  "o": {
+   "ts": "house",
+   "atlas": [
+    2,
+    4
+   ],
+   "size": [
+    2,
+    1
+   ],
+   "solid": true,
+   "note": "sofa rojo 2x1"
+  },
+  "M": {
+   "ts": "house",
+   "atlas": [
+    16,
+    16
+   ],
+   "size": [
+    3,
+    1
+   ],
+   "solid": true,
+   "note": "mostrador 3x1"
+  },
+  "u": {
+   "ts": "house",
+   "atlas": [
+    21,
+    12
+   ],
+   "solid": true,
+   "note": "pocion roja (estante)"
+  },
+  "v": {
+   "ts": "house",
+   "atlas": [
+    21,
+    14
+   ],
+   "solid": true,
+   "note": "pocion verde (estante)"
+  },
+  "q": {
+   "ts": "house",
+   "atlas": [
+    16,
+    13
+   ],
+   "solid": true,
+   "note": "cesta de pescado"
+  },
+  "Q": {
+   "ts": "house",
+   "atlas": [
+    18,
+    13
+   ],
+   "solid": true,
+   "note": "cesta de manzanas"
   }
  }
 }
