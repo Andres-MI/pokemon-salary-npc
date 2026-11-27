@@ -4,8 +4,13 @@ extends Node
 signal money_changed(total: int)
 signal party_changed()
 signal bag_changed()
+signal reputation_changed(value: int)
+signal flag_changed(flag: String)
 
 var player: PlayerState = PlayerState.new()
+var world: WorldState:
+	get:
+		return player.world
 
 
 func new_game(class_id: StringName, gender: StringName, starter_id: StringName) -> void:
@@ -20,6 +25,16 @@ func add_money(delta: int) -> bool:
 	if ok:
 		money_changed.emit(player.money)
 	return ok
+
+
+func add_reputation(delta: int) -> void:
+	player.reputation = maxi(0, player.reputation + delta)
+	reputation_changed.emit(player.reputation)
+
+
+func set_flag(flag: String) -> void:
+	player.world.set_flag(flag)
+	flag_changed.emit(flag)
 
 
 func add_item(id: StringName, qty: int) -> void:

@@ -1,0 +1,13 @@
+{
+  "_doc": "Overworld (fase 2). Cifras provisionales hasta simulacion.",
+  "walk_s": 0.25,
+  "run_s": 0.125,
+  "turn_s": 0.1,
+  "fade_s": 0.2,
+  "encounter_chance_walk": 0.10,
+  "encounter_chance_run": 0.10,
+  "start": {"map": "casa", "cell": [4, 5], "facing": "down"},
+  "prize_per_level": 50,
+  "reputation": {"trainer": 4, "elegido": 8, "elegido_loss": 1},
+  "fine_pct": {"trainer": 15, "elegido": 25}
+}
