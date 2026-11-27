@@ -1,0 +1,101 @@
+{
+  "id": "shellder",
+  "num": 90,
+  "gen": 1,
+  "name_en": "Shellder",
+  "name_es": null,
+  "types": [
+    "water"
+  ],
+  "base_stats": {
+    "hp": 30,
+    "atk": 65,
+    "def": 100,
+    "spa": 45,
+    "spd": 25,
+    "spe": 40
+  },
+  "bst": 305,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 4,
+  "family": "shellder",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "cloyster",
+      "method": "useItem",
+      "level": null,
+      "item": "waterstone",
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "watergun"
+    ],
+    [
+      4,
+      "withdraw"
+    ],
+    [
+      8,
+      "iceshard"
+    ],
+    [
+      12,
+      "leer"
+    ],
+    [
+      16,
+      "whirlpool"
+    ],
+    [
+      20,
+      "supersonic"
+    ],
+    [
+      24,
+      "aurorabeam"
+    ],
+    [
+      28,
+      "protect"
+    ],
+    [
+      32,
+      "razorshell"
+    ],
+    [
+      36,
+      "irondefense"
+    ],
+    [
+      40,
+      "icebeam"
+    ],
+    [
+      44,
+      "shellsmash"
+    ],
+    [
+      48,
+      "hydropump"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 61,
+    "growth_rate": "medium_fast"
+  }
+}

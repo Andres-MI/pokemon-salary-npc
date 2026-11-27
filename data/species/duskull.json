@@ -1,0 +1,97 @@
+{
+  "id": "duskull",
+  "num": 355,
+  "gen": 3,
+  "name_en": "Duskull",
+  "name_es": null,
+  "types": [
+    "ghost"
+  ],
+  "base_stats": {
+    "hp": 20,
+    "atk": 40,
+    "def": 90,
+    "spa": 30,
+    "spd": 90,
+    "spe": 25
+  },
+  "bst": 295,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 15,
+  "family": "duskull",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "dusclops",
+      "method": "level",
+      "level": 37,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "astonish"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      4,
+      "disable"
+    ],
+    [
+      8,
+      "shadowsneak"
+    ],
+    [
+      12,
+      "confuseray"
+    ],
+    [
+      16,
+      "nightshade"
+    ],
+    [
+      20,
+      "payback"
+    ],
+    [
+      24,
+      "willowisp"
+    ],
+    [
+      28,
+      "meanlook"
+    ],
+    [
+      32,
+      "hex"
+    ],
+    [
+      36,
+      "curse"
+    ],
+    [
+      40,
+      "shadowball"
+    ],
+    [
+      44,
+      "futuresight"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 59,
+    "growth_rate": "medium_fast"
+  }
+}

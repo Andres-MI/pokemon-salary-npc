@@ -1,0 +1,98 @@
+{
+  "id": "venonat",
+  "num": 48,
+  "gen": 1,
+  "name_en": "Venonat",
+  "name_es": null,
+  "types": [
+    "bug",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 55,
+    "def": 50,
+    "spa": 40,
+    "spd": 55,
+    "spe": 45
+  },
+  "bst": 305,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 30,
+  "family": "venonat",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "venomoth",
+      "method": "level",
+      "level": 31,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "disable"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      5,
+      "supersonic"
+    ],
+    [
+      11,
+      "confusion"
+    ],
+    [
+      13,
+      "poisonpowder"
+    ],
+    [
+      17,
+      "psybeam"
+    ],
+    [
+      23,
+      "stunspore"
+    ],
+    [
+      25,
+      "bugbuzz"
+    ],
+    [
+      29,
+      "sleeppowder"
+    ],
+    [
+      35,
+      "leechlife"
+    ],
+    [
+      37,
+      "zenheadbutt"
+    ],
+    [
+      41,
+      "poisonfang"
+    ],
+    [
+      47,
+      "psychic"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 61,
+    "growth_rate": "medium_fast"
+  }
+}

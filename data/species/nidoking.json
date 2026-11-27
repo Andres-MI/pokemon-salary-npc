@@ -1,0 +1,94 @@
+{
+  "id": "nidoking",
+  "num": 34,
+  "gen": 1,
+  "name_en": "Nidoking",
+  "name_es": null,
+  "types": [
+    "poison",
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 81,
+    "atk": 102,
+    "def": 77,
+    "spa": 85,
+    "spd": 75,
+    "spe": 85
+  },
+  "bst": 505,
+  "gender_ratio": {
+    "m": 1,
+    "f": 0
+  },
+  "weight_kg": 62,
+  "family": "nidoranm",
+  "prevo": "nidorino",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "megahorn"
+    ],
+    [
+      1,
+      "doublekick"
+    ],
+    [
+      1,
+      "earthpower"
+    ],
+    [
+      1,
+      "flatter"
+    ],
+    [
+      1,
+      "focusenergy"
+    ],
+    [
+      1,
+      "furyattack"
+    ],
+    [
+      1,
+      "helpinghand"
+    ],
+    [
+      1,
+      "hornattack"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "peck"
+    ],
+    [
+      1,
+      "poisonjab"
+    ],
+    [
+      1,
+      "poisonsting"
+    ],
+    [
+      1,
+      "toxic"
+    ],
+    [
+      1,
+      "toxicspikes"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 227,
+    "growth_rate": "medium_fast"
+  }
+}

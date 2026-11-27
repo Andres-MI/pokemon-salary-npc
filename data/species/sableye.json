@@ -1,0 +1,106 @@
+{
+  "id": "sableye",
+  "num": 302,
+  "gen": 3,
+  "name_en": "Sableye",
+  "name_es": null,
+  "types": [
+    "dark",
+    "ghost"
+  ],
+  "base_stats": {
+    "hp": 50,
+    "atk": 75,
+    "def": 75,
+    "spa": 65,
+    "spd": 65,
+    "spe": 50
+  },
+  "bst": 380,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 11,
+  "family": "sableye",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      3,
+      "astonish"
+    ],
+    [
+      9,
+      "shadowsneak"
+    ],
+    [
+      12,
+      "fakeout"
+    ],
+    [
+      15,
+      "disable"
+    ],
+    [
+      18,
+      "detect"
+    ],
+    [
+      21,
+      "nightshade"
+    ],
+    [
+      24,
+      "furyswipes"
+    ],
+    [
+      27,
+      "knockoff"
+    ],
+    [
+      30,
+      "quash"
+    ],
+    [
+      33,
+      "shadowclaw"
+    ],
+    [
+      36,
+      "meanlook"
+    ],
+    [
+      39,
+      "powergem"
+    ],
+    [
+      42,
+      "zenheadbutt"
+    ],
+    [
+      45,
+      "shadowball"
+    ],
+    [
+      48,
+      "foulplay"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 75,
+    "base_exp": 171,
+    "growth_rate": "medium_fast"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "bagon",
+  "num": 371,
+  "gen": 3,
+  "name_en": "Bagon",
+  "name_es": null,
+  "types": [
+    "dragon"
+  ],
+  "base_stats": {
+    "hp": 45,
+    "atk": 75,
+    "def": 60,
+    "spa": 40,
+    "spd": 30,
+    "spe": 50
+  },
+  "bst": 300,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 42.1,
+  "family": "bagon",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "shelgon",
+      "method": "level",
+      "level": 30,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "ember"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      5,
+      "bite"
+    ],
+    [
+      10,
+      "dragonbreath"
+    ],
+    [
+      15,
+      "headbutt"
+    ],
+    [
+      20,
+      "scaryface"
+    ],
+    [
+      25,
+      "crunch"
+    ],
+    [
+      31,
+      "dragonclaw"
+    ],
+    [
+      35,
+      "zenheadbutt"
+    ],
+    [
+      40,
+      "focusenergy"
+    ],
+    [
+      45,
+      "flamethrower"
+    ],
+    [
+      50,
+      "outrage"
+    ],
+    [
+      55,
+      "doubleedge"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 60,
+    "growth_rate": "slow"
+  }
+}

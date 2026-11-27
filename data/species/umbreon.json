@@ -1,0 +1,133 @@
+{
+  "id": "umbreon",
+  "num": 197,
+  "gen": 2,
+  "name_en": "Umbreon",
+  "name_es": null,
+  "types": [
+    "dark"
+  ],
+  "base_stats": {
+    "hp": 95,
+    "atk": 65,
+    "def": 110,
+    "spa": 60,
+    "spd": 130,
+    "spe": 65
+  },
+  "bst": 525,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 27,
+  "family": "eevee",
+  "prevo": "eevee",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "snarl"
+    ],
+    [
+      1,
+      "batonpass"
+    ],
+    [
+      1,
+      "bite"
+    ],
+    [
+      1,
+      "charm"
+    ],
+    [
+      1,
+      "copycat"
+    ],
+    [
+      1,
+      "covet"
+    ],
+    [
+      1,
+      "doubleedge"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "helpinghand"
+    ],
+    [
+      1,
+      "swift"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      1,
+      "takedown"
+    ],
+    [
+      5,
+      "sandattack"
+    ],
+    [
+      10,
+      "quickattack"
+    ],
+    [
+      15,
+      "babydolleyes"
+    ],
+    [
+      20,
+      "confuseray"
+    ],
+    [
+      25,
+      "assurance"
+    ],
+    [
+      30,
+      "moonlight"
+    ],
+    [
+      35,
+      "guardswap"
+    ],
+    [
+      40,
+      "darkpulse"
+    ],
+    [
+      45,
+      "screech"
+    ],
+    [
+      50,
+      "meanlook"
+    ],
+    [
+      55,
+      "lastresort"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 236,
+    "growth_rate": "medium_fast"
+  }
+}

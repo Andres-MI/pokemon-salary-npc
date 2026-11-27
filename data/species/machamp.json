@@ -1,0 +1,101 @@
+{
+  "id": "machamp",
+  "num": 68,
+  "gen": 1,
+  "name_en": "Machamp",
+  "name_es": null,
+  "types": [
+    "fighting"
+  ],
+  "base_stats": {
+    "hp": 90,
+    "atk": 130,
+    "def": 80,
+    "spa": 65,
+    "spd": 85,
+    "spe": 55
+  },
+  "bst": 505,
+  "gender_ratio": {
+    "m": 0.75,
+    "f": 0.25
+  },
+  "weight_kg": 130,
+  "family": "machop",
+  "prevo": "machoke",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "focusenergy"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "lowkick"
+    ],
+    [
+      1,
+      "revenge"
+    ],
+    [
+      1,
+      "wideguard"
+    ],
+    [
+      12,
+      "lowsweep"
+    ],
+    [
+      16,
+      "knockoff"
+    ],
+    [
+      20,
+      "scaryface"
+    ],
+    [
+      24,
+      "vitalthrow"
+    ],
+    [
+      31,
+      "strength"
+    ],
+    [
+      36,
+      "dualchop"
+    ],
+    [
+      42,
+      "bulkup"
+    ],
+    [
+      48,
+      "seismictoss"
+    ],
+    [
+      54,
+      "dynamicpunch"
+    ],
+    [
+      60,
+      "crosschop"
+    ],
+    [
+      66,
+      "doubleedge"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 227,
+    "growth_rate": "medium_fast"
+  }
+}

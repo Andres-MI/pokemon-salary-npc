@@ -1,0 +1,98 @@
+{
+  "id": "farfetchd",
+  "num": 83,
+  "gen": 1,
+  "name_en": "Farfetch’d",
+  "name_es": null,
+  "types": [
+    "normal",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 52,
+    "atk": 90,
+    "def": 55,
+    "spa": 58,
+    "spd": 62,
+    "spe": 60
+  },
+  "bst": 377,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 15,
+  "family": "farfetchd",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "peck"
+    ],
+    [
+      1,
+      "sandattack"
+    ],
+    [
+      5,
+      "leer"
+    ],
+    [
+      10,
+      "furycutter"
+    ],
+    [
+      15,
+      "cut"
+    ],
+    [
+      20,
+      "aerialace"
+    ],
+    [
+      25,
+      "aircutter"
+    ],
+    [
+      30,
+      "knockoff"
+    ],
+    [
+      35,
+      "falseswipe"
+    ],
+    [
+      40,
+      "slash"
+    ],
+    [
+      45,
+      "swordsdance"
+    ],
+    [
+      50,
+      "airslash"
+    ],
+    [
+      55,
+      "leafblade"
+    ],
+    [
+      60,
+      "agility"
+    ],
+    [
+      65,
+      "bravebird"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 75,
+    "base_exp": 170,
+    "growth_rate": "medium_fast"
+  }
+}

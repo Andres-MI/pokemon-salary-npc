@@ -1,0 +1,97 @@
+{
+  "id": "nidoranm",
+  "num": 32,
+  "gen": 1,
+  "name_en": "Nidoran-M",
+  "name_es": null,
+  "types": [
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 46,
+    "atk": 57,
+    "def": 40,
+    "spa": 40,
+    "spd": 40,
+    "spe": 50
+  },
+  "bst": 273,
+  "gender_ratio": {
+    "m": 1,
+    "f": 0
+  },
+  "weight_kg": 9,
+  "family": "nidoranm",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "nidorino",
+      "method": "level",
+      "level": 16,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "poisonsting"
+    ],
+    [
+      5,
+      "peck"
+    ],
+    [
+      10,
+      "focusenergy"
+    ],
+    [
+      15,
+      "furyattack"
+    ],
+    [
+      20,
+      "toxicspikes"
+    ],
+    [
+      25,
+      "doublekick"
+    ],
+    [
+      30,
+      "hornattack"
+    ],
+    [
+      35,
+      "helpinghand"
+    ],
+    [
+      40,
+      "toxic"
+    ],
+    [
+      45,
+      "flatter"
+    ],
+    [
+      50,
+      "poisonjab"
+    ],
+    [
+      55,
+      "earthpower"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 55,
+    "growth_rate": "medium_fast"
+  }
+}

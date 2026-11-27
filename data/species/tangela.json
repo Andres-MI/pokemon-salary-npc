@@ -1,0 +1,101 @@
+{
+  "id": "tangela",
+  "num": 114,
+  "gen": 1,
+  "name_en": "Tangela",
+  "name_es": null,
+  "types": [
+    "grass"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 55,
+    "def": 115,
+    "spa": 100,
+    "spd": 40,
+    "spe": 60
+  },
+  "bst": 435,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 35,
+  "family": "tangela",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "absorb"
+    ],
+    [
+      1,
+      "bind"
+    ],
+    [
+      4,
+      "stunspore"
+    ],
+    [
+      8,
+      "growth"
+    ],
+    [
+      12,
+      "megadrain"
+    ],
+    [
+      16,
+      "vinewhip"
+    ],
+    [
+      20,
+      "poisonpowder"
+    ],
+    [
+      24,
+      "ancientpower"
+    ],
+    [
+      28,
+      "knockoff"
+    ],
+    [
+      32,
+      "gigadrain"
+    ],
+    [
+      36,
+      "sleeppowder"
+    ],
+    [
+      40,
+      "slam"
+    ],
+    [
+      44,
+      "tickle"
+    ],
+    [
+      48,
+      "powerwhip"
+    ],
+    [
+      52,
+      "ingrain"
+    ],
+    [
+      56,
+      "grassyterrain"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 87,
+    "growth_rate": "medium_fast"
+  }
+}

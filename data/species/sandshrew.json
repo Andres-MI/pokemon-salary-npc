@@ -1,0 +1,113 @@
+{
+  "id": "sandshrew",
+  "num": 27,
+  "gen": 1,
+  "name_en": "Sandshrew",
+  "name_es": null,
+  "types": [
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 50,
+    "atk": 75,
+    "def": 85,
+    "spa": 20,
+    "spd": 30,
+    "spe": 40
+  },
+  "bst": 300,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 12,
+  "family": "sandshrew",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "sandslash",
+      "method": "level",
+      "level": 22,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "defensecurl"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      3,
+      "poisonsting"
+    ],
+    [
+      6,
+      "sandattack"
+    ],
+    [
+      9,
+      "rollout"
+    ],
+    [
+      12,
+      "furycutter"
+    ],
+    [
+      15,
+      "rapidspin"
+    ],
+    [
+      18,
+      "bulldoze"
+    ],
+    [
+      21,
+      "swift"
+    ],
+    [
+      24,
+      "furyswipes"
+    ],
+    [
+      27,
+      "agility"
+    ],
+    [
+      30,
+      "slash"
+    ],
+    [
+      33,
+      "dig"
+    ],
+    [
+      36,
+      "gyroball"
+    ],
+    [
+      39,
+      "swordsdance"
+    ],
+    [
+      42,
+      "sandstorm"
+    ],
+    [
+      45,
+      "earthquake"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 60,
+    "growth_rate": "medium_fast"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "mewtwo",
+  "num": 150,
+  "gen": 1,
+  "name_en": "Mewtwo",
+  "name_es": null,
+  "types": [
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 106,
+    "atk": 110,
+    "def": 90,
+    "spa": 154,
+    "spd": 90,
+    "spe": 130
+  },
+  "bst": 680,
+  "gender_ratio": null,
+  "weight_kg": 122,
+  "family": "mewtwo",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": false,
+  "learnset_level": [
+    [
+      1,
+      "confusion"
+    ],
+    [
+      1,
+      "disable"
+    ],
+    [
+      1,
+      "lifedew"
+    ],
+    [
+      1,
+      "swift"
+    ],
+    [
+      8,
+      "ancientpower"
+    ],
+    [
+      16,
+      "psychocut"
+    ],
+    [
+      24,
+      "safeguard"
+    ],
+    [
+      32,
+      "amnesia"
+    ],
+    [
+      40,
+      "aurasphere"
+    ],
+    [
+      48,
+      "psychic"
+    ],
+    [
+      56,
+      "guardswap"
+    ],
+    [
+      56,
+      "powerswap"
+    ],
+    [
+      64,
+      "mist"
+    ],
+    [
+      72,
+      "psystrike"
+    ],
+    [
+      80,
+      "recover"
+    ],
+    [
+      88,
+      "futuresight"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 306,
+    "growth_rate": "slow"
+  }
+}

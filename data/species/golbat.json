@@ -1,0 +1,94 @@
+{
+  "id": "golbat",
+  "num": 42,
+  "gen": 1,
+  "name_en": "Golbat",
+  "name_es": null,
+  "types": [
+    "poison",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 75,
+    "atk": 80,
+    "def": 70,
+    "spa": 65,
+    "spd": 75,
+    "spe": 90
+  },
+  "bst": 455,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 55,
+  "family": "zubat",
+  "prevo": "zubat",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "absorb"
+    ],
+    [
+      1,
+      "astonish"
+    ],
+    [
+      1,
+      "meanlook"
+    ],
+    [
+      1,
+      "screech"
+    ],
+    [
+      1,
+      "supersonic"
+    ],
+    [
+      15,
+      "poisonfang"
+    ],
+    [
+      20,
+      "quickguard"
+    ],
+    [
+      27,
+      "aircutter"
+    ],
+    [
+      34,
+      "bite"
+    ],
+    [
+      41,
+      "haze"
+    ],
+    [
+      48,
+      "venoshock"
+    ],
+    [
+      55,
+      "confuseray"
+    ],
+    [
+      62,
+      "airslash"
+    ],
+    [
+      69,
+      "leechlife"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 120,
+    "base_exp": 91,
+    "growth_rate": "medium_fast"
+  }
+}

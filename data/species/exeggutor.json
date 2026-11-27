@@ -1,0 +1,114 @@
+{
+  "id": "exeggutor",
+  "num": 103,
+  "gen": 1,
+  "name_en": "Exeggutor",
+  "name_es": null,
+  "types": [
+    "grass",
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 95,
+    "atk": 95,
+    "def": 85,
+    "spa": 125,
+    "spd": 75,
+    "spe": 55
+  },
+  "bst": 530,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 120,
+  "family": "exeggcute",
+  "prevo": "exeggcute",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "stomp"
+    ],
+    [
+      1,
+      "absorb"
+    ],
+    [
+      1,
+      "bulletseed"
+    ],
+    [
+      1,
+      "confusion"
+    ],
+    [
+      1,
+      "extrasensory"
+    ],
+    [
+      1,
+      "gigadrain"
+    ],
+    [
+      1,
+      "growth"
+    ],
+    [
+      1,
+      "hypnosis"
+    ],
+    [
+      1,
+      "leafstorm"
+    ],
+    [
+      1,
+      "leechseed"
+    ],
+    [
+      1,
+      "megadrain"
+    ],
+    [
+      1,
+      "psyshock"
+    ],
+    [
+      1,
+      "reflect"
+    ],
+    [
+      1,
+      "seedbomb"
+    ],
+    [
+      1,
+      "solarbeam"
+    ],
+    [
+      1,
+      "synthesis"
+    ],
+    [
+      1,
+      "uproar"
+    ],
+    [
+      1,
+      "woodhammer"
+    ],
+    [
+      1,
+      "worryseed"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 239,
+    "growth_rate": "medium_fast"
+  }
+}

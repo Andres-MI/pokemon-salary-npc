@@ -1,0 +1,113 @@
+{
+  "id": "dusclops",
+  "num": 356,
+  "gen": 3,
+  "name_en": "Dusclops",
+  "name_es": null,
+  "types": [
+    "ghost"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 70,
+    "def": 130,
+    "spa": 60,
+    "spd": 130,
+    "spe": 25
+  },
+  "bst": 455,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 30.6,
+  "family": "duskull",
+  "prevo": "duskull",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "shadowpunch"
+    ],
+    [
+      1,
+      "astonish"
+    ],
+    [
+      1,
+      "bind"
+    ],
+    [
+      1,
+      "disable"
+    ],
+    [
+      1,
+      "firepunch"
+    ],
+    [
+      1,
+      "gravity"
+    ],
+    [
+      1,
+      "icepunch"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "shadowsneak"
+    ],
+    [
+      1,
+      "thunderpunch"
+    ],
+    [
+      12,
+      "confuseray"
+    ],
+    [
+      16,
+      "nightshade"
+    ],
+    [
+      20,
+      "payback"
+    ],
+    [
+      24,
+      "willowisp"
+    ],
+    [
+      28,
+      "meanlook"
+    ],
+    [
+      32,
+      "hex"
+    ],
+    [
+      36,
+      "curse"
+    ],
+    [
+      42,
+      "shadowball"
+    ],
+    [
+      48,
+      "futuresight"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 120,
+    "base_exp": 91,
+    "growth_rate": "medium_fast"
+  }
+}

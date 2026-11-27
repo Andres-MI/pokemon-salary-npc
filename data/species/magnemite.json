@@ -1,0 +1,103 @@
+{
+  "id": "magnemite",
+  "num": 81,
+  "gen": 1,
+  "name_en": "Magnemite",
+  "name_es": null,
+  "types": [
+    "electric",
+    "steel"
+  ],
+  "base_stats": {
+    "hp": 25,
+    "atk": 35,
+    "def": 70,
+    "spa": 95,
+    "spd": 55,
+    "spe": 45
+  },
+  "bst": 325,
+  "gender_ratio": null,
+  "weight_kg": 6,
+  "family": "magnemite",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "magneton",
+      "method": "level",
+      "level": 30,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "thundershock"
+    ],
+    [
+      4,
+      "supersonic"
+    ],
+    [
+      8,
+      "thunderwave"
+    ],
+    [
+      12,
+      "electroball"
+    ],
+    [
+      16,
+      "gyroball"
+    ],
+    [
+      20,
+      "spark"
+    ],
+    [
+      24,
+      "screech"
+    ],
+    [
+      28,
+      "magnetrise"
+    ],
+    [
+      32,
+      "flashcannon"
+    ],
+    [
+      36,
+      "discharge"
+    ],
+    [
+      40,
+      "metalsound"
+    ],
+    [
+      44,
+      "lightscreen"
+    ],
+    [
+      48,
+      "lockon"
+    ],
+    [
+      52,
+      "zapcannon"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 65,
+    "growth_rate": "medium_fast"
+  }
+}

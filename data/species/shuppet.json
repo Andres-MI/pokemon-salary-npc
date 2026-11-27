@@ -1,0 +1,97 @@
+{
+  "id": "shuppet",
+  "num": 353,
+  "gen": 3,
+  "name_en": "Shuppet",
+  "name_es": null,
+  "types": [
+    "ghost"
+  ],
+  "base_stats": {
+    "hp": 44,
+    "atk": 75,
+    "def": 35,
+    "spa": 63,
+    "spd": 33,
+    "spe": 45
+  },
+  "bst": 295,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 2.3,
+  "family": "shuppet",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "banette",
+      "method": "level",
+      "level": 37,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "astonish"
+    ],
+    [
+      4,
+      "screech"
+    ],
+    [
+      7,
+      "nightshade"
+    ],
+    [
+      10,
+      "spite"
+    ],
+    [
+      16,
+      "willowisp"
+    ],
+    [
+      19,
+      "shadowsneak"
+    ],
+    [
+      22,
+      "hex"
+    ],
+    [
+      26,
+      "curse"
+    ],
+    [
+      30,
+      "shadowball"
+    ],
+    [
+      34,
+      "roleplay"
+    ],
+    [
+      38,
+      "suckerpunch"
+    ],
+    [
+      42,
+      "trick"
+    ],
+    [
+      48,
+      "phantomforce"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 59,
+    "growth_rate": "medium_fast"
+  }
+}

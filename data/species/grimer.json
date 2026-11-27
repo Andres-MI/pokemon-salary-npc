@@ -1,0 +1,109 @@
+{
+  "id": "grimer",
+  "num": 88,
+  "gen": 1,
+  "name_en": "Grimer",
+  "name_es": null,
+  "types": [
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 80,
+    "atk": 80,
+    "def": 50,
+    "spa": 40,
+    "spd": 50,
+    "spe": 25
+  },
+  "bst": 325,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 30,
+  "family": "grimer",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "muk",
+      "method": "level",
+      "level": 38,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "poisongas"
+    ],
+    [
+      1,
+      "pound"
+    ],
+    [
+      4,
+      "harden"
+    ],
+    [
+      7,
+      "mudslap"
+    ],
+    [
+      12,
+      "disable"
+    ],
+    [
+      15,
+      "sludge"
+    ],
+    [
+      18,
+      "mudshot"
+    ],
+    [
+      21,
+      "minimize"
+    ],
+    [
+      26,
+      "toxic"
+    ],
+    [
+      29,
+      "sludgebomb"
+    ],
+    [
+      32,
+      "sludgewave"
+    ],
+    [
+      37,
+      "screech"
+    ],
+    [
+      40,
+      "gunkshot"
+    ],
+    [
+      43,
+      "acidarmor"
+    ],
+    [
+      46,
+      "belch"
+    ],
+    [
+      48,
+      "memento"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 65,
+    "growth_rate": "medium_fast"
+  }
+}

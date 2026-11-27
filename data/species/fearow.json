@@ -1,0 +1,94 @@
+{
+  "id": "fearow",
+  "num": 22,
+  "gen": 1,
+  "name_en": "Fearow",
+  "name_es": null,
+  "types": [
+    "normal",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 90,
+    "def": 65,
+    "spa": 61,
+    "spd": 61,
+    "spe": 100
+  },
+  "bst": 442,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 38,
+  "family": "spearow",
+  "prevo": "spearow",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "drillrun"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "peck"
+    ],
+    [
+      1,
+      "pluck"
+    ],
+    [
+      1,
+      "pursuit"
+    ],
+    [
+      11,
+      "furyattack"
+    ],
+    [
+      15,
+      "aerialace"
+    ],
+    [
+      18,
+      "mirrormove"
+    ],
+    [
+      23,
+      "assurance"
+    ],
+    [
+      27,
+      "agility"
+    ],
+    [
+      32,
+      "focusenergy"
+    ],
+    [
+      36,
+      "roost"
+    ],
+    [
+      41,
+      "drillpeck"
+    ]
+  ],
+  "learnset_source_gen": 7,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 199,
+    "growth_rate": "medium_fast"
+  }
+}

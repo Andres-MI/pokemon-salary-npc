@@ -1,0 +1,85 @@
+{
+  "id": "seaking",
+  "num": 119,
+  "gen": 1,
+  "name_en": "Seaking",
+  "name_es": null,
+  "types": [
+    "water"
+  ],
+  "base_stats": {
+    "hp": 80,
+    "atk": 92,
+    "def": 65,
+    "spa": 65,
+    "spd": 80,
+    "spe": 68
+  },
+  "bst": 450,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 39,
+  "family": "goldeen",
+  "prevo": "goldeen",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "peck"
+    ],
+    [
+      1,
+      "supersonic"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      1,
+      "waterpulse"
+    ],
+    [
+      15,
+      "hornattack"
+    ],
+    [
+      20,
+      "agility"
+    ],
+    [
+      25,
+      "aquaring"
+    ],
+    [
+      30,
+      "flail"
+    ],
+    [
+      37,
+      "waterfall"
+    ],
+    [
+      44,
+      "soak"
+    ],
+    [
+      51,
+      "megahorn"
+    ],
+    [
+      58,
+      "horndrill"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 203,
+    "growth_rate": "medium_fast"
+  }
+}

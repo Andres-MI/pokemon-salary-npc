@@ -1,0 +1,106 @@
+{
+  "id": "scizor",
+  "num": 212,
+  "gen": 2,
+  "name_en": "Scizor",
+  "name_es": null,
+  "types": [
+    "bug",
+    "steel"
+  ],
+  "base_stats": {
+    "hp": 70,
+    "atk": 130,
+    "def": 100,
+    "spa": 55,
+    "spd": 80,
+    "spe": 65
+  },
+  "bst": 500,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 118,
+  "family": "scyther",
+  "prevo": "scyther",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "bulletpunch"
+    ],
+    [
+      1,
+      "agility"
+    ],
+    [
+      1,
+      "airslash"
+    ],
+    [
+      1,
+      "falseswipe"
+    ],
+    [
+      1,
+      "furycutter"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "quickattack"
+    ],
+    [
+      1,
+      "wingattack"
+    ],
+    [
+      12,
+      "metalclaw"
+    ],
+    [
+      16,
+      "doubleteam"
+    ],
+    [
+      20,
+      "doublehit"
+    ],
+    [
+      24,
+      "slash"
+    ],
+    [
+      28,
+      "focusenergy"
+    ],
+    [
+      32,
+      "irondefense"
+    ],
+    [
+      36,
+      "ironhead"
+    ],
+    [
+      40,
+      "xscissor"
+    ],
+    [
+      44,
+      "swordsdance"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 225,
+    "growth_rate": "medium_fast"
+  }
+}

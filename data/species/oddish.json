@@ -1,0 +1,102 @@
+{
+  "id": "oddish",
+  "num": 43,
+  "gen": 1,
+  "name_en": "Oddish",
+  "name_es": null,
+  "types": [
+    "grass",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 45,
+    "atk": 50,
+    "def": 55,
+    "spa": 75,
+    "spd": 65,
+    "spe": 30
+  },
+  "bst": 320,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 5.4,
+  "family": "oddish",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "gloom",
+      "method": "level",
+      "level": 21,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "absorb"
+    ],
+    [
+      1,
+      "growth"
+    ],
+    [
+      4,
+      "acid"
+    ],
+    [
+      8,
+      "sweetscent"
+    ],
+    [
+      12,
+      "megadrain"
+    ],
+    [
+      14,
+      "poisonpowder"
+    ],
+    [
+      16,
+      "stunspore"
+    ],
+    [
+      18,
+      "sleeppowder"
+    ],
+    [
+      20,
+      "gigadrain"
+    ],
+    [
+      24,
+      "toxic"
+    ],
+    [
+      28,
+      "moonblast"
+    ],
+    [
+      32,
+      "grassyterrain"
+    ],
+    [
+      36,
+      "moonlight"
+    ],
+    [
+      40,
+      "petaldance"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 64,
+    "growth_rate": "medium_fast"
+  }
+}

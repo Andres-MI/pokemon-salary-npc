@@ -1,0 +1,97 @@
+{
+  "id": "nidoranf",
+  "num": 29,
+  "gen": 1,
+  "name_en": "Nidoran-F",
+  "name_es": null,
+  "types": [
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 55,
+    "atk": 47,
+    "def": 52,
+    "spa": 40,
+    "spd": 40,
+    "spe": 41
+  },
+  "bst": 275,
+  "gender_ratio": {
+    "m": 0,
+    "f": 1
+  },
+  "weight_kg": 7,
+  "family": "nidoranf",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "nidorina",
+      "method": "level",
+      "level": 16,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "poisonsting"
+    ],
+    [
+      5,
+      "scratch"
+    ],
+    [
+      10,
+      "tailwhip"
+    ],
+    [
+      15,
+      "furyswipes"
+    ],
+    [
+      20,
+      "toxicspikes"
+    ],
+    [
+      25,
+      "doublekick"
+    ],
+    [
+      30,
+      "bite"
+    ],
+    [
+      35,
+      "helpinghand"
+    ],
+    [
+      40,
+      "toxic"
+    ],
+    [
+      45,
+      "flatter"
+    ],
+    [
+      50,
+      "crunch"
+    ],
+    [
+      55,
+      "earthpower"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 190,
+    "base_exp": 55,
+    "growth_rate": "medium_fast"
+  }
+}

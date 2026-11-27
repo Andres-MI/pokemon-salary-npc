@@ -1,0 +1,101 @@
+{
+  "id": "golduck",
+  "num": 55,
+  "gen": 1,
+  "name_en": "Golduck",
+  "name_es": null,
+  "types": [
+    "water"
+  ],
+  "base_stats": {
+    "hp": 80,
+    "atk": 82,
+    "def": 78,
+    "spa": 95,
+    "spd": 80,
+    "spe": 85
+  },
+  "bst": 500,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 76.6,
+  "family": "psyduck",
+  "prevo": "psyduck",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "aquajet"
+    ],
+    [
+      1,
+      "confusion"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      1,
+      "watergun"
+    ],
+    [
+      9,
+      "furyswipes"
+    ],
+    [
+      12,
+      "waterpulse"
+    ],
+    [
+      15,
+      "disable"
+    ],
+    [
+      18,
+      "zenheadbutt"
+    ],
+    [
+      21,
+      "screech"
+    ],
+    [
+      24,
+      "aquatail"
+    ],
+    [
+      27,
+      "soak"
+    ],
+    [
+      30,
+      "psychup"
+    ],
+    [
+      36,
+      "amnesia"
+    ],
+    [
+      40,
+      "hydropump"
+    ],
+    [
+      45,
+      "wonderroom"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 225,
+    "growth_rate": "medium_fast"
+  }
+}

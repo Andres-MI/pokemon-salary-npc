@@ -1,0 +1,33 @@
+{
+  "_doc": "Reglas de composición del gimnasio y límite de equipo. Ver docs/gdd/05-gimnasio.md y 04-combate-equipo.md",
+  "type_majority_ratio": 0.5,
+  "majority_strict": true,
+  "max_wildcards": 1,
+  "team_size_by_reputation": [
+    {"min_reputation": 0,  "team_size": 2},
+    {"min_reputation": 20, "team_size": 3},
+    {"min_reputation": 40, "team_size": 4},
+    {"min_reputation": 60, "team_size": 5},
+    {"min_reputation": 80, "team_size": 6}
+  ],
+  "signature_moves": {
+    "normal":   ["hyperbeam", "bodyslam", "return"],
+    "fire":     ["flamethrower", "fireblast", "firepunch"],
+    "water":    ["surf", "hydropump", "waterfall"],
+    "grass":    ["solarbeam", "gigadrain", "razorleaf"],
+    "electric": ["thunderbolt", "thunder", "thunderpunch"],
+    "ice":      ["icebeam", "blizzard", "icepunch"],
+    "fighting": ["brickbreak", "dynamicpunch", "focuspunch"],
+    "poison":   ["sludgebomb", "poisonjab", "toxic"],
+    "ground":   ["earthquake", "dig", "mudslap"],
+    "flying":   ["fly", "aerialace", "wingattack"],
+    "psychic":  ["psychic", "psybeam", "calmmind"],
+    "bug":      ["xscissor", "signalbeam", "megahorn"],
+    "rock":     ["rockslide", "rocktomb", "stoneedge"],
+    "ghost":    ["shadowball", "shadowclaw", "nightshade"],
+    "dragon":   ["dragonrage", "dragonclaw", "outrage", "dragonbreath", "dragonpulse"],
+    "dark":     ["crunch", "bite", "darkpulse"],
+    "steel":    ["irontail", "steelwing", "flashcannon"],
+    "fairy":    ["moonblast", "dazzlinggleam", "playrough"]
+  }
+}

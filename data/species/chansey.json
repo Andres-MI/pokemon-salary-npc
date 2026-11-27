@@ -1,0 +1,117 @@
+{
+  "id": "chansey",
+  "num": 113,
+  "gen": 1,
+  "name_en": "Chansey",
+  "name_es": null,
+  "types": [
+    "normal"
+  ],
+  "base_stats": {
+    "hp": 250,
+    "atk": 5,
+    "def": 5,
+    "spa": 35,
+    "spd": 105,
+    "spe": 50
+  },
+  "bst": 450,
+  "gender_ratio": {
+    "m": 0,
+    "f": 1
+  },
+  "weight_kg": 34.6,
+  "family": "happiny",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "charm"
+    ],
+    [
+      1,
+      "copycat"
+    ],
+    [
+      1,
+      "covet"
+    ],
+    [
+      1,
+      "defensecurl"
+    ],
+    [
+      1,
+      "disarmingvoice"
+    ],
+    [
+      1,
+      "pound"
+    ],
+    [
+      1,
+      "sweetkiss"
+    ],
+    [
+      4,
+      "tailwhip"
+    ],
+    [
+      8,
+      "echoedvoice"
+    ],
+    [
+      12,
+      "lifedew"
+    ],
+    [
+      16,
+      "sing"
+    ],
+    [
+      20,
+      "fling"
+    ],
+    [
+      24,
+      "takedown"
+    ],
+    [
+      28,
+      "healpulse"
+    ],
+    [
+      32,
+      "helpinghand"
+    ],
+    [
+      36,
+      "lightscreen"
+    ],
+    [
+      40,
+      "doubleedge"
+    ],
+    [
+      44,
+      "softboiled"
+    ],
+    [
+      48,
+      "lastresort"
+    ],
+    [
+      52,
+      "healingwish"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 120,
+    "base_exp": 90,
+    "growth_rate": "medium_fast"
+  }
+}

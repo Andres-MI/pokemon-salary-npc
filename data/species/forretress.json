@@ -1,0 +1,110 @@
+{
+  "id": "forretress",
+  "num": 205,
+  "gen": 2,
+  "name_en": "Forretress",
+  "name_es": null,
+  "types": [
+    "bug",
+    "steel"
+  ],
+  "base_stats": {
+    "hp": 75,
+    "atk": 90,
+    "def": 140,
+    "spa": 60,
+    "spd": 60,
+    "spe": 40
+  },
+  "bst": 465,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 125.8,
+  "family": "pineco",
+  "prevo": "pineco",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "heavyslam"
+    ],
+    [
+      1,
+      "bugbite"
+    ],
+    [
+      1,
+      "magnetrise"
+    ],
+    [
+      1,
+      "protect"
+    ],
+    [
+      1,
+      "selfdestruct"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "toxicspikes"
+    ],
+    [
+      1,
+      "zapcannon"
+    ],
+    [
+      12,
+      "takedown"
+    ],
+    [
+      17,
+      "rapidspin"
+    ],
+    [
+      20,
+      "rollout"
+    ],
+    [
+      23,
+      "curse"
+    ],
+    [
+      28,
+      "spikes"
+    ],
+    [
+      32,
+      "payback"
+    ],
+    [
+      36,
+      "explosion"
+    ],
+    [
+      42,
+      "irondefense"
+    ],
+    [
+      46,
+      "gyroball"
+    ],
+    [
+      50,
+      "doubleedge"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "provisional": {
+    "_nota": "Valores derivados, NO oficiales. Pendiente de sustituir por datos reales.",
+    "catch_rate": 45,
+    "base_exp": 209,
+    "growth_rate": "medium_fast"
+  }
+}
