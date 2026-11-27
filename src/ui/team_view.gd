@@ -26,7 +26,7 @@ func _show_list() -> void:
 		for ln: String in UIKit.party_line(p).split("\n"):
 			lines.append(ln)
 		lines[0] = "%d. %s" % [i + 1, lines[0]]
-		var b: Button = UIKit.rich_button(UIKit.texture(UIKit.sprite_path(p.species_id, "front")), 24, lines, 30, 8)
+		var b: Button = UIKit.rich_button(UIKit.texture(UIKit.sprite_path(p.species_id, "front")), 48, lines, 60, UITheme.FONT_SMALL)
 		b.pressed.connect(_show_detail.bind(i))
 		(sl[1] as VBoxContainer).add_child(b)
 	content.add_child(UIKit.button("Volver", _on_back))
@@ -41,26 +41,26 @@ func _show_detail(i: int) -> void:
 	var sp: Dictionary = db.species(p.species_id)
 	var top := HBoxContainer.new()
 	content.add_child(top)
-	top.add_child(UIKit.sprite(p.species_id, "front", 48))
+	top.add_child(UIKit.sprite(p.species_id, "front", 96))
 	var info: VBoxContainer = VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(info)
-	info.add_child(UIKit.label("%s  Nv%d" % [p.name_es(db), p.level], 10, UITheme.FOCUS))
-	info.add_child(UIKit.label("Tipo: %s" % UIKit.types_text(p.types(db)), 8))
+	info.add_child(UIKit.label("%s  Nv%d" % [p.name_es(db), p.level], UITheme.FONT_SIZE, UITheme.FOCUS))
+	info.add_child(UIKit.label("Tipo: %s" % UIKit.types_text(p.types(db)), UITheme.FONT_SMALL))
 	var nxt: String = "máx."
 	if p.level < int(db.battle_cfg().get("max_level", 100)):
 		var need: int = ExpCalc.exp_for_level(StringName(sp.get("growth_rate", "medium")), p.level + 1)
 		nxt = "%d" % maxi(0, need - p.exp)
-	info.add_child(UIKit.label("Exp %d (sig. nivel: %s)" % [p.exp, nxt], 8))
+	info.add_child(UIKit.label("Exp %d (sig. nivel: %s)" % [p.exp, nxt], UITheme.FONT_SMALL))
 	var st: String = UIKit.status_text(p.status)
-	info.add_child(UIKit.label("PS %d/%d  %s" % [p.hp, p.max_hp(), st if st != "" else "Sano"], 8))
+	info.add_child(UIKit.label("PS %d/%d  %s" % [p.hp, p.max_hp(), st if st != "" else "Sano"], UITheme.FONT_SMALL))
 	var s: Dictionary = p.stats
 	content.add_child(UIKit.label("Atq %d  Def %d  AtE %d  DfE %d  Vel %d" % [
-		int(s.get("atk", 0)), int(s.get("def", 0)), int(s.get("spa", 0)), int(s.get("spd", 0)), int(s.get("spe", 0))], 8))
+		int(s.get("atk", 0)), int(s.get("def", 0)), int(s.get("spa", 0)), int(s.get("spd", 0)), int(s.get("spe", 0))], UITheme.FONT_SMALL))
 	for m: MoveSlot in p.moves:
 		var mv: Dictionary = db.move(m.id)
 		content.add_child(UIKit.label("- %s (%s)  PP %d/%d" % [UIKit.move_name(m.id),
-			UIKit.type_name(String(mv.get("type", ""))), m.pp, m.max_pp], 8))
+			UIKit.type_name(String(mv.get("type", ""))), m.pp, m.max_pp], UITheme.FONT_SMALL))
 	var fill := Control.new()
 	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(fill)
@@ -90,4 +90,4 @@ func _on_back() -> void:
 	if detail_index >= 0:
 		_show_list()
 	else:
-		SceneRouter.goto(&"hub")
+		SceneRouter.go_back(&"overworld")

@@ -1,7 +1,7 @@
 class_name Overlay
 extends CanvasLayer
 ## Modal a pantalla completa. Vive en su propia CanvasLayer: el foco por flechas no se
-## escapa a la pantalla de debajo. Esc/X cierran si `cancelable`.
+## escapa a la pantalla de debajo. ui_cancel (Esc/X) cierra si `cancelable`.
 
 signal cancelled()
 
@@ -21,7 +21,7 @@ func _init() -> void:
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(panel)
 	box = VBoxContainer.new()
-	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 5)
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 5 * UITheme.S)
 	root.add_child(box)
 
 
@@ -37,12 +37,5 @@ func _cancel() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		_cancel()
-		root.get_viewport().set_input_as_handled()
-
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	var k := event as InputEventKey
-	if k != null and k.pressed and not k.echo and k.keycode == KEY_X:
 		_cancel()
 		root.get_viewport().set_input_as_handled()

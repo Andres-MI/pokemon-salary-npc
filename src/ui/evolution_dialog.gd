@@ -20,13 +20,13 @@ func _ask() -> void:
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	var pics := HBoxContainer.new()
 	pics.alignment = BoxContainer.ALIGNMENT_CENTER
-	pics.add_child(UIKit.sprite(_p.species_id, "front", 64))
-	var arrow: Label = UIKit.label("->", 12, UITheme.FOCUS)
+	pics.add_child(UIKit.sprite(_p.species_id, "front", 128))
+	var arrow: Label = UIKit.label("->", UITheme.FONT_TITLE, UITheme.FOCUS)
 	arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	pics.add_child(arrow)
-	pics.add_child(UIKit.sprite(_to, "front", 64))
+	pics.add_child(UIKit.sprite(_to, "front", 128))
 	box.add_child(pics)
-	var l: Label = UIKit.label(UIKit.msg("evolving", {"name": _p.name_es(UIKit.db())}), 10, UITheme.TEXT, true)
+	var l: Label = UIKit.label(UIKit.msg("evolving", {"name": _p.name_es(UIKit.db())}), UITheme.FONT_SIZE, UITheme.TEXT, true)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(l)
 	var row := HBoxContainer.new()
@@ -45,10 +45,10 @@ func _on_yes() -> void:
 	Progression.evolve(_p, _to, UIKit.db())
 	UIKit.clear(box)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	var pic := UIKit.sprite(_p.species_id, "front", 64)
+	var pic := UIKit.sprite(_p.species_id, "front", 128)
 	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(pic)
-	var l: Label = UIKit.label(UIKit.msg("evolved_into", {"name": old_name, "to": _p.name_es(UIKit.db())}), 10, UITheme.TEXT, true)
+	var l: Label = UIKit.label(UIKit.msg("evolved_into", {"name": old_name, "to": _p.name_es(UIKit.db())}), UITheme.FONT_SIZE, UITheme.TEXT, true)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(l)
 	box.add_child(UIKit.button("Continuar", func() -> void: finished.emit(true)))
@@ -58,7 +58,7 @@ func _on_yes() -> void:
 func _on_no() -> void:
 	UIKit.clear(box)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	var l: Label = UIKit.label(UIKit.msg("evolve_cancel", {"name": _p.name_es(UIKit.db())}), 10, UITheme.TEXT, true)
+	var l: Label = UIKit.label(UIKit.msg("evolve_cancel", {"name": _p.name_es(UIKit.db())}), UITheme.FONT_SIZE, UITheme.TEXT, true)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(l)
 	box.add_child(UIKit.button("Continuar", func() -> void: finished.emit(false)))

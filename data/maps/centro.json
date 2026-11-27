@@ -1,0 +1,147 @@
+{
+ "id": "centro",
+ "name_es": "Centro Pokémon",
+ "encounter_zone": "",
+ "outdoor": false,
+ "fill": "Ķ",
+ "respawn_at": [
+  7,
+  7
+ ],
+ "layers": {
+  "ground": [
+   "ķĸĹĺĻĻĻļĽĻĻľĿŀŁ",
+   "łŃńŅņŇňŉŊŋŌōŎŏŐ",
+   "őŒœŔŕŖŗŘřŚśŜŝŞş",
+   "ŠšššŢţţŤţţťŦššŧ",
+   "ŠšššŨŞŞŞŞŞŞũššš",
+   "ŪūššššŬŭŮššůŰšš",
+   "űŲššššųŴŵššŶŷŸů",
+   "ŹźššššŻżŽššžſŦŰ",
+   "ƀšššššƁƂƃššŨŞũƄ",
+   "ĶĶĶĶĶĶƅƆƇĶĶĶĶĶĶ"
+  ],
+  "over": [
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "..............."
+  ]
+ },
+ "warps": [
+  {
+   "at": [
+    6,
+    8
+   ],
+   "to": "pueblo",
+   "to_at": [
+    7,
+    17
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    7,
+    8
+   ],
+   "to": "pueblo",
+   "to_at": [
+    7,
+    17
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    8,
+    8
+   ],
+   "to": "pueblo",
+   "to_at": [
+    7,
+    17
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "enfermera",
+   "sprite": "nurse",
+   "at": [
+    7,
+    2
+   ],
+   "facing": "down",
+   "behavior": "still",
+   "script": "enfermera"
+  },
+  {
+   "id": "espera",
+   "sprite": "old_man_1",
+   "at": [
+    10,
+    6
+   ],
+   "facing": "left",
+   "behavior": "look_around",
+   "talk": "dlg_centro_espera"
+  }
+ ],
+ "trainers": [],
+ "signs": [
+  {
+   "at": [
+    11,
+    2
+   ],
+   "script": "pc"
+  }
+ ],
+ "items": [],
+ "triggers": [],
+ "scripts": {
+  "pc": [
+   {
+    "cmd": "pc"
+   }
+  ],
+  "enfermera": [
+   {
+    "cmd": "say",
+    "text": "dlg_enfermera_saludo",
+    "who": "enfermera"
+   },
+   {
+    "cmd": "ask",
+    "text": "dlg_enfermera_cobro",
+    "yes": "curar",
+    "no": "adios"
+   },
+   {
+    "cmd": "label",
+    "name": "curar"
+   },
+   {
+    "cmd": "heal"
+   },
+   {
+    "cmd": "label",
+    "name": "adios"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_enfermera_adios",
+    "who": "enfermera"
+   }
+  ]
+ }
+}

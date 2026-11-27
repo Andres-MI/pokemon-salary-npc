@@ -1,0 +1,9 @@
+{
+ "_doc": "Formato de las hojas de personaje del overworld. Tira horizontal de fotogramas de frame_size (si la hoja es mas baja, el alto es el de la hoja). Los pies quedan en la casilla (el sprite se sube alto-16 px). idle = fotograma quieto por direccion; walk = ciclo de andar; mirror = direccion que se obtiene reflejando otra. Si la hoja no tiene fotogramas de andar, anda sin animar.",
+ "root": "res://assets/ripped/frlg/people/",
+ "frame_size": [16, 32],
+ "fps": 8,
+ "idle": {"down": 0, "up": 1, "left": 2},
+ "walk": {"down": [3, 0, 4, 0], "up": [5, 1, 6, 1], "left": [7, 2, 8, 2]},
+ "mirror": {"right": "left"}
+}

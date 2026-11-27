@@ -4,6 +4,7 @@ extends Screen
 ## El orden de seleccion es el orden de salida.
 
 var trainer_id: StringName = &""
+var return_to: StringName = &""  # overworld: te han retado, no se puede volver atras
 var limit: int = 1
 var selected: Array[int] = []
 var go_button: Button
@@ -14,11 +15,12 @@ var _rows: Array[Button] = []
 func _build() -> void:
 	var args: Dictionary = SceneRouter.take_args()
 	trainer_id = StringName(args.get("trainer_id", ""))
+	return_to = StringName(args.get("return_to", ""))
 	var party: Array[PokemonInstance] = GameState.player.party
 	limit = mini(GameState.trainer_team_limit(), BattleFactory.eligible_indices(party).size())
 	limit = maxi(1, limit)
 	root_box.add_child(title_label("¿A quién sacas?"))
-	info = UIKit.label("", 8, UITheme.TEXT_DIM, true)
+	info = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT_DIM, true)
 	root_box.add_child(info)
 	var sl: Array = UIKit.scroll_list()
 	root_box.add_child(sl[0])
@@ -27,7 +29,7 @@ func _build() -> void:
 		var lines: Array[String] = []
 		for ln: String in UIKit.party_line(p).split("\n"):
 			lines.append(ln)
-		var b: Button = UIKit.rich_button(UIKit.texture(UIKit.sprite_path(p.species_id, "front")), 24, lines, 30, 8)
+		var b: Button = UIKit.rich_button(UIKit.texture(UIKit.sprite_path(p.species_id, "front")), 48, lines, 60, UITheme.FONT_SMALL)
 		UIKit.dim_button(b, p.is_fainted())
 		b.pressed.connect(_toggle.bind(i))
 		(sl[1] as VBoxContainer).add_child(b)
@@ -37,9 +39,10 @@ func _build() -> void:
 	go_button = UIKit.button("Combatir", _go)
 	go_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(go_button)
-	var back: Button = UIKit.button("Volver", _on_back)
-	back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(back)
+	if return_to == &"":
+		var back: Button = UIKit.button("Volver", _on_back)
+		back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(back)
 	_refresh()
 
 
@@ -70,8 +73,9 @@ func _go() -> void:
 	if picked.is_empty():
 		info.text = "Selección no válida."
 		return
-	SceneRouter.goto(&"battle", {"mode": "trainer", "trainer_id": trainer_id, "picked": selected.duplicate()})
+	SceneRouter.goto(&"battle", {"mode": "trainer", "trainer_id": trainer_id, "picked": selected.duplicate(), "return_to": return_to})
 
 
 func _on_back() -> void:
-	SceneRouter.goto(&"hub")
+	if return_to == &"":
+		SceneRouter.go_back(&"overworld")

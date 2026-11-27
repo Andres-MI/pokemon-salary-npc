@@ -6,13 +6,14 @@ const REP_STEP := 20
 
 var info: Label
 var status: Label
+var touch_button: Button
 
 
 func _build() -> void:
-	var t: Label = UIKit.label("[PRUEBA] Opciones de depuración", 10, Color(1.0, 0.6, 0.3))
+	var t: Label = UIKit.label("[PRUEBA] Opciones de depuración", UITheme.FONT_SIZE, Color(1.0, 0.6, 0.3))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_box.add_child(t)
-	status = UIKit.label("", 8, UITheme.TEXT)
+	status = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT)
 	root_box.add_child(status)
 	var sl: Array = UIKit.scroll_list()
 	root_box.add_child(sl[0])
@@ -26,11 +27,22 @@ func _build() -> void:
 	list.add_child(UIKit.button("+5 %s" % _item_name(heal), _add_item.bind(heal, 5)))
 	list.add_child(UIKit.button("Curar equipo gratis", _heal))
 	list.add_child(UIKit.button("+5 niveles al primero", _level_up))
+	touch_button = UIKit.button("", _toggle_touch)
+	list.add_child(touch_button)
 	list.add_child(UIKit.button("Reiniciar partida", _reset))
-	info = UIKit.label("", 8, UITheme.TEXT, true)
+	info = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT, true)
 	root_box.add_child(info)
 	root_box.add_child(UIKit.button("Volver", _on_back))
 	_refresh()
+
+
+func _toggle_touch() -> void:
+	TouchControls.force_visible = not TouchControls.force_visible
+	_refresh_touch_button()
+
+
+func _refresh_touch_button() -> void:
+	touch_button.text = "Controles táctiles: %s" % ("visibles" if TouchControls.force_visible else "automático")
 
 
 func _first_item_of_type(kind: String) -> StringName:
@@ -46,6 +58,7 @@ func _item_name(id: StringName) -> String:
 
 
 func _refresh() -> void:
+	_refresh_touch_button()
 	var pl: PlayerState = GameState.player
 	status.text = "Dinero %d  Rep. %d  Límite de equipo %d" % [pl.money, pl.reputation, GameState.trainer_team_limit()]
 
@@ -107,4 +120,4 @@ func _reset() -> void:
 
 
 func _on_back() -> void:
-	SceneRouter.goto(&"hub")
+	SceneRouter.go_back(&"overworld")

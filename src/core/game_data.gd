@@ -15,6 +15,7 @@ var _items: Dictionary = {}
 var _items_loaded: bool = false
 var _encounters: Dictionary = {}
 var _trainers: Dictionary = {}
+var _shops: Dictionary = {}
 var _balance: Dictionary = {}
 var _dialogue: Dictionary = {}
 var _gym_rules: Dictionary = {}
@@ -134,6 +135,16 @@ func trainer(id: StringName) -> Dictionary:
 		if row is Dictionary:
 			_trainers[key] = row
 	return _trainers.get(key, {})
+
+
+## data/shops/<id>.json -> {"id", "items": {item_id: precio}}
+func shop(id: StringName) -> Dictionary:
+	var key := String(id)
+	if not _shops.has(key) and _from_disk:
+		var row: Variant = read_json("%sshops/%s.json" % [DATA_ROOT, key])
+		if row is Dictionary:
+			_shops[key] = row
+	return _shops.get(key, {})
 
 
 ## data/balance/<file>.json

@@ -93,10 +93,16 @@ static func trainer(db: GameData, trainer_id: StringName, full_party: Array[Poke
 		pool[j] = tmp
 	var enemy: BattleSide = state.side(BattleState.ENEMY)
 	var count: int = mini(int(row.get("team_size", 2)), pool.size())
+	# "levels": [min, max] = nivel fijo del entrenador (no escala con el jugador); si no, el de arriba.
+	var range_lv: Array = row.get("levels", [])
+	var level_sum: int = 0
 	for i: int in count:
-		enemy.party.append(PokemonInstance.create(db, StringName(pool[i]), level, rng))
+		var lv: int = level if range_lv.size() < 2 else rng.randi_range(int(range_lv[0]), int(range_lv[1]))
+		level_sum += lv
+		enemy.party.append(PokemonInstance.create(db, StringName(pool[i]), lv, rng))
 	enemy.bag = row.get("items", {}).duplicate()
 	enemy.trainer_name = String(row.get("name_es", ""))
-	state.prize_money = int(row.get("prize_per_level", 0)) * level
+	var prize_level: int = level if range_lv.size() < 2 else level_sum / maxi(1, count)
+	state.prize_money = int(row.get("prize_per_level", 0)) * prize_level
 	var ai: BattleAI = TrainerAI.new() if String(row.get("ai", "")) == "typical_player" else WildAI.new()
 	return _engine(db, state, rng, ai)

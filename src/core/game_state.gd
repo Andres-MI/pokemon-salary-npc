@@ -4,12 +4,18 @@ extends Node
 signal money_changed(total: int)
 signal party_changed()
 signal bag_changed()
+signal reputation_changed(value: int)
+signal flag_changed(flag: String)
 
 var player: PlayerState = PlayerState.new()
+var world: WorldState:
+	get:
+		return player.world
 
 
+## Partida nueva. Sin dinero ni mochila: los entrega la madre en la casa (comando start_kit).
 func new_game(class_id: StringName, gender: StringName, starter_id: StringName) -> void:
-	player = PlayerState.new_game(DataDB.data, class_id, gender, starter_id, RandomNumberGenerator.new())
+	player = PlayerState.new_game(DataDB.data, class_id, gender, starter_id, RandomNumberGenerator.new(), false)
 	money_changed.emit(player.money)
 	party_changed.emit()
 	bag_changed.emit()
@@ -20,6 +26,24 @@ func add_money(delta: int) -> bool:
 	if ok:
 		money_changed.emit(player.money)
 	return ok
+
+
+func add_reputation(delta: int) -> void:
+	player.reputation = maxi(0, player.reputation + delta)
+	reputation_changed.emit(player.reputation)
+
+
+## Reputacion/flags tras un combate del overworld (ver OverworldRules). Devuelve el cambio de reputacion.
+func apply_overworld_result(cmd: Dictionary, won: bool) -> int:
+	var delta: int = OverworldRules.apply_battle_result(player, cmd, won, DataDB.balance(&"overworld"))
+	if delta != 0:
+		reputation_changed.emit(player.reputation)
+	return delta
+
+
+func set_flag(flag: String) -> void:
+	player.world.set_flag(flag)
+	flag_changed.emit(flag)
 
 
 func add_item(id: StringName, qty: int) -> void:
@@ -91,6 +115,8 @@ func visit_center() -> int:
 ## Aplica premio/multa/captura de un combate terminado.
 func apply_battle_outcome(state: BattleState) -> Dictionary:
 	var result: Dictionary = BattleOutcome.apply(state, player)
+	player.world.last_battle = {"won": state.outcome == BattleState.Outcome.WIN,
+		"lost": state.outcome == BattleState.Outcome.LOSE, "wild": state.is_wild}
 	money_changed.emit(player.money)
 	party_changed.emit()
 	bag_changed.emit()

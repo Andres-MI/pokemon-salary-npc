@@ -11,20 +11,32 @@ var bag: Dictionary = {}  # item_id (String) -> cantidad
 var party: Array[PokemonInstance] = []
 var box: Array[PokemonInstance] = []
 var reputation: int = 0
+var world: WorldState = WorldState.new()
 
 
 ## Partida nueva: dinero y objetos de balance/battle.json -> start, inicial a nivel 5.
 static func new_game(db: GameData, class_id_value: StringName, gender_value: StringName,
-		starter_id: StringName, rng: RandomNumberGenerator) -> PlayerState:
+		starter_id: StringName, rng: RandomNumberGenerator, grant_start_kit: bool = true) -> PlayerState:
 	var p := PlayerState.new()
-	var start: Dictionary = db.battle_cfg().get("start", {})
 	p.class_id = class_id_value
 	p.gender = gender_value
-	p.money = int(start.get("money", 0))
-	for id: String in start.get("items", {}):
-		p.bag[id] = int(start["items"][id])
+	if grant_start_kit:
+		p.grant_start_kit(db)
 	p.party.append(PokemonInstance.create(db, starter_id, 5, rng))
+	var st: Dictionary = db.balance(&"overworld").get("start", {})
+	p.world.map_id = StringName(st.get("map", ""))
+	var c: Array = st.get("cell", [0, 0])
+	p.world.cell = Vector2i(int(c[0]), int(c[1]))
+	p.world.facing = Dir.from_name(String(st.get("facing", "down")))
 	return p
+
+
+## Dinero y objetos iniciales de balance/battle.json -> start (la madre los entrega en el juego).
+func grant_start_kit(db: GameData) -> void:
+	var start: Dictionary = db.battle_cfg().get("start", {})
+	money += int(start.get("money", 0))
+	for id: String in start.get("items", {}):
+		bag[id] = int(bag.get(id, 0)) + int(start["items"][id])
 
 
 ## false si el dinero resultante seria negativo (no se aplica).
@@ -114,7 +126,7 @@ func to_dict() -> Dictionary:
 	for p: PokemonInstance in box:
 		bx.append(p.to_dict())
 	return {"class_id": String(class_id), "gender": String(gender), "money": money, "bag": bag.duplicate(),
-		"party": pa, "box": bx, "reputation": reputation}
+		"party": pa, "box": bx, "reputation": reputation, "world": world.to_dict()}
 
 
 static func from_dict(d: Dictionary, db: GameData) -> PlayerState:
@@ -129,4 +141,5 @@ static func from_dict(d: Dictionary, db: GameData) -> PlayerState:
 	for pd: Dictionary in d.get("box", []):
 		s.box.append(PokemonInstance.from_dict(pd, db))
 	s.reputation = int(d.get("reputation", 0))
+	s.world = WorldState.from_dict(d.get("world", {}))
 	return s

@@ -23,23 +23,23 @@ func _build() -> void:
 	for id: Variant in starters:
 		var sid := StringName(id)
 		var sp: Dictionary = UIKit.db().species(sid)
-		var b: Button = UIKit.rich_button(null, 0, [], 120)
+		var b: Button = UIKit.rich_button(null, 0, [], 240)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(_choose.bind(sid))
 		var v := VBoxContainer.new()
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 3)
+		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 3 * UITheme.S)
 		v.alignment = BoxContainer.ALIGNMENT_CENTER
 		for c: Node in b.get_children():
 			b.remove_child(c)
 			c.queue_free()
-		var pic: TextureRect = UIKit.sprite(sid, "front", 72)
+		var pic: TextureRect = UIKit.sprite(sid, "front", 144)
 		v.add_child(pic)
-		var n: Label = UIKit.label(String(sp.get("name_es", "")), 10)
+		var n: Label = UIKit.label(String(sp.get("name_es", "")), UITheme.FONT_SIZE)
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_child(n)
-		var t: Label = UIKit.label(UIKit.types_text(sp.get("types", [])), 8, UITheme.TEXT_DIM)
+		var t: Label = UIKit.label(UIKit.types_text(sp.get("types", [])), UITheme.FONT_SMALL, UITheme.TEXT_DIM)
 		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_child(t)
@@ -54,7 +54,7 @@ func _choose(starter_id: StringName) -> void:
 		UIKit.texture(UIKit.sprite_path(starter_id, "front")))
 	if ok:
 		GameState.new_game(class_id, gender, starter_id)
-		SceneRouter.goto(&"hub")
+		SceneRouter.goto(&"overworld")
 
 
 func _on_back() -> void:

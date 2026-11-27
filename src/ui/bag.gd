@@ -11,7 +11,7 @@ func _build() -> void:
 	var sl: Array = UIKit.scroll_list()
 	root_box.add_child(sl[0])
 	list_box = sl[1]
-	info = UIKit.label("", 8, UITheme.TEXT, true)
+	info = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT, true)
 	root_box.add_child(info)
 	root_box.add_child(UIKit.button("Volver", _on_back))
 	_refresh()
@@ -31,7 +31,7 @@ func _refresh() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		list_box.add_child(b)
 	if list_box.get_child_count() == 0:
-		list_box.add_child(UIKit.label("La mochila está vacía.", 10, UITheme.TEXT_DIM))
+		list_box.add_child(UIKit.label("La mochila está vacía.", UITheme.FONT_SIZE, UITheme.TEXT_DIM))
 	UIKit.focus_first.call_deferred(list_box)
 
 
@@ -56,4 +56,4 @@ func _use(id: StringName) -> void:
 
 
 func _on_back() -> void:
-	SceneRouter.goto(&"hub")
+	SceneRouter.go_back(&"overworld")
