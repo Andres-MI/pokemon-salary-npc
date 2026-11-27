@@ -1,0 +1,112 @@
+{
+  "id": "snubbull",
+  "num": 209,
+  "gen": 2,
+  "name_en": "Snubbull",
+  "name_es": "Snubbull",
+  "genus_es": "Pokémon Hada",
+  "types": [
+    "fairy"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 80,
+    "def": 50,
+    "spa": 40,
+    "spd": 40,
+    "spe": 30
+  },
+  "bst": 300,
+  "gender_ratio": {
+    "m": 0.25,
+    "f": 0.75
+  },
+  "weight_kg": 7.8,
+  "family": "snubbull",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "granbull",
+      "method": "level",
+      "level": 23,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "charm"
+    ],
+    [
+      1,
+      "firefang"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "icefang"
+    ],
+    [
+      1,
+      "scaryface"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      1,
+      "thunderfang"
+    ],
+    [
+      7,
+      "bite"
+    ],
+    [
+      13,
+      "lick"
+    ],
+    [
+      19,
+      "headbutt"
+    ],
+    [
+      25,
+      "roar"
+    ],
+    [
+      31,
+      "lastresort"
+    ],
+    [
+      37,
+      "playrough"
+    ],
+    [
+      43,
+      "payback"
+    ],
+    [
+      49,
+      "crunch"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 190,
+  "base_exp": 60,
+  "growth_rate": "fast",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/snubbull.png",
+    "back": "res://assets/sprites/pokemon/back/snubbull.png"
+  }
+}

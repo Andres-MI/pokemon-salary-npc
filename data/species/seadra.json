@@ -1,0 +1,100 @@
+{
+  "id": "seadra",
+  "num": 117,
+  "gen": 1,
+  "name_en": "Seadra",
+  "name_es": "Seadra",
+  "genus_es": "Pokémon Dragón",
+  "types": [
+    "water"
+  ],
+  "base_stats": {
+    "hp": 55,
+    "atk": 65,
+    "def": 95,
+    "spa": 95,
+    "spd": 45,
+    "spe": 85
+  },
+  "bst": 440,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 25,
+  "family": "horsea",
+  "prevo": "horsea",
+  "evolutions": [
+    {
+      "to": "kingdra",
+      "method": "trade",
+      "level": null,
+      "item": "dragonscale",
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "smokescreen"
+    ],
+    [
+      1,
+      "twister"
+    ],
+    [
+      1,
+      "watergun"
+    ],
+    [
+      15,
+      "focusenergy"
+    ],
+    [
+      20,
+      "dragonbreath"
+    ],
+    [
+      25,
+      "bubblebeam"
+    ],
+    [
+      30,
+      "agility"
+    ],
+    [
+      37,
+      "waterpulse"
+    ],
+    [
+      44,
+      "dragonpulse"
+    ],
+    [
+      51,
+      "hydropump"
+    ],
+    [
+      58,
+      "dragondance"
+    ],
+    [
+      65,
+      "raindance"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 75,
+  "base_exp": 154,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/seadra.png",
+    "back": "res://assets/sprites/pokemon/back/seadra.png"
+  }
+}

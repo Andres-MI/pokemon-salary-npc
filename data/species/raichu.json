@@ -1,0 +1,124 @@
+{
+  "id": "raichu",
+  "num": 26,
+  "gen": 1,
+  "name_en": "Raichu",
+  "name_es": "Raichu",
+  "genus_es": "Pokémon Ratón",
+  "types": [
+    "electric"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 90,
+    "def": 55,
+    "spa": 90,
+    "spd": 80,
+    "spe": 110
+  },
+  "bst": 485,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 30,
+  "family": "pichu",
+  "prevo": "pikachu",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "thunderpunch"
+    ],
+    [
+      1,
+      "agility"
+    ],
+    [
+      1,
+      "charm"
+    ],
+    [
+      1,
+      "discharge"
+    ],
+    [
+      1,
+      "doubleteam"
+    ],
+    [
+      1,
+      "electroball"
+    ],
+    [
+      1,
+      "feint"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "irontail"
+    ],
+    [
+      1,
+      "lightscreen"
+    ],
+    [
+      1,
+      "nastyplot"
+    ],
+    [
+      1,
+      "nuzzle"
+    ],
+    [
+      1,
+      "playnice"
+    ],
+    [
+      1,
+      "quickattack"
+    ],
+    [
+      1,
+      "spark"
+    ],
+    [
+      1,
+      "sweetkiss"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      1,
+      "thunder"
+    ],
+    [
+      1,
+      "thundershock"
+    ],
+    [
+      1,
+      "thunderwave"
+    ],
+    [
+      5,
+      "thunderbolt"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 75,
+  "base_exp": 218,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/raichu.png",
+    "back": "res://assets/sprites/pokemon/back/raichu.png"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "scizor",
+  "num": 212,
+  "gen": 2,
+  "name_en": "Scizor",
+  "name_es": "Scizor",
+  "genus_es": "Pokémon Tenaza",
+  "types": [
+    "bug",
+    "steel"
+  ],
+  "base_stats": {
+    "hp": 70,
+    "atk": 130,
+    "def": 100,
+    "spa": 55,
+    "spd": 80,
+    "spe": 65
+  },
+  "bst": 500,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 118,
+  "family": "scyther",
+  "prevo": "scyther",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "bulletpunch"
+    ],
+    [
+      1,
+      "agility"
+    ],
+    [
+      1,
+      "airslash"
+    ],
+    [
+      1,
+      "falseswipe"
+    ],
+    [
+      1,
+      "furycutter"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "quickattack"
+    ],
+    [
+      1,
+      "wingattack"
+    ],
+    [
+      12,
+      "metalclaw"
+    ],
+    [
+      16,
+      "doubleteam"
+    ],
+    [
+      20,
+      "doublehit"
+    ],
+    [
+      24,
+      "slash"
+    ],
+    [
+      28,
+      "focusenergy"
+    ],
+    [
+      32,
+      "irondefense"
+    ],
+    [
+      36,
+      "ironhead"
+    ],
+    [
+      40,
+      "xscissor"
+    ],
+    [
+      44,
+      "swordsdance"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 25,
+  "base_exp": 175,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/scizor.png",
+    "back": "res://assets/sprites/pokemon/back/scizor.png"
+  }
+}

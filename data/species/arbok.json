@@ -1,0 +1,124 @@
+{
+  "id": "arbok",
+  "num": 24,
+  "gen": 1,
+  "name_en": "Arbok",
+  "name_es": "Arbok",
+  "genus_es": "Pokémon Cobra",
+  "types": [
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 95,
+    "def": 69,
+    "spa": 65,
+    "spd": 79,
+    "spe": 80
+  },
+  "bst": 448,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 65,
+  "family": "ekans",
+  "prevo": "ekans",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "crunch"
+    ],
+    [
+      1,
+      "bite"
+    ],
+    [
+      1,
+      "firefang"
+    ],
+    [
+      1,
+      "icefang"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "poisonsting"
+    ],
+    [
+      1,
+      "thunderfang"
+    ],
+    [
+      1,
+      "wrap"
+    ],
+    [
+      12,
+      "glare"
+    ],
+    [
+      17,
+      "screech"
+    ],
+    [
+      20,
+      "acid"
+    ],
+    [
+      27,
+      "spitup"
+    ],
+    [
+      27,
+      "stockpile"
+    ],
+    [
+      27,
+      "swallow"
+    ],
+    [
+      32,
+      "acidspray"
+    ],
+    [
+      39,
+      "sludgebomb"
+    ],
+    [
+      44,
+      "gastroacid"
+    ],
+    [
+      48,
+      "belch"
+    ],
+    [
+      51,
+      "haze"
+    ],
+    [
+      56,
+      "coil"
+    ],
+    [
+      63,
+      "gunkshot"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 90,
+  "base_exp": 157,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/arbok.png",
+    "back": "res://assets/sprites/pokemon/back/arbok.png"
+  }
+}

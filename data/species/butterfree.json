@@ -1,0 +1,113 @@
+{
+  "id": "butterfree",
+  "num": 12,
+  "gen": 1,
+  "name_en": "Butterfree",
+  "name_es": "Butterfree",
+  "genus_es": "Pokémon Mariposa",
+  "types": [
+    "bug",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 45,
+    "def": 50,
+    "spa": 90,
+    "spd": 80,
+    "spe": 70
+  },
+  "bst": 395,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 32,
+  "family": "caterpie",
+  "prevo": "metapod",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "gust"
+    ],
+    [
+      1,
+      "bugbite"
+    ],
+    [
+      1,
+      "harden"
+    ],
+    [
+      1,
+      "stringshot"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      4,
+      "supersonic"
+    ],
+    [
+      8,
+      "confusion"
+    ],
+    [
+      12,
+      "poisonpowder"
+    ],
+    [
+      12,
+      "sleeppowder"
+    ],
+    [
+      12,
+      "stunspore"
+    ],
+    [
+      16,
+      "psybeam"
+    ],
+    [
+      20,
+      "whirlwind"
+    ],
+    [
+      24,
+      "airslash"
+    ],
+    [
+      28,
+      "safeguard"
+    ],
+    [
+      32,
+      "bugbuzz"
+    ],
+    [
+      36,
+      "tailwind"
+    ],
+    [
+      40,
+      "ragepowder"
+    ],
+    [
+      44,
+      "quiverdance"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 45,
+  "base_exp": 178,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/butterfree.png",
+    "back": "res://assets/sprites/pokemon/back/butterfree.png"
+  }
+}

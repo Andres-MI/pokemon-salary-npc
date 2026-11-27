@@ -1,0 +1,100 @@
+{
+  "id": "diglett",
+  "num": 50,
+  "gen": 1,
+  "name_en": "Diglett",
+  "name_es": "Diglett",
+  "genus_es": "Pokémon Topo",
+  "types": [
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 10,
+    "atk": 55,
+    "def": 25,
+    "spa": 35,
+    "spd": 45,
+    "spe": 95
+  },
+  "bst": 265,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 0.8,
+  "family": "diglett",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "dugtrio",
+      "method": "level",
+      "level": 26,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "sandattack"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      4,
+      "growl"
+    ],
+    [
+      8,
+      "astonish"
+    ],
+    [
+      12,
+      "mudslap"
+    ],
+    [
+      16,
+      "bulldoze"
+    ],
+    [
+      20,
+      "suckerpunch"
+    ],
+    [
+      24,
+      "slash"
+    ],
+    [
+      28,
+      "sandstorm"
+    ],
+    [
+      32,
+      "dig"
+    ],
+    [
+      36,
+      "earthpower"
+    ],
+    [
+      40,
+      "earthquake"
+    ],
+    [
+      44,
+      "fissure"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 255,
+  "base_exp": 53,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/diglett.png",
+    "back": "res://assets/sprites/pokemon/back/diglett.png"
+  }
+}

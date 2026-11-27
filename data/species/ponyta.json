@@ -1,0 +1,100 @@
+{
+  "id": "ponyta",
+  "num": 77,
+  "gen": 1,
+  "name_en": "Ponyta",
+  "name_es": "Ponyta",
+  "genus_es": "Pokémon Caballo Fuego",
+  "types": [
+    "fire"
+  ],
+  "base_stats": {
+    "hp": 50,
+    "atk": 85,
+    "def": 55,
+    "spa": 65,
+    "spd": 65,
+    "spe": 90
+  },
+  "bst": 410,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 30,
+  "family": "ponyta",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "rapidash",
+      "method": "level",
+      "level": 40,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      5,
+      "tailwhip"
+    ],
+    [
+      10,
+      "ember"
+    ],
+    [
+      15,
+      "flamecharge"
+    ],
+    [
+      20,
+      "agility"
+    ],
+    [
+      25,
+      "flamewheel"
+    ],
+    [
+      30,
+      "stomp"
+    ],
+    [
+      35,
+      "firespin"
+    ],
+    [
+      41,
+      "takedown"
+    ],
+    [
+      45,
+      "inferno"
+    ],
+    [
+      50,
+      "fireblast"
+    ],
+    [
+      55,
+      "flareblitz"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 190,
+  "base_exp": 82,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/ponyta.png",
+    "back": "res://assets/sprites/pokemon/back/ponyta.png"
+  }
+}

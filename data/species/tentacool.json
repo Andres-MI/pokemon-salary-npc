@@ -1,0 +1,105 @@
+{
+  "id": "tentacool",
+  "num": 72,
+  "gen": 1,
+  "name_en": "Tentacool",
+  "name_es": "Tentacool",
+  "genus_es": "Pokémon Medusa",
+  "types": [
+    "water",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 40,
+    "def": 35,
+    "spa": 50,
+    "spd": 100,
+    "spe": 70
+  },
+  "bst": 335,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 45.5,
+  "family": "tentacool",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "tentacruel",
+      "method": "level",
+      "level": 30,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "poisonsting"
+    ],
+    [
+      1,
+      "watergun"
+    ],
+    [
+      4,
+      "acid"
+    ],
+    [
+      8,
+      "wrap"
+    ],
+    [
+      12,
+      "supersonic"
+    ],
+    [
+      16,
+      "waterpulse"
+    ],
+    [
+      20,
+      "screech"
+    ],
+    [
+      24,
+      "bubblebeam"
+    ],
+    [
+      28,
+      "hex"
+    ],
+    [
+      32,
+      "acidarmor"
+    ],
+    [
+      36,
+      "poisonjab"
+    ],
+    [
+      40,
+      "surf"
+    ],
+    [
+      44,
+      "sludgewave"
+    ],
+    [
+      48,
+      "hydropump"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 190,
+  "base_exp": 67,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/tentacool.png",
+    "back": "res://assets/sprites/pokemon/back/tentacool.png"
+  }
+}

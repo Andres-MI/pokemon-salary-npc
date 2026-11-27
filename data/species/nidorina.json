@@ -1,0 +1,100 @@
+{
+  "id": "nidorina",
+  "num": 30,
+  "gen": 1,
+  "name_en": "Nidorina",
+  "name_es": "Nidorina",
+  "genus_es": "Pokémon Pin Veneno",
+  "types": [
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 70,
+    "atk": 62,
+    "def": 67,
+    "spa": 55,
+    "spd": 55,
+    "spe": 56
+  },
+  "bst": 365,
+  "gender_ratio": {
+    "m": 0,
+    "f": 1
+  },
+  "weight_kg": 20,
+  "family": "nidoranf",
+  "prevo": "nidoranf",
+  "evolutions": [
+    {
+      "to": "nidoqueen",
+      "method": "useItem",
+      "level": null,
+      "item": "moonstone",
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "poisonsting"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      15,
+      "furyswipes"
+    ],
+    [
+      22,
+      "toxicspikes"
+    ],
+    [
+      29,
+      "doublekick"
+    ],
+    [
+      36,
+      "bite"
+    ],
+    [
+      43,
+      "helpinghand"
+    ],
+    [
+      50,
+      "toxic"
+    ],
+    [
+      57,
+      "flatter"
+    ],
+    [
+      64,
+      "crunch"
+    ],
+    [
+      71,
+      "earthpower"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 120,
+  "base_exp": 128,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/nidorina.png",
+    "back": "res://assets/sprites/pokemon/back/nidorina.png"
+  }
+}

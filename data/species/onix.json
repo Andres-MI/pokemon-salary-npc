@@ -1,0 +1,121 @@
+{
+  "id": "onix",
+  "num": 95,
+  "gen": 1,
+  "name_en": "Onix",
+  "name_es": "Onix",
+  "genus_es": "Pokémon Serpiente Roca",
+  "types": [
+    "rock",
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 35,
+    "atk": 45,
+    "def": 160,
+    "spa": 30,
+    "spd": 45,
+    "spe": 70
+  },
+  "bst": 385,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 210,
+  "family": "onix",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "steelix",
+      "method": "trade",
+      "level": null,
+      "item": "metalcoat",
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "bind"
+    ],
+    [
+      1,
+      "harden"
+    ],
+    [
+      1,
+      "rockthrow"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      4,
+      "smackdown"
+    ],
+    [
+      8,
+      "rockpolish"
+    ],
+    [
+      12,
+      "dragonbreath"
+    ],
+    [
+      16,
+      "curse"
+    ],
+    [
+      20,
+      "rockslide"
+    ],
+    [
+      24,
+      "screech"
+    ],
+    [
+      28,
+      "sandtomb"
+    ],
+    [
+      32,
+      "stealthrock"
+    ],
+    [
+      36,
+      "slam"
+    ],
+    [
+      40,
+      "sandstorm"
+    ],
+    [
+      44,
+      "dig"
+    ],
+    [
+      48,
+      "irontail"
+    ],
+    [
+      52,
+      "stoneedge"
+    ],
+    [
+      56,
+      "doubleedge"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 45,
+  "base_exp": 77,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/onix.png",
+    "back": "res://assets/sprites/pokemon/back/onix.png"
+  }
+}

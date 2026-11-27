@@ -1,0 +1,104 @@
+{
+  "id": "kingler",
+  "num": 99,
+  "gen": 1,
+  "name_en": "Kingler",
+  "name_es": "Kingler",
+  "genus_es": "Pokémon Tenaza",
+  "types": [
+    "water"
+  ],
+  "base_stats": {
+    "hp": 55,
+    "atk": 130,
+    "def": 115,
+    "spa": 50,
+    "spd": 50,
+    "spe": 75
+  },
+  "bst": 475,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 60,
+  "family": "krabby",
+  "prevo": "krabby",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "hammerarm"
+    ],
+    [
+      1,
+      "harden"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "metalclaw"
+    ],
+    [
+      1,
+      "watergun"
+    ],
+    [
+      1,
+      "wideguard"
+    ],
+    [
+      12,
+      "mudshot"
+    ],
+    [
+      16,
+      "protect"
+    ],
+    [
+      20,
+      "bubblebeam"
+    ],
+    [
+      24,
+      "stomp"
+    ],
+    [
+      31,
+      "flail"
+    ],
+    [
+      36,
+      "razorshell"
+    ],
+    [
+      42,
+      "slam"
+    ],
+    [
+      48,
+      "swordsdance"
+    ],
+    [
+      54,
+      "crabhammer"
+    ],
+    [
+      60,
+      "guillotine"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 60,
+  "base_exp": 166,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/kingler.png",
+    "back": "res://assets/sprites/pokemon/back/kingler.png"
+  }
+}

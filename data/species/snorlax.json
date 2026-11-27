@@ -1,0 +1,148 @@
+{
+  "id": "snorlax",
+  "num": 143,
+  "gen": 1,
+  "name_en": "Snorlax",
+  "name_es": "Snorlax",
+  "genus_es": "Pokémon Dormir",
+  "types": [
+    "normal"
+  ],
+  "base_stats": {
+    "hp": 160,
+    "atk": 110,
+    "def": 65,
+    "spa": 65,
+    "spd": 110,
+    "spe": 30
+  },
+  "bst": 540,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 460,
+  "family": "munchlax",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "block"
+    ],
+    [
+      1,
+      "covet"
+    ],
+    [
+      1,
+      "defensecurl"
+    ],
+    [
+      1,
+      "flail"
+    ],
+    [
+      1,
+      "fling"
+    ],
+    [
+      1,
+      "lastresort"
+    ],
+    [
+      1,
+      "lick"
+    ],
+    [
+      1,
+      "metronome"
+    ],
+    [
+      1,
+      "recycle"
+    ],
+    [
+      1,
+      "screech"
+    ],
+    [
+      1,
+      "stockpile"
+    ],
+    [
+      1,
+      "swallow"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      12,
+      "yawn"
+    ],
+    [
+      16,
+      "bite"
+    ],
+    [
+      20,
+      "rest"
+    ],
+    [
+      20,
+      "sleeptalk"
+    ],
+    [
+      20,
+      "snore"
+    ],
+    [
+      24,
+      "crunch"
+    ],
+    [
+      28,
+      "bodyslam"
+    ],
+    [
+      32,
+      "heavyslam"
+    ],
+    [
+      36,
+      "amnesia"
+    ],
+    [
+      40,
+      "highhorsepower"
+    ],
+    [
+      44,
+      "hammerarm"
+    ],
+    [
+      48,
+      "bellydrum"
+    ],
+    [
+      52,
+      "belch"
+    ],
+    [
+      56,
+      "gigaimpact"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 25,
+  "base_exp": 189,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/snorlax.png",
+    "back": "res://assets/sprites/pokemon/back/snorlax.png"
+  }
+}

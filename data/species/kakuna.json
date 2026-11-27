@@ -1,0 +1,53 @@
+{
+  "id": "kakuna",
+  "num": 14,
+  "gen": 1,
+  "name_en": "Kakuna",
+  "name_es": "Kakuna",
+  "genus_es": "Pokémon Capullo",
+  "types": [
+    "bug",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 45,
+    "atk": 25,
+    "def": 50,
+    "spa": 25,
+    "spd": 25,
+    "spe": 35
+  },
+  "bst": 205,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 10,
+  "family": "weedle",
+  "prevo": "weedle",
+  "evolutions": [
+    {
+      "to": "beedrill",
+      "method": "level",
+      "level": 10,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "harden"
+    ]
+  ],
+  "learnset_source_gen": 7,
+  "catch_rate": 120,
+  "base_exp": 72,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/kakuna.png",
+    "back": "res://assets/sprites/pokemon/back/kakuna.png"
+  }
+}

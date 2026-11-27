@@ -1,0 +1,112 @@
+{
+  "id": "sandslash",
+  "num": 28,
+  "gen": 1,
+  "name_en": "Sandslash",
+  "name_es": "Sandslash",
+  "genus_es": "Pokémon Ratón",
+  "types": [
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 75,
+    "atk": 100,
+    "def": 110,
+    "spa": 45,
+    "spd": 55,
+    "spe": 65
+  },
+  "bst": 450,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 29.5,
+  "family": "sandshrew",
+  "prevo": "sandshrew",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "crushclaw"
+    ],
+    [
+      1,
+      "defensecurl"
+    ],
+    [
+      1,
+      "poisonsting"
+    ],
+    [
+      1,
+      "sandattack"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      9,
+      "rollout"
+    ],
+    [
+      12,
+      "furycutter"
+    ],
+    [
+      15,
+      "rapidspin"
+    ],
+    [
+      18,
+      "bulldoze"
+    ],
+    [
+      21,
+      "swift"
+    ],
+    [
+      26,
+      "furyswipes"
+    ],
+    [
+      31,
+      "sandtomb"
+    ],
+    [
+      36,
+      "slash"
+    ],
+    [
+      41,
+      "dig"
+    ],
+    [
+      46,
+      "gyroball"
+    ],
+    [
+      51,
+      "swordsdance"
+    ],
+    [
+      56,
+      "sandstorm"
+    ],
+    [
+      61,
+      "earthquake"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 90,
+  "base_exp": 158,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/sandslash.png",
+    "back": "res://assets/sprites/pokemon/back/sandslash.png"
+  }
+}

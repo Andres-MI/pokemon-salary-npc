@@ -1,0 +1,136 @@
+{
+  "id": "vaporeon",
+  "num": 134,
+  "gen": 1,
+  "name_en": "Vaporeon",
+  "name_es": "Vaporeon",
+  "genus_es": "Pokémon Burbuja",
+  "types": [
+    "water"
+  ],
+  "base_stats": {
+    "hp": 130,
+    "atk": 65,
+    "def": 60,
+    "spa": 110,
+    "spd": 95,
+    "spe": 65
+  },
+  "bst": 525,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 29,
+  "family": "eevee",
+  "prevo": "eevee",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "watergun"
+    ],
+    [
+      1,
+      "batonpass"
+    ],
+    [
+      1,
+      "bite"
+    ],
+    [
+      1,
+      "charm"
+    ],
+    [
+      1,
+      "copycat"
+    ],
+    [
+      1,
+      "covet"
+    ],
+    [
+      1,
+      "doubleedge"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "helpinghand"
+    ],
+    [
+      1,
+      "swift"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      1,
+      "takedown"
+    ],
+    [
+      5,
+      "sandattack"
+    ],
+    [
+      10,
+      "quickattack"
+    ],
+    [
+      15,
+      "babydolleyes"
+    ],
+    [
+      20,
+      "haze"
+    ],
+    [
+      25,
+      "waterpulse"
+    ],
+    [
+      30,
+      "aurorabeam"
+    ],
+    [
+      35,
+      "aquaring"
+    ],
+    [
+      40,
+      "muddywater"
+    ],
+    [
+      45,
+      "acidarmor"
+    ],
+    [
+      50,
+      "hydropump"
+    ],
+    [
+      55,
+      "lastresort"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 184,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/vaporeon.png",
+    "back": "res://assets/sprites/pokemon/back/vaporeon.png"
+  }
+}

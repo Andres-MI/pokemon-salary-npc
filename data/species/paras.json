@@ -1,0 +1,97 @@
+{
+  "id": "paras",
+  "num": 46,
+  "gen": 1,
+  "name_en": "Paras",
+  "name_es": "Paras",
+  "genus_es": "Pokémon Hongo",
+  "types": [
+    "bug",
+    "grass"
+  ],
+  "base_stats": {
+    "hp": 35,
+    "atk": 70,
+    "def": 55,
+    "spa": 45,
+    "spd": 55,
+    "spe": 25
+  },
+  "bst": 285,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 5.4,
+  "family": "paras",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "parasect",
+      "method": "level",
+      "level": 24,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "scratch"
+    ],
+    [
+      6,
+      "poisonpowder"
+    ],
+    [
+      6,
+      "stunspore"
+    ],
+    [
+      11,
+      "absorb"
+    ],
+    [
+      17,
+      "furycutter"
+    ],
+    [
+      22,
+      "spore"
+    ],
+    [
+      27,
+      "slash"
+    ],
+    [
+      33,
+      "growth"
+    ],
+    [
+      38,
+      "gigadrain"
+    ],
+    [
+      43,
+      "aromatherapy"
+    ],
+    [
+      49,
+      "ragepowder"
+    ],
+    [
+      54,
+      "xscissor"
+    ]
+  ],
+  "learnset_source_gen": 7,
+  "catch_rate": 190,
+  "base_exp": 57,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/paras.png",
+    "back": "res://assets/sprites/pokemon/back/paras.png"
+  }
+}

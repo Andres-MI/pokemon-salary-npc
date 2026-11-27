@@ -1,0 +1,105 @@
+{
+  "id": "gloom",
+  "num": 44,
+  "gen": 1,
+  "name_en": "Gloom",
+  "name_es": "Gloom",
+  "genus_es": "Pokémon Hierbajo",
+  "types": [
+    "grass",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 65,
+    "def": 70,
+    "spa": 85,
+    "spd": 75,
+    "spe": 40
+  },
+  "bst": 395,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 8.6,
+  "family": "oddish",
+  "prevo": "oddish",
+  "evolutions": [
+    {
+      "to": "vileplume",
+      "method": "useItem",
+      "level": null,
+      "item": "leafstone",
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "absorb"
+    ],
+    [
+      1,
+      "acid"
+    ],
+    [
+      1,
+      "growth"
+    ],
+    [
+      1,
+      "sweetscent"
+    ],
+    [
+      12,
+      "megadrain"
+    ],
+    [
+      14,
+      "poisonpowder"
+    ],
+    [
+      16,
+      "stunspore"
+    ],
+    [
+      18,
+      "sleeppowder"
+    ],
+    [
+      20,
+      "gigadrain"
+    ],
+    [
+      26,
+      "toxic"
+    ],
+    [
+      32,
+      "moonblast"
+    ],
+    [
+      38,
+      "grassyterrain"
+    ],
+    [
+      44,
+      "moonlight"
+    ],
+    [
+      50,
+      "petaldance"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 120,
+  "base_exp": 138,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/gloom.png",
+    "back": "res://assets/sprites/pokemon/back/gloom.png"
+  }
+}

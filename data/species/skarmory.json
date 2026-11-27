@@ -1,0 +1,101 @@
+{
+  "id": "skarmory",
+  "num": 227,
+  "gen": 2,
+  "name_en": "Skarmory",
+  "name_es": "Skarmory",
+  "genus_es": "Pokémon Coraza Ave",
+  "types": [
+    "steel",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 80,
+    "def": 140,
+    "spa": 40,
+    "spd": 70,
+    "spe": 70
+  },
+  "bst": 465,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 50.5,
+  "family": "skarmory",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "peck"
+    ],
+    [
+      4,
+      "sandattack"
+    ],
+    [
+      8,
+      "furyattack"
+    ],
+    [
+      12,
+      "metalclaw"
+    ],
+    [
+      16,
+      "agility"
+    ],
+    [
+      20,
+      "wingattack"
+    ],
+    [
+      24,
+      "slash"
+    ],
+    [
+      28,
+      "steelwing"
+    ],
+    [
+      32,
+      "payback"
+    ],
+    [
+      36,
+      "drillpeck"
+    ],
+    [
+      40,
+      "metalsound"
+    ],
+    [
+      44,
+      "spikes"
+    ],
+    [
+      48,
+      "irondefense"
+    ],
+    [
+      52,
+      "bravebird"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 25,
+  "base_exp": 163,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/skarmory.png",
+    "back": "res://assets/sprites/pokemon/back/skarmory.png"
+  }
+}

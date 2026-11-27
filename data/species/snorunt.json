@@ -1,0 +1,108 @@
+{
+  "id": "snorunt",
+  "num": 361,
+  "gen": 3,
+  "name_en": "Snorunt",
+  "name_es": "Snorunt",
+  "genus_es": "Pokémon Gorro Nieve",
+  "types": [
+    "ice"
+  ],
+  "base_stats": {
+    "hp": 50,
+    "atk": 50,
+    "def": 50,
+    "spa": 50,
+    "spd": 50,
+    "spe": 50
+  },
+  "bst": 300,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 16.8,
+  "family": "snorunt",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "glalie",
+      "method": "level",
+      "level": 42,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "astonish"
+    ],
+    [
+      1,
+      "headbutt"
+    ],
+    [
+      1,
+      "powdersnow"
+    ],
+    [
+      5,
+      "leer"
+    ],
+    [
+      10,
+      "doubleteam"
+    ],
+    [
+      15,
+      "iceshard"
+    ],
+    [
+      20,
+      "protect"
+    ],
+    [
+      25,
+      "icywind"
+    ],
+    [
+      30,
+      "frostbreath"
+    ],
+    [
+      35,
+      "bite"
+    ],
+    [
+      40,
+      "icefang"
+    ],
+    [
+      45,
+      "snowscape"
+    ],
+    [
+      50,
+      "weatherball"
+    ],
+    [
+      55,
+      "crunch"
+    ],
+    [
+      60,
+      "blizzard"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 190,
+  "base_exp": 60,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/snorunt.png",
+    "back": "res://assets/sprites/pokemon/back/snorunt.png"
+  }
+}

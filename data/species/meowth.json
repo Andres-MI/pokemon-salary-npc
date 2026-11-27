@@ -1,0 +1,100 @@
+{
+  "id": "meowth",
+  "num": 52,
+  "gen": 1,
+  "name_en": "Meowth",
+  "name_es": "Meowth",
+  "genus_es": "Pokémon Gato Araña",
+  "types": [
+    "normal"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 45,
+    "def": 35,
+    "spa": 40,
+    "spd": 40,
+    "spe": 90
+  },
+  "bst": 290,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 4.2,
+  "family": "meowth",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "persian",
+      "method": "level",
+      "level": 28,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "fakeout"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      4,
+      "feint"
+    ],
+    [
+      8,
+      "scratch"
+    ],
+    [
+      12,
+      "payday"
+    ],
+    [
+      16,
+      "bite"
+    ],
+    [
+      20,
+      "taunt"
+    ],
+    [
+      24,
+      "assurance"
+    ],
+    [
+      29,
+      "furyswipes"
+    ],
+    [
+      32,
+      "screech"
+    ],
+    [
+      36,
+      "slash"
+    ],
+    [
+      40,
+      "nastyplot"
+    ],
+    [
+      44,
+      "playrough"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 255,
+  "base_exp": 58,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/meowth.png",
+    "back": "res://assets/sprites/pokemon/back/meowth.png"
+  }
+}

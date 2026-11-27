@@ -1,0 +1,108 @@
+{
+  "id": "machop",
+  "num": 66,
+  "gen": 1,
+  "name_en": "Machop",
+  "name_es": "Machop",
+  "genus_es": "Pokémon Superpoder",
+  "types": [
+    "fighting"
+  ],
+  "base_stats": {
+    "hp": 70,
+    "atk": 80,
+    "def": 50,
+    "spa": 35,
+    "spd": 35,
+    "spe": 35
+  },
+  "bst": 305,
+  "gender_ratio": {
+    "m": 0.75,
+    "f": 0.25
+  },
+  "weight_kg": 19.5,
+  "family": "machop",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "machoke",
+      "method": "level",
+      "level": 28,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "lowkick"
+    ],
+    [
+      4,
+      "focusenergy"
+    ],
+    [
+      8,
+      "revenge"
+    ],
+    [
+      12,
+      "lowsweep"
+    ],
+    [
+      16,
+      "knockoff"
+    ],
+    [
+      20,
+      "scaryface"
+    ],
+    [
+      24,
+      "vitalthrow"
+    ],
+    [
+      29,
+      "strength"
+    ],
+    [
+      32,
+      "dualchop"
+    ],
+    [
+      36,
+      "bulkup"
+    ],
+    [
+      40,
+      "seismictoss"
+    ],
+    [
+      44,
+      "dynamicpunch"
+    ],
+    [
+      48,
+      "crosschop"
+    ],
+    [
+      52,
+      "doubleedge"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 180,
+  "base_exp": 61,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/machop.png",
+    "back": "res://assets/sprites/pokemon/back/machop.png"
+  }
+}

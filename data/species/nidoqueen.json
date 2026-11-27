@@ -1,0 +1,97 @@
+{
+  "id": "nidoqueen",
+  "num": 31,
+  "gen": 1,
+  "name_en": "Nidoqueen",
+  "name_es": "Nidoqueen",
+  "genus_es": "Pokémon Taladro",
+  "types": [
+    "poison",
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 90,
+    "atk": 92,
+    "def": 87,
+    "spa": 75,
+    "spd": 85,
+    "spe": 76
+  },
+  "bst": 505,
+  "gender_ratio": {
+    "m": 0,
+    "f": 1
+  },
+  "weight_kg": 60,
+  "family": "nidoranf",
+  "prevo": "nidorina",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "superpower"
+    ],
+    [
+      1,
+      "bite"
+    ],
+    [
+      1,
+      "crunch"
+    ],
+    [
+      1,
+      "doublekick"
+    ],
+    [
+      1,
+      "earthpower"
+    ],
+    [
+      1,
+      "flatter"
+    ],
+    [
+      1,
+      "furyswipes"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "helpinghand"
+    ],
+    [
+      1,
+      "poisonsting"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      1,
+      "toxic"
+    ],
+    [
+      1,
+      "toxicspikes"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 45,
+  "base_exp": 227,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/nidoqueen.png",
+    "back": "res://assets/sprites/pokemon/back/nidoqueen.png"
+  }
+}

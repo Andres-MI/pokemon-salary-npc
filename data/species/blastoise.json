@@ -1,0 +1,100 @@
+{
+  "id": "blastoise",
+  "num": 9,
+  "gen": 1,
+  "name_en": "Blastoise",
+  "name_es": "Blastoise",
+  "genus_es": "Pokémon Armazón",
+  "types": [
+    "water"
+  ],
+  "base_stats": {
+    "hp": 79,
+    "atk": 83,
+    "def": 100,
+    "spa": 85,
+    "spd": 105,
+    "spe": 78
+  },
+  "bst": 530,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 85.5,
+  "family": "squirtle",
+  "prevo": "wartortle",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "flashcannon"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      1,
+      "watergun"
+    ],
+    [
+      1,
+      "withdraw"
+    ],
+    [
+      9,
+      "rapidspin"
+    ],
+    [
+      12,
+      "bite"
+    ],
+    [
+      15,
+      "waterpulse"
+    ],
+    [
+      20,
+      "protect"
+    ],
+    [
+      25,
+      "raindance"
+    ],
+    [
+      30,
+      "aquatail"
+    ],
+    [
+      35,
+      "shellsmash"
+    ],
+    [
+      42,
+      "irondefense"
+    ],
+    [
+      49,
+      "hydropump"
+    ],
+    [
+      56,
+      "wavecrash"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 239,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/blastoise.png",
+    "back": "res://assets/sprites/pokemon/back/blastoise.png"
+  }
+}

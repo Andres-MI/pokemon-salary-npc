@@ -1,0 +1,101 @@
+{
+  "id": "farfetchd",
+  "num": 83,
+  "gen": 1,
+  "name_en": "Farfetch’d",
+  "name_es": "Farfetch’d",
+  "genus_es": "Pokémon Pato Salvaje",
+  "types": [
+    "normal",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 52,
+    "atk": 90,
+    "def": 55,
+    "spa": 58,
+    "spd": 62,
+    "spe": 60
+  },
+  "bst": 377,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 15,
+  "family": "farfetchd",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "peck"
+    ],
+    [
+      1,
+      "sandattack"
+    ],
+    [
+      5,
+      "leer"
+    ],
+    [
+      10,
+      "furycutter"
+    ],
+    [
+      15,
+      "cut"
+    ],
+    [
+      20,
+      "aerialace"
+    ],
+    [
+      25,
+      "aircutter"
+    ],
+    [
+      30,
+      "knockoff"
+    ],
+    [
+      35,
+      "falseswipe"
+    ],
+    [
+      40,
+      "slash"
+    ],
+    [
+      45,
+      "swordsdance"
+    ],
+    [
+      50,
+      "airslash"
+    ],
+    [
+      55,
+      "leafblade"
+    ],
+    [
+      60,
+      "agility"
+    ],
+    [
+      65,
+      "bravebird"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 45,
+  "base_exp": 132,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/farfetchd.png",
+    "back": "res://assets/sprites/pokemon/back/farfetchd.png"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "eevee",
+  "num": 133,
+  "gen": 1,
+  "name_en": "Eevee",
+  "name_es": "Eevee",
+  "genus_es": "Pokémon Evolución",
+  "types": [
+    "normal"
+  ],
+  "base_stats": {
+    "hp": 55,
+    "atk": 55,
+    "def": 50,
+    "spa": 45,
+    "spd": 65,
+    "spe": 55
+  },
+  "bst": 325,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 6.5,
+  "family": "eevee",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "vaporeon",
+      "method": "useItem",
+      "level": null,
+      "item": "waterstone",
+      "condition": null
+    },
+    {
+      "to": "jolteon",
+      "method": "useItem",
+      "level": null,
+      "item": "thunderstone",
+      "condition": null
+    },
+    {
+      "to": "flareon",
+      "method": "useItem",
+      "level": null,
+      "item": "firestone",
+      "condition": null
+    },
+    {
+      "to": "umbreon",
+      "method": "levelFriendship",
+      "level": null,
+      "item": null,
+      "condition": "at night"
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "covet"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "helpinghand"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      5,
+      "sandattack"
+    ],
+    [
+      10,
+      "quickattack"
+    ],
+    [
+      15,
+      "babydolleyes"
+    ],
+    [
+      20,
+      "swift"
+    ],
+    [
+      25,
+      "bite"
+    ],
+    [
+      30,
+      "copycat"
+    ],
+    [
+      35,
+      "batonpass"
+    ],
+    [
+      40,
+      "takedown"
+    ],
+    [
+      45,
+      "charm"
+    ],
+    [
+      50,
+      "doubleedge"
+    ],
+    [
+      55,
+      "lastresort"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 65,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/eevee.png",
+    "back": "res://assets/sprites/pokemon/back/eevee.png"
+  }
+}

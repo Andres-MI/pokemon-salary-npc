@@ -1,0 +1,101 @@
+{
+  "id": "scyther",
+  "num": 123,
+  "gen": 1,
+  "name_en": "Scyther",
+  "name_es": "Scyther",
+  "genus_es": "Pokémon Mantis",
+  "types": [
+    "bug",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 70,
+    "atk": 110,
+    "def": 80,
+    "spa": 55,
+    "spd": 80,
+    "spe": 105
+  },
+  "bst": 500,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 56,
+  "family": "scyther",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "scizor",
+      "method": "trade",
+      "level": null,
+      "item": "metalcoat",
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "quickattack"
+    ],
+    [
+      4,
+      "furycutter"
+    ],
+    [
+      8,
+      "falseswipe"
+    ],
+    [
+      12,
+      "wingattack"
+    ],
+    [
+      16,
+      "doubleteam"
+    ],
+    [
+      20,
+      "doublehit"
+    ],
+    [
+      24,
+      "slash"
+    ],
+    [
+      28,
+      "focusenergy"
+    ],
+    [
+      32,
+      "agility"
+    ],
+    [
+      36,
+      "airslash"
+    ],
+    [
+      40,
+      "xscissor"
+    ],
+    [
+      44,
+      "swordsdance"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 100,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/scyther.png",
+    "back": "res://assets/sprites/pokemon/back/scyther.png"
+  }
+}

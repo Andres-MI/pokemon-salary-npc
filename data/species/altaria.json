@@ -1,0 +1,105 @@
+{
+  "id": "altaria",
+  "num": 334,
+  "gen": 3,
+  "name_en": "Altaria",
+  "name_es": "Altaria",
+  "genus_es": "Pokémon Cantor",
+  "types": [
+    "dragon",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 75,
+    "atk": 70,
+    "def": 90,
+    "spa": 70,
+    "spd": 105,
+    "spe": 80
+  },
+  "bst": 490,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 20.6,
+  "family": "swablu",
+  "prevo": "swablu",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "dragonpulse"
+    ],
+    [
+      1,
+      "disarmingvoice"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "mist"
+    ],
+    [
+      1,
+      "peck"
+    ],
+    [
+      1,
+      "pluck"
+    ],
+    [
+      12,
+      "furyattack"
+    ],
+    [
+      16,
+      "round"
+    ],
+    [
+      20,
+      "dragonbreath"
+    ],
+    [
+      24,
+      "safeguard"
+    ],
+    [
+      28,
+      "sing"
+    ],
+    [
+      32,
+      "cottonguard"
+    ],
+    [
+      38,
+      "takedown"
+    ],
+    [
+      44,
+      "moonblast"
+    ],
+    [
+      50,
+      "perishsong"
+    ],
+    [
+      56,
+      "skyattack"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 172,
+  "growth_rate": "slow_then_very_fast",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/altaria.png",
+    "back": "res://assets/sprites/pokemon/back/altaria.png"
+  }
+}

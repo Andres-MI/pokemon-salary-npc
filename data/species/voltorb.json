@@ -1,0 +1,113 @@
+{
+  "id": "voltorb",
+  "num": 100,
+  "gen": 1,
+  "name_en": "Voltorb",
+  "name_es": "Voltorb",
+  "genus_es": "Pokémon Bola",
+  "types": [
+    "electric"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 30,
+    "def": 50,
+    "spa": 55,
+    "spd": 55,
+    "spe": 100
+  },
+  "bst": 330,
+  "gender_ratio": null,
+  "weight_kg": 10.4,
+  "family": "voltorb",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "electrode",
+      "method": "level",
+      "level": 30,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "charge"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      4,
+      "thundershock"
+    ],
+    [
+      6,
+      "eerieimpulse"
+    ],
+    [
+      9,
+      "spark"
+    ],
+    [
+      11,
+      "rollout"
+    ],
+    [
+      13,
+      "screech"
+    ],
+    [
+      16,
+      "chargebeam"
+    ],
+    [
+      20,
+      "swift"
+    ],
+    [
+      22,
+      "electroball"
+    ],
+    [
+      26,
+      "selfdestruct"
+    ],
+    [
+      29,
+      "lightscreen"
+    ],
+    [
+      34,
+      "magnetrise"
+    ],
+    [
+      37,
+      "discharge"
+    ],
+    [
+      41,
+      "explosion"
+    ],
+    [
+      46,
+      "gyroball"
+    ],
+    [
+      50,
+      "mirrorcoat"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 190,
+  "base_exp": 66,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/voltorb.png",
+    "back": "res://assets/sprites/pokemon/back/voltorb.png"
+  }
+}

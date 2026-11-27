@@ -1,0 +1,101 @@
+{
+  "id": "venomoth",
+  "num": 49,
+  "gen": 1,
+  "name_en": "Venomoth",
+  "name_es": "Venomoth",
+  "genus_es": "Pokémon Polilla Ven.",
+  "types": [
+    "bug",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 70,
+    "atk": 65,
+    "def": 60,
+    "spa": 90,
+    "spd": 75,
+    "spe": 90
+  },
+  "bst": 450,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 12.5,
+  "family": "venonat",
+  "prevo": "venonat",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "airslash"
+    ],
+    [
+      1,
+      "disable"
+    ],
+    [
+      1,
+      "quiverdance"
+    ],
+    [
+      1,
+      "supersonic"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      11,
+      "confusion"
+    ],
+    [
+      13,
+      "poisonpowder"
+    ],
+    [
+      17,
+      "psybeam"
+    ],
+    [
+      23,
+      "stunspore"
+    ],
+    [
+      25,
+      "bugbuzz"
+    ],
+    [
+      29,
+      "sleeppowder"
+    ],
+    [
+      37,
+      "leechlife"
+    ],
+    [
+      41,
+      "zenheadbutt"
+    ],
+    [
+      47,
+      "poisonfang"
+    ],
+    [
+      55,
+      "psychic"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 75,
+  "base_exp": 158,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/venomoth.png",
+    "back": "res://assets/sprites/pokemon/back/venomoth.png"
+  }
+}

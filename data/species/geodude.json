@@ -1,0 +1,105 @@
+{
+  "id": "geodude",
+  "num": 74,
+  "gen": 1,
+  "name_en": "Geodude",
+  "name_es": "Geodude",
+  "genus_es": "Pokémon Roca",
+  "types": [
+    "rock",
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 80,
+    "def": 100,
+    "spa": 30,
+    "spd": 30,
+    "spe": 20
+  },
+  "bst": 300,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 20,
+  "family": "geodude",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "graveler",
+      "method": "level",
+      "level": 25,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "defensecurl"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      6,
+      "rockpolish"
+    ],
+    [
+      10,
+      "rollout"
+    ],
+    [
+      12,
+      "bulldoze"
+    ],
+    [
+      16,
+      "rockthrow"
+    ],
+    [
+      18,
+      "smackdown"
+    ],
+    [
+      24,
+      "selfdestruct"
+    ],
+    [
+      28,
+      "stealthrock"
+    ],
+    [
+      30,
+      "rockblast"
+    ],
+    [
+      34,
+      "earthquake"
+    ],
+    [
+      36,
+      "explosion"
+    ],
+    [
+      40,
+      "doubleedge"
+    ],
+    [
+      42,
+      "stoneedge"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 255,
+  "base_exp": 60,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/geodude.png",
+    "back": "res://assets/sprites/pokemon/back/geodude.png"
+  }
+}

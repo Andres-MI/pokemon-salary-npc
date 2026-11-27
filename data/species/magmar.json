@@ -1,0 +1,100 @@
+{
+  "id": "magmar",
+  "num": 126,
+  "gen": 1,
+  "name_en": "Magmar",
+  "name_es": "Magmar",
+  "genus_es": "Pokémon Escupefuego",
+  "types": [
+    "fire"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 95,
+    "def": 57,
+    "spa": 100,
+    "spd": 85,
+    "spe": 93
+  },
+  "bst": 495,
+  "gender_ratio": {
+    "m": 0.75,
+    "f": 0.25
+  },
+  "weight_kg": 44.5,
+  "family": "magby",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "ember"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "smog"
+    ],
+    [
+      1,
+      "smokescreen"
+    ],
+    [
+      12,
+      "clearsmog"
+    ],
+    [
+      16,
+      "flamewheel"
+    ],
+    [
+      20,
+      "confuseray"
+    ],
+    [
+      24,
+      "scaryface"
+    ],
+    [
+      28,
+      "firepunch"
+    ],
+    [
+      34,
+      "lavaplume"
+    ],
+    [
+      40,
+      "lowkick"
+    ],
+    [
+      46,
+      "flamethrower"
+    ],
+    [
+      52,
+      "sunnyday"
+    ],
+    [
+      58,
+      "fireblast"
+    ],
+    [
+      64,
+      "hyperbeam"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 173,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/magmar.png",
+    "back": "res://assets/sprites/pokemon/back/magmar.png"
+  }
+}

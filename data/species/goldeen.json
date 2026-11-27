@@ -1,0 +1,96 @@
+{
+  "id": "goldeen",
+  "num": 118,
+  "gen": 1,
+  "name_en": "Goldeen",
+  "name_es": "Goldeen",
+  "genus_es": "Pokémon Pez Color",
+  "types": [
+    "water"
+  ],
+  "base_stats": {
+    "hp": 45,
+    "atk": 67,
+    "def": 60,
+    "spa": 35,
+    "spd": 50,
+    "spe": 63
+  },
+  "bst": 320,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 15,
+  "family": "goldeen",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "seaking",
+      "method": "level",
+      "level": 33,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "peck"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      5,
+      "supersonic"
+    ],
+    [
+      10,
+      "waterpulse"
+    ],
+    [
+      15,
+      "hornattack"
+    ],
+    [
+      20,
+      "agility"
+    ],
+    [
+      25,
+      "aquaring"
+    ],
+    [
+      30,
+      "flail"
+    ],
+    [
+      35,
+      "waterfall"
+    ],
+    [
+      40,
+      "soak"
+    ],
+    [
+      45,
+      "megahorn"
+    ],
+    [
+      50,
+      "horndrill"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 225,
+  "base_exp": 64,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/goldeen.png",
+    "back": "res://assets/sprites/pokemon/back/goldeen.png"
+  }
+}

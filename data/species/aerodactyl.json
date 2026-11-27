@@ -1,0 +1,97 @@
+{
+  "id": "aerodactyl",
+  "num": 142,
+  "gen": 1,
+  "name_en": "Aerodactyl",
+  "name_es": "Aerodactyl",
+  "genus_es": "Pokémon Fósil",
+  "types": [
+    "rock",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 80,
+    "atk": 105,
+    "def": 65,
+    "spa": 60,
+    "spd": 75,
+    "spe": 130
+  },
+  "bst": 515,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 59,
+  "family": "aerodactyl",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "ancientpower"
+    ],
+    [
+      1,
+      "bite"
+    ],
+    [
+      5,
+      "supersonic"
+    ],
+    [
+      10,
+      "wingattack"
+    ],
+    [
+      15,
+      "scaryface"
+    ],
+    [
+      20,
+      "rockslide"
+    ],
+    [
+      25,
+      "roar"
+    ],
+    [
+      30,
+      "crunch"
+    ],
+    [
+      35,
+      "ironhead"
+    ],
+    [
+      40,
+      "takedown"
+    ],
+    [
+      45,
+      "stoneedge"
+    ],
+    [
+      50,
+      "agility"
+    ],
+    [
+      55,
+      "hyperbeam"
+    ],
+    [
+      60,
+      "gigaimpact"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 45,
+  "base_exp": 180,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/aerodactyl.png",
+    "back": "res://assets/sprites/pokemon/back/aerodactyl.png"
+  }
+}

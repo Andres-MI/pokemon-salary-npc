@@ -1,0 +1,97 @@
+{
+  "id": "dodrio",
+  "num": 85,
+  "gen": 1,
+  "name_en": "Dodrio",
+  "name_es": "Dodrio",
+  "genus_es": "Pokémon Ave Triple",
+  "types": [
+    "normal",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 110,
+    "def": 70,
+    "spa": 60,
+    "spd": 60,
+    "spe": 110
+  },
+  "bst": 470,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 85.2,
+  "family": "doduo",
+  "prevo": "doduo",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "triattack"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "peck"
+    ],
+    [
+      1,
+      "quickattack"
+    ],
+    [
+      12,
+      "furyattack"
+    ],
+    [
+      15,
+      "pluck"
+    ],
+    [
+      19,
+      "doublehit"
+    ],
+    [
+      23,
+      "agility"
+    ],
+    [
+      26,
+      "uproar"
+    ],
+    [
+      30,
+      "acupressure"
+    ],
+    [
+      34,
+      "swordsdance"
+    ],
+    [
+      38,
+      "drillpeck"
+    ],
+    [
+      43,
+      "endeavor"
+    ],
+    [
+      50,
+      "thrash"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 165,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/dodrio.png",
+    "back": "res://assets/sprites/pokemon/back/dodrio.png"
+  }
+}

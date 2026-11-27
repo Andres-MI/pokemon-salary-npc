@@ -1,0 +1,102 @@
+{
+  "id": "articuno",
+  "num": 144,
+  "gen": 1,
+  "name_en": "Articuno",
+  "name_es": "Articuno",
+  "genus_es": "Pokémon Congelar",
+  "types": [
+    "ice",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 90,
+    "atk": 85,
+    "def": 100,
+    "spa": 95,
+    "spd": 125,
+    "spe": 85
+  },
+  "bst": 580,
+  "gender_ratio": null,
+  "weight_kg": 55.4,
+  "family": "articuno",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": false,
+  "learnset_level": [
+    [
+      1,
+      "gust"
+    ],
+    [
+      1,
+      "mist"
+    ],
+    [
+      5,
+      "powdersnow"
+    ],
+    [
+      10,
+      "reflect"
+    ],
+    [
+      15,
+      "iceshard"
+    ],
+    [
+      20,
+      "agility"
+    ],
+    [
+      25,
+      "ancientpower"
+    ],
+    [
+      30,
+      "tailwind"
+    ],
+    [
+      35,
+      "freezedry"
+    ],
+    [
+      40,
+      "roost"
+    ],
+    [
+      45,
+      "icebeam"
+    ],
+    [
+      50,
+      "snowscape"
+    ],
+    [
+      55,
+      "hurricane"
+    ],
+    [
+      60,
+      "haze"
+    ],
+    [
+      65,
+      "blizzard"
+    ],
+    [
+      70,
+      "sheercold"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 3,
+  "base_exp": 261,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/articuno.png",
+    "back": "res://assets/sprites/pokemon/back/articuno.png"
+  }
+}

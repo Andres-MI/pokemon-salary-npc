@@ -1,0 +1,100 @@
+{
+  "id": "kangaskhan",
+  "num": 115,
+  "gen": 1,
+  "name_en": "Kangaskhan",
+  "name_es": "Kangaskhan",
+  "genus_es": "Pokémon Maternal",
+  "types": [
+    "normal"
+  ],
+  "base_stats": {
+    "hp": 105,
+    "atk": 95,
+    "def": 80,
+    "spa": 40,
+    "spd": 80,
+    "spe": 90
+  },
+  "bst": 490,
+  "gender_ratio": {
+    "m": 0,
+    "f": 1
+  },
+  "weight_kg": 80,
+  "family": "kangaskhan",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "pound"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      4,
+      "growl"
+    ],
+    [
+      8,
+      "fakeout"
+    ],
+    [
+      12,
+      "bite"
+    ],
+    [
+      16,
+      "stomp"
+    ],
+    [
+      20,
+      "focusenergy"
+    ],
+    [
+      24,
+      "headbutt"
+    ],
+    [
+      28,
+      "suckerpunch"
+    ],
+    [
+      32,
+      "doublehit"
+    ],
+    [
+      36,
+      "crunch"
+    ],
+    [
+      40,
+      "endure"
+    ],
+    [
+      44,
+      "reversal"
+    ],
+    [
+      48,
+      "outrage"
+    ],
+    [
+      52,
+      "lastresort"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 45,
+  "base_exp": 172,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/kangaskhan.png",
+    "back": "res://assets/sprites/pokemon/back/kangaskhan.png"
+  }
+}

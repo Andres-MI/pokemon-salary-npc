@@ -1,0 +1,117 @@
+{
+  "id": "lairon",
+  "num": 305,
+  "gen": 3,
+  "name_en": "Lairon",
+  "name_es": "Lairon",
+  "genus_es": "Pokémon Coraza Férrea",
+  "types": [
+    "steel",
+    "rock"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 90,
+    "def": 140,
+    "spa": 50,
+    "spd": 50,
+    "spe": 40
+  },
+  "bst": 430,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 120,
+  "family": "aron",
+  "prevo": "aron",
+  "evolutions": [
+    {
+      "to": "aggron",
+      "method": "level",
+      "level": 42,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "harden"
+    ],
+    [
+      1,
+      "metalclaw"
+    ],
+    [
+      1,
+      "rocktomb"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      12,
+      "roar"
+    ],
+    [
+      16,
+      "headbutt"
+    ],
+    [
+      20,
+      "protect"
+    ],
+    [
+      24,
+      "rockslide"
+    ],
+    [
+      28,
+      "ironhead"
+    ],
+    [
+      35,
+      "metalsound"
+    ],
+    [
+      40,
+      "takedown"
+    ],
+    [
+      46,
+      "autotomize"
+    ],
+    [
+      52,
+      "irontail"
+    ],
+    [
+      58,
+      "irondefense"
+    ],
+    [
+      64,
+      "heavyslam"
+    ],
+    [
+      70,
+      "doubleedge"
+    ],
+    [
+      76,
+      "metalburst"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 90,
+  "base_exp": 151,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/lairon.png",
+    "back": "res://assets/sprites/pokemon/back/lairon.png"
+  }
+}

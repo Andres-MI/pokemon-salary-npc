@@ -1,0 +1,97 @@
+{
+  "id": "fearow",
+  "num": 22,
+  "gen": 1,
+  "name_en": "Fearow",
+  "name_es": "Fearow",
+  "genus_es": "Pokémon Pico",
+  "types": [
+    "normal",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 90,
+    "def": 65,
+    "spa": 61,
+    "spd": 61,
+    "spe": 100
+  },
+  "bst": 442,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 38,
+  "family": "spearow",
+  "prevo": "spearow",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "drillrun"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "peck"
+    ],
+    [
+      1,
+      "pluck"
+    ],
+    [
+      1,
+      "pursuit"
+    ],
+    [
+      11,
+      "furyattack"
+    ],
+    [
+      15,
+      "aerialace"
+    ],
+    [
+      18,
+      "mirrormove"
+    ],
+    [
+      23,
+      "assurance"
+    ],
+    [
+      27,
+      "agility"
+    ],
+    [
+      32,
+      "focusenergy"
+    ],
+    [
+      36,
+      "roost"
+    ],
+    [
+      41,
+      "drillpeck"
+    ]
+  ],
+  "learnset_source_gen": 7,
+  "catch_rate": 90,
+  "base_exp": 155,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/fearow.png",
+    "back": "res://assets/sprites/pokemon/back/fearow.png"
+  }
+}

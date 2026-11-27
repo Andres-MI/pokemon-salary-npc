@@ -1,0 +1,105 @@
+{
+  "id": "kabuto",
+  "num": 140,
+  "gen": 1,
+  "name_en": "Kabuto",
+  "name_es": "Kabuto",
+  "genus_es": "Pokémon Armazón",
+  "types": [
+    "rock",
+    "water"
+  ],
+  "base_stats": {
+    "hp": 30,
+    "atk": 80,
+    "def": 90,
+    "spa": 55,
+    "spd": 45,
+    "spe": 55
+  },
+  "bst": 355,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 11.5,
+  "family": "kabuto",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "kabutops",
+      "method": "level",
+      "level": 40,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "absorb"
+    ],
+    [
+      1,
+      "harden"
+    ],
+    [
+      5,
+      "scratch"
+    ],
+    [
+      10,
+      "sandattack"
+    ],
+    [
+      15,
+      "aquajet"
+    ],
+    [
+      20,
+      "leer"
+    ],
+    [
+      25,
+      "mudshot"
+    ],
+    [
+      30,
+      "ancientpower"
+    ],
+    [
+      35,
+      "brine"
+    ],
+    [
+      41,
+      "protect"
+    ],
+    [
+      45,
+      "leechlife"
+    ],
+    [
+      50,
+      "liquidation"
+    ],
+    [
+      55,
+      "metalsound"
+    ],
+    [
+      60,
+      "stoneedge"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 45,
+  "base_exp": 71,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/kabuto.png",
+    "back": "res://assets/sprites/pokemon/back/kabuto.png"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "arcanine",
+  "num": 59,
+  "gen": 1,
+  "name_en": "Arcanine",
+  "name_es": "Arcanine",
+  "genus_es": "Pokémon Leyenda",
+  "types": [
+    "fire"
+  ],
+  "base_stats": {
+    "hp": 90,
+    "atk": 110,
+    "def": 80,
+    "spa": 100,
+    "spd": 80,
+    "spe": 95
+  },
+  "bst": 555,
+  "gender_ratio": {
+    "m": 0.75,
+    "f": 0.25
+  },
+  "weight_kg": 155,
+  "family": "growlithe",
+  "prevo": "growlithe",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "extremespeed"
+    ],
+    [
+      1,
+      "agility"
+    ],
+    [
+      1,
+      "bite"
+    ],
+    [
+      1,
+      "crunch"
+    ],
+    [
+      1,
+      "ember"
+    ],
+    [
+      1,
+      "firefang"
+    ],
+    [
+      1,
+      "flamewheel"
+    ],
+    [
+      1,
+      "flareblitz"
+    ],
+    [
+      1,
+      "helpinghand"
+    ],
+    [
+      1,
+      "howl"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "playrough"
+    ],
+    [
+      1,
+      "retaliate"
+    ],
+    [
+      1,
+      "reversal"
+    ],
+    [
+      1,
+      "roar"
+    ],
+    [
+      1,
+      "takedown"
+    ],
+    [
+      5,
+      "flamethrower"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 75,
+  "base_exp": 194,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/arcanine.png",
+    "back": "res://assets/sprites/pokemon/back/arcanine.png"
+  }
+}

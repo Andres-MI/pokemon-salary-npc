@@ -1,0 +1,105 @@
+{
+  "id": "pidgey",
+  "num": 16,
+  "gen": 1,
+  "name_en": "Pidgey",
+  "name_es": "Pidgey",
+  "genus_es": "Pokémon Pajarito",
+  "types": [
+    "normal",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 45,
+    "def": 40,
+    "spa": 35,
+    "spd": 35,
+    "spe": 56
+  },
+  "bst": 251,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 1.8,
+  "family": "pidgey",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "pidgeotto",
+      "method": "level",
+      "level": 18,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "tackle"
+    ],
+    [
+      5,
+      "sandattack"
+    ],
+    [
+      9,
+      "gust"
+    ],
+    [
+      13,
+      "quickattack"
+    ],
+    [
+      17,
+      "whirlwind"
+    ],
+    [
+      21,
+      "twister"
+    ],
+    [
+      25,
+      "featherdance"
+    ],
+    [
+      29,
+      "agility"
+    ],
+    [
+      33,
+      "wingattack"
+    ],
+    [
+      37,
+      "roost"
+    ],
+    [
+      41,
+      "tailwind"
+    ],
+    [
+      45,
+      "mirrormove"
+    ],
+    [
+      49,
+      "airslash"
+    ],
+    [
+      53,
+      "hurricane"
+    ]
+  ],
+  "learnset_source_gen": 7,
+  "catch_rate": 255,
+  "base_exp": 50,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/pidgey.png",
+    "back": "res://assets/sprites/pokemon/back/pidgey.png"
+  }
+}

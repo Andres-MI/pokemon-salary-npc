@@ -1,0 +1,2807 @@
+{
+  "_doc": "Extracto de PokeAPI (github.com/PokeAPI/pokeapi, data/v2/csv). Generado por tools/fetch_pokeapi.py",
+  "species": {
+    "abra": {
+      "name_es": "Abra",
+      "genus_es": "Pokémon Psi",
+      "capture_rate": 200,
+      "base_exp": 62,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "aerodactyl": {
+      "name_es": "Aerodactyl",
+      "genus_es": "Pokémon Fósil",
+      "capture_rate": 45,
+      "base_exp": 180,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "aggron": {
+      "name_es": "Aggron",
+      "genus_es": "Pokémon Coraza Férrea",
+      "capture_rate": 45,
+      "base_exp": 239,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "alakazam": {
+      "name_es": "Alakazam",
+      "genus_es": "Pokémon Psi",
+      "capture_rate": 50,
+      "base_exp": 225,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "altaria": {
+      "name_es": "Altaria",
+      "genus_es": "Pokémon Cantor",
+      "capture_rate": 45,
+      "base_exp": 172,
+      "growth_rate": "slow_then_very_fast",
+      "base_happiness": 70
+    },
+    "arbok": {
+      "name_es": "Arbok",
+      "genus_es": "Pokémon Cobra",
+      "capture_rate": 90,
+      "base_exp": 157,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "arcanine": {
+      "name_es": "Arcanine",
+      "genus_es": "Pokémon Leyenda",
+      "capture_rate": 75,
+      "base_exp": 194,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "aron": {
+      "name_es": "Aron",
+      "genus_es": "Pokémon Coraza Férrea",
+      "capture_rate": 180,
+      "base_exp": 66,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "articuno": {
+      "name_es": "Articuno",
+      "genus_es": "Pokémon Congelar",
+      "capture_rate": 3,
+      "base_exp": 261,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "bagon": {
+      "name_es": "Bagon",
+      "genus_es": "Pokémon Cabeza Roca",
+      "capture_rate": 45,
+      "base_exp": 60,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "banette": {
+      "name_es": "Banette",
+      "genus_es": "Pokémon Marioneta",
+      "capture_rate": 45,
+      "base_exp": 159,
+      "growth_rate": "fast",
+      "base_happiness": 35
+    },
+    "beedrill": {
+      "name_es": "Beedrill",
+      "genus_es": "Pokémon Abeja Veneno",
+      "capture_rate": 45,
+      "base_exp": 178,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "bellsprout": {
+      "name_es": "Bellsprout",
+      "genus_es": "Pokémon Flor",
+      "capture_rate": 255,
+      "base_exp": 60,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "blastoise": {
+      "name_es": "Blastoise",
+      "genus_es": "Pokémon Armazón",
+      "capture_rate": 45,
+      "base_exp": 239,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "bulbasaur": {
+      "name_es": "Bulbasaur",
+      "genus_es": "Pokémon Semilla",
+      "capture_rate": 45,
+      "base_exp": 64,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "butterfree": {
+      "name_es": "Butterfree",
+      "genus_es": "Pokémon Mariposa",
+      "capture_rate": 45,
+      "base_exp": 178,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "caterpie": {
+      "name_es": "Caterpie",
+      "genus_es": "Pokémon Gusano",
+      "capture_rate": 255,
+      "base_exp": 39,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "chansey": {
+      "name_es": "Chansey",
+      "genus_es": "Pokémon Huevo",
+      "capture_rate": 30,
+      "base_exp": 395,
+      "growth_rate": "fast",
+      "base_happiness": 140
+    },
+    "charizard": {
+      "name_es": "Charizard",
+      "genus_es": "Pokémon Llama",
+      "capture_rate": 45,
+      "base_exp": 240,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "charmander": {
+      "name_es": "Charmander",
+      "genus_es": "Pokémon Lagartija",
+      "capture_rate": 45,
+      "base_exp": 62,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "charmeleon": {
+      "name_es": "Charmeleon",
+      "genus_es": "Pokémon Llama",
+      "capture_rate": 45,
+      "base_exp": 142,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "clefable": {
+      "name_es": "Clefable",
+      "genus_es": "Pokémon Hada",
+      "capture_rate": 25,
+      "base_exp": 217,
+      "growth_rate": "fast",
+      "base_happiness": 140
+    },
+    "clefairy": {
+      "name_es": "Clefairy",
+      "genus_es": "Pokémon Hada",
+      "capture_rate": 150,
+      "base_exp": 113,
+      "growth_rate": "fast",
+      "base_happiness": 140
+    },
+    "cloyster": {
+      "name_es": "Cloyster",
+      "genus_es": "Pokémon Bivalvo",
+      "capture_rate": 60,
+      "base_exp": 184,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "cubone": {
+      "name_es": "Cubone",
+      "genus_es": "Pokémon Solitario",
+      "capture_rate": 190,
+      "base_exp": 64,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "dewgong": {
+      "name_es": "Dewgong",
+      "genus_es": "Pokémon León Marino",
+      "capture_rate": 75,
+      "base_exp": 166,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "diglett": {
+      "name_es": "Diglett",
+      "genus_es": "Pokémon Topo",
+      "capture_rate": 255,
+      "base_exp": 53,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "ditto": {
+      "name_es": "Ditto",
+      "genus_es": "Pokémon Transformación",
+      "capture_rate": 35,
+      "base_exp": 101,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "dodrio": {
+      "name_es": "Dodrio",
+      "genus_es": "Pokémon Ave Triple",
+      "capture_rate": 45,
+      "base_exp": 165,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "doduo": {
+      "name_es": "Doduo",
+      "genus_es": "Pokémon Ave Gemela",
+      "capture_rate": 190,
+      "base_exp": 62,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "dragonair": {
+      "name_es": "Dragonair",
+      "genus_es": "Pokémon Dragón",
+      "capture_rate": 45,
+      "base_exp": 147,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "dragonite": {
+      "name_es": "Dragonite",
+      "genus_es": "Pokémon Dragón",
+      "capture_rate": 45,
+      "base_exp": 270,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "dratini": {
+      "name_es": "Dratini",
+      "genus_es": "Pokémon Dragón",
+      "capture_rate": 45,
+      "base_exp": 60,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "drowzee": {
+      "name_es": "Drowzee",
+      "genus_es": "Pokémon Hipnosis",
+      "capture_rate": 190,
+      "base_exp": 66,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "dugtrio": {
+      "name_es": "Dugtrio",
+      "genus_es": "Pokémon Topo",
+      "capture_rate": 50,
+      "base_exp": 149,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "dusclops": {
+      "name_es": "Dusclops",
+      "genus_es": "Pokémon Atrayente",
+      "capture_rate": 90,
+      "base_exp": 159,
+      "growth_rate": "fast",
+      "base_happiness": 35
+    },
+    "duskull": {
+      "name_es": "Duskull",
+      "genus_es": "Pokémon Réquiem",
+      "capture_rate": 190,
+      "base_exp": 59,
+      "growth_rate": "fast",
+      "base_happiness": 35
+    },
+    "eevee": {
+      "name_es": "Eevee",
+      "genus_es": "Pokémon Evolución",
+      "capture_rate": 45,
+      "base_exp": 65,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "ekans": {
+      "name_es": "Ekans",
+      "genus_es": "Pokémon Serpiente",
+      "capture_rate": 255,
+      "base_exp": 58,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "electabuzz": {
+      "name_es": "Electabuzz",
+      "genus_es": "Pokémon Eléctrico",
+      "capture_rate": 45,
+      "base_exp": 172,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "electrode": {
+      "name_es": "Electrode",
+      "genus_es": "Pokémon Bola",
+      "capture_rate": 60,
+      "base_exp": 172,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "exeggcute": {
+      "name_es": "Exeggcute",
+      "genus_es": "Pokémon Huevo",
+      "capture_rate": 90,
+      "base_exp": 65,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "exeggutor": {
+      "name_es": "Exeggutor",
+      "genus_es": "Pokémon Coco",
+      "capture_rate": 45,
+      "base_exp": 186,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "farfetchd": {
+      "name_es": "Farfetch’d",
+      "genus_es": "Pokémon Pato Salvaje",
+      "capture_rate": 45,
+      "base_exp": 132,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "fearow": {
+      "name_es": "Fearow",
+      "genus_es": "Pokémon Pico",
+      "capture_rate": 90,
+      "base_exp": 155,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "flareon": {
+      "name_es": "Flareon",
+      "genus_es": "Pokémon Llama",
+      "capture_rate": 45,
+      "base_exp": 184,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "flygon": {
+      "name_es": "Flygon",
+      "genus_es": "Pokémon Místico",
+      "capture_rate": 45,
+      "base_exp": 234,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "forretress": {
+      "name_es": "Forretress",
+      "genus_es": "Pokémon Larva",
+      "capture_rate": 75,
+      "base_exp": 163,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "gastly": {
+      "name_es": "Gastly",
+      "genus_es": "Pokémon Gas",
+      "capture_rate": 190,
+      "base_exp": 62,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "gengar": {
+      "name_es": "Gengar",
+      "genus_es": "Pokémon Sombra",
+      "capture_rate": 45,
+      "base_exp": 225,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "geodude": {
+      "name_es": "Geodude",
+      "genus_es": "Pokémon Roca",
+      "capture_rate": 255,
+      "base_exp": 60,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "glalie": {
+      "name_es": "Glalie",
+      "genus_es": "Pokémon Cara",
+      "capture_rate": 75,
+      "base_exp": 168,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "gloom": {
+      "name_es": "Gloom",
+      "genus_es": "Pokémon Hierbajo",
+      "capture_rate": 120,
+      "base_exp": 138,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "golbat": {
+      "name_es": "Golbat",
+      "genus_es": "Pokémon Murciélago",
+      "capture_rate": 90,
+      "base_exp": 159,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "goldeen": {
+      "name_es": "Goldeen",
+      "genus_es": "Pokémon Pez Color",
+      "capture_rate": 225,
+      "base_exp": 64,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "golduck": {
+      "name_es": "Golduck",
+      "genus_es": "Pokémon Pato",
+      "capture_rate": 75,
+      "base_exp": 175,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "golem": {
+      "name_es": "Golem",
+      "genus_es": "Pokémon Megatón",
+      "capture_rate": 45,
+      "base_exp": 223,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "granbull": {
+      "name_es": "Granbull",
+      "genus_es": "Pokémon Hada",
+      "capture_rate": 75,
+      "base_exp": 158,
+      "growth_rate": "fast",
+      "base_happiness": 70
+    },
+    "graveler": {
+      "name_es": "Graveler",
+      "genus_es": "Pokémon Roca",
+      "capture_rate": 120,
+      "base_exp": 137,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "grimer": {
+      "name_es": "Grimer",
+      "genus_es": "Pokémon Lodo",
+      "capture_rate": 190,
+      "base_exp": 65,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "growlithe": {
+      "name_es": "Growlithe",
+      "genus_es": "Pokémon Perrito",
+      "capture_rate": 190,
+      "base_exp": 70,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "gyarados": {
+      "name_es": "Gyarados",
+      "genus_es": "Pokémon Atrocidad",
+      "capture_rate": 45,
+      "base_exp": 189,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "hariyama": {
+      "name_es": "Hariyama",
+      "genus_es": "Pokémon Empuje",
+      "capture_rate": 200,
+      "base_exp": 166,
+      "growth_rate": "fast_then_very_slow",
+      "base_happiness": 70
+    },
+    "haunter": {
+      "name_es": "Haunter",
+      "genus_es": "Pokémon Gas",
+      "capture_rate": 90,
+      "base_exp": 142,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "hitmonchan": {
+      "name_es": "Hitmonchan",
+      "genus_es": "Pokémon Puñetazo",
+      "capture_rate": 45,
+      "base_exp": 159,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "hitmonlee": {
+      "name_es": "Hitmonlee",
+      "genus_es": "Pokémon Patada",
+      "capture_rate": 45,
+      "base_exp": 159,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "horsea": {
+      "name_es": "Horsea",
+      "genus_es": "Pokémon Dragón",
+      "capture_rate": 225,
+      "base_exp": 59,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "houndoom": {
+      "name_es": "Houndoom",
+      "genus_es": "Pokémon Siniestro",
+      "capture_rate": 45,
+      "base_exp": 175,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "houndour": {
+      "name_es": "Houndour",
+      "genus_es": "Pokémon Siniestro",
+      "capture_rate": 120,
+      "base_exp": 66,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "hypno": {
+      "name_es": "Hypno",
+      "genus_es": "Pokémon Hipnosis",
+      "capture_rate": 75,
+      "base_exp": 169,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "ivysaur": {
+      "name_es": "Ivysaur",
+      "genus_es": "Pokémon Semilla",
+      "capture_rate": 45,
+      "base_exp": 142,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "jigglypuff": {
+      "name_es": "Jigglypuff",
+      "genus_es": "Pokémon Globo",
+      "capture_rate": 170,
+      "base_exp": 95,
+      "growth_rate": "fast",
+      "base_happiness": 70
+    },
+    "jolteon": {
+      "name_es": "Jolteon",
+      "genus_es": "Pokémon Relámpago",
+      "capture_rate": 45,
+      "base_exp": 184,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "jynx": {
+      "name_es": "Jynx",
+      "genus_es": "Pokémon Forma Humana",
+      "capture_rate": 45,
+      "base_exp": 159,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "kabuto": {
+      "name_es": "Kabuto",
+      "genus_es": "Pokémon Armazón",
+      "capture_rate": 45,
+      "base_exp": 71,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "kabutops": {
+      "name_es": "Kabutops",
+      "genus_es": "Pokémon Armazón",
+      "capture_rate": 45,
+      "base_exp": 173,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "kadabra": {
+      "name_es": "Kadabra",
+      "genus_es": "Pokémon Psi",
+      "capture_rate": 100,
+      "base_exp": 140,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "kakuna": {
+      "name_es": "Kakuna",
+      "genus_es": "Pokémon Capullo",
+      "capture_rate": 120,
+      "base_exp": 72,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "kangaskhan": {
+      "name_es": "Kangaskhan",
+      "genus_es": "Pokémon Maternal",
+      "capture_rate": 45,
+      "base_exp": 172,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "kingdra": {
+      "name_es": "Kingdra",
+      "genus_es": "Pokémon Dragón",
+      "capture_rate": 45,
+      "base_exp": 243,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "kingler": {
+      "name_es": "Kingler",
+      "genus_es": "Pokémon Tenaza",
+      "capture_rate": 60,
+      "base_exp": 166,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "koffing": {
+      "name_es": "Koffing",
+      "genus_es": "Pokémon Gas Venenoso",
+      "capture_rate": 190,
+      "base_exp": 68,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "krabby": {
+      "name_es": "Krabby",
+      "genus_es": "Pokémon Cangrejo",
+      "capture_rate": 225,
+      "base_exp": 65,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "lairon": {
+      "name_es": "Lairon",
+      "genus_es": "Pokémon Coraza Férrea",
+      "capture_rate": 90,
+      "base_exp": 151,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "lapras": {
+      "name_es": "Lapras",
+      "genus_es": "Pokémon Transporte",
+      "capture_rate": 45,
+      "base_exp": 187,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "lickitung": {
+      "name_es": "Lickitung",
+      "genus_es": "Pokémon Lametazo",
+      "capture_rate": 45,
+      "base_exp": 77,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "machamp": {
+      "name_es": "Machamp",
+      "genus_es": "Pokémon Superpoder",
+      "capture_rate": 45,
+      "base_exp": 227,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "machoke": {
+      "name_es": "Machoke",
+      "genus_es": "Pokémon Superpoder",
+      "capture_rate": 90,
+      "base_exp": 142,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "machop": {
+      "name_es": "Machop",
+      "genus_es": "Pokémon Superpoder",
+      "capture_rate": 180,
+      "base_exp": 61,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "magikarp": {
+      "name_es": "Magikarp",
+      "genus_es": "Pokémon Pez",
+      "capture_rate": 255,
+      "base_exp": 40,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "magmar": {
+      "name_es": "Magmar",
+      "genus_es": "Pokémon Escupefuego",
+      "capture_rate": 45,
+      "base_exp": 173,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "magnemite": {
+      "name_es": "Magnemite",
+      "genus_es": "Pokémon Imán",
+      "capture_rate": 190,
+      "base_exp": 65,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "magneton": {
+      "name_es": "Magneton",
+      "genus_es": "Pokémon Imán",
+      "capture_rate": 60,
+      "base_exp": 163,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "makuhita": {
+      "name_es": "Makuhita",
+      "genus_es": "Pokémon Valiente",
+      "capture_rate": 180,
+      "base_exp": 47,
+      "growth_rate": "fast_then_very_slow",
+      "base_happiness": 70
+    },
+    "mankey": {
+      "name_es": "Mankey",
+      "genus_es": "Pokémon Mono Cerdo",
+      "capture_rate": 190,
+      "base_exp": 61,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "marowak": {
+      "name_es": "Marowak",
+      "genus_es": "Pokémon Apilahueso",
+      "capture_rate": 75,
+      "base_exp": 149,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "mawile": {
+      "name_es": "Mawile",
+      "genus_es": "Pokémon Tramposo",
+      "capture_rate": 45,
+      "base_exp": 133,
+      "growth_rate": "fast",
+      "base_happiness": 70
+    },
+    "meowth": {
+      "name_es": "Meowth",
+      "genus_es": "Pokémon Gato Araña",
+      "capture_rate": 255,
+      "base_exp": 58,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "metapod": {
+      "name_es": "Metapod",
+      "genus_es": "Pokémon Capullo",
+      "capture_rate": 120,
+      "base_exp": 72,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "mew": {
+      "name_es": "Mew",
+      "genus_es": "Pokémon Nueva Especie",
+      "capture_rate": 45,
+      "base_exp": 270,
+      "growth_rate": "medium_slow",
+      "base_happiness": 100
+    },
+    "mewtwo": {
+      "name_es": "Mewtwo",
+      "genus_es": "Pokémon Genético",
+      "capture_rate": 3,
+      "base_exp": 306,
+      "growth_rate": "slow",
+      "base_happiness": 0
+    },
+    "mightyena": {
+      "name_es": "Mightyena",
+      "genus_es": "Pokémon Mordisco",
+      "capture_rate": 127,
+      "base_exp": 147,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "misdreavus": {
+      "name_es": "Misdreavus",
+      "genus_es": "Pokémon Chirrido",
+      "capture_rate": 45,
+      "base_exp": 87,
+      "growth_rate": "fast",
+      "base_happiness": 35
+    },
+    "moltres": {
+      "name_es": "Moltres",
+      "genus_es": "Pokémon Llama",
+      "capture_rate": 3,
+      "base_exp": 261,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "mrmime": {
+      "name_es": "Mr. Mime",
+      "genus_es": "Pokémon Barrera",
+      "capture_rate": 45,
+      "base_exp": 161,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "muk": {
+      "name_es": "Muk",
+      "genus_es": "Pokémon Lodo",
+      "capture_rate": 75,
+      "base_exp": 175,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "murkrow": {
+      "name_es": "Murkrow",
+      "genus_es": "Pokémon Oscuridad",
+      "capture_rate": 30,
+      "base_exp": 81,
+      "growth_rate": "medium_slow",
+      "base_happiness": 35
+    },
+    "nidoking": {
+      "name_es": "Nidoking",
+      "genus_es": "Pokémon Taladro",
+      "capture_rate": 45,
+      "base_exp": 227,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "nidoqueen": {
+      "name_es": "Nidoqueen",
+      "genus_es": "Pokémon Taladro",
+      "capture_rate": 45,
+      "base_exp": 227,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "nidoranf": {
+      "name_es": "Nidoran♀",
+      "genus_es": "Pokémon Pin Veneno",
+      "capture_rate": 235,
+      "base_exp": 55,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "nidoranm": {
+      "name_es": "Nidoran♂",
+      "genus_es": "Pokémon Pin Veneno",
+      "capture_rate": 235,
+      "base_exp": 55,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "nidorina": {
+      "name_es": "Nidorina",
+      "genus_es": "Pokémon Pin Veneno",
+      "capture_rate": 120,
+      "base_exp": 128,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "nidorino": {
+      "name_es": "Nidorino",
+      "genus_es": "Pokémon Pin Veneno",
+      "capture_rate": 120,
+      "base_exp": 128,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "ninetales": {
+      "name_es": "Ninetales",
+      "genus_es": "Pokémon Zorro",
+      "capture_rate": 75,
+      "base_exp": 177,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "oddish": {
+      "name_es": "Oddish",
+      "genus_es": "Pokémon Hierbajo",
+      "capture_rate": 255,
+      "base_exp": 64,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "omanyte": {
+      "name_es": "Omanyte",
+      "genus_es": "Pokémon Espiral",
+      "capture_rate": 45,
+      "base_exp": 71,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "omastar": {
+      "name_es": "Omastar",
+      "genus_es": "Pokémon Espiral",
+      "capture_rate": 45,
+      "base_exp": 173,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "onix": {
+      "name_es": "Onix",
+      "genus_es": "Pokémon Serpiente Roca",
+      "capture_rate": 45,
+      "base_exp": 77,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "paras": {
+      "name_es": "Paras",
+      "genus_es": "Pokémon Hongo",
+      "capture_rate": 190,
+      "base_exp": 57,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "parasect": {
+      "name_es": "Parasect",
+      "genus_es": "Pokémon Hongo",
+      "capture_rate": 75,
+      "base_exp": 142,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "persian": {
+      "name_es": "Persian",
+      "genus_es": "Pokémon Gato Fino",
+      "capture_rate": 90,
+      "base_exp": 154,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "pidgeot": {
+      "name_es": "Pidgeot",
+      "genus_es": "Pokémon Pájaro",
+      "capture_rate": 45,
+      "base_exp": 216,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "pidgeotto": {
+      "name_es": "Pidgeotto",
+      "genus_es": "Pokémon Pájaro",
+      "capture_rate": 120,
+      "base_exp": 122,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "pidgey": {
+      "name_es": "Pidgey",
+      "genus_es": "Pokémon Pajarito",
+      "capture_rate": 255,
+      "base_exp": 50,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "pikachu": {
+      "name_es": "Pikachu",
+      "genus_es": "Pokémon Ratón",
+      "capture_rate": 190,
+      "base_exp": 112,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "piloswine": {
+      "name_es": "Piloswine",
+      "genus_es": "Pokémon Puerco",
+      "capture_rate": 75,
+      "base_exp": 158,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "pineco": {
+      "name_es": "Pineco",
+      "genus_es": "Pokémon Larva",
+      "capture_rate": 190,
+      "base_exp": 58,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "pinsir": {
+      "name_es": "Pinsir",
+      "genus_es": "Pokémon Escarabajo",
+      "capture_rate": 45,
+      "base_exp": 175,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "poliwag": {
+      "name_es": "Poliwag",
+      "genus_es": "Pokémon Renacuajo",
+      "capture_rate": 255,
+      "base_exp": 60,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "poliwhirl": {
+      "name_es": "Poliwhirl",
+      "genus_es": "Pokémon Renacuajo",
+      "capture_rate": 120,
+      "base_exp": 135,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "poliwrath": {
+      "name_es": "Poliwrath",
+      "genus_es": "Pokémon Renacuajo",
+      "capture_rate": 45,
+      "base_exp": 230,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "ponyta": {
+      "name_es": "Ponyta",
+      "genus_es": "Pokémon Caballo Fuego",
+      "capture_rate": 190,
+      "base_exp": 82,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "poochyena": {
+      "name_es": "Poochyena",
+      "genus_es": "Pokémon Mordisco",
+      "capture_rate": 255,
+      "base_exp": 56,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "porygon": {
+      "name_es": "Porygon",
+      "genus_es": "Pokémon Virtual",
+      "capture_rate": 45,
+      "base_exp": 79,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "primeape": {
+      "name_es": "Primeape",
+      "genus_es": "Pokémon Mono Cerdo",
+      "capture_rate": 75,
+      "base_exp": 159,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "psyduck": {
+      "name_es": "Psyduck",
+      "genus_es": "Pokémon Pato",
+      "capture_rate": 190,
+      "base_exp": 64,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "raichu": {
+      "name_es": "Raichu",
+      "genus_es": "Pokémon Ratón",
+      "capture_rate": 75,
+      "base_exp": 218,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "rapidash": {
+      "name_es": "Rapidash",
+      "genus_es": "Pokémon Caballo Fuego",
+      "capture_rate": 60,
+      "base_exp": 175,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "raticate": {
+      "name_es": "Raticate",
+      "genus_es": "Pokémon Ratón",
+      "capture_rate": 127,
+      "base_exp": 145,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "rattata": {
+      "name_es": "Rattata",
+      "genus_es": "Pokémon Ratón",
+      "capture_rate": 255,
+      "base_exp": 51,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "rhydon": {
+      "name_es": "Rhydon",
+      "genus_es": "Pokémon Taladro",
+      "capture_rate": 60,
+      "base_exp": 170,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "rhyhorn": {
+      "name_es": "Rhyhorn",
+      "genus_es": "Pokémon Clavos",
+      "capture_rate": 120,
+      "base_exp": 69,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "sableye": {
+      "name_es": "Sableye",
+      "genus_es": "Pokémon Oscuridad",
+      "capture_rate": 45,
+      "base_exp": 133,
+      "growth_rate": "medium_slow",
+      "base_happiness": 35
+    },
+    "salamence": {
+      "name_es": "Salamence",
+      "genus_es": "Pokémon Dragón",
+      "capture_rate": 45,
+      "base_exp": 270,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "sandshrew": {
+      "name_es": "Sandshrew",
+      "genus_es": "Pokémon Ratón",
+      "capture_rate": 255,
+      "base_exp": 60,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "sandslash": {
+      "name_es": "Sandslash",
+      "genus_es": "Pokémon Ratón",
+      "capture_rate": 90,
+      "base_exp": 158,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "scizor": {
+      "name_es": "Scizor",
+      "genus_es": "Pokémon Tenaza",
+      "capture_rate": 25,
+      "base_exp": 175,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "scyther": {
+      "name_es": "Scyther",
+      "genus_es": "Pokémon Mantis",
+      "capture_rate": 45,
+      "base_exp": 100,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "seadra": {
+      "name_es": "Seadra",
+      "genus_es": "Pokémon Dragón",
+      "capture_rate": 75,
+      "base_exp": 154,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "seaking": {
+      "name_es": "Seaking",
+      "genus_es": "Pokémon Pez Color",
+      "capture_rate": 60,
+      "base_exp": 158,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "seel": {
+      "name_es": "Seel",
+      "genus_es": "Pokémon León Marino",
+      "capture_rate": 190,
+      "base_exp": 65,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "shelgon": {
+      "name_es": "Shelgon",
+      "genus_es": "Pokémon Resistencia",
+      "capture_rate": 45,
+      "base_exp": 147,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "shellder": {
+      "name_es": "Shellder",
+      "genus_es": "Pokémon Bivalvo",
+      "capture_rate": 190,
+      "base_exp": 61,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "shuppet": {
+      "name_es": "Shuppet",
+      "genus_es": "Pokémon Títere",
+      "capture_rate": 225,
+      "base_exp": 59,
+      "growth_rate": "fast",
+      "base_happiness": 35
+    },
+    "skarmory": {
+      "name_es": "Skarmory",
+      "genus_es": "Pokémon Coraza Ave",
+      "capture_rate": 25,
+      "base_exp": 163,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "slowbro": {
+      "name_es": "Slowbro",
+      "genus_es": "Pokémon Ermitaño",
+      "capture_rate": 75,
+      "base_exp": 172,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "slowpoke": {
+      "name_es": "Slowpoke",
+      "genus_es": "Pokémon Atontado",
+      "capture_rate": 190,
+      "base_exp": 63,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "smoochum": {
+      "name_es": "Smoochum",
+      "genus_es": "Pokémon Beso",
+      "capture_rate": 45,
+      "base_exp": 61,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "snorlax": {
+      "name_es": "Snorlax",
+      "genus_es": "Pokémon Dormir",
+      "capture_rate": 25,
+      "base_exp": 189,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "snorunt": {
+      "name_es": "Snorunt",
+      "genus_es": "Pokémon Gorro Nieve",
+      "capture_rate": 190,
+      "base_exp": 60,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "snubbull": {
+      "name_es": "Snubbull",
+      "genus_es": "Pokémon Hada",
+      "capture_rate": 190,
+      "base_exp": 60,
+      "growth_rate": "fast",
+      "base_happiness": 70
+    },
+    "spearow": {
+      "name_es": "Spearow",
+      "genus_es": "Pokémon Pajarito",
+      "capture_rate": 255,
+      "base_exp": 52,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "squirtle": {
+      "name_es": "Squirtle",
+      "genus_es": "Pokémon Tortuguita",
+      "capture_rate": 45,
+      "base_exp": 63,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "starmie": {
+      "name_es": "Starmie",
+      "genus_es": "Pokémon Misterioso",
+      "capture_rate": 60,
+      "base_exp": 182,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "staryu": {
+      "name_es": "Staryu",
+      "genus_es": "Pokémon Estrella",
+      "capture_rate": 225,
+      "base_exp": 68,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "steelix": {
+      "name_es": "Steelix",
+      "genus_es": "Pokémon Serpiente Férrea",
+      "capture_rate": 25,
+      "base_exp": 179,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "swablu": {
+      "name_es": "Swablu",
+      "genus_es": "Pokémon Ave Algodón",
+      "capture_rate": 255,
+      "base_exp": 62,
+      "growth_rate": "slow_then_very_fast",
+      "base_happiness": 70
+    },
+    "swinub": {
+      "name_es": "Swinub",
+      "genus_es": "Pokémon Cerdo",
+      "capture_rate": 225,
+      "base_exp": 50,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "tangela": {
+      "name_es": "Tangela",
+      "genus_es": "Pokémon Enredadera",
+      "capture_rate": 45,
+      "base_exp": 87,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "tauros": {
+      "name_es": "Tauros",
+      "genus_es": "Pokémon Toro Bravo",
+      "capture_rate": 45,
+      "base_exp": 172,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "tentacool": {
+      "name_es": "Tentacool",
+      "genus_es": "Pokémon Medusa",
+      "capture_rate": 190,
+      "base_exp": 67,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "tentacruel": {
+      "name_es": "Tentacruel",
+      "genus_es": "Pokémon Medusa",
+      "capture_rate": 60,
+      "base_exp": 180,
+      "growth_rate": "slow",
+      "base_happiness": 70
+    },
+    "trapinch": {
+      "name_es": "Trapinch",
+      "genus_es": "Pokémon Hormiga León",
+      "capture_rate": 255,
+      "base_exp": 58,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "tyrogue": {
+      "name_es": "Tyrogue",
+      "genus_es": "Pokémon Peleón",
+      "capture_rate": 75,
+      "base_exp": 42,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "umbreon": {
+      "name_es": "Umbreon",
+      "genus_es": "Pokémon Luz Lunar",
+      "capture_rate": 45,
+      "base_exp": 184,
+      "growth_rate": "medium",
+      "base_happiness": 35
+    },
+    "vaporeon": {
+      "name_es": "Vaporeon",
+      "genus_es": "Pokémon Burbuja",
+      "capture_rate": 45,
+      "base_exp": 184,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "venomoth": {
+      "name_es": "Venomoth",
+      "genus_es": "Pokémon Polilla Ven.",
+      "capture_rate": 75,
+      "base_exp": 158,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "venonat": {
+      "name_es": "Venonat",
+      "genus_es": "Pokémon Insecto",
+      "capture_rate": 190,
+      "base_exp": 61,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "venusaur": {
+      "name_es": "Venusaur",
+      "genus_es": "Pokémon Semilla",
+      "capture_rate": 45,
+      "base_exp": 236,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "vibrava": {
+      "name_es": "Vibrava",
+      "genus_es": "Pokémon Vibrante",
+      "capture_rate": 120,
+      "base_exp": 119,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "victreebel": {
+      "name_es": "Victreebel",
+      "genus_es": "Pokémon Matamoscas",
+      "capture_rate": 45,
+      "base_exp": 221,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "vileplume": {
+      "name_es": "Vileplume",
+      "genus_es": "Pokémon Flor",
+      "capture_rate": 45,
+      "base_exp": 221,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "voltorb": {
+      "name_es": "Voltorb",
+      "genus_es": "Pokémon Bola",
+      "capture_rate": 190,
+      "base_exp": 66,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "vulpix": {
+      "name_es": "Vulpix",
+      "genus_es": "Pokémon Zorro",
+      "capture_rate": 190,
+      "base_exp": 60,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "wartortle": {
+      "name_es": "Wartortle",
+      "genus_es": "Pokémon Tortuga",
+      "capture_rate": 45,
+      "base_exp": 142,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "weedle": {
+      "name_es": "Weedle",
+      "genus_es": "Pokémon Oruga",
+      "capture_rate": 255,
+      "base_exp": 39,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "weepinbell": {
+      "name_es": "Weepinbell",
+      "genus_es": "Pokémon Matamoscas",
+      "capture_rate": 120,
+      "base_exp": 137,
+      "growth_rate": "medium_slow",
+      "base_happiness": 70
+    },
+    "weezing": {
+      "name_es": "Weezing",
+      "genus_es": "Pokémon Gas Venenoso",
+      "capture_rate": 60,
+      "base_exp": 172,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    },
+    "wigglytuff": {
+      "name_es": "Wigglytuff",
+      "genus_es": "Pokémon Globo",
+      "capture_rate": 50,
+      "base_exp": 196,
+      "growth_rate": "fast",
+      "base_happiness": 70
+    },
+    "zapdos": {
+      "name_es": "Zapdos",
+      "genus_es": "Pokémon Eléctrico",
+      "capture_rate": 3,
+      "base_exp": 261,
+      "growth_rate": "slow",
+      "base_happiness": 35
+    },
+    "zubat": {
+      "name_es": "Zubat",
+      "genus_es": "Pokémon Murciélago",
+      "capture_rate": 255,
+      "base_exp": 49,
+      "growth_rate": "medium",
+      "base_happiness": 70
+    }
+  },
+  "moves": {
+    "absorb": {
+      "name_es": "Absorber"
+    },
+    "acid": {
+      "name_es": "Ácido"
+    },
+    "acidarmor": {
+      "name_es": "Armadura Ácida"
+    },
+    "acidspray": {
+      "name_es": "Bomba Ácida"
+    },
+    "acupressure": {
+      "name_es": "Acupresión"
+    },
+    "aerialace": {
+      "name_es": "Golpe Aéreo"
+    },
+    "afteryou": {
+      "name_es": "Cede Paso"
+    },
+    "agility": {
+      "name_es": "Agilidad"
+    },
+    "aircutter": {
+      "name_es": "Aire Afilado"
+    },
+    "airslash": {
+      "name_es": "Tajo Aéreo"
+    },
+    "allyswitch": {
+      "name_es": "Cambio de Banda"
+    },
+    "amnesia": {
+      "name_es": "Amnesia"
+    },
+    "ancientpower": {
+      "name_es": "Poder Pasado"
+    },
+    "aquajet": {
+      "name_es": "Acua Jet"
+    },
+    "aquaring": {
+      "name_es": "Acua Aro"
+    },
+    "aquatail": {
+      "name_es": "Acua Cola"
+    },
+    "armthrust": {
+      "name_es": "Empujón"
+    },
+    "aromatherapy": {
+      "name_es": "Aromaterapia"
+    },
+    "assurance": {
+      "name_es": "Buena Baza"
+    },
+    "astonish": {
+      "name_es": "Impresionar"
+    },
+    "aurasphere": {
+      "name_es": "Esfera Aural"
+    },
+    "aurorabeam": {
+      "name_es": "Rayo Aurora"
+    },
+    "autotomize": {
+      "name_es": "Aligerar"
+    },
+    "axekick": {
+      "name_es": "Patada Hacha"
+    },
+    "babydolleyes": {
+      "name_es": "Ojitos Tiernos"
+    },
+    "batonpass": {
+      "name_es": "Relevo"
+    },
+    "beatup": {
+      "name_es": "Paliza"
+    },
+    "belch": {
+      "name_es": "Eructo"
+    },
+    "bellydrum": {
+      "name_es": "Tambor"
+    },
+    "bind": {
+      "name_es": "Atadura"
+    },
+    "bite": {
+      "name_es": "Mordisco"
+    },
+    "blazekick": {
+      "name_es": "Patada Ígnea"
+    },
+    "blizzard": {
+      "name_es": "Ventisca"
+    },
+    "block": {
+      "name_es": "Bloqueo"
+    },
+    "bodyslam": {
+      "name_es": "Golpe Cuerpo"
+    },
+    "bonemerang": {
+      "name_es": "Huesomerang"
+    },
+    "bonerush": {
+      "name_es": "Ataque Óseo"
+    },
+    "boomburst": {
+      "name_es": "Estruendo"
+    },
+    "bravebird": {
+      "name_es": "Pájaro Osado"
+    },
+    "brickbreak": {
+      "name_es": "Demolición"
+    },
+    "brine": {
+      "name_es": "Salmuera"
+    },
+    "bubblebeam": {
+      "name_es": "Rayo Burbuja"
+    },
+    "bugbite": {
+      "name_es": "Picadura"
+    },
+    "bugbuzz": {
+      "name_es": "Zumbido"
+    },
+    "bulkup": {
+      "name_es": "Corpulencia"
+    },
+    "bulldoze": {
+      "name_es": "Terratemblor"
+    },
+    "bulletpunch": {
+      "name_es": "Puño Bala"
+    },
+    "bulletseed": {
+      "name_es": "Semilladora"
+    },
+    "calmmind": {
+      "name_es": "Paz Mental"
+    },
+    "charge": {
+      "name_es": "Carga"
+    },
+    "chargebeam": {
+      "name_es": "Rayo Carga"
+    },
+    "charm": {
+      "name_es": "Encanto"
+    },
+    "circlethrow": {
+      "name_es": "Llave Giro"
+    },
+    "clearsmog": {
+      "name_es": "Niebla Clara"
+    },
+    "closecombat": {
+      "name_es": "A Bocajarro"
+    },
+    "coil": {
+      "name_es": "Enrosque"
+    },
+    "comeuppance": {
+      "name_es": "Resarcimiento"
+    },
+    "confuseray": {
+      "name_es": "Rayo Confuso"
+    },
+    "confusion": {
+      "name_es": "Confusión"
+    },
+    "conversion": {
+      "name_es": "Conversión"
+    },
+    "conversion2": {
+      "name_es": "Conversión 2"
+    },
+    "copycat": {
+      "name_es": "Copión"
+    },
+    "cosmicpower": {
+      "name_es": "Masa Cósmica"
+    },
+    "cottonguard": {
+      "name_es": "Rizo Algodón"
+    },
+    "counter": {
+      "name_es": "Contraataque"
+    },
+    "covet": {
+      "name_es": "Antojo"
+    },
+    "crabhammer": {
+      "name_es": "Martillazo"
+    },
+    "crosschop": {
+      "name_es": "Tajo Cruzado"
+    },
+    "crosspoison": {
+      "name_es": "Veneno X"
+    },
+    "crunch": {
+      "name_es": "Triturar"
+    },
+    "crushclaw": {
+      "name_es": "Garra Brutal"
+    },
+    "curse": {
+      "name_es": "Maldición"
+    },
+    "cut": {
+      "name_es": "Corte"
+    },
+    "darkpulse": {
+      "name_es": "Pulso Umbrío"
+    },
+    "dazzlinggleam": {
+      "name_es": "Brillo Mágico"
+    },
+    "defensecurl": {
+      "name_es": "Rizo Defensa"
+    },
+    "destinybond": {
+      "name_es": "Mismo Destino"
+    },
+    "detect": {
+      "name_es": "Detección"
+    },
+    "dig": {
+      "name_es": "Excavar"
+    },
+    "disable": {
+      "name_es": "Anulación"
+    },
+    "disarmingvoice": {
+      "name_es": "Voz Cautivadora"
+    },
+    "discharge": {
+      "name_es": "Chispazo"
+    },
+    "dive": {
+      "name_es": "Buceo"
+    },
+    "doubleedge": {
+      "name_es": "Doble Filo"
+    },
+    "doublehit": {
+      "name_es": "Doble Golpe"
+    },
+    "doublekick": {
+      "name_es": "Doble Patada"
+    },
+    "doubleteam": {
+      "name_es": "Doble Equipo"
+    },
+    "dragonbreath": {
+      "name_es": "Dragoaliento"
+    },
+    "dragonclaw": {
+      "name_es": "Garra Dragón"
+    },
+    "dragondance": {
+      "name_es": "Danza Dragón"
+    },
+    "dragonpulse": {
+      "name_es": "Pulso Dragón"
+    },
+    "dragonrage": {
+      "name_es": "Furia Dragón"
+    },
+    "dragonrush": {
+      "name_es": "Carga Dragón"
+    },
+    "dragontail": {
+      "name_es": "Cola Dragón"
+    },
+    "drainpunch": {
+      "name_es": "Puño Drenaje"
+    },
+    "dreameater": {
+      "name_es": "Comesueños"
+    },
+    "drillpeck": {
+      "name_es": "Pico Taladro"
+    },
+    "drillrun": {
+      "name_es": "Taladradora"
+    },
+    "dualchop": {
+      "name_es": "Golpe Bis"
+    },
+    "dualwingbeat": {
+      "name_es": "Ala Bis"
+    },
+    "dynamicpunch": {
+      "name_es": "Puño Dinámico"
+    },
+    "earthpower": {
+      "name_es": "Tierra Viva"
+    },
+    "earthquake": {
+      "name_es": "Terremoto"
+    },
+    "echoedvoice": {
+      "name_es": "Eco Voz"
+    },
+    "eerieimpulse": {
+      "name_es": "Onda Anómala"
+    },
+    "electricterrain": {
+      "name_es": "Campo Eléctrico"
+    },
+    "electroball": {
+      "name_es": "Bola Voltio"
+    },
+    "ember": {
+      "name_es": "Ascuas"
+    },
+    "encore": {
+      "name_es": "Otra Vez"
+    },
+    "endeavor": {
+      "name_es": "Esfuerzo"
+    },
+    "endure": {
+      "name_es": "Aguante"
+    },
+    "explosion": {
+      "name_es": "Explosión"
+    },
+    "extrasensory": {
+      "name_es": "Paranormal"
+    },
+    "extremespeed": {
+      "name_es": "Velocidad Extrema"
+    },
+    "fairywind": {
+      "name_es": "Viento Feérico"
+    },
+    "fakeout": {
+      "name_es": "Sorpresa"
+    },
+    "faketears": {
+      "name_es": "Llanto Falso"
+    },
+    "falseswipe": {
+      "name_es": "Falso Tortazo"
+    },
+    "featherdance": {
+      "name_es": "Danza Pluma"
+    },
+    "feint": {
+      "name_es": "Amago"
+    },
+    "fellstinger": {
+      "name_es": "Aguijón Letal"
+    },
+    "finalgambit": {
+      "name_es": "Sacrificio"
+    },
+    "fireblast": {
+      "name_es": "Llamarada"
+    },
+    "firefang": {
+      "name_es": "Colmillo Ígneo"
+    },
+    "firepunch": {
+      "name_es": "Puño Fuego"
+    },
+    "firespin": {
+      "name_es": "Giro Fuego"
+    },
+    "fissure": {
+      "name_es": "Fisura"
+    },
+    "flail": {
+      "name_es": "Azote"
+    },
+    "flamecharge": {
+      "name_es": "Nitrocarga"
+    },
+    "flamethrower": {
+      "name_es": "Lanzallamas"
+    },
+    "flamewheel": {
+      "name_es": "Rueda Fuego"
+    },
+    "flareblitz": {
+      "name_es": "Envite Ígneo"
+    },
+    "flashcannon": {
+      "name_es": "Cañón Resplandor"
+    },
+    "flatter": {
+      "name_es": "Camelo"
+    },
+    "fling": {
+      "name_es": "Lanzamiento"
+    },
+    "fly": {
+      "name_es": "Vuelo"
+    },
+    "focusenergy": {
+      "name_es": "Foco Energía"
+    },
+    "focuspunch": {
+      "name_es": "Puño Certero"
+    },
+    "followme": {
+      "name_es": "Señuelo"
+    },
+    "forcepalm": {
+      "name_es": "Palmeo"
+    },
+    "foulplay": {
+      "name_es": "Juego Sucio"
+    },
+    "freezedry": {
+      "name_es": "Liofilización"
+    },
+    "frostbreath": {
+      "name_es": "Vaho Gélido"
+    },
+    "furyattack": {
+      "name_es": "Ataque Furia"
+    },
+    "furycutter": {
+      "name_es": "Corte Furia"
+    },
+    "furyswipes": {
+      "name_es": "Golpes Furia"
+    },
+    "futuresight": {
+      "name_es": "Premonición"
+    },
+    "gastroacid": {
+      "name_es": "Bilis"
+    },
+    "gigadrain": {
+      "name_es": "Gigadrenado"
+    },
+    "gigaimpact": {
+      "name_es": "Gigaimpacto"
+    },
+    "glare": {
+      "name_es": "Deslumbrar"
+    },
+    "grassyterrain": {
+      "name_es": "Campo de Hierba"
+    },
+    "gravity": {
+      "name_es": "Gravedad"
+    },
+    "growl": {
+      "name_es": "Gruñido"
+    },
+    "growth": {
+      "name_es": "Desarrollo"
+    },
+    "guardswap": {
+      "name_es": "Cambiadefensa"
+    },
+    "guillotine": {
+      "name_es": "Guillotina"
+    },
+    "gunkshot": {
+      "name_es": "Lanzamugre"
+    },
+    "gust": {
+      "name_es": "Tornado"
+    },
+    "gyroball": {
+      "name_es": "Giro Bola"
+    },
+    "hammerarm": {
+      "name_es": "Machada"
+    },
+    "harden": {
+      "name_es": "Fortaleza"
+    },
+    "haze": {
+      "name_es": "Niebla"
+    },
+    "headbutt": {
+      "name_es": "Golpe Cabeza"
+    },
+    "headlongrush": {
+      "name_es": "Arremetida"
+    },
+    "healingwish": {
+      "name_es": "Deseo Cura"
+    },
+    "healpulse": {
+      "name_es": "Pulso Cura"
+    },
+    "heatwave": {
+      "name_es": "Onda Ígnea"
+    },
+    "heavyslam": {
+      "name_es": "Cuerpo Pesado"
+    },
+    "helpinghand": {
+      "name_es": "Refuerzo"
+    },
+    "hex": {
+      "name_es": "Infortunio"
+    },
+    "highhorsepower": {
+      "name_es": "Fuerza Equina"
+    },
+    "highjumpkick": {
+      "name_es": "Patada Salto Alta"
+    },
+    "hornattack": {
+      "name_es": "Cornada"
+    },
+    "horndrill": {
+      "name_es": "Perforador"
+    },
+    "howl": {
+      "name_es": "Aullido"
+    },
+    "hurricane": {
+      "name_es": "Vendaval"
+    },
+    "hydropump": {
+      "name_es": "Hidrobomba"
+    },
+    "hyperbeam": {
+      "name_es": "Hiperrayo"
+    },
+    "hyperfang": {
+      "name_es": "Hipercolmillo"
+    },
+    "hypervoice": {
+      "name_es": "Vozarrón"
+    },
+    "hypnosis": {
+      "name_es": "Hipnosis"
+    },
+    "icebeam": {
+      "name_es": "Rayo Hielo"
+    },
+    "icefang": {
+      "name_es": "Colmillo Hielo"
+    },
+    "icepunch": {
+      "name_es": "Puño Hielo"
+    },
+    "iceshard": {
+      "name_es": "Esquirla Helada"
+    },
+    "iciclecrash": {
+      "name_es": "Chuzos"
+    },
+    "iciclespear": {
+      "name_es": "Carámbano"
+    },
+    "icywind": {
+      "name_es": "Viento Hielo"
+    },
+    "imprison": {
+      "name_es": "Sellar"
+    },
+    "incinerate": {
+      "name_es": "Calcinación"
+    },
+    "inferno": {
+      "name_es": "Infierno"
+    },
+    "ingrain": {
+      "name_es": "Arraigo"
+    },
+    "irondefense": {
+      "name_es": "Defensa Férrea"
+    },
+    "ironhead": {
+      "name_es": "Cabeza de Hierro"
+    },
+    "irontail": {
+      "name_es": "Cola Férrea"
+    },
+    "kinesis": {
+      "name_es": "Kinético"
+    },
+    "knockoff": {
+      "name_es": "Desarme"
+    },
+    "lastresort": {
+      "name_es": "Última Baza"
+    },
+    "lavaplume": {
+      "name_es": "Humareda"
+    },
+    "leafblade": {
+      "name_es": "Hoja Aguda"
+    },
+    "leafstorm": {
+      "name_es": "Lluevehojas"
+    },
+    "leechlife": {
+      "name_es": "Chupavidas"
+    },
+    "leechseed": {
+      "name_es": "Drenadoras"
+    },
+    "leer": {
+      "name_es": "Malicioso"
+    },
+    "lick": {
+      "name_es": "Lengüetazo"
+    },
+    "lifedew": {
+      "name_es": "Gota Vital"
+    },
+    "lightscreen": {
+      "name_es": "Pantalla de Luz"
+    },
+    "liquidation": {
+      "name_es": "Hidroariete"
+    },
+    "lockon": {
+      "name_es": "Fijar Blanco"
+    },
+    "lovelykiss": {
+      "name_es": "Beso Amoroso"
+    },
+    "lowkick": {
+      "name_es": "Patada Baja"
+    },
+    "lowsweep": {
+      "name_es": "Puntapié"
+    },
+    "machpunch": {
+      "name_es": "Ultrapuño"
+    },
+    "magneticflux": {
+      "name_es": "Aura Magnética"
+    },
+    "magnetrise": {
+      "name_es": "Levitón"
+    },
+    "meanlook": {
+      "name_es": "Mal de Ojo"
+    },
+    "megadrain": {
+      "name_es": "Megaagotar"
+    },
+    "megahorn": {
+      "name_es": "Megacuerno"
+    },
+    "megakick": {
+      "name_es": "Megapatada"
+    },
+    "megapunch": {
+      "name_es": "Megapuño"
+    },
+    "memento": {
+      "name_es": "Legado"
+    },
+    "metalburst": {
+      "name_es": "Represión Metal"
+    },
+    "metalclaw": {
+      "name_es": "Garra Metal"
+    },
+    "metalsound": {
+      "name_es": "Eco Metálico"
+    },
+    "meteormash": {
+      "name_es": "Puño Meteoro"
+    },
+    "metronome": {
+      "name_es": "Metrónomo"
+    },
+    "mimic": {
+      "name_es": "Mimético"
+    },
+    "minimize": {
+      "name_es": "Reducción"
+    },
+    "mirrorcoat": {
+      "name_es": "Manto Espejo"
+    },
+    "mirrormove": {
+      "name_es": "Espejo"
+    },
+    "mist": {
+      "name_es": "Neblina"
+    },
+    "moonblast": {
+      "name_es": "Fuerza Lunar"
+    },
+    "moonlight": {
+      "name_es": "Luz Lunar"
+    },
+    "muddywater": {
+      "name_es": "Agua Lodosa"
+    },
+    "mudshot": {
+      "name_es": "Disparo Lodo"
+    },
+    "mudslap": {
+      "name_es": "Bofetón Lodo"
+    },
+    "nastyplot": {
+      "name_es": "Maquinación"
+    },
+    "nightshade": {
+      "name_es": "Tinieblas"
+    },
+    "nightslash": {
+      "name_es": "Tajo Umbrío"
+    },
+    "nuzzle": {
+      "name_es": "Moflete Estático"
+    },
+    "outrage": {
+      "name_es": "Enfado"
+    },
+    "overheat": {
+      "name_es": "Sofoco"
+    },
+    "painsplit": {
+      "name_es": "Divide Dolor"
+    },
+    "payback": {
+      "name_es": "Vendetta"
+    },
+    "payday": {
+      "name_es": "Día de Pago"
+    },
+    "peck": {
+      "name_es": "Picotazo"
+    },
+    "perishsong": {
+      "name_es": "Canto Mortal"
+    },
+    "petalblizzard": {
+      "name_es": "Tormenta Floral"
+    },
+    "petaldance": {
+      "name_es": "Danza Pétalo"
+    },
+    "phantomforce": {
+      "name_es": "Golpe Fantasma"
+    },
+    "pinmissile": {
+      "name_es": "Pin Misil"
+    },
+    "playnice": {
+      "name_es": "Camaradería"
+    },
+    "playrough": {
+      "name_es": "Carantoña"
+    },
+    "pluck": {
+      "name_es": "Picoteo"
+    },
+    "poisonfang": {
+      "name_es": "Colmillo Veneno"
+    },
+    "poisongas": {
+      "name_es": "Gas Venenoso"
+    },
+    "poisonjab": {
+      "name_es": "Puya Nociva"
+    },
+    "poisonpowder": {
+      "name_es": "Polvo Veneno"
+    },
+    "poisonsting": {
+      "name_es": "Picotazo Veneno"
+    },
+    "pound": {
+      "name_es": "Destructor"
+    },
+    "powdersnow": {
+      "name_es": "Nieve Polvo"
+    },
+    "powergem": {
+      "name_es": "Joya de Luz"
+    },
+    "powerswap": {
+      "name_es": "Cambiafuerza"
+    },
+    "powerwhip": {
+      "name_es": "Latigazo"
+    },
+    "protect": {
+      "name_es": "Protección"
+    },
+    "psybeam": {
+      "name_es": "Psicorrayo"
+    },
+    "psychic": {
+      "name_es": "Psíquico"
+    },
+    "psychocut": {
+      "name_es": "Psicocorte"
+    },
+    "psychup": {
+      "name_es": "Autosugestión"
+    },
+    "psyshock": {
+      "name_es": "Psicocarga"
+    },
+    "psystrike": {
+      "name_es": "Onda Mental"
+    },
+    "pursuit": {
+      "name_es": "Persecución"
+    },
+    "quash": {
+      "name_es": "Último Lugar"
+    },
+    "quickattack": {
+      "name_es": "Ataque Rápido"
+    },
+    "quickguard": {
+      "name_es": "Anticipo"
+    },
+    "quiverdance": {
+      "name_es": "Danza Aleteo"
+    },
+    "rage": {
+      "name_es": "Furia"
+    },
+    "ragefist": {
+      "name_es": "Puño Furia"
+    },
+    "ragepowder": {
+      "name_es": "Polvo Ira"
+    },
+    "ragingbull": {
+      "name_es": "Furia Taurina"
+    },
+    "raindance": {
+      "name_es": "Danza Lluvia"
+    },
+    "rapidspin": {
+      "name_es": "Giro Rápido"
+    },
+    "razorleaf": {
+      "name_es": "Hoja Afilada"
+    },
+    "razorshell": {
+      "name_es": "Concha Filo"
+    },
+    "recover": {
+      "name_es": "Recuperación"
+    },
+    "recycle": {
+      "name_es": "Reciclaje"
+    },
+    "reflect": {
+      "name_es": "Reflejo"
+    },
+    "reflecttype": {
+      "name_es": "Clonatipo"
+    },
+    "rest": {
+      "name_es": "Descanso"
+    },
+    "retaliate": {
+      "name_es": "Represalia"
+    },
+    "return": {
+      "name_es": "Retribución"
+    },
+    "revenge": {
+      "name_es": "Desquite"
+    },
+    "reversal": {
+      "name_es": "Inversión"
+    },
+    "roar": {
+      "name_es": "Rugido"
+    },
+    "rockblast": {
+      "name_es": "Pedrada"
+    },
+    "rockpolish": {
+      "name_es": "Pulimento"
+    },
+    "rockslide": {
+      "name_es": "Avalancha"
+    },
+    "rockthrow": {
+      "name_es": "Lanzarrocas"
+    },
+    "rocktomb": {
+      "name_es": "Tumba Rocas"
+    },
+    "roleplay": {
+      "name_es": "Imitación"
+    },
+    "rollout": {
+      "name_es": "Rodar"
+    },
+    "roost": {
+      "name_es": "Respiro"
+    },
+    "round": {
+      "name_es": "Canon"
+    },
+    "safeguard": {
+      "name_es": "Velo Sagrado"
+    },
+    "sandattack": {
+      "name_es": "Ataque Arena"
+    },
+    "sandstorm": {
+      "name_es": "Tormenta de Arena"
+    },
+    "sandtomb": {
+      "name_es": "Bucle Arena"
+    },
+    "scaryface": {
+      "name_es": "Cara Susto"
+    },
+    "scratch": {
+      "name_es": "Arañazo"
+    },
+    "screech": {
+      "name_es": "Chirrido"
+    },
+    "seedbomb": {
+      "name_es": "Bomba Germen"
+    },
+    "seismictoss": {
+      "name_es": "Sísmico"
+    },
+    "selfdestruct": {
+      "name_es": "Autodestrucción"
+    },
+    "shadowball": {
+      "name_es": "Bola Sombra"
+    },
+    "shadowclaw": {
+      "name_es": "Garra Umbría"
+    },
+    "shadowpunch": {
+      "name_es": "Puño Sombra"
+    },
+    "shadowsneak": {
+      "name_es": "Sombra Vil"
+    },
+    "sheercold": {
+      "name_es": "Frío Polar"
+    },
+    "shellsmash": {
+      "name_es": "Rompecoraza"
+    },
+    "shockwave": {
+      "name_es": "Onda Voltio"
+    },
+    "signalbeam": {
+      "name_es": "Rayo Señal"
+    },
+    "sing": {
+      "name_es": "Canto"
+    },
+    "skyattack": {
+      "name_es": "Ataque Aéreo"
+    },
+    "slackoff": {
+      "name_es": "Relajo"
+    },
+    "slam": {
+      "name_es": "Atizar"
+    },
+    "slash": {
+      "name_es": "Cuchillada"
+    },
+    "sleeppowder": {
+      "name_es": "Somnífero"
+    },
+    "sleeptalk": {
+      "name_es": "Sonámbulo"
+    },
+    "sludge": {
+      "name_es": "Residuos"
+    },
+    "sludgebomb": {
+      "name_es": "Bomba Lodo"
+    },
+    "sludgewave": {
+      "name_es": "Onda Tóxica"
+    },
+    "smackdown": {
+      "name_es": "Antiaéreo"
+    },
+    "smartstrike": {
+      "name_es": "Cuerno Certero"
+    },
+    "smog": {
+      "name_es": "Polución"
+    },
+    "smokescreen": {
+      "name_es": "Pantalla de Humo"
+    },
+    "snarl": {
+      "name_es": "Alarido"
+    },
+    "snore": {
+      "name_es": "Ronquido"
+    },
+    "snowscape": {
+      "name_es": "Paisaje Nevado"
+    },
+    "soak": {
+      "name_es": "Empapar"
+    },
+    "softboiled": {
+      "name_es": "Ovocuración"
+    },
+    "solarbeam": {
+      "name_es": "Rayo Solar"
+    },
+    "spark": {
+      "name_es": "Chispa"
+    },
+    "spikes": {
+      "name_es": "Púas"
+    },
+    "spite": {
+      "name_es": "Rencor"
+    },
+    "spitup": {
+      "name_es": "Escupir"
+    },
+    "splash": {
+      "name_es": "Salpicadura"
+    },
+    "spore": {
+      "name_es": "Espora"
+    },
+    "stealthrock": {
+      "name_es": "Trampa Rocas"
+    },
+    "steelwing": {
+      "name_es": "Ala de Acero"
+    },
+    "stockpile": {
+      "name_es": "Reserva"
+    },
+    "stomp": {
+      "name_es": "Pisotón"
+    },
+    "stompingtantrum": {
+      "name_es": "Pataleta"
+    },
+    "stoneedge": {
+      "name_es": "Roca Afilada"
+    },
+    "storedpower": {
+      "name_es": "Poder Reserva"
+    },
+    "stormthrow": {
+      "name_es": "Llave Corsé"
+    },
+    "strength": {
+      "name_es": "Fuerza"
+    },
+    "stringshot": {
+      "name_es": "Disparo Demora"
+    },
+    "stunspore": {
+      "name_es": "Paralizador"
+    },
+    "submission": {
+      "name_es": "Sumisión"
+    },
+    "suckerpunch": {
+      "name_es": "Golpe Bajo"
+    },
+    "sunnyday": {
+      "name_es": "Día Soleado"
+    },
+    "superfang": {
+      "name_es": "Superdiente"
+    },
+    "superpower": {
+      "name_es": "Fuerza Bruta"
+    },
+    "supersonic": {
+      "name_es": "Supersónico"
+    },
+    "surf": {
+      "name_es": "Surf"
+    },
+    "swagger": {
+      "name_es": "Fanfarronear"
+    },
+    "swallow": {
+      "name_es": "Tragar"
+    },
+    "sweetkiss": {
+      "name_es": "Beso Dulce"
+    },
+    "sweetscent": {
+      "name_es": "Dulce Aroma"
+    },
+    "swift": {
+      "name_es": "Meteoros"
+    },
+    "switcheroo": {
+      "name_es": "Trapicheo"
+    },
+    "swordsdance": {
+      "name_es": "Danza Espada"
+    },
+    "synthesis": {
+      "name_es": "Fotosíntesis"
+    },
+    "tackle": {
+      "name_es": "Placaje"
+    },
+    "tailwhip": {
+      "name_es": "Agitacola"
+    },
+    "tailwind": {
+      "name_es": "Viento Afín"
+    },
+    "takedown": {
+      "name_es": "Derribo"
+    },
+    "taunt": {
+      "name_es": "Mofa"
+    },
+    "teeterdance": {
+      "name_es": "Danza Caos"
+    },
+    "teleport": {
+      "name_es": "Teletransporte"
+    },
+    "thief": {
+      "name_es": "Ladrón"
+    },
+    "thrash": {
+      "name_es": "Saña"
+    },
+    "thunder": {
+      "name_es": "Trueno"
+    },
+    "thunderbolt": {
+      "name_es": "Rayo"
+    },
+    "thunderfang": {
+      "name_es": "Colmillo Rayo"
+    },
+    "thunderpunch": {
+      "name_es": "Puño Trueno"
+    },
+    "thundershock": {
+      "name_es": "Impactrueno"
+    },
+    "thunderwave": {
+      "name_es": "Onda Trueno"
+    },
+    "tickle": {
+      "name_es": "Cosquillas"
+    },
+    "torment": {
+      "name_es": "Tormento"
+    },
+    "toxic": {
+      "name_es": "Tóxico"
+    },
+    "toxicspikes": {
+      "name_es": "Púas Tóxicas"
+    },
+    "transform": {
+      "name_es": "Transformación"
+    },
+    "triattack": {
+      "name_es": "Triataque"
+    },
+    "trick": {
+      "name_es": "Truco"
+    },
+    "twineedle": {
+      "name_es": "Doble Ataque"
+    },
+    "twister": {
+      "name_es": "Ciclón"
+    },
+    "uproar": {
+      "name_es": "Alboroto"
+    },
+    "vacuumwave": {
+      "name_es": "Onda Vacío"
+    },
+    "venoshock": {
+      "name_es": "Carga Tóxica"
+    },
+    "vinewhip": {
+      "name_es": "Látigo Cepa"
+    },
+    "visegrip": {
+      "name_es": "Agarre"
+    },
+    "vitalthrow": {
+      "name_es": "Llave Vital"
+    },
+    "waterfall": {
+      "name_es": "Cascada"
+    },
+    "watergun": {
+      "name_es": "Pistola Agua"
+    },
+    "waterpulse": {
+      "name_es": "Hidropulso"
+    },
+    "wavecrash": {
+      "name_es": "Envite Acuático"
+    },
+    "weatherball": {
+      "name_es": "Meteorobola"
+    },
+    "whirlpool": {
+      "name_es": "Torbellino"
+    },
+    "whirlwind": {
+      "name_es": "Remolino"
+    },
+    "wideguard": {
+      "name_es": "Vasta Guardia"
+    },
+    "willowisp": {
+      "name_es": "Fuego Fatuo"
+    },
+    "wingattack": {
+      "name_es": "Ataque Ala"
+    },
+    "withdraw": {
+      "name_es": "Refugio"
+    },
+    "wonderroom": {
+      "name_es": "Zona Extraña"
+    },
+    "woodhammer": {
+      "name_es": "Mazazo"
+    },
+    "workup": {
+      "name_es": "Avivar"
+    },
+    "worryseed": {
+      "name_es": "Abatidoras"
+    },
+    "wrap": {
+      "name_es": "Constricción"
+    },
+    "xscissor": {
+      "name_es": "Tijera X"
+    },
+    "yawn": {
+      "name_es": "Bostezo"
+    },
+    "zapcannon": {
+      "name_es": "Electrocañón"
+    },
+    "zenheadbutt": {
+      "name_es": "Cabezazo Zen"
+    }
+  }
+}

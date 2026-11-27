@@ -1,0 +1,100 @@
+{
+  "id": "hypno",
+  "num": 97,
+  "gen": 1,
+  "name_en": "Hypno",
+  "name_es": "Hypno",
+  "genus_es": "Pokémon Hipnosis",
+  "types": [
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 85,
+    "atk": 73,
+    "def": 70,
+    "spa": 73,
+    "spd": 115,
+    "spe": 67
+  },
+  "bst": 483,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 75.6,
+  "family": "drowzee",
+  "prevo": "drowzee",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "confusion"
+    ],
+    [
+      1,
+      "disable"
+    ],
+    [
+      1,
+      "hypnosis"
+    ],
+    [
+      1,
+      "pound"
+    ],
+    [
+      1,
+      "switcheroo"
+    ],
+    [
+      13,
+      "headbutt"
+    ],
+    [
+      17,
+      "poisongas"
+    ],
+    [
+      21,
+      "psybeam"
+    ],
+    [
+      25,
+      "psychup"
+    ],
+    [
+      32,
+      "zenheadbutt"
+    ],
+    [
+      37,
+      "swagger"
+    ],
+    [
+      42,
+      "psychic"
+    ],
+    [
+      47,
+      "nastyplot"
+    ],
+    [
+      51,
+      "psyshock"
+    ],
+    [
+      56,
+      "futuresight"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 75,
+  "base_exp": 169,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/hypno.png",
+    "back": "res://assets/sprites/pokemon/back/hypno.png"
+  }
+}

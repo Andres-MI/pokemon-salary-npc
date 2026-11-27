@@ -1,0 +1,105 @@
+{
+  "id": "rhyhorn",
+  "num": 111,
+  "gen": 1,
+  "name_en": "Rhyhorn",
+  "name_es": "Rhyhorn",
+  "genus_es": "Pokémon Clavos",
+  "types": [
+    "ground",
+    "rock"
+  ],
+  "base_stats": {
+    "hp": 80,
+    "atk": 85,
+    "def": 95,
+    "spa": 30,
+    "spd": 30,
+    "spe": 25
+  },
+  "bst": 345,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 115,
+  "family": "rhyhorn",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "rhydon",
+      "method": "level",
+      "level": 42,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      5,
+      "smackdown"
+    ],
+    [
+      10,
+      "bulldoze"
+    ],
+    [
+      15,
+      "hornattack"
+    ],
+    [
+      20,
+      "scaryface"
+    ],
+    [
+      25,
+      "stomp"
+    ],
+    [
+      30,
+      "rockblast"
+    ],
+    [
+      35,
+      "drillrun"
+    ],
+    [
+      40,
+      "takedown"
+    ],
+    [
+      45,
+      "earthquake"
+    ],
+    [
+      50,
+      "stoneedge"
+    ],
+    [
+      55,
+      "megahorn"
+    ],
+    [
+      60,
+      "horndrill"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 120,
+  "base_exp": 69,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/rhyhorn.png",
+    "back": "res://assets/sprites/pokemon/back/rhyhorn.png"
+  }
+}

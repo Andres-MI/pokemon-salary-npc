@@ -1,0 +1,100 @@
+{
+  "id": "horsea",
+  "num": 116,
+  "gen": 1,
+  "name_en": "Horsea",
+  "name_es": "Horsea",
+  "genus_es": "Pokémon Dragón",
+  "types": [
+    "water"
+  ],
+  "base_stats": {
+    "hp": 30,
+    "atk": 40,
+    "def": 70,
+    "spa": 70,
+    "spd": 25,
+    "spe": 60
+  },
+  "bst": 295,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 8,
+  "family": "horsea",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "seadra",
+      "method": "level",
+      "level": 32,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "watergun"
+    ],
+    [
+      5,
+      "smokescreen"
+    ],
+    [
+      10,
+      "twister"
+    ],
+    [
+      15,
+      "focusenergy"
+    ],
+    [
+      20,
+      "dragonbreath"
+    ],
+    [
+      25,
+      "bubblebeam"
+    ],
+    [
+      30,
+      "agility"
+    ],
+    [
+      35,
+      "waterpulse"
+    ],
+    [
+      40,
+      "dragonpulse"
+    ],
+    [
+      45,
+      "hydropump"
+    ],
+    [
+      50,
+      "dragondance"
+    ],
+    [
+      55,
+      "raindance"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 225,
+  "base_exp": 59,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/horsea.png",
+    "back": "res://assets/sprites/pokemon/back/horsea.png"
+  }
+}

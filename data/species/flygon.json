@@ -1,0 +1,137 @@
+{
+  "id": "flygon",
+  "num": 330,
+  "gen": 3,
+  "name_en": "Flygon",
+  "name_es": "Flygon",
+  "genus_es": "Pokémon Místico",
+  "types": [
+    "ground",
+    "dragon"
+  ],
+  "base_stats": {
+    "hp": 80,
+    "atk": 100,
+    "def": 80,
+    "spa": 80,
+    "spd": 80,
+    "spe": 100
+  },
+  "bst": 520,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 82,
+  "family": "trapinch",
+  "prevo": "vibrava",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "dragonclaw"
+    ],
+    [
+      1,
+      "astonish"
+    ],
+    [
+      1,
+      "bite"
+    ],
+    [
+      1,
+      "bulldoze"
+    ],
+    [
+      1,
+      "crunch"
+    ],
+    [
+      1,
+      "dig"
+    ],
+    [
+      1,
+      "dragonbreath"
+    ],
+    [
+      1,
+      "dragondance"
+    ],
+    [
+      1,
+      "feint"
+    ],
+    [
+      1,
+      "fissure"
+    ],
+    [
+      1,
+      "sandattack"
+    ],
+    [
+      1,
+      "superpower"
+    ],
+    [
+      1,
+      "supersonic"
+    ],
+    [
+      12,
+      "mudslap"
+    ],
+    [
+      16,
+      "sandtomb"
+    ],
+    [
+      20,
+      "dragontail"
+    ],
+    [
+      24,
+      "screech"
+    ],
+    [
+      28,
+      "bugbuzz"
+    ],
+    [
+      32,
+      "sandstorm"
+    ],
+    [
+      38,
+      "earthpower"
+    ],
+    [
+      44,
+      "earthquake"
+    ],
+    [
+      52,
+      "uproar"
+    ],
+    [
+      60,
+      "dragonrush"
+    ],
+    [
+      68,
+      "boomburst"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 234,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/flygon.png",
+    "back": "res://assets/sprites/pokemon/back/flygon.png"
+  }
+}

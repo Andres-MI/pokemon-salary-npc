@@ -1,0 +1,97 @@
+{
+  "id": "spearow",
+  "num": 21,
+  "gen": 1,
+  "name_en": "Spearow",
+  "name_es": "Spearow",
+  "genus_es": "Pokémon Pajarito",
+  "types": [
+    "normal",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 60,
+    "def": 30,
+    "spa": 31,
+    "spd": 31,
+    "spe": 70
+  },
+  "bst": 262,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 2,
+  "family": "spearow",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "fearow",
+      "method": "level",
+      "level": 20,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "peck"
+    ],
+    [
+      4,
+      "leer"
+    ],
+    [
+      8,
+      "pursuit"
+    ],
+    [
+      11,
+      "furyattack"
+    ],
+    [
+      15,
+      "aerialace"
+    ],
+    [
+      18,
+      "mirrormove"
+    ],
+    [
+      22,
+      "assurance"
+    ],
+    [
+      25,
+      "agility"
+    ],
+    [
+      29,
+      "focusenergy"
+    ],
+    [
+      32,
+      "roost"
+    ],
+    [
+      36,
+      "drillpeck"
+    ]
+  ],
+  "learnset_source_gen": 7,
+  "catch_rate": 255,
+  "base_exp": 52,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/spearow.png",
+    "back": "res://assets/sprites/pokemon/back/spearow.png"
+  }
+}

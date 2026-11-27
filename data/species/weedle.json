@@ -1,0 +1,61 @@
+{
+  "id": "weedle",
+  "num": 13,
+  "gen": 1,
+  "name_en": "Weedle",
+  "name_es": "Weedle",
+  "genus_es": "Pokémon Oruga",
+  "types": [
+    "bug",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 35,
+    "def": 30,
+    "spa": 20,
+    "spd": 20,
+    "spe": 50
+  },
+  "bst": 195,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 3.2,
+  "family": "weedle",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "kakuna",
+      "method": "level",
+      "level": 7,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "poisonsting"
+    ],
+    [
+      1,
+      "stringshot"
+    ],
+    [
+      9,
+      "bugbite"
+    ]
+  ],
+  "learnset_source_gen": 7,
+  "catch_rate": 255,
+  "base_exp": 39,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/weedle.png",
+    "back": "res://assets/sprites/pokemon/back/weedle.png"
+  }
+}

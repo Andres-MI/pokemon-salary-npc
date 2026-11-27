@@ -1,0 +1,88 @@
+{
+  "id": "lickitung",
+  "num": 108,
+  "gen": 1,
+  "name_en": "Lickitung",
+  "name_es": "Lickitung",
+  "genus_es": "Pokémon Lametazo",
+  "types": [
+    "normal"
+  ],
+  "base_stats": {
+    "hp": 90,
+    "atk": 55,
+    "def": 75,
+    "spa": 60,
+    "spd": 75,
+    "spe": 30
+  },
+  "bst": 385,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 65.5,
+  "family": "lickitung",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "defensecurl"
+    ],
+    [
+      1,
+      "lick"
+    ],
+    [
+      6,
+      "rollout"
+    ],
+    [
+      12,
+      "supersonic"
+    ],
+    [
+      18,
+      "wrap"
+    ],
+    [
+      24,
+      "disable"
+    ],
+    [
+      30,
+      "stomp"
+    ],
+    [
+      36,
+      "knockoff"
+    ],
+    [
+      42,
+      "screech"
+    ],
+    [
+      48,
+      "slam"
+    ],
+    [
+      54,
+      "powerwhip"
+    ],
+    [
+      60,
+      "bellydrum"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 45,
+  "base_exp": 77,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/lickitung.png",
+    "back": "res://assets/sprites/pokemon/back/lickitung.png"
+  }
+}

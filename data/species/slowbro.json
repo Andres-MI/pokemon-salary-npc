@@ -1,0 +1,117 @@
+{
+  "id": "slowbro",
+  "num": 80,
+  "gen": 1,
+  "name_en": "Slowbro",
+  "name_es": "Slowbro",
+  "genus_es": "Pokémon Ermitaño",
+  "types": [
+    "water",
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 95,
+    "atk": 75,
+    "def": 110,
+    "spa": 100,
+    "spd": 80,
+    "spe": 30
+  },
+  "bst": 490,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 78.5,
+  "family": "slowpoke",
+  "prevo": "slowpoke",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "curse"
+    ],
+    [
+      1,
+      "futuresight"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "watergun"
+    ],
+    [
+      1,
+      "withdraw"
+    ],
+    [
+      9,
+      "yawn"
+    ],
+    [
+      12,
+      "confusion"
+    ],
+    [
+      15,
+      "disable"
+    ],
+    [
+      18,
+      "waterpulse"
+    ],
+    [
+      21,
+      "headbutt"
+    ],
+    [
+      24,
+      "zenheadbutt"
+    ],
+    [
+      27,
+      "amnesia"
+    ],
+    [
+      30,
+      "surf"
+    ],
+    [
+      33,
+      "slackoff"
+    ],
+    [
+      36,
+      "psychic"
+    ],
+    [
+      41,
+      "psychup"
+    ],
+    [
+      46,
+      "raindance"
+    ],
+    [
+      51,
+      "healpulse"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 75,
+  "base_exp": 172,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/slowbro.png",
+    "back": "res://assets/sprites/pokemon/back/slowbro.png"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "doduo",
+  "num": 84,
+  "gen": 1,
+  "name_en": "Doduo",
+  "name_es": "Doduo",
+  "genus_es": "Pokémon Ave Gemela",
+  "types": [
+    "normal",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 35,
+    "atk": 85,
+    "def": 45,
+    "spa": 35,
+    "spd": 35,
+    "spe": 75
+  },
+  "bst": 310,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 39.2,
+  "family": "doduo",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "dodrio",
+      "method": "level",
+      "level": 31,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "peck"
+    ],
+    [
+      5,
+      "quickattack"
+    ],
+    [
+      9,
+      "furyattack"
+    ],
+    [
+      14,
+      "pluck"
+    ],
+    [
+      19,
+      "doublehit"
+    ],
+    [
+      23,
+      "agility"
+    ],
+    [
+      27,
+      "uproar"
+    ],
+    [
+      30,
+      "acupressure"
+    ],
+    [
+      33,
+      "swordsdance"
+    ],
+    [
+      36,
+      "drillpeck"
+    ],
+    [
+      39,
+      "endeavor"
+    ],
+    [
+      43,
+      "thrash"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 190,
+  "base_exp": 62,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/doduo.png",
+    "back": "res://assets/sprites/pokemon/back/doduo.png"
+  }
+}

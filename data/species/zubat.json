@@ -1,0 +1,101 @@
+{
+  "id": "zubat",
+  "num": 41,
+  "gen": 1,
+  "name_en": "Zubat",
+  "name_es": "Zubat",
+  "genus_es": "Pokémon Murciélago",
+  "types": [
+    "poison",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 45,
+    "def": 35,
+    "spa": 30,
+    "spd": 40,
+    "spe": 55
+  },
+  "bst": 245,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 7.5,
+  "family": "zubat",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "golbat",
+      "method": "level",
+      "level": 22,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "absorb"
+    ],
+    [
+      1,
+      "supersonic"
+    ],
+    [
+      5,
+      "astonish"
+    ],
+    [
+      10,
+      "meanlook"
+    ],
+    [
+      15,
+      "poisonfang"
+    ],
+    [
+      20,
+      "quickguard"
+    ],
+    [
+      25,
+      "aircutter"
+    ],
+    [
+      30,
+      "bite"
+    ],
+    [
+      35,
+      "haze"
+    ],
+    [
+      40,
+      "venoshock"
+    ],
+    [
+      45,
+      "confuseray"
+    ],
+    [
+      50,
+      "airslash"
+    ],
+    [
+      55,
+      "leechlife"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 255,
+  "base_exp": 49,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/zubat.png",
+    "back": "res://assets/sprites/pokemon/back/zubat.png"
+  }
+}

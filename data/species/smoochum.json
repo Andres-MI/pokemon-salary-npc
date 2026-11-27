@@ -1,0 +1,105 @@
+{
+  "id": "smoochum",
+  "num": 238,
+  "gen": 2,
+  "name_en": "Smoochum",
+  "name_es": "Smoochum",
+  "genus_es": "Pokémon Beso",
+  "types": [
+    "ice",
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 45,
+    "atk": 30,
+    "def": 15,
+    "spa": 85,
+    "spd": 65,
+    "spe": 65
+  },
+  "bst": 305,
+  "gender_ratio": {
+    "m": 0,
+    "f": 1
+  },
+  "weight_kg": 6,
+  "family": "smoochum",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "jynx",
+      "method": "level",
+      "level": 30,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "lick"
+    ],
+    [
+      1,
+      "pound"
+    ],
+    [
+      4,
+      "powdersnow"
+    ],
+    [
+      8,
+      "copycat"
+    ],
+    [
+      12,
+      "confusion"
+    ],
+    [
+      16,
+      "covet"
+    ],
+    [
+      20,
+      "sing"
+    ],
+    [
+      24,
+      "faketears"
+    ],
+    [
+      28,
+      "icepunch"
+    ],
+    [
+      32,
+      "psychic"
+    ],
+    [
+      36,
+      "sweetkiss"
+    ],
+    [
+      40,
+      "meanlook"
+    ],
+    [
+      44,
+      "perishsong"
+    ],
+    [
+      48,
+      "blizzard"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 45,
+  "base_exp": 61,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/smoochum.png",
+    "back": "res://assets/sprites/pokemon/back/smoochum.png"
+  }
+}

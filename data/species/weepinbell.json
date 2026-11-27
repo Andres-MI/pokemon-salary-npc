@@ -1,0 +1,105 @@
+{
+  "id": "weepinbell",
+  "num": 70,
+  "gen": 1,
+  "name_en": "Weepinbell",
+  "name_es": "Weepinbell",
+  "genus_es": "Pokémon Matamoscas",
+  "types": [
+    "grass",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 90,
+    "def": 50,
+    "spa": 85,
+    "spd": 45,
+    "spe": 55
+  },
+  "bst": 390,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 6.4,
+  "family": "bellsprout",
+  "prevo": "bellsprout",
+  "evolutions": [
+    {
+      "to": "victreebel",
+      "method": "useItem",
+      "level": null,
+      "item": "leafstone",
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "growth"
+    ],
+    [
+      1,
+      "vinewhip"
+    ],
+    [
+      1,
+      "wrap"
+    ],
+    [
+      13,
+      "sleeppowder"
+    ],
+    [
+      15,
+      "poisonpowder"
+    ],
+    [
+      17,
+      "stunspore"
+    ],
+    [
+      24,
+      "acid"
+    ],
+    [
+      29,
+      "knockoff"
+    ],
+    [
+      32,
+      "sweetscent"
+    ],
+    [
+      39,
+      "gastroacid"
+    ],
+    [
+      44,
+      "razorleaf"
+    ],
+    [
+      47,
+      "poisonjab"
+    ],
+    [
+      54,
+      "slam"
+    ],
+    [
+      58,
+      "powerwhip"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 120,
+  "base_exp": 137,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/weepinbell.png",
+    "back": "res://assets/sprites/pokemon/back/weepinbell.png"
+  }
+}

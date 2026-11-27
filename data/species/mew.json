@@ -1,0 +1,85 @@
+{
+  "id": "mew",
+  "num": 151,
+  "gen": 1,
+  "name_en": "Mew",
+  "name_es": "Mew",
+  "genus_es": "Pokémon Nueva Especie",
+  "types": [
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 100,
+    "atk": 100,
+    "def": 100,
+    "spa": 100,
+    "spd": 100,
+    "spe": 100
+  },
+  "bst": 600,
+  "gender_ratio": null,
+  "weight_kg": 4,
+  "family": "mew",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": false,
+  "learnset_level": [
+    [
+      1,
+      "pound"
+    ],
+    [
+      1,
+      "reflecttype"
+    ],
+    [
+      10,
+      "amnesia"
+    ],
+    [
+      20,
+      "batonpass"
+    ],
+    [
+      30,
+      "ancientpower"
+    ],
+    [
+      40,
+      "lifedew"
+    ],
+    [
+      50,
+      "nastyplot"
+    ],
+    [
+      60,
+      "metronome"
+    ],
+    [
+      70,
+      "imprison"
+    ],
+    [
+      80,
+      "transform"
+    ],
+    [
+      90,
+      "aurasphere"
+    ],
+    [
+      100,
+      "psychic"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 270,
+  "growth_rate": "medium_slow",
+  "base_happiness": 100,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/mew.png",
+    "back": "res://assets/sprites/pokemon/back/mew.png"
+  }
+}

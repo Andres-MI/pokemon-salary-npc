@@ -1,0 +1,104 @@
+{
+  "id": "psyduck",
+  "num": 54,
+  "gen": 1,
+  "name_en": "Psyduck",
+  "name_es": "Psyduck",
+  "genus_es": "Pokémon Pato",
+  "types": [
+    "water"
+  ],
+  "base_stats": {
+    "hp": 50,
+    "atk": 52,
+    "def": 48,
+    "spa": 65,
+    "spd": 50,
+    "spe": 55
+  },
+  "bst": 320,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 19.6,
+  "family": "psyduck",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "golduck",
+      "method": "level",
+      "level": 33,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "scratch"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      3,
+      "watergun"
+    ],
+    [
+      6,
+      "confusion"
+    ],
+    [
+      9,
+      "furyswipes"
+    ],
+    [
+      12,
+      "waterpulse"
+    ],
+    [
+      15,
+      "disable"
+    ],
+    [
+      18,
+      "zenheadbutt"
+    ],
+    [
+      21,
+      "screech"
+    ],
+    [
+      24,
+      "aquatail"
+    ],
+    [
+      27,
+      "soak"
+    ],
+    [
+      30,
+      "psychup"
+    ],
+    [
+      34,
+      "amnesia"
+    ],
+    [
+      39,
+      "wonderroom"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 190,
+  "base_exp": 64,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/psyduck.png",
+    "back": "res://assets/sprites/pokemon/back/psyduck.png"
+  }
+}

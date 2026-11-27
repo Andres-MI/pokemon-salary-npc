@@ -1,0 +1,108 @@
+{
+  "id": "primeape",
+  "num": 57,
+  "gen": 1,
+  "name_en": "Primeape",
+  "name_es": "Primeape",
+  "genus_es": "Pokémon Mono Cerdo",
+  "types": [
+    "fighting"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 105,
+    "def": 60,
+    "spa": 60,
+    "spd": 70,
+    "spe": 95
+  },
+  "bst": 455,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 32,
+  "family": "mankey",
+  "prevo": "mankey",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "fling"
+    ],
+    [
+      1,
+      "focusenergy"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "scratch"
+    ],
+    [
+      5,
+      "furyswipes"
+    ],
+    [
+      8,
+      "lowkick"
+    ],
+    [
+      15,
+      "seismictoss"
+    ],
+    [
+      17,
+      "swagger"
+    ],
+    [
+      22,
+      "crosschop"
+    ],
+    [
+      26,
+      "assurance"
+    ],
+    [
+      30,
+      "thrash"
+    ],
+    [
+      35,
+      "ragefist"
+    ],
+    [
+      39,
+      "closecombat"
+    ],
+    [
+      44,
+      "screech"
+    ],
+    [
+      48,
+      "stompingtantrum"
+    ],
+    [
+      53,
+      "outrage"
+    ],
+    [
+      57,
+      "finalgambit"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 75,
+  "base_exp": 159,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/primeape.png",
+    "back": "res://assets/sprites/pokemon/back/primeape.png"
+  }
+}

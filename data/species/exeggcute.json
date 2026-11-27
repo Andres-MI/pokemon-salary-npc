@@ -1,0 +1,101 @@
+{
+  "id": "exeggcute",
+  "num": 102,
+  "gen": 1,
+  "name_en": "Exeggcute",
+  "name_es": "Exeggcute",
+  "genus_es": "Pokémon Huevo",
+  "types": [
+    "grass",
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 40,
+    "def": 80,
+    "spa": 60,
+    "spd": 45,
+    "spe": 40
+  },
+  "bst": 325,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 2.5,
+  "family": "exeggcute",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "exeggutor",
+      "method": "useItem",
+      "level": null,
+      "item": "leafstone",
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "absorb"
+    ],
+    [
+      1,
+      "hypnosis"
+    ],
+    [
+      5,
+      "reflect"
+    ],
+    [
+      10,
+      "leechseed"
+    ],
+    [
+      15,
+      "megadrain"
+    ],
+    [
+      20,
+      "confusion"
+    ],
+    [
+      25,
+      "synthesis"
+    ],
+    [
+      30,
+      "bulletseed"
+    ],
+    [
+      35,
+      "gigadrain"
+    ],
+    [
+      40,
+      "extrasensory"
+    ],
+    [
+      45,
+      "uproar"
+    ],
+    [
+      50,
+      "worryseed"
+    ],
+    [
+      55,
+      "solarbeam"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 90,
+  "base_exp": 65,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/exeggcute.png",
+    "back": "res://assets/sprites/pokemon/back/exeggcute.png"
+  }
+}

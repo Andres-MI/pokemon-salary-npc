@@ -1,0 +1,108 @@
+{
+  "id": "glalie",
+  "num": 362,
+  "gen": 3,
+  "name_en": "Glalie",
+  "name_es": "Glalie",
+  "genus_es": "Pokémon Cara",
+  "types": [
+    "ice"
+  ],
+  "base_stats": {
+    "hp": 80,
+    "atk": 80,
+    "def": 80,
+    "spa": 80,
+    "spd": 80,
+    "spe": 80
+  },
+  "bst": 480,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 256.5,
+  "family": "snorunt",
+  "prevo": "snorunt",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "freezedry"
+    ],
+    [
+      1,
+      "astonish"
+    ],
+    [
+      1,
+      "doubleteam"
+    ],
+    [
+      1,
+      "headbutt"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "powdersnow"
+    ],
+    [
+      1,
+      "sheercold"
+    ],
+    [
+      15,
+      "iceshard"
+    ],
+    [
+      20,
+      "protect"
+    ],
+    [
+      25,
+      "icywind"
+    ],
+    [
+      30,
+      "frostbreath"
+    ],
+    [
+      35,
+      "bite"
+    ],
+    [
+      40,
+      "icefang"
+    ],
+    [
+      47,
+      "snowscape"
+    ],
+    [
+      54,
+      "weatherball"
+    ],
+    [
+      61,
+      "crunch"
+    ],
+    [
+      68,
+      "blizzard"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 75,
+  "base_exp": 168,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/glalie.png",
+    "back": "res://assets/sprites/pokemon/back/glalie.png"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "clefairy",
+  "num": 35,
+  "gen": 1,
+  "name_en": "Clefairy",
+  "name_es": "Clefairy",
+  "genus_es": "Pokémon Hada",
+  "types": [
+    "fairy"
+  ],
+  "base_stats": {
+    "hp": 70,
+    "atk": 45,
+    "def": 48,
+    "spa": 60,
+    "spd": 65,
+    "spe": 35
+  },
+  "bst": 323,
+  "gender_ratio": {
+    "m": 0.25,
+    "f": 0.75
+  },
+  "weight_kg": 7.5,
+  "family": "cleffa",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "clefable",
+      "method": "useItem",
+      "level": null,
+      "item": "moonstone",
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "charm"
+    ],
+    [
+      1,
+      "copycat"
+    ],
+    [
+      1,
+      "defensecurl"
+    ],
+    [
+      1,
+      "disarmingvoice"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "pound"
+    ],
+    [
+      1,
+      "sing"
+    ],
+    [
+      1,
+      "splash"
+    ],
+    [
+      1,
+      "sweetkiss"
+    ],
+    [
+      4,
+      "storedpower"
+    ],
+    [
+      8,
+      "encore"
+    ],
+    [
+      12,
+      "afteryou"
+    ],
+    [
+      16,
+      "lifedew"
+    ],
+    [
+      20,
+      "metronome"
+    ],
+    [
+      24,
+      "moonlight"
+    ],
+    [
+      28,
+      "gravity"
+    ],
+    [
+      32,
+      "meteormash"
+    ],
+    [
+      36,
+      "followme"
+    ],
+    [
+      40,
+      "cosmicpower"
+    ],
+    [
+      44,
+      "moonblast"
+    ],
+    [
+      48,
+      "healingwish"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 150,
+  "base_exp": 113,
+  "growth_rate": "fast",
+  "base_happiness": 140,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/clefairy.png",
+    "back": "res://assets/sprites/pokemon/back/clefairy.png"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "koffing",
+  "num": 109,
+  "gen": 1,
+  "name_en": "Koffing",
+  "name_es": "Koffing",
+  "genus_es": "Pokémon Gas Venenoso",
+  "types": [
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 65,
+    "def": 95,
+    "spa": 60,
+    "spd": 45,
+    "spe": 35
+  },
+  "bst": 340,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 1,
+  "family": "koffing",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "weezing",
+      "method": "level",
+      "level": 35,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "poisongas"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      4,
+      "smog"
+    ],
+    [
+      8,
+      "smokescreen"
+    ],
+    [
+      12,
+      "clearsmog"
+    ],
+    [
+      16,
+      "assurance"
+    ],
+    [
+      20,
+      "sludge"
+    ],
+    [
+      24,
+      "haze"
+    ],
+    [
+      28,
+      "selfdestruct"
+    ],
+    [
+      32,
+      "sludgebomb"
+    ],
+    [
+      36,
+      "toxic"
+    ],
+    [
+      40,
+      "belch"
+    ],
+    [
+      44,
+      "explosion"
+    ],
+    [
+      48,
+      "memento"
+    ],
+    [
+      52,
+      "destinybond"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 190,
+  "base_exp": 68,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/koffing.png",
+    "back": "res://assets/sprites/pokemon/back/koffing.png"
+  }
+}

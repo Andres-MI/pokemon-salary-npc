@@ -1,0 +1,108 @@
+{
+  "id": "rapidash",
+  "num": 78,
+  "gen": 1,
+  "name_en": "Rapidash",
+  "name_es": "Rapidash",
+  "genus_es": "Pokémon Caballo Fuego",
+  "types": [
+    "fire"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 100,
+    "def": 70,
+    "spa": 80,
+    "spd": 80,
+    "spe": 105
+  },
+  "bst": 500,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 95,
+  "family": "ponyta",
+  "prevo": "ponyta",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "smartstrike"
+    ],
+    [
+      1,
+      "ember"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "megahorn"
+    ],
+    [
+      1,
+      "poisonjab"
+    ],
+    [
+      1,
+      "quickattack"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      15,
+      "flamecharge"
+    ],
+    [
+      20,
+      "agility"
+    ],
+    [
+      25,
+      "flamewheel"
+    ],
+    [
+      30,
+      "stomp"
+    ],
+    [
+      35,
+      "firespin"
+    ],
+    [
+      43,
+      "takedown"
+    ],
+    [
+      49,
+      "inferno"
+    ],
+    [
+      56,
+      "fireblast"
+    ],
+    [
+      63,
+      "flareblitz"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 60,
+  "base_exp": 175,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/rapidash.png",
+    "back": "res://assets/sprites/pokemon/back/rapidash.png"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "swablu",
+  "num": 333,
+  "gen": 3,
+  "name_en": "Swablu",
+  "name_es": "Swablu",
+  "genus_es": "Pokémon Ave Algodón",
+  "types": [
+    "normal",
+    "flying"
+  ],
+  "base_stats": {
+    "hp": 45,
+    "atk": 40,
+    "def": 60,
+    "spa": 40,
+    "spd": 75,
+    "spe": 50
+  },
+  "bst": 310,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 1.2,
+  "family": "swablu",
+  "prevo": null,
+  "evolutions": [
+    {
+      "to": "altaria",
+      "method": "level",
+      "level": 35,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "peck"
+    ],
+    [
+      4,
+      "disarmingvoice"
+    ],
+    [
+      8,
+      "mist"
+    ],
+    [
+      12,
+      "furyattack"
+    ],
+    [
+      16,
+      "round"
+    ],
+    [
+      20,
+      "dragonbreath"
+    ],
+    [
+      24,
+      "safeguard"
+    ],
+    [
+      28,
+      "sing"
+    ],
+    [
+      32,
+      "cottonguard"
+    ],
+    [
+      36,
+      "takedown"
+    ],
+    [
+      40,
+      "moonblast"
+    ],
+    [
+      44,
+      "perishsong"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 255,
+  "base_exp": 62,
+  "growth_rate": "slow_then_very_fast",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/swablu.png",
+    "back": "res://assets/sprites/pokemon/back/swablu.png"
+  }
+}

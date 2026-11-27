@@ -1,0 +1,137 @@
+{
+  "id": "steelix",
+  "num": 208,
+  "gen": 2,
+  "name_en": "Steelix",
+  "name_es": "Steelix",
+  "genus_es": "Pokémon Serpiente Férrea",
+  "types": [
+    "steel",
+    "ground"
+  ],
+  "base_stats": {
+    "hp": 75,
+    "atk": 85,
+    "def": 200,
+    "spa": 55,
+    "spd": 65,
+    "spe": 30
+  },
+  "bst": 510,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 400,
+  "family": "onix",
+  "prevo": "onix",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "bind"
+    ],
+    [
+      1,
+      "crunch"
+    ],
+    [
+      1,
+      "firefang"
+    ],
+    [
+      1,
+      "harden"
+    ],
+    [
+      1,
+      "icefang"
+    ],
+    [
+      1,
+      "rockpolish"
+    ],
+    [
+      1,
+      "rockthrow"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "thunderfang"
+    ],
+    [
+      4,
+      "smackdown"
+    ],
+    [
+      8,
+      "autotomize"
+    ],
+    [
+      12,
+      "dragonbreath"
+    ],
+    [
+      16,
+      "curse"
+    ],
+    [
+      20,
+      "rockslide"
+    ],
+    [
+      24,
+      "screech"
+    ],
+    [
+      28,
+      "sandtomb"
+    ],
+    [
+      32,
+      "stealthrock"
+    ],
+    [
+      36,
+      "slam"
+    ],
+    [
+      40,
+      "sandstorm"
+    ],
+    [
+      44,
+      "dig"
+    ],
+    [
+      48,
+      "irontail"
+    ],
+    [
+      52,
+      "stoneedge"
+    ],
+    [
+      56,
+      "doubleedge"
+    ],
+    [
+      60,
+      "magnetrise"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 25,
+  "base_exp": 179,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/steelix.png",
+    "back": "res://assets/sprites/pokemon/back/steelix.png"
+  }
+}

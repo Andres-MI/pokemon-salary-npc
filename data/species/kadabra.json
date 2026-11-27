@@ -1,0 +1,104 @@
+{
+  "id": "kadabra",
+  "num": 64,
+  "gen": 1,
+  "name_en": "Kadabra",
+  "name_es": "Kadabra",
+  "genus_es": "Pokémon Psi",
+  "types": [
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 40,
+    "atk": 35,
+    "def": 30,
+    "spa": 120,
+    "spd": 70,
+    "spe": 105
+  },
+  "bst": 400,
+  "gender_ratio": {
+    "m": 0.75,
+    "f": 0.25
+  },
+  "weight_kg": 56.5,
+  "family": "abra",
+  "prevo": "abra",
+  "evolutions": [
+    {
+      "to": "alakazam",
+      "method": "trade",
+      "level": null,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "confusion"
+    ],
+    [
+      1,
+      "disable"
+    ],
+    [
+      1,
+      "kinesis"
+    ],
+    [
+      1,
+      "teleport"
+    ],
+    [
+      5,
+      "psybeam"
+    ],
+    [
+      10,
+      "reflect"
+    ],
+    [
+      15,
+      "allyswitch"
+    ],
+    [
+      20,
+      "psychocut"
+    ],
+    [
+      25,
+      "recover"
+    ],
+    [
+      30,
+      "psyshock"
+    ],
+    [
+      35,
+      "psychic"
+    ],
+    [
+      40,
+      "roleplay"
+    ],
+    [
+      45,
+      "futuresight"
+    ],
+    [
+      50,
+      "calmmind"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 100,
+  "base_exp": 140,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/kadabra.png",
+    "back": "res://assets/sprites/pokemon/back/kadabra.png"
+  }
+}

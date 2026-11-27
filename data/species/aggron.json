@@ -1,0 +1,109 @@
+{
+  "id": "aggron",
+  "num": 306,
+  "gen": 3,
+  "name_en": "Aggron",
+  "name_es": "Aggron",
+  "genus_es": "Pokémon Coraza Férrea",
+  "types": [
+    "steel",
+    "rock"
+  ],
+  "base_stats": {
+    "hp": 70,
+    "atk": 110,
+    "def": 180,
+    "spa": 60,
+    "spd": 60,
+    "spe": 50
+  },
+  "bst": 530,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 360,
+  "family": "aron",
+  "prevo": "lairon",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "harden"
+    ],
+    [
+      1,
+      "metalclaw"
+    ],
+    [
+      1,
+      "rocktomb"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      12,
+      "roar"
+    ],
+    [
+      16,
+      "headbutt"
+    ],
+    [
+      20,
+      "protect"
+    ],
+    [
+      24,
+      "rockslide"
+    ],
+    [
+      28,
+      "ironhead"
+    ],
+    [
+      35,
+      "metalsound"
+    ],
+    [
+      40,
+      "takedown"
+    ],
+    [
+      48,
+      "autotomize"
+    ],
+    [
+      56,
+      "irontail"
+    ],
+    [
+      64,
+      "irondefense"
+    ],
+    [
+      72,
+      "heavyslam"
+    ],
+    [
+      80,
+      "doubleedge"
+    ],
+    [
+      88,
+      "metalburst"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 45,
+  "base_exp": 239,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/aggron.png",
+    "back": "res://assets/sprites/pokemon/back/aggron.png"
+  }
+}

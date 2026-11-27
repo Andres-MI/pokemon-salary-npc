@@ -1,0 +1,100 @@
+{
+  "id": "pinsir",
+  "num": 127,
+  "gen": 1,
+  "name_en": "Pinsir",
+  "name_es": "Pinsir",
+  "genus_es": "Pokémon Escarabajo",
+  "types": [
+    "bug"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 125,
+    "def": 100,
+    "spa": 55,
+    "spd": 70,
+    "spe": 85
+  },
+  "bst": 500,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 55,
+  "family": "pinsir",
+  "prevo": null,
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "harden"
+    ],
+    [
+      1,
+      "visegrip"
+    ],
+    [
+      4,
+      "focusenergy"
+    ],
+    [
+      8,
+      "bind"
+    ],
+    [
+      12,
+      "seismictoss"
+    ],
+    [
+      16,
+      "bugbite"
+    ],
+    [
+      20,
+      "stormthrow"
+    ],
+    [
+      24,
+      "doublehit"
+    ],
+    [
+      28,
+      "vitalthrow"
+    ],
+    [
+      32,
+      "xscissor"
+    ],
+    [
+      36,
+      "strength"
+    ],
+    [
+      40,
+      "swordsdance"
+    ],
+    [
+      44,
+      "submission"
+    ],
+    [
+      48,
+      "guillotine"
+    ],
+    [
+      52,
+      "superpower"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 45,
+  "base_exp": 175,
+  "growth_rate": "slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/pinsir.png",
+    "back": "res://assets/sprites/pokemon/back/pinsir.png"
+  }
+}

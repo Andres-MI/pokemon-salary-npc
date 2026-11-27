@@ -1,0 +1,136 @@
+{
+  "id": "jolteon",
+  "num": 135,
+  "gen": 1,
+  "name_en": "Jolteon",
+  "name_es": "Jolteon",
+  "genus_es": "Pokémon Relámpago",
+  "types": [
+    "electric"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 65,
+    "def": 60,
+    "spa": 110,
+    "spd": 95,
+    "spe": 130
+  },
+  "bst": 525,
+  "gender_ratio": {
+    "m": 0.875,
+    "f": 0.125
+  },
+  "weight_kg": 24.5,
+  "family": "eevee",
+  "prevo": "eevee",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "thundershock"
+    ],
+    [
+      1,
+      "batonpass"
+    ],
+    [
+      1,
+      "bite"
+    ],
+    [
+      1,
+      "charm"
+    ],
+    [
+      1,
+      "copycat"
+    ],
+    [
+      1,
+      "covet"
+    ],
+    [
+      1,
+      "doubleedge"
+    ],
+    [
+      1,
+      "growl"
+    ],
+    [
+      1,
+      "helpinghand"
+    ],
+    [
+      1,
+      "swift"
+    ],
+    [
+      1,
+      "tackle"
+    ],
+    [
+      1,
+      "tailwhip"
+    ],
+    [
+      1,
+      "takedown"
+    ],
+    [
+      5,
+      "sandattack"
+    ],
+    [
+      10,
+      "quickattack"
+    ],
+    [
+      15,
+      "babydolleyes"
+    ],
+    [
+      20,
+      "thunderwave"
+    ],
+    [
+      25,
+      "doublekick"
+    ],
+    [
+      30,
+      "thunderfang"
+    ],
+    [
+      35,
+      "pinmissile"
+    ],
+    [
+      40,
+      "discharge"
+    ],
+    [
+      45,
+      "agility"
+    ],
+    [
+      50,
+      "thunder"
+    ],
+    [
+      55,
+      "lastresort"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 184,
+  "growth_rate": "medium",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/jolteon.png",
+    "back": "res://assets/sprites/pokemon/back/jolteon.png"
+  }
+}

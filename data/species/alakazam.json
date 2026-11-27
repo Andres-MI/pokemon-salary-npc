@@ -1,0 +1,96 @@
+{
+  "id": "alakazam",
+  "num": 65,
+  "gen": 1,
+  "name_en": "Alakazam",
+  "name_es": "Alakazam",
+  "genus_es": "Pokémon Psi",
+  "types": [
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 55,
+    "atk": 50,
+    "def": 45,
+    "spa": 135,
+    "spd": 95,
+    "spe": 120
+  },
+  "bst": 500,
+  "gender_ratio": {
+    "m": 0.75,
+    "f": 0.25
+  },
+  "weight_kg": 48,
+  "family": "abra",
+  "prevo": "kadabra",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "confusion"
+    ],
+    [
+      1,
+      "disable"
+    ],
+    [
+      1,
+      "kinesis"
+    ],
+    [
+      1,
+      "teleport"
+    ],
+    [
+      5,
+      "psybeam"
+    ],
+    [
+      10,
+      "reflect"
+    ],
+    [
+      15,
+      "allyswitch"
+    ],
+    [
+      20,
+      "psychocut"
+    ],
+    [
+      25,
+      "recover"
+    ],
+    [
+      30,
+      "psyshock"
+    ],
+    [
+      35,
+      "psychic"
+    ],
+    [
+      40,
+      "roleplay"
+    ],
+    [
+      45,
+      "futuresight"
+    ],
+    [
+      50,
+      "calmmind"
+    ]
+  ],
+  "learnset_source_gen": 8,
+  "catch_rate": 50,
+  "base_exp": 225,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/alakazam.png",
+    "back": "res://assets/sprites/pokemon/back/alakazam.png"
+  }
+}

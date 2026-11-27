@@ -1,0 +1,104 @@
+{
+  "id": "shelgon",
+  "num": 372,
+  "gen": 3,
+  "name_en": "Shelgon",
+  "name_es": "Shelgon",
+  "genus_es": "Pokémon Resistencia",
+  "types": [
+    "dragon"
+  ],
+  "base_stats": {
+    "hp": 65,
+    "atk": 95,
+    "def": 100,
+    "spa": 60,
+    "spd": 50,
+    "spe": 50
+  },
+  "bst": 420,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 110.5,
+  "family": "bagon",
+  "prevo": "bagon",
+  "evolutions": [
+    {
+      "to": "salamence",
+      "method": "level",
+      "level": 50,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      0,
+      "protect"
+    ],
+    [
+      1,
+      "bite"
+    ],
+    [
+      1,
+      "dragonbreath"
+    ],
+    [
+      1,
+      "ember"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      15,
+      "headbutt"
+    ],
+    [
+      20,
+      "scaryface"
+    ],
+    [
+      25,
+      "crunch"
+    ],
+    [
+      33,
+      "dragonclaw"
+    ],
+    [
+      39,
+      "zenheadbutt"
+    ],
+    [
+      46,
+      "focusenergy"
+    ],
+    [
+      53,
+      "flamethrower"
+    ],
+    [
+      60,
+      "outrage"
+    ],
+    [
+      67,
+      "doubleedge"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 147,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/shelgon.png",
+    "back": "res://assets/sprites/pokemon/back/shelgon.png"
+  }
+}

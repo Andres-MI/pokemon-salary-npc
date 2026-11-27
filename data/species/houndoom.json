@@ -1,0 +1,109 @@
+{
+  "id": "houndoom",
+  "num": 229,
+  "gen": 2,
+  "name_en": "Houndoom",
+  "name_es": "Houndoom",
+  "genus_es": "Pokémon Siniestro",
+  "types": [
+    "dark",
+    "fire"
+  ],
+  "base_stats": {
+    "hp": 75,
+    "atk": 90,
+    "def": 50,
+    "spa": 110,
+    "spd": 80,
+    "spe": 95
+  },
+  "bst": 500,
+  "gender_ratio": {
+    "m": 0.5,
+    "f": 0.5
+  },
+  "weight_kg": 35,
+  "family": "houndour",
+  "prevo": "houndour",
+  "evolutions": [],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "ember"
+    ],
+    [
+      1,
+      "howl"
+    ],
+    [
+      1,
+      "leer"
+    ],
+    [
+      1,
+      "nastyplot"
+    ],
+    [
+      1,
+      "smog"
+    ],
+    [
+      1,
+      "thunderfang"
+    ],
+    [
+      13,
+      "roar"
+    ],
+    [
+      16,
+      "bite"
+    ],
+    [
+      20,
+      "incinerate"
+    ],
+    [
+      26,
+      "beatup"
+    ],
+    [
+      30,
+      "firefang"
+    ],
+    [
+      35,
+      "torment"
+    ],
+    [
+      41,
+      "comeuppance"
+    ],
+    [
+      45,
+      "foulplay"
+    ],
+    [
+      50,
+      "flamethrower"
+    ],
+    [
+      56,
+      "crunch"
+    ],
+    [
+      62,
+      "inferno"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 45,
+  "base_exp": 175,
+  "growth_rate": "slow",
+  "base_happiness": 35,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/houndoom.png",
+    "back": "res://assets/sprites/pokemon/back/houndoom.png"
+  }
+}
