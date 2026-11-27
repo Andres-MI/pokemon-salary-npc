@@ -1,6 +1,8 @@
 [gd_resource type="Theme" format=3]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2xcp"]
+[ext_resource type="FontFile" path="res://assets/fonts/PixelifySans.ttf" id="1_l82kg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x6c0i"]
 content_margin_left = 4.0
 content_margin_top = 2.0
 content_margin_right = 4.0
@@ -16,7 +18,7 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l82kg"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r7xqo"]
 content_margin_left = 4.0
 content_margin_top = 2.0
 content_margin_right = 4.0
@@ -32,44 +34,12 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x6c0i"]
-content_margin_left = 4.0
-content_margin_top = 2.0
-content_margin_right = 4.0
-content_margin_bottom = 2.0
-bg_color = Color(0.27, 0.4, 0.64, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.55, 0.65, 0.85, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r7xqo"]
-content_margin_left = 4.0
-content_margin_top = 2.0
-content_margin_right = 4.0
-content_margin_bottom = 2.0
-bg_color = Color(0.36, 0.52, 0.8, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.86, 0.2, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lf7dv"]
 content_margin_left = 4.0
 content_margin_top = 2.0
 content_margin_right = 4.0
 content_margin_bottom = 2.0
-bg_color = Color(0.2, 0.3, 0.5, 1)
+bg_color = Color(0.27, 0.4, 0.64, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -101,7 +71,7 @@ content_margin_left = 4.0
 content_margin_top = 2.0
 content_margin_right = 4.0
 content_margin_bottom = 2.0
-bg_color = Color(0.14, 0.17, 0.27, 1)
+bg_color = Color(0.2, 0.3, 0.5, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -117,6 +87,22 @@ content_margin_left = 4.0
 content_margin_top = 2.0
 content_margin_right = 4.0
 content_margin_bottom = 2.0
+bg_color = Color(0.36, 0.52, 0.8, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.86, 0.2, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2kde"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
 bg_color = Color(0.14, 0.17, 0.27, 1)
 border_width_left = 1
 border_width_top = 1
@@ -128,7 +114,23 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2kde"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jc0sv"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.14, 0.17, 0.27, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.65, 0.85, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b66wi"]
 content_margin_left = 0.0
 content_margin_top = 2.0
 content_margin_right = 0.0
@@ -140,7 +142,7 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jc0sv"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ynm0y"]
 content_margin_left = 0.0
 content_margin_top = 2.0
 content_margin_right = 0.0
@@ -153,6 +155,7 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
 [resource]
+default_font = ExtResource("1_l82kg")
 default_font_size = 10
 Button/colors/font_color = Color(0.96, 0.97, 1, 1)
 Button/colors/font_disabled_color = Color(0.6, 0.64, 0.74, 1)
@@ -162,21 +165,21 @@ Button/colors/font_hover_pressed_color = Color(0.96, 0.97, 1, 1)
 Button/colors/font_pressed_color = Color(0.96, 0.97, 1, 1)
 Button/constants/h_separation = 4
 Button/font_sizes/font_size = 10
-Button/styles/disabled = SubResource("StyleBoxFlat_e2xcp")
-Button/styles/focus = SubResource("StyleBoxFlat_l82kg")
-Button/styles/hover = SubResource("StyleBoxFlat_x6c0i")
-Button/styles/hover_pressed = SubResource("StyleBoxFlat_r7xqo")
-Button/styles/normal = SubResource("StyleBoxFlat_lf7dv")
-Button/styles/pressed = SubResource("StyleBoxFlat_cwe5m")
+Button/styles/disabled = SubResource("StyleBoxFlat_x6c0i")
+Button/styles/focus = SubResource("StyleBoxFlat_r7xqo")
+Button/styles/hover = SubResource("StyleBoxFlat_lf7dv")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_cwe5m")
+Button/styles/normal = SubResource("StyleBoxFlat_ty3yj")
+Button/styles/pressed = SubResource("StyleBoxFlat_o7re1")
 GridContainer/constants/h_separation = 3
 GridContainer/constants/v_separation = 3
 HBoxContainer/constants/separation = 3
 Label/colors/font_color = Color(0.96, 0.97, 1, 1)
 Label/font_sizes/font_size = 10
-Panel/styles/panel = SubResource("StyleBoxFlat_ty3yj")
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_o7re1")
+Panel/styles/panel = SubResource("StyleBoxFlat_r2kde")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_jc0sv")
 VBoxContainer/constants/separation = 3
-VScrollBar/styles/grabber = SubResource("StyleBoxFlat_r2kde")
-VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_r2kde")
-VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_r2kde")
-VScrollBar/styles/scroll = SubResource("StyleBoxFlat_jc0sv")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_b66wi")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_b66wi")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_b66wi")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_ynm0y")
