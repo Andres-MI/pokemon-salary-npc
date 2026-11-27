@@ -4,7 +4,7 @@
 |---|---|
 | Motor | Godot 4.7 (GDScript) |
 | Render | gl_compatibility (web + Android) |
-| Resolución | 240×160 escalada, pixel art |
+| Resolución | 256×192 (DS) escalada ×4, pixel art |
 | Datos | JSON generados con `@pkmn/dex` + extracto oficial de PokeAPI (nombres ES, captura, exp) |
 | Sprites Pokémon | Gen 5 (Negro/Blanco) 96×96 |
 | Tests | GUT headless |
