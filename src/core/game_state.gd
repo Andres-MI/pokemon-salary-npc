@@ -330,8 +330,7 @@ func debug_sign_rent() -> bool:
 	var id: StringName = &"almazara"
 	var cost: int = RentContract.sign_cost(building(id))
 	if player.money < cost:
-		player.money = cost
-		money_changed.emit(player.money)
+		add_money(cost - player.money, &"debug")
 	return sign_rent(id)
 
 
