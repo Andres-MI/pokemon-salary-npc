@@ -20,8 +20,8 @@
  },
  "team": {
   "size": "limit",
-  "size_plus_from_medals": 5,
-  "level_mod": 0
+  "size_plus_from_medals": 7,
+  "level_mod": -2
  },
  "pool": {
   "filters": [

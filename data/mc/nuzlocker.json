@@ -17,13 +17,13 @@
  },
  "team": {
   "size": "limit",
-  "size_plus_from_medals": 5,
-  "level_mod": 0
+  "size_plus_from_medals": 7,
+  "level_mod": 1
  },
  "pool": {
   "filters": [
    {
-    "max_bst": 420
+    "max_bst": 440
    }
   ],
   "distinct_types": false,
@@ -35,6 +35,7 @@
   "pre": "dlg_mc_nuzlocker_pre",
   "win": "dlg_mc_nuzlocker_derrota",
   "lose": "dlg_mc_nuzlocker_victoria",
-  "post": "dlg_mc_nuzlocker_post"
+  "post": "dlg_mc_nuzlocker_post",
+  "faint": "dlg_mc_nuzlocker_llora"
  }
 }

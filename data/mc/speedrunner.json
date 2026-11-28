@@ -15,14 +15,14 @@
  },
  "team": {
   "size": "limit",
-  "size_plus_from_medals": 5,
-  "level_mod": -1
+  "size_plus_from_medals": 7,
+  "level_mod": 0
  },
  "pool": {
   "filters": [
    {
     "min_spe": 85,
-    "max_bst": 455
+    "max_bst": 470
    }
   ],
   "distinct_types": false,
