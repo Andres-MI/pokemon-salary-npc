@@ -46,7 +46,7 @@ static func actual_text() -> String:
 		lines.append(UIKit.text("ui_pokenews_sin_datos"))
 	else:
 		lines.append(UIKit.text("ui_mc_ultima"))
-		lines.append(UIKit.text(String(heads[0]["id"]), heads[0]["vars"]))
+		lines.append(McNews.capitalize(UIKit.text(String(heads[0]["id"]), heads[0]["vars"])))
 	return "\n".join(lines)
 
 
@@ -98,6 +98,7 @@ func open(host: Node) -> void:
 	box.add_child(tabs)
 	for i: int in 2:
 		var b: Button = UIKit.button(UIKit.text("ui_mc_tab_actual" if i == 0 else "ui_mc_tab_historial"), _select.bind(i))
+		b.toggle_mode = true
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tabs.add_child(b)
 		_tab_buttons.append(b)
@@ -115,7 +116,7 @@ func _select(i: int) -> void:
 	_tab = i
 	_body.text = text_of_tab(i)
 	for k: int in _tab_buttons.size():
-		_tab_buttons[k].modulate = UITheme.FOCUS if k == i else Color.WHITE
+		_tab_buttons[k].set_pressed_no_signal(k == i)
 
 
 func close() -> void:

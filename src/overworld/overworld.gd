@@ -551,6 +551,8 @@ func run_mc(entry: Dictionary, steps: int, dir: String, alert: bool) -> void:
 
 ## Tablon Pokenews (pestanas Actual / Historial).
 func open_mc_board() -> void:
+	if Dialogs.auto_mode:
+		return  # tests: sin pantalla que cerrar
 	var o := McBoard.new()
 	o.open(self)
 	_set_touch(false)

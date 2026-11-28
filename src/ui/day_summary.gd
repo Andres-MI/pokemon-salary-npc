@@ -31,7 +31,7 @@ static func news_lines(summary: Dictionary) -> Array[String]:
 	var s: McState = GameState.player.mc
 	var heads: Array[Dictionary] = McNews.headlines(s, db, to_day, db.world_text(), 1)
 	if not heads.is_empty() and int(heads[0]["day"]) == to_day:
-		out.append(UIKit.text(String(heads[0]["id"]), heads[0]["vars"]))
+		out.append(McNews.capitalize(UIKit.text(String(heads[0]["id"]), heads[0]["vars"])))
 	for ev: Dictionary in summary.get("mc", []):
 		if ev.get("kind", &"") == &"missed":
 			var info: Dictionary = ElegidoSchedule.parse_visit_id(String(ev.get("visit_id", "")))

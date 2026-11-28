@@ -142,3 +142,8 @@ static func current_row(s: McState, db: GameData, day: int) -> Dictionary:
 		rows.append({"id": id, "result": r})
 	return {"cycle": int(info["cycle"]), "archetype": String(w.get("archetype", "")), "name": String(w.get("name", "")),
 		"medals": int(info["medals"]), "crowned": false, "wins": wins, "results": rows, "current": true}
+
+
+## Primera letra en mayuscula (los nombres como "el de la gorra" abren frase en titulares y rumores).
+static func capitalize(text: String) -> String:
+	return text.substr(0, 1).to_upper() + text.substr(1) if text != "" else text

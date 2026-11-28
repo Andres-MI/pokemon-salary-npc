@@ -160,6 +160,8 @@ func _rent_vars(contract: StringName) -> void:
 
 
 func _aspirant_name(n: int) -> String:
+	if GameState.shift != null and n < GameState.shift.aspirants.size() and String(GameState.shift.aspirants[n].get("name", "")) != "":
+		return String(GameState.shift.aspirants[n]["name"])  # Elegido/MC de la agenda: su nombre
 	var names: Array = DataDB.data.dialogue(StringName(DataDB.data.exam().get("names_table", "exam_es"))).get("aspirant_names", [])
 	return ExamTexts.aspirant_name(names, GameState.player.calendar.day_index, n)
 
@@ -186,9 +188,15 @@ func _exam_quiz(n: int) -> void:
 	var a: Dictionary = shift.aspirants[n]
 	var aname: String = _aspirant_name(n)
 	vars["name"] = aname
-	var sprite: String = String(cfg_exam.get("elegido", {}).get("sprite", a["sprite"])) if bool(a["elegido"]) else String(a["sprite"])
+	var is_mc: bool = a.has("mc_app")
+	var sprite: String = String(a["sprite"]) if is_mc or not bool(a["elegido"]) else String(cfg_exam.get("elegido", {}).get("sprite", a["sprite"]))
 	scene.show_aspirant(sprite)
-	if bool(a["elegido"]):
+	if is_mc:  # el Elegido de la agenda se cuela: linea descriptiva con su nombre
+		vars.merge(McScript.vars_for(a["mc_app"], DataDB.data), true)
+		await scene.dialogue.say_pages(pages("dlg_mc_ayto_elegido"))
+	elif a.has("mc_skin"):
+		await scene.dialogue.say_pages(pages("dlg_mc_ayto_mc"))
+	elif bool(a["elegido"]):
 		await scene.dialogue.say_pages(pages(String(texts.get("elegido", ""))))
 	var verdicts: Array[bool] = await scene.open_exam_quiz(shift, n, aname)
 	var r: Dictionary = shift.record_quiz(n, verdicts, cfg_exam)
@@ -224,4 +232,7 @@ func _mc_say(kind: String) -> void:
 		key = McNews.rumor_key(info["phase"], int(info["medals"]))
 	var id: StringName = McNews.pick(DataDB.data.world_text(), key, GameState.player.mc.rng_seed, GameState.player.calendar.day_index)
 	vars.merge(McNews.vars_for(info, DataDB.data), true)
-	await scene.dialogue.say_pages(pages(String(id)))
+	var out: PackedStringArray = pages(String(id))
+	if not out.is_empty():
+		out[0] = McNews.capitalize(out[0])
+	await scene.dialogue.say_pages(out)
