@@ -58,9 +58,13 @@ func _toggle(uid: int) -> void:
 	else:
 		uids.append(uid)
 	_rebuild()
+	_regrab.call_deferred(uid)
+
+
+func _regrab(uid: int) -> void:
 	var b: Button = _buttons.get(uid)
-	if b != null and b.is_inside_tree():
-		b.grab_focus.call_deferred()
+	if b != null and is_instance_valid(b) and b.is_inside_tree():
+		b.grab_focus()
 
 
 ## Etiqueta de rol (texto) segun GymRules: {role, move} -> "Cuenta: Fuego" ...

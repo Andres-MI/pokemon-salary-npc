@@ -49,9 +49,14 @@ func _frame(title: String) -> VBoxContainer:
 	return sl[1]
 
 
+func _focus() -> void:
+	if is_inside_tree():
+		UIKit.focus_first(root)
+
+
 func _close_button(text: String) -> void:
 	box.add_child(UIKit.button(text, func() -> void: finished.emit()))
-	UIKit.focus_first.call_deferred(root)
+	_focus.call_deferred()
 
 
 ## Resumen de ayudantes: lo simulado al abrir la jornada.

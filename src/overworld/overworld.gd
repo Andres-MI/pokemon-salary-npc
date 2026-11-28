@@ -793,7 +793,10 @@ func _resume() -> void:
 			_add_mc(me, true)
 			meta["vars"] = McScript.vars_for(me.get("app", {}), DataDB.data)
 		var cmds: Array = _pending_cmds(pend)
-		await run_cmds(cmds, meta, int(pend.get("index", 0)))
+		var resume_at: int = 0 if String(pend.get("script", "")) == GymScript.DAY else int(pend.get("index", 0))  # la jornada se regenera entera
+		await run_cmds(cmds, meta, resume_at)
+		if runner.left_scene:  # otro combate seguido (cola del lider): su `pending` ya esta puesto
+			return
 	w.pending = {}
 	w.last_battle = {}
 	if not rental and (lost or not GameState.player.has_able_pokemon()):
@@ -954,7 +957,7 @@ func open_gym_found() -> bool:
 ## Gestion del gimnasio. {open: bool, purchased: [ids], hired: [...], fired: [...], type_changed: bool}.
 func open_gym_menu(tab: int = 0) -> Dictionary:
 	if Dialogs.auto_mode:
-		return {}
+		return {"open": GymMenu.auto_open}
 	var o := GymMenu.new()
 	ui.add_child(o)
 	ui.move_child(o, dialogue.get_index())

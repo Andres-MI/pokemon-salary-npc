@@ -122,7 +122,34 @@ func _exec(c: Dictionary, meta: Dictionary) -> bool:
 			await scene.warp_to(c)
 		"hide":
 			scene.hide_actor(StringName(c.get("who", "")))
+		"gym_found":
+			var founded: bool = await scene.open_gym_found()
+			queue.jump(String(c.get("done", "")) if founded else String(c.get("cancel", "")))
+		"gym_menu":
+			var res: Dictionary = await scene.open_gym_menu()
+			await _gym_after_menu(res)
+			queue.jump(String(c.get("open", "")) if bool(res.get("open", false)) else String(c.get("close", "")))
+		"gym_open":
+			await _gym_open(c, meta)
+		"gym_vars":
+			_gym_vars(c)
+		"gym_sim_summary":
+			await scene.open_gym_summary(GameState.current_gym_day())
+		"gym_show":
+			await scene.gym_show(int(c.get("n", 0)), bool(c.get("instant", false)))
+			_gym_challenger_vars(int(c.get("n", 0)))
+		"gym_leave":
+			await scene.gym_leave()
+		"gym_close":
+			await _gym_close()
 		"battle":
+			if String(c.get("kind", "")) == "gym":
+				w.pending = {"map": String(scene.map.id), "script": String(meta.get("script", "")), "index": queue.index,
+					"steps": 0, "alert": false, "cmd": c}
+				w.cell = scene.player.cell
+				w.facing = scene.player.facing
+				scene.start_gym_battle(int(c.get("n", 0)))
+				return false
 			if String(c.get("kind", "")) == "mc":
 				w.pending = {"map": String(scene.map.id), "script": String(meta.get("script", "")), "index": queue.index,
 					"steps": int(meta.get("steps", 0)), "alert": bool(meta.get("alert", true)), "cmd": c}

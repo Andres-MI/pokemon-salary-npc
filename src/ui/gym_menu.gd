@@ -11,6 +11,8 @@ enum Tab { TEAM, HELPERS, UPGRADES, TYPE, REPORT }
 const BAD := Color(1.0, 0.45, 0.4)
 const GOOD := Color(0.55, 0.95, 0.55)
 
+static var auto_open: bool = false  # tests (Dialogs.auto_mode): el mostrador "elige" abrir jornada
+
 var tab: int = Tab.TEAM
 var allow_open: bool = true  # false desde la pausa (la jornada se abre en el mostrador)
 var result: Dictionary = {"open": false, "purchased": [], "hired": [], "fired": [], "type_changed": false}
@@ -95,7 +97,12 @@ func _select(i: int, note: String = "") -> void:
 	if note != "":
 		_status.text = note
 		_status.add_theme_color_override("font_color", UITheme.TEXT)
-	UIKit.focus_first.call_deferred(_body)
+	_focus.call_deferred(_body)
+
+
+func _focus(n: Node) -> void:
+	if is_inside_tree() and is_instance_valid(n) and n.is_inside_tree():
+		UIKit.focus_first(n)
 
 
 func _say(text: String, good: bool = true) -> void:

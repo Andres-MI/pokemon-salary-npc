@@ -1,6 +1,6 @@
 {
   "_doc": "Textos de la interfaz y del mapa del gimnasio (fase 5, programacion). Los dialogos de la historia estan en gym_es.json.",
-  "dlg_almazara_panel": ["Panel de turnos: 'Lunes: ayudante. Martes:\nayudante. Miércoles: ayudante (con sindicato)'."],
+  "dlg_almazara_panel": ["Panel de turnos: 'Lunes: ayudante.\nMartes: ayudante. Miércoles: sindicato'."],
   "dlg_gym_cartel": ["{gym_name}.\nAbierto mañana y tarde. Sin cita previa."],
   "dlg_gym_cartel_cerrado": ["{gym_name}.\nCerrado por obras. Las obras son eternas."],
   "dlg_gym_mostrador_hola": ["Despacho del gimnasio. ¿Qué desea,\n{player_title}? Hay un impreso para todo."],

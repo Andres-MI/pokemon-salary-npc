@@ -10,6 +10,7 @@ var name_choice: String = ""
 var batch: int = 0
 var editor: GymTeamEditor
 var _step: int = 0
+var _kept_uids: Array[int] = []
 var _next_btn: Button
 var _msg: Label
 
@@ -40,7 +41,12 @@ func _show_step(step: int) -> void:
 			_build_team()
 		_:
 			_build_name()
-	UIKit.focus_first.call_deferred(root)
+	_focus.call_deferred()
+
+
+func _focus() -> void:
+	if is_inside_tree():
+		UIKit.focus_first(root)
 
 
 func _build_type() -> void:
@@ -63,16 +69,9 @@ func _build_type() -> void:
 
 func _pick_type(t: StringName) -> void:
 	if t != type:
-		uids_reset()
+		_kept_uids = []
 	type = t
 	_show_step(1)
-
-
-var _kept_uids: Array[int] = []
-
-
-func uids_reset() -> void:
-	_kept_uids = []
 
 
 func _build_team() -> void:
