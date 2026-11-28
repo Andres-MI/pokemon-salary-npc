@@ -72,6 +72,13 @@ Formato exacto:
 - Guardado: clave `elegidos` {seed, losses_streak, visits_done, results (ciclo en curso), history, rep_cycle}; en codigo `PlayerState.mc: McState`. Visita: `c{cycle}:{ruta3|ayto}:{cday}`; aspirante MC solo piel: `c{cycle}:ayto_mc`.
 - Reputacion: la primera victoria del ciclo contra su Elegido da 8 en total (no 4+8). El aguantar (+1) queda fuera del tope. En el Ayuntamiento no hay rep ni racha.
 
+## Notas de implementacion (bloque B)
+- El MC de la Ruta 3 se crea en `OverworldScene._refresh_mc` (al cargar el mapa y al volver el control) desde `McScript.entry` con la celda de `schedule.visits.ruta3.spot`; no hay `mc_spots` en los mapas. `sight 0` (lo ignora `Sight`): el reto lo lanza `McScript.spot_check` a `trigger_dist` casillas Manhattan, asi cubre los dos carriles del puente. Reanuda por prefijo `mc:<visit_id>`.
+- Comandos de runner: `mc_say {kind: news|rumor|mother}` y `mc_board`; `battle {kind:"mc", visit}`. Tele = cartel `tv` en la casa; tablon = carteles `pokenews_board` en el Centro; rumores en `sindicalista` y `anciano`; la madre comenta al volver.
+- `OverworldRules` kind `mc`: sin flag de derrotado ni reputacion (la lleva `McSimulation.record_visit`). `data/trainers/elegido_prueba.json` se conserva solo como entrenador de pruebas/tests; el juego ya no lo usa.
+- Textos de UI propios en `data/dialogue/elegidos_ui_es.json` (`ui_mc_*`, `ui_pausa_campeon`); `dlg.faint` (opcional) en `data/mc/<id>.json` para el MC que llora.
+- `tools/screenshot_fase4.gd` genera las capturas (reto, combate, tv, tablon, pausa, resumen, ayuntamiento).
+
 ## Casos borde
 - Dormir salta 1 día a la vez; si en un día no estás en el mapa (turno de trabajo) el puente ya no te espera: visita perdida "no te cruzaste".
 - Cruce de día con el Elegido a 3 casillas en noche: no hay reto en noche; si estás en combate al cambiar franja, el combate termina normal.
