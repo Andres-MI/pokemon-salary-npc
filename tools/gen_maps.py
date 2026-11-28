@@ -546,7 +546,7 @@ def gym_patches():
         for x in (6, 7, 8):
             g[(x, 7)] = gx('carpet_' + fam)
         d = {}
-        for x in (2, 5, 8, 11):  # banderines colgados en la pared
+        for x in (2, 5, 11):  # banderines colgados en la pared
             d[(x, 0)] = gx('banner_%s_top' % fam, True)
             d[(x, 1)] = gx('banner_%s_bot' % fam, True)
         statue = ent('gymx', [[GXN['statue_%s_top' % fam]], [GXN['statue_%s_bot' % fam]]], True, 'estatua %s (1x2)' % fam)
