@@ -89,7 +89,7 @@
     6,
     2
    ],
-   "text": "dlg_cartel_casa"
+   "script": "tv"
   },
   {
    "at": [
@@ -166,8 +166,18 @@
     "who": "madre"
    },
    {
+    "cmd": "mc_say",
+    "kind": "mother"
+   },
+   {
     "cmd": "label",
     "name": "fin"
+   }
+  ],
+  "tv": [
+   {
+    "cmd": "mc_say",
+    "kind": "news"
    }
   ],
   "cama": [

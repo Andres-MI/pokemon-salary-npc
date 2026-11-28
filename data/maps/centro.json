@@ -104,6 +104,20 @@
     2
    ],
    "script": "pc"
+  },
+  {
+   "at": [
+    12,
+    1
+   ],
+   "script": "pokenews_board"
+  },
+  {
+   "at": [
+    13,
+    1
+   ],
+   "script": "pokenews_board"
   }
  ],
  "items": [],
@@ -112,6 +126,11 @@
   "pc": [
    {
     "cmd": "pc"
+   }
+  ],
+  "pokenews_board": [
+   {
+    "cmd": "mc_board"
    }
   ],
   "enfermera": [
