@@ -7,10 +7,27 @@ signal battle_finished(outcome: int)
 signal _advance
 signal _action_chosen(action: BattleAction)
 
-const SPRITE_PX := 80 * UITheme.S
-const BOX_W := 128 * UITheme.S
-const BOX_H := 38 * UITheme.S
-const BOTTOM_H := 88 * UITheme.S
+## Pantalla de combate al estilo Rojo Fuego: 240x160 del original a x2 dentro de 512x384
+## (campo 480x224 centrado + barra inferior de 160 de alto, más alta que la original para botones >= 48 px).
+const TEXTBOX_TEX := preload("res://assets/ripped/frlg/battle/textbox.png")
+const VIEW_W := 512
+const FIELD_H := 112 * UITheme.S
+const BAR_H := 384 - FIELD_H
+const FIELD_X := (VIEW_W - 240 * UITheme.S) / 2
+const LETTERBOX := Color8(40, 48, 48)
+const ENEMY_FEET := Vector2(366, 130)  # centro de la plataforma del rival (arriba a la derecha)
+const PLAYER_FEET := Vector2(136, 216)  # plataforma del propio, de espaldas (abajo a la izquierda)
+const ENEMY_MAX := Vector2(170, 150)  # tamaño máximo del dibujo (recortado a su silueta)
+const PLAYER_MAX := Vector2(200, 170)
+const SPRITE_SCALE := 2.0  # px de pantalla por px del sprite de 96x96 (como el x2 del juego)
+const ENEMY_BOX_POS := Vector2(24, 18)
+const PLAYER_BOX_POS := Vector2(298, 148)
+const MSG_FONT := 24
+const MSG_W_FULL := VIEW_W - 56
+const MSG_SHADOW := Color8(90, 90, 98)
+const PANEL_BORDER := Color8(66, 74, 123)
+const MAIN_X := 240
+const MOVE_W := 340
 
 var eng: BattleEngine
 var db: GameData
@@ -18,6 +35,7 @@ var message_delay: float = 1.0  # segundos de espera automatica por mensaje (0 =
 var auto_play: bool = false  # tests: elige acciones solo
 var navigate_on_finish: bool = true
 var finished: bool = false
+var backdrop_id: String = ""  # terreno del fondo elegido (BattleBackdrop)
 
 var _tpl: Dictionary
 var _wait_id: int = 0
@@ -28,8 +46,16 @@ var _player_sprite: TextureRect
 var _enemy_box: BattleInfoBox
 var _player_box: BattleInfoBox
 var _msg_label: Label
-var _bottom: Panel
+var _bg: TextureRect
+var _bg_left: TextureRect
+var _bg_right: TextureRect
+var _bottom: Control
+var _main_panel: Panel
 var _main_menu: GridContainer
+var _move_panel: Panel
+var _info_panel: Panel
+var _info_pp: Label
+var _info_type: Label
 var _move_menu: VBoxContainer
 var _btn_fight: Button
 var _btn_bag: Button
@@ -47,6 +73,7 @@ func _ready() -> void:
 	_build_ui()
 	var args: Dictionary = SceneRouter.take_args()
 	eng = _make_engine(args)
+	_apply_backdrop(args)
 	_run.call_deferred()
 
 
@@ -76,70 +103,123 @@ func _make_engine(args: Dictionary) -> BattleEngine:
 # ---------------------------------------------------------------- UI
 
 func _build_ui() -> void:
-	var bg := ColorRect.new()
-	bg.color = Color(0.55, 0.78, 0.55)
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	var rows := VBoxContainer.new()
-	rows.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	rows.add_theme_constant_override("separation", 0)
-	add_child(rows)
-	# Campo: ocupa lo que sobra sobre el panel inferior.
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var letterbox := ColorRect.new()
+	letterbox.color = LETTERBOX
+	letterbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	letterbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(letterbox)
+	# Campo: fondo oficial 240x112 a x2 centrado; los márgenes laterales repiten la primera/última columna.
 	var field := Control.new()
-	field.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	field.position = Vector2.ZERO
+	field.size = Vector2(VIEW_W, FIELD_H)
+	field.clip_contents = true
 	field.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rows.add_child(field)
-	var ground := ColorRect.new()
-	ground.color = Color(0.42, 0.65, 0.42)
-	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_anchor(ground, Vector4(0, 0.55, 1, 1), Vector4(0, 0, 0, 0))
-	field.add_child(ground)
-	_enemy_sprite = _make_sprite(field, Vector4(1, 0, 1, 0), Vector4(-SPRITE_PX - 8 * UITheme.S, 4, -8 * UITheme.S, 4 + SPRITE_PX))
-	_player_sprite = _make_sprite(field, Vector4(0, 1, 0, 1), Vector4(10 * UITheme.S, -SPRITE_PX, 10 * UITheme.S + SPRITE_PX, 0))
-	_enemy_box = _make_box(field, Vector4(0, 0, 0, 0), Vector4(8, 8, 8 + BOX_W, 8 + BOX_H), false)
-	_player_box = _make_box(field, Vector4(1, 1, 1, 1), Vector4(-BOX_W - 8, -BOX_H - 8, -8, -8), true)
-	# Panel inferior: mensaje a la izquierda, menu a la derecha (o menu de movimientos a todo el ancho).
-	_bottom = Panel.new()
-	_bottom.custom_minimum_size = Vector2(0, BOTTOM_H)
-	rows.add_child(_bottom)
-	_msg_label = UIKit.label("", UITheme.FONT_SIZE, UITheme.TEXT, true)
-	_anchor(_msg_label, Vector4(0, 0, 1, 1), Vector4(12, 8, -12, -8))
+	add_child(field)
+	_bg = TextureRect.new()
+	_bg.position = Vector2(FIELD_X, 0)
+	_bg.size = Vector2(240 * UITheme.S, FIELD_H)
+	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bg.stretch_mode = TextureRect.STRETCH_SCALE
+	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	field.add_child(_bg)
+	_bg_left = TextureRect.new()
+	_bg_left.position = Vector2.ZERO
+	_bg_left.size = Vector2(FIELD_X, FIELD_H)
+	_bg_right = TextureRect.new()
+	_bg_right.position = Vector2(FIELD_X + 240 * UITheme.S, 0)
+	_bg_right.size = Vector2(FIELD_X, FIELD_H)
+	for e: TextureRect in [_bg_left, _bg_right]:
+		e.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		e.stretch_mode = TextureRect.STRETCH_SCALE
+		e.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		field.add_child(e)
+	_enemy_sprite = _make_sprite(field)
+	_player_sprite = _make_sprite(field)
+	_enemy_box = _make_box(field, ENEMY_BOX_POS, false)
+	_player_box = _make_box(field, PLAYER_BOX_POS, true)
+	# Barra inferior oficial (9-patch x2): mensaje a la izquierda, menús en cajas blancas.
+	_bottom = Control.new()
+	_bottom.position = Vector2(0, FIELD_H)
+	_bottom.size = Vector2(VIEW_W, BAR_H)
+	_bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_bottom)
+	var tb := NinePatchRect.new()
+	tb.texture = TEXTBOX_TEX
+	tb.patch_margin_left = 16
+	tb.patch_margin_right = 16
+	tb.patch_margin_top = 8
+	tb.patch_margin_bottom = 8
+	tb.size = Vector2(VIEW_W, BAR_H) / float(UITheme.S)
+	tb.scale = Vector2(UITheme.S, UITheme.S)
+	tb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bottom.add_child(tb)
+	_msg_label = UIKit.label("", MSG_FONT, Color.WHITE, true)
+	_msg_label.position = Vector2(28, 12)
+	_msg_label.size = Vector2(MSG_W_FULL, BAR_H - 24)
+	_msg_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_msg_label.add_theme_color_override("font_shadow_color", MSG_SHADOW)
+	_msg_label.add_theme_constant_override("shadow_offset_x", 2)
+	_msg_label.add_theme_constant_override("shadow_offset_y", 2)
+	_msg_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bottom.add_child(_msg_label)
+	# Menú principal (Luchar / Mochila / Pokémon / Huir)
+	_main_panel = _white_panel(Rect2(MAIN_X, 8, VIEW_W - 8 - MAIN_X, BAR_H - 16))
 	_main_menu = GridContainer.new()
 	_main_menu.columns = 2
-	_anchor(_main_menu, Vector4(0.5, 0, 1, 1), Vector4(4, 8, -8, -8))
+	_main_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10)
+	_main_menu.add_theme_constant_override("h_separation", 0)
+	_main_menu.add_theme_constant_override("v_separation", 0)
+	_main_panel.add_child(_main_menu)
 	_btn_fight = _menu_button("Luchar", _on_fight)
 	_btn_bag = _menu_button("Mochila", _on_bag)
 	_btn_switch = _menu_button("Pokémon", _on_switch)
 	_btn_run = _menu_button("Huir", _on_run)
-	_bottom.add_child(_main_menu)
-	_main_menu.visible = false
+	_main_panel.visible = false
+	# Menú de movimientos: rejilla 2x2 (nombre + PP) y caja con PP/tipo del movimiento marcado.
+	_move_panel = _white_panel(Rect2(8, 8, MOVE_W, BAR_H - 16))
 	_move_menu = VBoxContainer.new()
-	_anchor(_move_menu, Vector4(0, 0, 1, 1), Vector4(6, 6, -6, -6))
-	_move_menu.add_theme_constant_override("separation", 2 * UITheme.S)
-	_bottom.add_child(_move_menu)
-	_move_menu.visible = false
+	_move_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10)
+	_move_panel.add_child(_move_menu)
+	_move_panel.visible = false
+	_info_panel = _white_panel(Rect2(8 + MOVE_W + 6, 8, VIEW_W - 8 - (8 + MOVE_W + 6), BAR_H - 16))
+	var info_col := VBoxContainer.new()
+	info_col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10)
+	info_col.add_theme_constant_override("separation", 2)
+	_info_panel.add_child(info_col)
+	_info_pp = UIKit.label("", 20, FrlgMenuButton.INK)
+	_info_type = UIKit.label("", 18, FrlgMenuButton.INK)
+	info_col.add_child(_info_pp)
+	info_col.add_child(_info_type)
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	info_col.add_child(spacer)
+	var back := FrlgMenuButton.new()
+	back.text = "Volver"
+	back.custom_minimum_size = Vector2(0, 48)
+	back.add_theme_font_size_override("font_size", 20)
+	back.pressed.connect(_show_main_menu)
+	info_col.add_child(back)
+	_info_panel.visible = false
 
 
-## anchors = (left, top, right, bottom) en 0..1; offsets = (left, top, right, bottom) en px.
-func _anchor(c: Control, anchors: Vector4, offsets: Vector4) -> void:
-	c.anchor_left = anchors.x
-	c.anchor_top = anchors.y
-	c.anchor_right = anchors.z
-	c.anchor_bottom = anchors.w
-	c.offset_left = offsets.x
-	c.offset_top = offsets.y
-	c.offset_right = offsets.z
-	c.offset_bottom = offsets.w
-	c.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	c.grow_vertical = Control.GROW_DIRECTION_BOTH
+func _white_panel(r: Rect2) -> Panel:
+	var p := Panel.new()
+	p.position = r.position
+	p.size = r.size
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color.WHITE
+	sb.border_color = PANEL_BORDER
+	sb.set_border_width_all(4)
+	sb.set_corner_radius_all(4)
+	p.add_theme_stylebox_override("panel", sb)
+	_bottom.add_child(p)
+	return p
 
 
-func _make_sprite(parent: Control, anchors: Vector4, offsets: Vector4) -> TextureRect:
+func _make_sprite(parent: Control) -> TextureRect:
 	var t := TextureRect.new()
-	_anchor(t, anchors, offsets)
-	t.pivot_offset = Vector2(SPRITE_PX / 2.0, SPRITE_PX * 0.9)
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -148,9 +228,9 @@ func _make_sprite(parent: Control, anchors: Vector4, offsets: Vector4) -> Textur
 	return t
 
 
-func _make_box(parent: Control, anchors: Vector4, offsets: Vector4, numbers: bool) -> BattleInfoBox:
+func _make_box(parent: Control, pos: Vector2, numbers: bool) -> BattleInfoBox:
 	var b := BattleInfoBox.new()
-	_anchor(b, anchors, offsets)
+	b.position = pos
 	parent.add_child(b)
 	b.setup(numbers)
 	b.visible = false
@@ -158,11 +238,59 @@ func _make_box(parent: Control, anchors: Vector4, offsets: Vector4, numbers: boo
 
 
 func _menu_button(text: String, cb: Callable) -> Button:
-	var b: Button = UIKit.button(text, cb, Vector2(0, UIKit.BTN_H))
+	var b := FrlgMenuButton.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(0, 56)
+	b.add_theme_font_size_override("font_size", 20)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	b.pressed.connect(cb)
 	_main_menu.add_child(b)
 	return b
+
+
+## Aplica el fondo de terreno: argumento "bg" > battle_bg del mapa > defecto (ver BattleBackdrop).
+func _apply_backdrop(args: Dictionary) -> void:
+	var map_bg: String = ""
+	var outdoor: bool = true
+	var map_id: StringName = GameState.world.map_id if GameState.world != null else &""
+	if map_id != &"" and MapData.map_exists(map_id):
+		var m: MapData = MapData.load_map(map_id)
+		map_bg = m.battle_bg
+		outdoor = m.outdoor
+	backdrop_id = BattleBackdrop.resolve(String(args.get("bg", "")), map_bg, outdoor, eng == null or eng.state.is_wild)
+	var tex: Texture2D = UIKit.texture(BattleBackdrop.texture_path(backdrop_id))
+	_bg.texture = tex
+	if tex != null:
+		var l := AtlasTexture.new()
+		l.atlas = tex
+		l.region = Rect2(4, 0, 1, tex.get_height())
+		_bg_left.texture = l
+		var r := AtlasTexture.new()
+		r.atlas = tex
+		r.region = Rect2(4, 0, 1, tex.get_height())
+		_bg_right.texture = r
+
+
+## Recorta el sprite a su silueta y lo apoya (centro-abajo) sobre la plataforma, a escala x2 limitada por max_size.
+func _place_sprite(spr: TextureRect, tex: Texture2D, feet: Vector2, max_size: Vector2) -> void:
+	if tex == null:
+		spr.texture = null
+		return
+	var box: Rect2i = Rect2i(Vector2i.ZERO, Vector2i(tex.get_size()))
+	var img: Image = tex.get_image()
+	if img != null:
+		var used: Rect2i = img.get_used_rect()
+		if used.size.x > 0 and used.size.y > 0:
+			box = used
+	var at := AtlasTexture.new()
+	at.atlas = tex
+	at.region = Rect2(box)
+	var k: float = minf(SPRITE_SCALE, minf(max_size.x / box.size.x, max_size.y / box.size.y))
+	spr.texture = at
+	spr.size = Vector2(box.size) * k
+	spr.position = feet - Vector2(spr.size.x / 2.0, spr.size.y)
+	spr.pivot_offset = Vector2(spr.size.x / 2.0, spr.size.y)
 
 
 func _sprite_of(side: int) -> TextureRect:
@@ -242,48 +370,80 @@ func _choose_action() -> BattleAction:
 
 func _show_main_menu() -> void:
 	var mon: PokemonInstance = eng.state.side(BattleState.PLAYER).mon()
-	_msg_label.anchor_right = 0.5
+	_msg_label.size.x = MAIN_X - 28 - 12
 	_say("¿Qué hará %s?" % mon.name_es(db), false)
-	_move_menu.visible = false
-	_main_menu.visible = true
+	_move_panel.visible = false
+	_info_panel.visible = false
+	_main_panel.visible = true
 	_btn_run.disabled = not eng.state.is_wild
 	_btn_switch.disabled = not eng.state.side(BattleState.PLAYER).has_reserve()
 	_btn_fight.grab_focus.call_deferred()
 
 
 func _hide_menus() -> void:
-	_main_menu.visible = false
-	_move_menu.visible = false
+	_main_panel.visible = false
+	_move_panel.visible = false
+	_info_panel.visible = false
 	_msg_label.visible = true
-	_msg_label.anchor_right = 1.0
+	_msg_label.size.x = MSG_W_FULL
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _move_panel.visible and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_show_main_menu()
 
 
 func _on_fight() -> void:
 	var mon: PokemonInstance = eng.state.side(BattleState.PLAYER).mon()
 	UIKit.clear(_move_menu)
-	_main_menu.visible = false
+	_main_panel.visible = false
 	_msg_label.visible = false
-	_move_menu.visible = true
+	_move_panel.visible = true
+	_info_panel.visible = true
 	var grid := GridContainer.new()
 	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 2 * UITheme.S)
-	grid.add_theme_constant_override("v_separation", 2 * UITheme.S)
+	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 0)
+	grid.add_theme_constant_override("v_separation", 0)
 	_move_menu.add_child(grid)
 	for i: int in mon.moves.size():
 		var s: MoveSlot = mon.moves[i]
 		var mv: Dictionary = db.move(s.id)
-		var b: Button = UIKit.button("%s\n%s  PP %d/%d" % [UIKit.move_name(s.id),
-			UIKit.type_name(String(mv.get("type", ""))), s.pp, s.max_pp], _choose_move.bind(i), Vector2(0, 26 * UITheme.S))
-		b.add_theme_font_size_override("font_size", UITheme.FONT_SMALL)
+		var b := FrlgMenuButton.new()
+		b.text = "%s\nPP %d/%d" % [UIKit.move_name(s.id), s.pp, s.max_pp]
+		b.custom_minimum_size = Vector2(0, 56)
+		b.add_theme_font_size_override("font_size", _fit_font(b, UIKit.move_name(s.id), 20, (MOVE_W - 20) / 2.0 - 30.0))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		b.disabled = s.pp <= 0
+		b.pressed.connect(_choose_move.bind(i))
+		b.highlighted.connect(_show_move_info.bind(s, String(mv.get("type", ""))))
 		grid.add_child(b)
+	_info_pp.text = ""
+	_info_type.text = ""
 	if mon.moves.is_empty() or _all_without_pp(mon):
-		var st: Button = UIKit.button("Forcejeo", _choose_move.bind(-1), Vector2(0, 26 * UITheme.S))
+		var st := FrlgMenuButton.new()
+		st.text = "Forcejeo"
+		st.custom_minimum_size = Vector2(0, 56)
+		st.add_theme_font_size_override("font_size", 20)
+		st.pressed.connect(_choose_move.bind(-1))
 		grid.add_child(st)
-	var back: Button = UIKit.button("Volver", _show_main_menu, Vector2(0, UIKit.BTN_H))
-	_move_menu.add_child(back)
 	UIKit.focus_first.call_deferred(_move_menu)
+
+
+## Tamaño de fuente (<= base, >= 12) con el que `text` cabe en max_w px.
+func _fit_font(c: Control, text: String, base: int, max_w: float) -> int:
+	var font: Font = c.get_theme_font("font", "Button")
+	var fs: int = base
+	while fs > 12 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > max_w:
+		fs -= 1
+	return fs
+
+
+func _show_move_info(slot: MoveSlot, type_id: String) -> void:
+	_info_pp.text = "PP %d/%d" % [slot.pp, slot.max_pp]
+	_info_type.text = "Tipo\n%s" % UIKit.type_name(type_id)
 
 
 func _all_without_pp(mon: PokemonInstance) -> bool:
@@ -404,12 +564,18 @@ func _play_event(e: BattleEvent) -> void:
 			await _say(text)
 			if bool(e.data.get("caught", false)):
 				_enemy_sprite.modulate.a = 0.4
+		BattleEvent.Type.EXP_GAIN:
+			var xp: PokemonInstance = e.data.get("pokemon") as PokemonInstance
+			if xp != null and eng.state.side(BattleState.PLAYER).mon() == xp:
+				_player_box.exp_ratio = _exp_ratio(xp)
+			await _say(text)
 		BattleEvent.Type.LEVEL_UP:
 			_player_box.set_level(int(e.data["n"]))
 			var p: PokemonInstance = e.data.get("pokemon") as PokemonInstance
 			if p != null and eng.state.side(BattleState.PLAYER).mon() == p:
 				_player_box.bar.max_hp = p.max_hp()
 				_player_box.bar.set_instant(p.hp, p.max_hp())
+				_player_box.exp_ratio = _exp_ratio(p)
 			await _say(text)
 		BattleEvent.Type.MOVE_LEARN_PROMPT:
 			var mon: PokemonInstance = e.data["pokemon"] as PokemonInstance
@@ -426,17 +592,33 @@ func _on_send_out(e: BattleEvent) -> void:
 	var side: int = int(e.data["side"])
 	var mon: PokemonInstance = e.data["pokemon"] as PokemonInstance
 	var spr: TextureRect = _sprite_of(side)
-	spr.texture = UIKit.texture(UIKit.sprite_path(mon.species_id, "back" if side == BattleState.PLAYER else "front"))
+	var tex: Texture2D = UIKit.texture(UIKit.sprite_path(mon.species_id, "back" if side == BattleState.PLAYER else "front"))
+	if side == BattleState.PLAYER:
+		_place_sprite(spr, tex, PLAYER_FEET, PLAYER_MAX)
+	else:
+		_place_sprite(spr, tex, ENEMY_FEET, ENEMY_MAX)
 	spr.modulate.a = 1.0
 	spr.scale = Vector2.ONE
 	spr.rotation = 0.0
 	var box: BattleInfoBox = _box_of(side)
 	box.visible = true
-	box.show_mon(mon.name_es(db), int(e.data["level"]), int(e.data["hp"]), int(e.data["max_hp"]), mon.status)
+	box.show_mon(mon.name_es(db), int(e.data["level"]), int(e.data["hp"]), int(e.data["max_hp"]), mon.status, mon.gender,
+		_exp_ratio(mon) if side == BattleState.PLAYER else -1.0)
 	if message_delay > 0.0:
 		spr.scale = Vector2(0.2, 0.2)
 		var tw: Tween = create_tween()
 		tw.tween_property(spr, "scale", Vector2.ONE, 0.25)
+
+
+## Fracción de EXP hacia el siguiente nivel (0..1) para la barra azul de la caja del jugador.
+func _exp_ratio(p: PokemonInstance) -> float:
+	var growth := StringName(db.species(p.species_id).get("growth_rate", "medium"))
+	var max_level: int = int(db.battle_cfg().get("max_level", 100))
+	if p.level >= max_level:
+		return 1.0
+	var lo: int = ExpCalc.exp_for_level(growth, p.level)
+	var hi: int = ExpCalc.exp_for_level(growth, p.level + 1)
+	return clampf(float(p.exp - lo) / float(maxi(1, hi - lo)), 0.0, 1.0)
 
 
 func _faint_anim(side: int) -> void:
