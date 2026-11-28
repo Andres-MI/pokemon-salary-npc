@@ -1,0 +1,21 @@
+{
+  "_doc": "Jornada, reputacion e ingresos del gimnasio (fase 5). Ver docs/specs/fase5-gimnasio.md.",
+  "jornada": {"slots": ["manana", "tarde"], "max_per_day": 1},
+  "min_team_size": 2,
+  "helper_base_slots": 1,
+  "challengers_base": 3,
+  "fee": 60,
+  "cap_per_helper": 2,
+  "sponsor_per_rep": 3,
+  "rep": {"helper_defends": 1, "player_win": 2, "player_loss": -1, "day_gain_cap": 8, "given_medal": -3, "closed_grace_days": 3, "closed_penalty": -1},
+  "penalties": {"goteras": {"flee_chance": 0.2}, "palomas": {"sponsor_mult": 0.75}},
+  "sim": {"max_turns": 60},
+  "type_change_cost": 1000,
+  "eviction_missed": 3,
+  "history_days": 14,
+  "name_choices": 3,
+  "hire_candidates": 3,
+  "deco_family": {"fire": "flame", "dragon": "flame", "fighting": "flame", "water": "aqua", "ice": "aqua", "flying": "aqua",
+    "grass": "leaf", "bug": "leaf", "poison": "leaf", "electric": "volt", "steel": "volt", "normal": "volt",
+    "rock": "stone", "ground": "stone", "dark": "stone", "psychic": "mystic", "ghost": "mystic", "fairy": "mystic"}
+}

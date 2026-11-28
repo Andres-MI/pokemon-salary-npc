@@ -345,5 +345,14 @@
     "dark": "'Apagón Programado'",
     "steel": "'Hecho en Fundición'",
     "fairy": "'Rosa Pastel y Deuda'"
+  },
+  "names": {
+    "novato": ["Pablito", "Jonás", "Nico", "Dani", "Hugo", "Iván", "Rubén", "Sergi"],
+    "aficionado": ["Paco Senderos", "Marisol", "Chema", "Toñi", "Abel", "Rosendo", "Lupe", "Fermín"],
+    "veterano": ["Capitana Pili", "Doña Remedios", "Loles", "Begoña", "Maite", "Charo", "Encarna", "Visi"],
+    "casi_campeon": ["Don Gonzalo", "Álvaro III", "Borja", "Cayetano", "Iñigo", "Rodrigo", "Tristán", "Íñigo Jr."],
+    "becario": ["Becario Lucas", "Becaria Noa", "Becario Aitor", "Becaria Ona", "Becario Biel", "Becaria Lía", "Becario Gael", "Becaria Uxía"],
+    "cunado": ["Cuñado Manolo", "Cuñado Julián", "Cuñado Rafa", "Cuñado Toni", "Cuñado Berni", "Cuñado Fidel", "Cuñado Eladio", "Cuñado Sito"],
+    "jubilado": ["Don Anselmo", "Doña Gloria", "Don Venancio", "Doña Pura", "Don Ezequiel", "Doña Aurora", "Don Baldomero", "Doña Nati"]
   }
 }

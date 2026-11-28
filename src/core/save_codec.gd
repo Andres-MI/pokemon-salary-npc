@@ -2,7 +2,7 @@ class_name SaveCodec
 extends RefCounted
 ## Formato del guardado (puro): version, migraciones y validacion. Sin E/S.
 
-const VERSION := 3
+const VERSION := 4
 
 
 static func encode(player: PlayerState, saved_at: int = 0) -> Dictionary:
@@ -28,9 +28,29 @@ static func migrate(d: Dictionary, cfg_calendar: Dictionary = {}) -> Dictionary:
 				var pl2: Variant = out.get("player")
 				if pl2 is Dictionary:
 					pl2["elegidos"] = _elegidos_from_v2(pl2, int(out.get("saved_at", 0)))
+			3:  # v3 -> v4: gimnasio cerrado y uid secuencial a cada Pokemon (equipo y luego PC)
+				var pl3: Variant = out.get("player")
+				if pl3 is Dictionary:
+					pl3["gym"] = GymState.new().to_dict()
+					pl3["next_uid"] = _assign_uids(pl3)
 		v += 1
 		out["version"] = v
 	return out
+
+
+## uid 1..n a party y box (conserva los ya puestos). Devuelve el siguiente libre.
+static func _assign_uids(pl: Dictionary) -> int:
+	var next: int = 1
+	for key: String in ["party", "box"]:
+		for m: Variant in pl.get(key, []):
+			if m is Dictionary and int((m as Dictionary).get("uid", 0)) >= next:
+				next = int(m["uid"]) + 1
+	for key: String in ["party", "box"]:
+		for m: Variant in pl.get(key, []):
+			if m is Dictionary and int((m as Dictionary).get("uid", 0)) <= 0:
+				(m as Dictionary)["uid"] = next
+				next += 1
+	return next
 
 
 ## Estado inicial de `elegidos` al migrar: seed derivado de saved_at y class_id.
@@ -60,7 +80,7 @@ static func validate(d: Dictionary) -> PackedStringArray:
 		errs.append("falta player")
 		return errs
 	var pd: Dictionary = p
-	for k: String in ["class_id", "gender", "money", "bag", "party", "box", "reputation", "world", "calendar", "ledger", "rent", "elegidos"]:
+	for k: String in ["class_id", "gender", "money", "bag", "party", "box", "reputation", "world", "calendar", "ledger", "rent", "elegidos", "gym"]:
 		if not pd.has(k):
 			errs.append("player sin %s" % k)
 	if not errs.is_empty():
@@ -71,6 +91,8 @@ static func validate(d: Dictionary) -> PackedStringArray:
 		errs.append("box/bag con tipo invalido")
 	if not (pd["elegidos"] is Dictionary):
 		errs.append("elegidos invalido")
+	if not (pd["gym"] is Dictionary):
+		errs.append("gym invalido")
 	if not (pd["world"] is Dictionary):
 		errs.append("world invalido")
 	else:

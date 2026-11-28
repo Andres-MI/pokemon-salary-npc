@@ -1,0 +1,14 @@
+{
+  "_doc": "Mejoras del gimnasio (se compran una vez). effect: remove_penalty, fee_add, sponsor_mult, helper_slots_add, challengers_add. visual = capa del mapa.",
+  "upgrades": [
+    {"id": "goteras", "name_es": "Reparar goteras", "cost": 600, "requires": [], "effect": {"remove_penalty": "goteras"}, "visual": "goteras", "dlg": "dlg_mejora_goteras"},
+    {"id": "palomas", "name_es": "Echar a las palomas", "cost": 300, "requires": [], "effect": {"remove_penalty": "palomas"}, "visual": "palomas", "dlg": "dlg_mejora_palomas"},
+    {"id": "suelo", "name_es": "Suelo nuevo", "cost": 800, "requires": ["goteras"], "effect": {"fee_add": 10}, "visual": "suelo", "dlg": "dlg_mejora_suelo"},
+    {"id": "decoracion", "name_es": "Decoracion", "cost": 1000, "requires": ["suelo", "palomas"], "effect": {"sponsor_mult": 1.25}, "visual": "decoracion", "dlg": "dlg_mejora_decoracion"},
+    {"id": "ayudantes_1", "name_es": "Puesto del 2o ayudante", "cost": 700, "requires": ["goteras"], "effect": {"helper_slots_add": 1}, "visual": "ayudantes_1", "dlg": "dlg_mejora_ayudantes_1"},
+    {"id": "ayudantes_2", "name_es": "Puesto del 3er ayudante", "cost": 1400, "requires": ["ayudantes_1", "suelo"], "effect": {"helper_slots_add": 1}, "visual": "ayudantes_2", "dlg": "dlg_mejora_ayudantes_2"},
+    {"id": "sala_1", "name_es": "Sala de espera", "cost": 500, "requires": ["goteras"], "effect": {"challengers_add": 1}, "visual": "sala_1", "dlg": "dlg_mejora_sala_1"},
+    {"id": "sala_2", "name_es": "Sala de espera ampliada", "cost": 900, "requires": ["sala_1"], "effect": {"challengers_add": 1}, "visual": "sala_2", "dlg": "dlg_mejora_sala_2"},
+    {"id": "sala_3", "name_es": "Gran sala de espera", "cost": 1400, "requires": ["sala_2"], "effect": {"challengers_add": 1}, "visual": "sala_3", "dlg": "dlg_mejora_sala_3"}
+  ]
+}

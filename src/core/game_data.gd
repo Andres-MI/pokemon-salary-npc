@@ -29,6 +29,7 @@ var _rentals: Dictionary = {}
 var _mc: Dictionary = {}
 var _schedule: Dictionary = {}
 var _schedule_loaded: bool = false
+var _gym: Dictionary = {}  # config, challengers, helpers, upgrades (data/gym/*.json)
 var _classes: Array = []
 var _classes_loaded: bool = false
 
@@ -65,6 +66,7 @@ static func from_dicts(d: Dictionary) -> GameData:
 	g._mc = d.get("mc", {})
 	g._schedule = d.get("schedule", {})
 	g._schedule_loaded = true
+	g._gym = d.get("gym", {})
 	g._classes_loaded = true
 	return g
 
@@ -195,6 +197,56 @@ func mc_ids() -> Array[String]:
 			out.append(k)
 	out.sort()
 	return out
+
+
+## data/gym/<file>.json (config, challengers, helpers, upgrades) o el diccionario inyectado en tests.
+func _gym_file(file: String) -> Dictionary:
+	if not _gym.has(file) and _from_disk:
+		var row: Variant = read_json("%sgym/%s.json" % [DATA_ROOT, file])
+		if row is Dictionary:
+			_gym[file] = row
+	return _gym.get(file, {})
+
+
+## data/gym/config.json (reglas y numeros de la jornada).
+func gym_cfg() -> Dictionary:
+	return _gym_file("config")
+
+
+## Perfiles de retador (orden del archivo).
+func challenger_profiles() -> Array:
+	return _gym_file("challengers").get("profiles", [])
+
+
+func challenger_profile(id: StringName) -> Dictionary:
+	for row: Variant in challenger_profiles():
+		if String((row as Dictionary).get("id", "")) == String(id):
+			return row
+	return {}
+
+
+## Perfiles de ayudante (orden del archivo).
+func helper_profiles() -> Array:
+	return _gym_file("helpers").get("profiles", [])
+
+
+func helper_profile(id: StringName) -> Dictionary:
+	for row: Variant in helper_profiles():
+		if String((row as Dictionary).get("id", "")) == String(id):
+			return row
+	return {}
+
+
+## Mejoras del gimnasio (orden del archivo = orden de aplicacion visual).
+func gym_upgrades() -> Array:
+	return _gym_file("upgrades").get("upgrades", [])
+
+
+func gym_upgrade(id: StringName) -> Dictionary:
+	for row: Variant in gym_upgrades():
+		if String((row as Dictionary).get("id", "")) == String(id):
+			return row
+	return {}
 
 
 ## data/elegidos/schedule.json (ciclo de 21 dias, visitas).

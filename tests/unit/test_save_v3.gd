@@ -15,8 +15,8 @@ func _as_v2(p: PlayerState, saved_at: int = 1000) -> Dictionary:
 	return d
 
 
-func test_version_is_3_and_new_game_has_seed() -> void:
-	assert_eq(SaveCodec.VERSION, 3)
+func test_version_is_current_and_new_game_has_seed() -> void:
+	assert_eq(SaveCodec.VERSION, 4)
 	var a: PlayerState = PlayerState.new_game(db, &"bug_catcher", &"f", &"caterpie", TestFixtures.rng(1))
 	var b: PlayerState = PlayerState.new_game(db, &"bug_catcher", &"f", &"caterpie", TestFixtures.rng(1))
 	var c: PlayerState = PlayerState.new_game(db, &"bug_catcher", &"f", &"caterpie", TestFixtures.rng(2))
@@ -42,7 +42,7 @@ func test_migrate_v2_adds_deterministic_seed() -> void:
 	var p: PlayerState = _player()
 	var m1: Dictionary = SaveCodec.migrate(_as_v2(p))
 	var m2: Dictionary = SaveCodec.migrate(_as_v2(p))
-	assert_eq(int(m1["version"]), 3)
+	assert_eq(int(m1["version"]), SaveCodec.VERSION)
 	assert_eq(SaveCodec.validate(m1).size(), 0, str(SaveCodec.validate(m1)))
 	assert_eq(m1["player"]["elegidos"]["seed"], m2["player"]["elegidos"]["seed"])
 	assert_ne(SaveCodec.migrate(_as_v2(p, 2000))["player"]["elegidos"]["seed"], m1["player"]["elegidos"]["seed"])
@@ -62,11 +62,11 @@ func test_migrate_v2_elegido_beaten_counts_as_cycle0_first_win() -> void:
 	assert_eq(McSimulation.record_visit(r.mc, db, "c0:ruta3:6", true)["rep"], 4)
 
 
-func test_migrate_chain_from_v1_reaches_v3() -> void:
+func test_migrate_chain_from_v1_reaches_current() -> void:
 	var d: Dictionary = _as_v2(_player())
 	d["version"] = 1
 	var m: Dictionary = SaveCodec.migrate(d, db.balance(&"calendar"))
-	assert_eq(int(m["version"]), 3)
+	assert_eq(int(m["version"]), SaveCodec.VERSION)
 	assert_true(m["player"].has("elegidos"))
 
 

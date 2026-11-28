@@ -16,7 +16,7 @@ func _player() -> PlayerState:
 	p.world.facing = Dir.D.UP
 	p.world.set_flag("free_movement")
 	p.world.set_flag(WorldState.defeated_flag("t_1"))
-	p.box.append(PokemonInstance.create(db, &"weedle", 4, TestFixtures.rng(2)))
+	p.add_pokemon(PokemonInstance.create(db, &"weedle", 4, TestFixtures.rng(2)), 1)
 	return p
 
 
