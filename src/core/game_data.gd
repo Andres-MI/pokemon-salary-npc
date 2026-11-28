@@ -259,7 +259,7 @@ func dialogue(file: StringName) -> Dictionary:
 func world_text() -> Dictionary:
 	if _world_text.is_empty():
 		var t: Dictionary = (dialogue(&"overworld_es") as Dictionary).duplicate()
-		for file: StringName in [&"fase3_es", &"elegidos_es"]:
+		for file: StringName in [&"fase3_es", &"elegidos_es", &"elegidos_ui_es"]:
 			for k: Variant in dialogue(file):
 				if not String(k).begins_with("_") and dialogue(file)[k] is Array:
 					t[k] = dialogue(file)[k]

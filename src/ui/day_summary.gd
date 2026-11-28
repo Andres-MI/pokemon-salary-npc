@@ -22,6 +22,26 @@ static func lines(totals: Dictionary, reasons: Dictionary) -> Dictionary:
 	return {"income": income, "expense": expense}
 
 
+## Noticias del dia del resumen al dormir: titular del Elegido si hoy hay novedad (nuevo ciclo, medalla,
+## Hesperia, Liga, coronacion) y aviso de visita perdida. Textos de data/dialogue. [] si no hay nada.
+static func news_lines(summary: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	var db: GameData = UIKit.db()
+	var to_day: int = int(summary.get("to_day", 0))
+	var s: McState = GameState.player.mc
+	var heads: Array[Dictionary] = McNews.headlines(s, db, to_day, db.world_text(), 1)
+	if not heads.is_empty() and int(heads[0]["day"]) == to_day:
+		out.append(UIKit.text(String(heads[0]["id"]), heads[0]["vars"]))
+	for ev: Dictionary in summary.get("mc", []):
+		if ev.get("kind", &"") == &"missed":
+			var info: Dictionary = ElegidoSchedule.parse_visit_id(String(ev.get("visit_id", "")))
+			if not info.is_empty():
+				var kind: String = ElegidoSchedule.visit_kind_at(db.elegidos_schedule(), String(info["place"]), int(info["cday"]))
+				var w: Dictionary = McSimulation.who(s, db, int(info["cycle"]), kind)
+				out.append(UIKit.text("ui_mc_resumen_perdida", {"name": String(w.get("name", ""))}))
+	return out
+
+
 func show_summary(summary: Dictionary) -> void:
 	if Dialogs.auto_mode:
 		return
@@ -58,6 +78,11 @@ func show_summary(summary: Dictionary) -> void:
 		if not bool(e.get("paid", true)):
 			var debt: int = GameState.player.rent.debt if GameState.player.rent != null else int(e.get("amount", 0))
 			list.add_child(UIKit.label(UIKit.text("ui_alquiler_impagado", {"debt": debt}), UITheme.FONT_SMALL, Color(1.0, 0.45, 0.4), true))
+	var news: Array[String] = news_lines(summary)
+	if not news.is_empty():
+		list.add_child(UIKit.label(UIKit.text("ui_mc_resumen_titulo"), UITheme.FONT_SMALL, UITheme.FOCUS))
+		for ln: String in news:
+			list.add_child(UIKit.label(ln, UITheme.FONT_SMALL, UITheme.TEXT, true))
 	box.add_child(HSeparator.new())
 	box.add_child(_row(UIKit.text("ui_balance"), int(ledger.get("net", 0)), true))
 	box.add_child(UIKit.button(UIKit.text("ui_continuar"), func() -> void: closed.emit(), Vector2(0, 28 * UITheme.S)))

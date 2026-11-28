@@ -27,6 +27,8 @@ func _build() -> void:
 	list.add_child(UIKit.button("+5 %s" % _item_name(heal), _add_item.bind(heal, 5)))
 	list.add_child(UIKit.button("+1 franja", _next_slot))
 	list.add_child(UIKit.button("Dormir ya", _sleep_now))
+	list.add_child(UIKit.button("Avanzar día del ciclo", _next_cycle_day))
+	list.add_child(UIKit.button("Forzar visita MC hoy", _force_visit))
 	list.add_child(UIKit.button("Desbloquear funcionario", _unlock_civil))
 	list.add_child(UIKit.button("Curar equipo gratis", _heal))
 	list.add_child(UIKit.button("+5 niveles al primero", _level_up))
@@ -92,6 +94,19 @@ func _next_slot() -> void:
 func _sleep_now() -> void:
 	var sm: Dictionary = GameState.debug_sleep_now()
 	info.text = "Dormido: %s -> %s (balance %+d ₽). Apareces en casa." % [sm["from_text"], sm["to_text"], int(sm["ledger"]["net"])]
+	_refresh()
+
+
+func _next_cycle_day() -> void:
+	GameState.debug_next_cycle_day()
+	var i: Dictionary = GameState.mc_info()
+	info.text = "Día del ciclo %d/21, Elegido con %d medallas. %s" % [int(i["cday"]) + 1, int(i["medals"]), GameState.date_text()]
+	_refresh()
+
+
+func _force_visit() -> void:
+	var cday: int = GameState.debug_force_visit()
+	info.text = "Sin visitas en los datos." if cday < 0 else "Visita en la Ruta 3 hoy (día %d/21, mañana). %s" % [cday + 1, GameState.date_text()]
 	_refresh()
 
 
