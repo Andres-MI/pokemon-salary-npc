@@ -94,7 +94,8 @@ func test_mc_battle_team_prize_and_retry_same_team() -> void:
 	var sp2: Array = []
 	for p: PokemonInstance in e1.state.side(1).party:
 		sp1.append(p.species_id)
-		assert_eq(p.level, DifficultyModel.mon_level(db.elegidos_cfg(), DifficultyModel.base_level(db.elegidos_cfg(), 20, 3, 0), 0, 20))
+		assert_eq(p.level, DifficultyModel.mon_level(db.elegidos_cfg(), DifficultyModel.base_level(db.elegidos_cfg(), 20, 3, 0),
+			int(db.mc(StringName(app["archetype"])).get("team", {}).get("level_mod", 0)), 20))
 	for p: PokemonInstance in e2.state.side(1).party:
 		sp2.append(p.species_id)
 	assert_eq(sp1, sp2, "reintentar = mismo equipo")

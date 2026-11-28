@@ -186,44 +186,93 @@ func test_wild_loss_without_center_returns_home() -> void:
 	assert_true(GameState.player.has_able_pokemon())
 
 
-func test_elegido_trigger_battle_loss_frees_the_pass() -> void:
-	_put(&"ruta3", Vector2i(10, 10), Dir.D.UP)
+func _visit_day(cday: int, slot: int = 0) -> String:
+	var sched: Dictionary = DataDB.data.elegidos_schedule()
+	GameState.player.calendar.day_index = ElegidoSchedule.day_of(sched, 0, cday)
+	GameState.player.calendar.slot = slot
+	return ElegidoSchedule.visit_id(0, "ruta3", cday)
+
+
+func _mc_spot_cell() -> Vector2i:
+	var c: Array = DataDB.data.elegidos_schedule()["visits"]["ruta3"]["spot"]["cell"]
+	return Vector2i(int(c[0]), int(c[1]))
+
+
+func test_mc_visit_challenges_at_trigger_distance_and_loss_frees_the_pass() -> void:
+	var vid: String = _visit_day(2)
+	var spot: Vector2i = _mc_spot_cell()
+	_put(&"ruta3", spot + Vector2i(0, 4), Dir.D.UP)
 	await _spawn()
-	await _step(Dir.D.UP)  # (10,9): trigger a 3 casillas del Elegido
+	assert_true(_sc.mc_id.ends_with(vid), "el Elegido de la agenda esta en el puente")
+	assert_eq(_sc.actor_of(StringName(_sc.mc_id)).cell, spot)
+	await _step(Dir.D.UP)  # a 3 casillas: reta
 	assert_eq(SceneRouter.last_scene, &"team_picker")
-	assert_eq(SceneRouter.last_args["trainer_id"], &"elegido_prueba")
-	assert_eq(String(GameState.world.pending["script"]), "elegido_intro")
+	assert_eq(SceneRouter.last_args["mc_visit"], StringName(vid))
+	assert_eq(String(GameState.world.pending["script"]), "mc:" + vid)
 	for p: PokemonInstance in GameState.player.party:
 		p.hp = 0
+	GameState.mc_record(StringName(vid), false)  # lo que hace apply_battle_outcome al acabar
 	GameState.world.last_battle = {"won": false, "lost": true, "wild": false}
 	await _spawn()
 	await _idle()
 	assert_true(GameState.world.has_flag("elegido_met"))
-	assert_eq(GameState.player.reputation, 1, "aguantar: +1 una vez")
+	assert_eq(GameState.player.reputation, int(DataDB.data.elegidos_cfg()["reputation"]["loss"]), "aguantar una vez")
 	assert_true(GameState.player.has_able_pokemon())
-	# Con el paso libre, al volver no hay trigger ni Elegido bloqueando.
-	_put(&"ruta3", Vector2i(10, 10), Dir.D.UP)
+	# La visita esta resuelta: el puente queda libre y no hay mas retos.
+	_put(&"ruta3", spot + Vector2i(0, 4), Dir.D.UP)
 	await _spawn()
-	assert_false(_sc.npc_actors.has("elegido"))
-	assert_true(_sc.npc_actors.has("elegido_post"))
-	for t: Dictionary in _sc.map.trainers:  # los demas entrenadores ya no estorban
+	assert_eq(_sc.mc_id, "")
+	for t: Dictionary in _sc.map.trainers:
 		GameState.world.set_flag(WorldState.defeated_flag(String(t["id"])))
 	SceneRouter.last_scene = &""
 	await _goto(Vector2i(10, 3))
 	assert_eq(SceneRouter.last_scene, &"", "sin retos")
 
 
-func test_elegido_win_gives_8_once() -> void:
-	_put(&"ruta3", Vector2i(10, 10), Dir.D.UP)
+func test_mc_win_gives_first_of_cycle_reputation_and_stays_on_route() -> void:
+	var vid: String = _visit_day(2)
+	_put(&"ruta3", _mc_spot_cell() + Vector2i(0, 4), Dir.D.UP)
 	await _spawn()
 	await _step(Dir.D.UP)
+	GameState.mc_record(StringName(vid), true)
 	GameState.world.last_battle = {"won": true, "lost": false, "wild": false}
 	await _spawn()
 	await _idle()
-	assert_eq(GameState.player.reputation, 8)
-	assert_true(GameState.world.has_flag("defeated:elegido"))
-	assert_true(GameState.world.has_flag("elegido_beaten"))
+	var rep: Dictionary = DataDB.data.elegidos_cfg()["reputation"]
+	assert_eq(GameState.player.reputation, mini(int(rep["win_first_of_cycle"]), int(rep["cycle_cap"])))
 	assert_eq(String(_sc.map.id), "ruta3", "ganar no te manda al Centro")
+	assert_eq(_sc.mc_id, "", "se marcha")
+
+
+func test_mc_absent_at_night_on_other_days_and_when_resolved() -> void:
+	var spot: Vector2i = _mc_spot_cell()
+	_visit_day(2, 2)  # noche
+	_put(&"ruta3", spot + Vector2i(0, 8), Dir.D.UP)
+	await _spawn()
+	assert_eq(_sc.mc_id, "")
+	_visit_day(3)  # sin visita
+	_put(&"ruta3", spot + Vector2i(0, 8), Dir.D.UP)
+	await _spawn()
+	assert_eq(_sc.mc_id, "")
+	var vid: String = _visit_day(6)
+	GameState.player.mc.visits_done.append(vid)
+	_put(&"ruta3", spot + Vector2i(0, 8), Dir.D.UP)
+	await _spawn()
+	assert_eq(_sc.mc_id, "")
+
+
+func test_mc_not_challenging_without_able_pokemon_and_other_maps_have_none() -> void:
+	_visit_day(2)
+	for p: PokemonInstance in GameState.player.party:
+		p.hp = 0
+	_put(&"ruta3", _mc_spot_cell() + Vector2i(0, 4), Dir.D.UP)
+	await _spawn()
+	SceneRouter.last_scene = &""
+	await _step(Dir.D.UP)
+	assert_ne(SceneRouter.last_scene, &"team_picker", "sin aptos no hay reto")
+	_put(&"pueblo", Vector2i(10, 10), Dir.D.UP)
+	await _spawn()
+	assert_eq(_sc.mc_id, "")
 
 
 func test_pickup_item_once_and_it_survives_save_and_load() -> void:
