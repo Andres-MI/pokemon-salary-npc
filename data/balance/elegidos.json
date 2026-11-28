@@ -21,5 +21,28 @@
   "win_mc": 2,
   "loss": 1,
   "cycle_cap": 16
- }
+ },
+ "sim_profiles": {
+  "prepared": {
+   "level_delta": 0,
+   "bst_base": 250,
+   "bst_per_level": 8,
+   "band": 90,
+   "counter": true,
+   "heal_below": 0.5,
+   "items": {
+    "potion": 5
+   }
+  },
+  "careless": {
+   "level_delta": -3,
+   "bst_base": 250,
+   "bst_per_level": 8,
+   "band": 90,
+   "counter": false,
+   "heal_below": 0.0,
+   "items": {}
+  }
+ },
+ "sim_max_turns": 60
 }
