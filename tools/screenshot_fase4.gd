@@ -46,6 +46,7 @@ func _run(kind: String, out: String) -> void:
 	var cls: Dictionary = db.classes()[0]
 	gs.new_game(StringName(cls["id"]), &"f", StringName(cls["starters"][0]))
 	var router: Node = root.get_node("SceneRouter")
+	TouchControls.force_visible = true  # controles forzados: comprobar que no tapan nada
 	for p: PokemonInstance in gs.player.party:  # nivel suficiente para un reto creible
 		p.level = 14
 		p.hp = p.max_hp()
@@ -98,6 +99,7 @@ func _run(kind: String, out: String) -> void:
 			var n5: Node = _overworld(&"casa", Vector2i(4, 6))
 			await _wait(20)
 			var sm: Dictionary = gs.sleep()
+			n5.transitioning = true  # como do_sleep: el overworld esta ocupado
 			var ds: Control = load("res://src/ui/day_summary.gd").new()
 			n5.ui.add_child(ds)
 			ds.show_summary(sm)

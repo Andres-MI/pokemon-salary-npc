@@ -809,6 +809,7 @@ func defeat_respawn() -> void:
 
 
 func _process(delta: float) -> void:
+	touch.visible = TouchControls.visible_for(busy(), dialogue.active)
 	GameState.world.play_time_s += delta
 	if not busy():
 		_look_around(delta)

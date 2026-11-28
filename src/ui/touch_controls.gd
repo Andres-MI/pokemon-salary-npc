@@ -16,6 +16,12 @@ static func should_show() -> bool:
 	return force_visible or DisplayServer.is_touchscreen_available()
 
 
+## Visibles solo si el jugador controla el movimiento: sin dialogo, menu, overlay ni cutscene
+## (esas pantallas ya son tactiles: tocar la caja avanza, botones propios).
+static func visible_for(busy: bool, dialogue_active: bool) -> bool:
+	return should_show() and not busy and not dialogue_active
+
+
 class Glyph extends Node2D:
 	var kind: String = ""
 	var size: Vector2 = Vector2(TouchControls.BTN, TouchControls.BTN)

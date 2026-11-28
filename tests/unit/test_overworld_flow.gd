@@ -446,3 +446,31 @@ func test_look_at_counter_npc_two_cells_away_in_shop() -> void:
 	await _spawn()
 	var r: Dictionary = Interaction.resolve(_sc.map, _sc.grid, _sc.player.cell, _sc.player.facing)
 	assert_eq(r["id"], &"dependiente")
+
+
+func test_touch_controls_only_visible_when_player_controls_movement() -> void:
+	TouchControls.force_visible = true
+	await _spawn()
+	await get_tree().process_frame
+	assert_true(_sc.touch.visible, "libre en el overworld")
+	_sc.pause.open()
+	await get_tree().process_frame
+	assert_false(_sc.touch.visible, "pausa")
+	_sc.pause.close()
+	await get_tree().process_frame
+	assert_true(_sc.touch.visible)
+	_sc.dialogue.active = true
+	await get_tree().process_frame
+	assert_false(_sc.touch.visible, "dialogo")
+	_sc.dialogue.active = false
+	_sc.runner.running = true
+	await get_tree().process_frame
+	assert_false(_sc.touch.visible, "cutscene")
+	_sc.runner.running = false
+	_sc.transitioning = true
+	await get_tree().process_frame
+	assert_false(_sc.touch.visible, "transicion (resumen al dormir)")
+	_sc.transitioning = false
+	assert_true(TouchControls.visible_for(false, false))
+	assert_false(TouchControls.visible_for(true, false))
+	assert_false(TouchControls.visible_for(false, true))
