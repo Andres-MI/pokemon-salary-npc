@@ -248,7 +248,9 @@ static func on_new_day(p: PlayerState, db: GameData, day: int) -> Array[Dictiona
 	var was_evicted: bool = evicted(p, db)
 	if g.open and not was_evicted and not league_active(p):  # el dia que acaba de terminar sin jornada
 		var prev: int = day - 1
-		if prev >= g.opened_day and g.jornada_done_day != prev:
+		if g.jornada_done_day == prev:
+			g.closed_streak = 0
+		elif prev >= g.opened_day:
 			g.closed_streak += 1
 			var rep_cfg: Dictionary = cfg.get("rep", {})
 			if g.closed_streak > int(rep_cfg.get("closed_grace_days", 3)):
