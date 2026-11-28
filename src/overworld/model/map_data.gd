@@ -10,6 +10,7 @@ var id: StringName = &""
 var name_es: String = ""
 var encounter_zone: StringName = &""
 var outdoor: bool = true
+var battle_bg: String = ""  # terreno del fondo de combate (BattleBackdrop.IDS); "" = por defecto segun outdoor
 var respawn_at: Vector2i = Vector2i(-9999, -9999)  # solo Centros: donde despiertas tras perder
 var fill: String = ","
 var size: Vector2i = Vector2i.ZERO
@@ -68,6 +69,9 @@ static func parse(d: Dictionary, legend_value: Dictionary) -> MapData:
 	m.name_es = String(d.get("name_es", ""))
 	m.encounter_zone = StringName(d.get("encounter_zone", ""))
 	m.outdoor = bool(d.get("outdoor", true))
+	m.battle_bg = String(d.get("battle_bg", ""))
+	if m.battle_bg != "" and not BattleBackdrop.is_valid(m.battle_bg):
+		m.errors.append("battle_bg desconocido: %s" % m.battle_bg)
 	m.fill = String(d.get("fill", ","))
 	m.respawn_at = _cell_of(d.get("respawn_at", []))
 	m.legend = legend_value.get("chars", {})

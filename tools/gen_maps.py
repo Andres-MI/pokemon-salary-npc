@@ -198,7 +198,7 @@ def save(name, m, d):
     d = dict(d)
     d['id'] = name
     d['layers'] = {'ground': m.rows('g'), 'over': m.rows('o')}
-    order = ['id', 'name_es', 'encounter_zone', 'outdoor', 'fill', 'respawn_at', 'layers', 'warps', 'npcs', 'trainers',
+    order = ['id', 'name_es', 'encounter_zone', 'outdoor', 'battle_bg', 'fill', 'respawn_at', 'layers', 'warps', 'npcs', 'trainers',
              'signs', 'items', 'triggers', 'scripts']
     d.setdefault('encounter_zone', '')
     d.setdefault('fill', m.fill)
@@ -408,7 +408,7 @@ def almazara():
         m.g[7][4 + dx] = raw('house', t1, True)
     gag = lambda x, y, t: {'at': [x, y], 'text': t}
     save('almazara', m, {
-        'name_es': 'Almazara en ruinas', 'outdoor': False,
+        'name_es': 'Almazara en ruinas', 'outdoor': False, 'battle_bg': 'cave',
         'warps': [{'at': [x, 6], 'to': 'pueblo', 'to_at': [PUEBLO_ALMAZARA_EXIT[0], PUEBLO_ALMAZARA_EXIT[1]], 'facing': 'down'} for x in (4, 5, 6)],
         'npcs': [],
         # sin sprites de pajaro en FRLG: las palomas y las goteras son puntos de interaccion en el suelo
@@ -486,7 +486,7 @@ def pueblo():
         {'cmd': 'label', 'name': 'firmado'}, say('dlg_inmo_firmado', 'agente_inmo'),
         {'cmd': 'label', 'name': 'fin'}]
     save('pueblo', m, {
-        'name_es': 'Villanueva del Cupo', 'outdoor': True,
+        'name_es': 'Villanueva del Cupo', 'outdoor': True, 'battle_bg': 'grass',
         'warps': [{'at': [6, 8], 'to': 'casa', 'to_at': [4, 7], 'facing': 'up'},
                   {'at': [7, 16], 'to': 'centro', 'to_at': [7, 7], 'facing': 'up'},
                   {'at': [20, 15], 'to': 'tienda', 'to_at': [4, 6], 'facing': 'up'},
@@ -595,7 +595,7 @@ def ruta3():
     for _, at, _ in items: assert at in reach or any((at[0] + dx, at[1] + dy) in reach for dx, dy in vec.values()), at
     assert (10, 2) in reach or (10, 3) in reach
     save('ruta3', m, {
-        'name_es': 'Ruta 3', 'encounter_zone': 'ruta3_prueba', 'outdoor': True,
+        'name_es': 'Ruta 3', 'encounter_zone': 'ruta3_prueba', 'outdoor': True, 'battle_bg': 'longgrass',
         'warps': [{'at': [10, 39], 'to': 'pueblo', 'to_at': [14, 1], 'facing': 'down'},
                   {'at': [11, 39], 'to': 'pueblo', 'to_at': [14, 1], 'facing': 'down'}],
         'trainers': [{'id': tid, 'trainer': tid, 'sprite': sp, 'at': list(at), 'facing': f, 'sight': s,
