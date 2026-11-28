@@ -9,6 +9,8 @@ signal flag_changed(flag: String)
 signal slot_changed(slot: StringName)  # cambio de franja (manana/tarde/noche)
 signal day_changed(day: int)
 signal rent_processed(events: Array)
+signal mc_events(events: Array)  # eventos de McSimulation.on_new_day tras dormir
+signal mc_changed()  # tras resolver una visita de Elegido/MC
 signal forced_sleep_due()  # noche llena: quien controle el mapa debe llamar a sleep() tras volver al mapa
 
 var player: PlayerState = PlayerState.new()
@@ -130,10 +132,35 @@ func apply_battle_outcome(state: BattleState) -> Dictionary:
 			shift.record_battle(won)
 	else:
 		advance_time(&"combat")
+		if state.mc_app != &"":
+			result["mc"] = mc_record(state.mc_app, won)
 	money_changed.emit(player.money)
 	party_changed.emit()
 	bag_changed.emit()
 	return result
+
+
+# ---------------------------------------------------------------- Elegidos / MC
+
+## Visita presente ahora (dia y franja actuales) en `place` ("ruta3" | "ayuntamiento"); {} si no hay o ya resuelta.
+func mc_appearance(place: StringName) -> Dictionary:
+	var app: Dictionary = McSimulation.appearance_at(player.mc, DataDB.data, player.calendar.day_index,
+		player.calendar.slot_id(calendar_cfg()), place)
+	return {} if bool(app.get("done", false)) else app
+
+
+## Estado derivado de hoy: ver McSimulation.cycle_info.
+func mc_info() -> Dictionary:
+	return McSimulation.cycle_info(player.mc, DataDB.data, player.calendar.day_index)
+
+
+## Resuelve una visita (gane/pierda): racha, resultados y reputacion. Devuelve el resultado de McSimulation.record_visit.
+func mc_record(visit_id: StringName, won: bool) -> Dictionary:
+	var r: Dictionary = McSimulation.record_visit(player.mc, DataDB.data, String(visit_id), won)
+	if int(r["rep"]) != 0:
+		add_reputation(int(r["rep"]))
+	mc_changed.emit()
+	return r
 
 
 # ---------------------------------------------------------------- tiempo y economia
@@ -161,14 +188,20 @@ func sleep() -> Dictionary:
 	player.calendar.sleep()
 	var closed: Dictionary = player.ledger.close_day(player.calendar.day_index)
 	var events: Array[Dictionary] = Economy.on_new_day(player, player.calendar.day_index)
+	var mc_ev: Array[Dictionary] = []
+	for d: int in range(from_day + 1, player.calendar.day_index + 1):
+		mc_ev.append_array(McSimulation.on_new_day(player.mc, DataDB.data, d))
 	slot_changed.emit(player.calendar.slot_id(cfg))
 	day_changed.emit(player.calendar.day_index)
 	if not events.is_empty():
 		rent_processed.emit(events)
+	if not mc_ev.is_empty():
+		mc_events.emit(mc_ev)
+		mc_changed.emit()
 	money_changed.emit(player.money)
 	return {"from_day": from_day, "to_day": player.calendar.day_index,
 		"from_text": Calendar.short_day_text(cfg, from_day), "to_text": Calendar.short_day_text(cfg, player.calendar.day_index),
-		"ledger": closed, "rent": events}
+		"ledger": closed, "rent": events, "mc": mc_ev}
 
 
 ## Donde despiertas al dormir: overworld.json -> home (o start). {map: StringName, cell: Vector2i, facing: Dir.D}.
@@ -250,7 +283,8 @@ func begin_shift(rng: RandomNumberGenerator = null) -> ExamShift:
 	var cfg: Dictionary = DataDB.data.exam()
 	if not bool(shift_availability(StringName(cfg.get("shift_id", "")))["open"]):
 		return null
-	shift = ExamShift.start(DataDB.data, cfg, rng if rng != null else RandomNumberGenerator.new())
+	shift = ExamShift.start(DataDB.data, cfg, rng if rng != null else RandomNumberGenerator.new(),
+		McSimulation.exam_context(player.mc, DataDB.data, player.calendar.day_index))
 	return shift
 
 
@@ -259,6 +293,11 @@ func finish_shift() -> int:
 	var pay: int = 0
 	if shift != null:
 		pay = shift.pay(DataDB.data.exam())
+		for a: Dictionary in shift.aspirants:
+			if not (a.get("mc_app", {}) as Dictionary).is_empty():
+				mc_record(StringName(a["mc_app"]["visit_id"]), bool(a["won"]))
+			elif String(a.get("mc_skin", "")) != "":
+				McSimulation.mark_exam_skin(player.mc, String(a["mc_skin"]))
 		player.add_money(pay, &"exam", String(shift.shift_id))
 		money_changed.emit(player.money)
 	player.counters["work_done_day"] = player.calendar.day_index

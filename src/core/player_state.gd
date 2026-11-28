@@ -15,6 +15,7 @@ var world: WorldState = WorldState.new()
 var calendar: Calendar = Calendar.new()
 var ledger: Ledger = Ledger.new()
 var rent: RentContract = null  # null = sin contrato
+var mc: McState = McState.new()  # Elegidos/MC (save: `elegidos`)
 var counters: Dictionary = {}  # String -> int (civil_start_day, work_done_day...)
 
 
@@ -24,6 +25,7 @@ static func new_game(db: GameData, class_id_value: StringName, gender_value: Str
 	var p := PlayerState.new()
 	p.calendar = Calendar.from_cfg(db.balance(&"calendar"))
 	p.ledger.day = p.calendar.day_index
+	p.mc = McState.new_seeded(rng.randi())
 	p.class_id = class_id_value
 	p.gender = gender_value
 	if grant_start_kit:
@@ -139,7 +141,7 @@ func to_dict() -> Dictionary:
 	return {"class_id": String(class_id), "gender": String(gender), "money": money, "bag": bag.duplicate(),
 		"party": pa, "box": bx, "reputation": reputation, "world": world.to_dict(),
 		"calendar": calendar.to_dict(), "ledger": ledger.to_dict(),
-		"rent": rent.to_dict() if rent != null else {}, "counters": counters.duplicate()}
+		"rent": rent.to_dict() if rent != null else {}, "elegidos": mc.to_dict(), "counters": counters.duplicate()}
 
 
 static func from_dict(d: Dictionary, db: GameData) -> PlayerState:
@@ -159,6 +161,7 @@ static func from_dict(d: Dictionary, db: GameData) -> PlayerState:
 	s.ledger = Ledger.from_dict(d.get("ledger", {}))
 	var rd: Dictionary = d.get("rent", {})
 	s.rent = RentContract.from_dict(rd) if not rd.is_empty() else null
+	s.mc = McState.from_dict(d.get("elegidos", {}))
 	for k: Variant in d.get("counters", {}):
 		s.counters[String(k)] = int(d["counters"][k])
 	return s

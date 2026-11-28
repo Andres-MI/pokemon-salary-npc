@@ -9,20 +9,38 @@ var battles_done: int = 0
 
 
 ## Sortea aspirantes (1 o 2; como mucho 1 Elegido) y sus preguntas.
-static func start(db: GameData, cfg_exam: Dictionary, rng: RandomNumberGenerator) -> ExamShift:
+## `mc` (McSimulation.exam_context): {app: visita del Elegido -> sustituye al primer aspirante, skin: MC solo piel
+## con prob. skin_chance por aspirante (max. 1)}. Sin `mc`, el Elegido sale por exam.json elegido_chance (legado).
+static func start(db: GameData, cfg_exam: Dictionary, rng: RandomNumberGenerator, mc: Dictionary = {}) -> ExamShift:
 	var s := ExamShift.new()
 	s.shift_id = StringName(cfg_exam.get("shift_id", ""))
 	var count: int = 2 if rng.randf() < float(cfg_exam.get("aspirants_two_chance", 0.4)) else 1
 	var skill_range: Array = cfg_exam.get("skill_range", [0.4, 0.9])
 	var sprites: Array = cfg_exam.get("aspirant", {}).get("sprites", [])
 	var has_elegido: bool = false
+	var app: Dictionary = mc.get("app", {})
+	var skin: Dictionary = mc.get("skin", {})
+	var skin_used: bool = false
 	for i: int in count:
 		var elegido: bool = not has_elegido and rng.randf() < float(cfg_exam.get("elegido_chance", 0.15))
-		has_elegido = has_elegido or elegido
 		var skill: float = 1.0 if elegido else rng.randf_range(float(skill_range[0]), float(skill_range[1]))
 		var sprite: String = String(sprites[rng.randi_range(0, sprites.size() - 1)]) if not sprites.is_empty() else ""
-		s.aspirants.append({"elegido": elegido, "skill": skill, "sprite": sprite,
-			"questions": ExamQuiz.generate(db, cfg_exam, skill, rng), "result": {}, "won": false})
+		var extra: Dictionary = {}
+		if i == 0 and not app.is_empty():
+			elegido = true
+			skill = float(app.get("exam_skill", 1.0))
+			sprite = String(app.get("sprite", sprite))
+			extra = {"mc_app": app, "name": String(app.get("name", ""))}
+		elif not skin.is_empty() and not skin_used and not has_elegido and rng.randf() < float(mc.get("skin_chance", 0.0)):
+			skin_used = true
+			skill = float(skin.get("exam_skill", skill))
+			sprite = String(skin.get("sprite", sprite))
+			extra = {"mc_skin": String(skin.get("visit_id", "")), "name": String(skin.get("name", ""))}
+		has_elegido = has_elegido or elegido
+		var row: Dictionary = {"elegido": elegido, "skill": skill, "sprite": sprite,
+			"questions": ExamQuiz.generate(db, cfg_exam, skill, rng), "result": {}, "won": false}
+		row.merge(extra)
+		s.aspirants.append(row)
 	return s
 
 

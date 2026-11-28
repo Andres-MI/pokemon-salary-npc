@@ -1,14 +1,17 @@
 class_name TrainerAI
 extends BattleAI
 ## "Jugador tipico": mayor dano esperado; cura con un objeto si PS < umbral; nunca cambia.
+## `params` opcional {heal_below: float}: sin params = comportamiento de la fase 1 (umbral de battle.json).
+## Las curas salen de la bolsa del bando: bolsa vacia = nunca cura.
+
+var params: Dictionary = {}
 
 
 func choose_action(state: BattleState, side: int, db: GameData, rng: RandomNumberGenerator) -> BattleAction:
 	var sd: BattleSide = state.side(side)
 	var mon: PokemonInstance = sd.mon()
-	var cfg: Dictionary = db.battle_cfg()
-	var threshold: float = float(cfg.get("ai", {}).get("heal_below", 0.5))
-	if float(mon.hp) < float(mon.max_hp()) * threshold:
+	var threshold: float = _heal_threshold(db)
+	if threshold > 0.0 and float(mon.hp) < float(mon.max_hp()) * threshold:
 		var item_id: StringName = _heal_item(sd, db)
 		if item_id != &"":
 			return BattleAction.item(item_id, sd.active)
@@ -24,6 +27,13 @@ func choose_action(state: BattleState, side: int, db: GameData, rng: RandomNumbe
 	if best.is_empty():
 		return BattleAction.fight(_random_move(state, side, rng))
 	return BattleAction.fight(best[rng.randi_range(0, best.size() - 1)])
+
+
+## Umbral de PS (fraccion) bajo el cual cura.
+func _heal_threshold(db: GameData) -> float:
+	if params.has("heal_below"):
+		return float(params["heal_below"])
+	return float(db.battle_cfg().get("ai", {}).get("heal_below", 0.5))
 
 
 func _heal_item(sd: BattleSide, db: GameData) -> StringName:
