@@ -3,6 +3,7 @@
  "name_es": "Ruta 3",
  "encounter_zone": "ruta3_prueba",
  "outdoor": true,
+ "battle_bg": "longgrass",
  "fill": ",",
  "layers": {
   "ground": [

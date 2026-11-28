@@ -3,6 +3,7 @@
  "name_es": "Almazara en ruinas",
  "encounter_zone": "",
  "outdoor": false,
+ "battle_bg": "cave",
  "fill": "Ā",
  "layers": {
   "ground": [

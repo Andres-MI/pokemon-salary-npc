@@ -3,6 +3,7 @@
  "name_es": "Villanueva del Cupo",
  "encounter_zone": "",
  "outdoor": true,
+ "battle_bg": "grass",
  "fill": "l",
  "layers": {
   "ground": [
