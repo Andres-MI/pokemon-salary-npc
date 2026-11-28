@@ -18,7 +18,7 @@ static func _type_score(db: GameData, sp_id: StringName, enemy_types: Array) -> 
 
 
 ## Equipo del jugador: `limit` especies sin repetir con bst ~ bst_base + bst_per_level * nivel.
-## `enemy_types` = [[tipos del rival 1], ...]; con profile.counter se prefieren los que pegan fuerte a esos tipos.
+## `enemy_types` = [[tipos del rival 1], ...]; con profile.best_type se prefieren los que pegan fuerte a esos tipos.
 static func player_team(db: GameData, profile: Dictionary, level: int, limit: int, rng: RandomNumberGenerator,
 		enemy_types: Array = []) -> Array[PokemonInstance]:
 	var cap: int = int(profile.get("bst_base", 250)) + int(profile.get("bst_per_level", 8)) * level
@@ -34,7 +34,7 @@ static func player_team(db: GameData, profile: Dictionary, level: int, limit: in
 			for id: StringName in McTeamBuilder.base_roster(db):
 				if not picked.has(id):
 					pool.append(id)
-		if bool(profile.get("counter", false)) and not enemy_types.is_empty():
+		if bool(profile.get("best_type", false)) and not enemy_types.is_empty():
 			var scored: Array = []
 			for id: StringName in pool:
 				scored.append([_type_score(db, id, enemy_types), String(id)])

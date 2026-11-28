@@ -189,7 +189,8 @@ static func mc_enemy_side(db: GameData, arch: Dictionary, p: Dictionary, rng: Ra
 	var side := BattleSide.new()
 	side.party = McTeamBuilder.instantiate(db, McTeamBuilder.build(db, arch.get("pool", {}), size, lv, rng), rng)
 	side.active = 0
-	side.bag = (arch.get("ai", {}).get("items", {}) as Dictionary).duplicate()
+	for item_id: Variant in arch.get("ai", {}).get("items", {}):
+		side.bag[String(item_id)] = int(arch["ai"]["items"][item_id])
 	side.trainer_name = String(p.get("name", ""))
 	return side
 

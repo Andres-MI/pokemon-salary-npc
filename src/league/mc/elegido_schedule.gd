@@ -5,6 +5,14 @@ extends RefCounted
 const PHASES: Array[StringName] = [&"arriving", &"touring", &"hesperia", &"liga", &"crowned"]
 
 
+## Array.has con enteros del JSON (floats): compara por valor.
+static func has_day(days: Array, d: int) -> bool:
+	for x: Variant in days:
+		if int(x) == d:
+			return true
+	return false
+
+
 static func cycle_days(sched: Dictionary) -> int:
 	return int(sched.get("cycle_days", 21))
 
@@ -49,9 +57,9 @@ static func visit_kind_at(sched: Dictionary, place: String, cday: int) -> String
 	var v: Dictionary = sched.get("visits", {})
 	var key: String = "ayuntamiento" if place == "ayto" else place
 	var row: Dictionary = v.get(key, {})
-	if (row.get("elegido", []) as Array).has(cday):
+	if has_day(row.get("elegido", []), cday):
 		return "elegido"
-	if (row.get("mc", []) as Array).has(cday):
+	if has_day(row.get("mc", []), cday):
 		return "mc"
 	return ""
 

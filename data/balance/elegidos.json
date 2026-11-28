@@ -28,7 +28,7 @@
    "bst_base": 250,
    "bst_per_level": 8,
    "band": 90,
-   "counter": true,
+   "best_type": true,
    "heal_below": 0.5,
    "items": {
     "potion": 5
@@ -39,7 +39,7 @@
    "bst_base": 250,
    "bst_per_level": 8,
    "band": 90,
-   "counter": false,
+   "best_type": false,
    "heal_below": 0.0,
    "items": {}
   }

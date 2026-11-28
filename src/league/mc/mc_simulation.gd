@@ -246,7 +246,7 @@ static func on_new_day(s: McState, db: GameData, day: int) -> Array[Dictionary]:
 		if vid != "" and not s.is_done(vid) and not s.results.has(vid):
 			s.results[vid] = "missed"
 			events.append({"kind": &"missed", "visit_id": vid})
-	if sched.get("medal_day", []).has(cday):
+	if ElegidoSchedule.has_day(sched.get("medal_day", []), cday):
 		events.append({"kind": &"badge", "n": ElegidoSchedule.medals(sched, cday), "cycle": cycle})
 	elif cday == int((sched.get("hesperia_days", [14]) as Array)[0]):
 		events.append({"kind": &"badge", "n": 8, "cycle": cycle})

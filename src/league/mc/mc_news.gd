@@ -73,7 +73,7 @@ static func headlines(s: McState, db: GameData, day: int, texts: Dictionary, lim
 		var key: StringName = &""
 		if cday == 0:
 			key = &"dlg_news_llegada" if ElegidoSchedule.cycle_of(sched, d) == 0 else &"dlg_news_nuevo"
-		elif (sched.get("medal_day", []) as Array).has(cday) or cday == int((sched.get("hesperia_days", [14]) as Array)[0]) \
+		elif ElegidoSchedule.has_day(sched.get("medal_day", []), cday) or cday == int((sched.get("hesperia_days", [14]) as Array)[0]) \
 				or cday == int(sched.get("liga_from", 16)) or cday == int(sched.get("crown_day", 20)):
 			key = news_key(ElegidoSchedule.phase(sched, cday), ElegidoSchedule.medals(sched, cday))
 		if key != &"":
@@ -90,7 +90,8 @@ static func history_rows(s: McState) -> Array[Dictionary]:
 		var rows: Array[Dictionary] = []
 		var wins: int = 0
 		var ids: Array = (h.get("results", {}) as Dictionary).keys()
-		ids.sort()
+		ids.sort_custom(func(a: Variant, b: Variant) -> bool:  # por dia de ciclo, no alfabetico
+			return int(ElegidoSchedule.parse_visit_id(String(a)).get("cday", 0)) < int(ElegidoSchedule.parse_visit_id(String(b)).get("cday", 0)))
 		for id: Variant in ids:
 			var r: String = String(h["results"][id])
 			wins += int(r == "win")
