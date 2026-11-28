@@ -120,17 +120,30 @@ static func day(db: GameData, p: PlayerState, d: GymDay, after: int = -1) -> Arr
 		out.append(_say("dlg_jornada_inicio"))
 		if inspection_today(db, p, d.day):
 			out.append(_say(String(db.gym_events().get("inspection", {}).get("dlg", "dlg_gym_inspeccion"))))
+		for i: int in d.fled.size():  # las goteras ahuyentan a los que no pagan
+			out.append({"cmd": "gym_vars", "fled": i})
+			out.append(_say("dlg_gotera_huye"))
 		out.append({"cmd": "gym_sim_summary"})
 	for n: int in d.leader_queue.size():
 		if d.leader_done[n]:
 			continue
 		out.append({"cmd": "gym_show", "n": n})
+		if helper_of(d, d.leader_queue[n]) >= 0:  # le gano a tu ayudante: te toca a ti
+			out.append(_say("dlg_ayudante_pierde"))
 		for id: String in lines_of(db, p, d.leader_queue[n])["pre"]:
 			out.append(_say(id, "gym_ch"))
 		out.append({"cmd": "battle", "kind": "gym", "n": n})
 		out.append_array(post(db, p, d, n))
 	out.append({"cmd": "gym_close"})
 	return out
+
+
+## Indice (en gym.helpers) del ayudante que perdio contra este retador en la simulacion; -1 si no hubo combate de ayudante.
+static func helper_of(d: GymDay, entry: Dictionary) -> int:
+	for i: int in d.arrivals.size():
+		if String(d.arrivals[i]["id"]) == String(entry.get("id", "")):
+			return int(d.sim[i]["helper"])
+	return -1
 
 
 ## Variables de dialogo del gimnasio (se mezclan en CutsceneRunner.pages).

@@ -318,6 +318,11 @@ func _gym_open(c: Dictionary, meta: Dictionary) -> void:
 
 func _gym_vars(c: Dictionary) -> void:
 	var p: PlayerState = GameState.player
+	if c.has("fled"):  # retador que se fue por las goteras
+		var d: GymDay = GameState.current_gym_day()
+		if d != null and int(c["fled"]) < d.fled.size():
+			vars["challenger"] = String(d.fled[int(c["fled"])].get("name", ""))
+		return
 	var i: int = int(c.get("helper", 0))
 	if i < 0 or i >= p.gym.helpers.size():
 		return
@@ -336,6 +341,9 @@ func _gym_challenger_vars(n: int) -> void:
 	vars["challenger"] = String(e.get("name", ""))
 	vars["name"] = String(e.get("name", ""))
 	vars["m"] = int(e.get("medals", 0))
+	var hi: int = GymScript.helper_of(d, e)  # ayudante al que gano (si lo hubo)
+	if hi >= 0 and hi < GameState.player.gym.helpers.size():
+		vars["helper"] = String(ChallengerGenerator.helper_info(DataDB.data, GameState.player.gym.helpers[hi])["name"])
 
 
 ## Cierra la jornada: informe en pantalla, botiquin gratis y despedida.
@@ -348,3 +356,8 @@ func _gym_close() -> void:
 	vars["total"] = int(report["income"])
 	await scene.open_gym_report(report)
 	await scene.dialogue.say_pages(pages("dlg_jornada_fin"))
+	if int(report.get("sponsor", 0)) > 0:
+		vars["amount"] = int(report["sponsor"])
+		vars["rep"] = GameState.player.reputation
+		await scene.dialogue.say_pages(pages("dlg_gym_patrocinio"))
+	await scene.dialogue.say_pages(pages("dlg_gym_botiquin"))

@@ -330,6 +330,8 @@ def casa():
             say('dlg_madre_inicio', 'madre'), {'cmd': 'start_kit'}, {'cmd': 'set_flag', 'flag': 'got_start_kit'},
             {'cmd': 'goto', 'goto': 'fin'},
             {'cmd': 'label', 'name': 'vuelta'}, say('dlg_madre_vuelta', 'madre'), {'cmd': 'mc_say', 'kind': 'mother'},
+            {'cmd': 'if_flag', 'flag': 'gym_open', 'goto': 'gimnasio'}, {'cmd': 'goto', 'goto': 'fin'},
+            {'cmd': 'label', 'name': 'gimnasio'}, say('dlg_madre_gimnasio', 'madre'),
             {'cmd': 'label', 'name': 'fin'}],
             'tv': [{'cmd': 'mc_say', 'kind': 'news'}],
             'cama': [{'cmd': 'ask', 'text': 'dlg_cama_confirmar', 'yes': 'dormir', 'no': 'fin'},

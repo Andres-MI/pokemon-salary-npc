@@ -323,6 +323,71 @@ func debug_unlock_civil_service() -> void:
 	player.counters["civil_start_day"] = player.calendar.day_index
 
 
+## Opciones de prueba: firma el alquiler de la almazara ya (pone el dinero que falte). false si ya habia contrato.
+func debug_sign_rent() -> bool:
+	if player.rent != null:
+		return false
+	var id: StringName = &"almazara"
+	var cost: int = RentContract.sign_cost(building(id))
+	if player.money < cost:
+		player.money = cost
+		money_changed.emit(player.money)
+	return sign_rent(id)
+
+
+## Opciones de prueba: abre el gimnasio ya (firma la almazara si falta) con el tipo del inicial (o el primero valido) y un
+## equipo valido: el inicial y Pokemon extra de ese tipo. Devuelve el resultado de found_gym ({ok: false, reason} si no pudo).
+func debug_open_gym() -> Dictionary:
+	if player.gym.open:
+		return {"ok": false, "reason": "already_open", "check": {}}
+	debug_sign_rent()
+	var db: GameData = DataDB.data
+	var types: Array[StringName] = GymRules.types(db)
+	var type: StringName = types[0]
+	if not player.party.is_empty():
+		for t: Variant in db.species(player.party[0].species_id).get("types", []):
+			if types.has(StringName(t)):
+				type = StringName(t)
+				break
+	var uids: Array[int] = []
+	var level: int = player.party[0].level if not player.party.is_empty() else 5
+	var need: int = int(db.gym_cfg().get("min_team_size", 2))
+	for m: PokemonInstance in player.party:
+		if uids.size() < need and GymRules.classify(db, type, m.species_id, [] as Array[StringName]) == &"type":
+			uids.append(m.uid)
+	var pool: Array[StringName] = McTeamBuilder.candidates(db, [{"types": [String(type)], "max_bst": 450}])
+	var i: int = 0
+	var rng := RandomNumberGenerator.new()
+	while uids.size() < need and i < pool.size():
+		var extra: PokemonInstance = PokemonInstance.create(db, pool[i], level, rng)
+		i += 1
+		add_pokemon(extra)
+		uids.append(extra.uid)
+	var names: Array[String] = GymRules.name_options(db, type, player.mc.rng_seed, 0)
+	return found_gym(type, names[0] if not names.is_empty() else "Gimnasio", uids)
+
+
+## Opciones de prueba: salta a la manana del proximo dia de visita del Elegido en el gimnasio (abre el gimnasio si falta).
+## Devuelve el dia de ciclo al que llega (-1 si no hay en los datos).
+func debug_jump_elegido_gym() -> int:
+	if not player.gym.open:
+		debug_open_gym()
+	var sched: Dictionary = DataDB.data.elegidos_schedule()
+	var today: int = player.calendar.day_index
+	for d: int in range(today, today + 2 * ElegidoSchedule.cycle_days(sched) + 1):
+		var cday: int = ElegidoSchedule.cday_of(sched, d)
+		if ElegidoSchedule.visit_kind_at(sched, "gym", cday) != "elegido":
+			continue
+		if player.mc.is_done(ElegidoSchedule.visit_id(ElegidoSchedule.cycle_of(sched, d), "gym", cday)):
+			continue
+		if d == today and player.calendar.slot_id(calendar_cfg()) == &"noche":
+			continue
+		if d > today:
+			debug_set_day(d)
+		return cday
+	return -1
+
+
 func building(id: StringName) -> Dictionary:
 	return DataDB.data.buildings().get(String(id), {})
 

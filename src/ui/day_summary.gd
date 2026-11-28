@@ -42,6 +42,40 @@ static func news_lines(summary: Dictionary) -> Array[String]:
 	return out
 
 
+## Lineas de gimnasio del resumen al dormir (eventos de GymEconomy.on_new_day + medalla "entregada" + noticia de apertura).
+static func gym_lines(summary: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	var p: PlayerState = GameState.player
+	if not p.gym.open:
+		return out
+	var db: GameData = UIKit.db()
+	var wages: int = 0
+	for e: Dictionary in summary.get("gym", []):
+		match StringName(e.get("kind", "")):
+			&"wage":
+				if bool(e.get("paid", true)):
+					wages += int(e.get("amount", 0))
+				else:
+					var i: int = p.gym.helper_index(int(e.get("uid", 0)))
+					var who: String = ""
+					if i >= 0:
+						who = String(ChallengerGenerator.helper_info(db, p.gym.helpers[i])["name"])
+					out.append(UIKit.text("ui_gym_evento_sueldos_impagados", {"helper": who, "amount": int(e.get("amount", 0))}))
+			&"eviction":
+				out.append(UIKit.text("dlg_gym_cerrado_desalojo", {"amount": p.rent.debt if p.rent != null else 0}))
+			&"closed_penalty":
+				out.append(UIKit.text("ui_gym_evento_cerrado", {"rep": "%+d" % int(e.get("rep", 0))}))
+			&"medal_given":
+				out.append(UIKit.text("dlg_gym_elegido_entregada"))
+	if wages > 0:
+		out.insert(0, UIKit.text("dlg_gym_sueldos_pagados", {"amount": wages}))
+	if p.rent != null and p.rent.missed > 0 and p.rent.debt > 0:
+		out.append(UIKit.text("dlg_gym_impago_aviso", {"count": p.rent.missed, "amount": p.rent.debt}))
+	if p.gym.opened_day >= 0 and p.gym.opened_day == int(summary.get("to_day", -1)) - 1:
+		out.append(McNews.capitalize(UIKit.text("dlg_news_gimnasio", {"gym_name": p.gym.name})))
+	return out
+
+
 func show_summary(summary: Dictionary) -> void:
 	if Dialogs.auto_mode:
 		return
@@ -78,6 +112,11 @@ func show_summary(summary: Dictionary) -> void:
 		if not bool(e.get("paid", true)):
 			var debt: int = GameState.player.rent.debt if GameState.player.rent != null else int(e.get("amount", 0))
 			list.add_child(UIKit.label(UIKit.text("ui_alquiler_impagado", {"debt": debt}), UITheme.FONT_SMALL, Color(1.0, 0.45, 0.4), true))
+	var gym_ev: Array[String] = gym_lines(summary)
+	if not gym_ev.is_empty():
+		list.add_child(UIKit.label(UIKit.text("ui_gym_evento_titulo"), UITheme.FONT_SMALL, UITheme.FOCUS))
+		for ln: String in gym_ev:
+			list.add_child(UIKit.label(ln, UITheme.FONT_SMALL, UITheme.TEXT, true))
 	var news: Array[String] = news_lines(summary)
 	if not news.is_empty():
 		list.add_child(UIKit.label(UIKit.text("ui_mc_resumen_titulo"), UITheme.FONT_SMALL, UITheme.FOCUS))

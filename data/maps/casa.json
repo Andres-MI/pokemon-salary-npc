@@ -170,6 +170,24 @@
     "kind": "mother"
    },
    {
+    "cmd": "if_flag",
+    "flag": "gym_open",
+    "goto": "gimnasio"
+   },
+   {
+    "cmd": "goto",
+    "goto": "fin"
+   },
+   {
+    "cmd": "label",
+    "name": "gimnasio"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_madre_gimnasio",
+    "who": "madre"
+   },
+   {
     "cmd": "label",
     "name": "fin"
    }
