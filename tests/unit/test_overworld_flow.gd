@@ -275,6 +275,35 @@ func test_mc_not_challenging_without_able_pokemon_and_other_maps_have_none() -> 
 	assert_eq(_sc.mc_id, "")
 
 
+func test_mc_dialogue_gets_real_level_and_news_commands_run() -> void:
+	await _spawn()
+	GameState.world.last_battle = {"won": true, "lost": false, "enemy_level": 17}
+	var pages: PackedStringArray = _sc.runner.pages("dlg_mc_monotematico_derrota")
+	var text: String = "\n".join(pages)
+	assert_true(text.contains("17"), "el nivel real sustituye a {level}: " + text)
+	assert_false(text.contains("{level}"))
+	GameState.world.last_battle = {}
+	for kind: String in ["news", "rumor", "mother"]:
+		_sc.run_cmds([{"cmd": "mc_say", "kind": kind}])
+		await _idle()
+		assert_false(_sc.runner.running, kind)
+	_sc.run_cmds([{"cmd": "mc_board"}])
+	await _idle()
+	assert_false(_sc.runner.running)
+
+
+func test_exam_aspirant_name_is_the_elegidos_on_agenda_days() -> void:
+	await _spawn()
+	_visit_day(14)
+	GameState.debug_unlock_civil_service()
+	var sh: ExamShift = GameState.begin_shift(TestFixtures.rng(1))
+	if sh == null:
+		pending("turno cerrado ese dia (festivo)")
+		return
+	assert_true(sh.aspirants[0].has("mc_app"))
+	assert_eq(_sc.runner._aspirant_name(0), String(sh.aspirants[0]["mc_app"]["name"]))
+
+
 func test_pickup_item_once_and_it_survives_save_and_load() -> void:
 	_put(&"ruta3", Vector2i(18, 15), Dir.D.UP)
 	await _spawn()
