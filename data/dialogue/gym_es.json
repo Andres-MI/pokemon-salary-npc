@@ -1,0 +1,349 @@
+{
+  "_notas": [
+    "Fase 5: gimnasio (almazara). Cada id = lista de paginas; cada pagina max. 2 lineas de ~44 car. separadas por \\n.",
+    "Variables: {player_title} (tratamiento neutro), {gym_name}, {type} (nombre del tipo en es), {day}, {weekday}, {amount} (dinero), {total}, {count}, {need}, {limit}, {rep}, {m} (medallas del retador), {challenger}, {helper}, {name}, {wage}, {move}, {mon}, {place}.",
+    "Sufijos de perfil: retadores _novato _aficionado _veterano _casi_campeon; ayudantes _becario _cunado _jubilado (ids de data/gym/*.json).",
+    "Perspectiva: dlg_retador_gana_* = el retador te vence a ti (o a tu ayudante, ver dlg_ayudante_pierde); dlg_retador_pierde_* = lo vences.",
+    "dlg_gym_elegido_medalla8 = el Elegido gana y se va sin hablar. dlg_gym_elegido_medalla8_tramite = le ganas y la recibe igual por via administrativa.",
+    "name_prefixes / name_suffixes: listas planas de strings (no paginas); nombre final = '{prefijo} {Tipo} {sufijo}'. name_suffixes_tipo: un sufijo extra absurdo por tipo (opcional, se puede mezclar con el pool general).",
+    "ui_gym_equipo_*: razones de validacion (claves de GymRules). ui_gym_rol_*: etiqueta por Pokemon. Una sola linea salvo indicacion.",
+    "Los dlg_mejora_<id> se dicen al comprar; el id coincide con data/gym/upgrades.json."
+  ],
+
+  "dlg_gym_abrir_intro": [
+    "Un señor con carpeta te espera en la\nalmazara. 'Patrimonio. Plaza vacante.'",
+    "'Aquí las llaves. Una funciona. Cuál, no\nconsta en el inventario.'",
+    "'El anterior líder se jubiló. Dejó goteras,\nunas palomas y una reclamación de 1987.'",
+    "'Firme aquí, aquí y aquí. Y aquí, por si\nacaso. Bienvenido al sector servicios.'"
+  ],
+  "dlg_gym_tipo_confirma": [
+    "¿Gimnasio de tipo {type}? Una vez firmado,\ncambiar cuesta {amount}. Es el impreso 9-Z.",
+    "El agente asiente. Ya es oficial: nadie\nvolverá a preguntar por qué ese tipo."
+  ],
+  "dlg_gym_nombre_gag": [
+    "El rotulista mira tu nombre: '{gym_name}'.\n'Cuesta más la letra que el cartel, jefe.'",
+    "Lo cuelgan torcido. Se queda así. Los\nvecinos dicen que le da carácter."
+  ],
+  "dlg_gym_abierto": [
+    "Primer día del gimnasio {gym_name}.\nEl cartel dice 'Abierto'. Tú también.",
+    "Un NPC de la fila murmura: 'Yo venía a\nque me pisara el Elegido, pero vale.'",
+    "Cobras por pelear. Antes peleabas gratis\ny perdías. Esto es el progreso."
+  ],
+  "dlg_gym_cerrado_noche": [
+    "De noche el gimnasio cierra. Las palomas\nno: tienen turno de guardia."
+  ],
+  "dlg_gym_cerrado_hecho": [
+    "Hoy ya has abierto jornada, {player_title}.\nEl convenio dice: una al día. Y descansa."
+  ],
+  "dlg_gym_cerrado_equipo": [
+    "No puedes abrir: tu equipo no cumple la\nnormativa de tipo {type}.",
+    "Mira el listado en el despacho. Sanidad\nno ha venido, pero lo sabe."
+  ],
+  "dlg_gym_cerrado_desalojo": [
+    "Candado en la puerta y un papel naranja.\n'Aviso de desalojo por impago.'",
+    "Debes {amount} al casero. Paga y se abre.\nLas mejoras no se las lleva nadie."
+  ],
+  "dlg_gym_cerrado_liga": [
+    "El gimnasio está cerrado por la Liga.\nSin líder no hay retadores. Ni goteras."
+  ],
+  "dlg_gym_impago_aviso": [
+    "Alquiler sin pagar: {count} semana(s).\nA la tercera, el casero ya no es majo.",
+    "Debes {amount}. Se cobrará solo cuando\nhaya dinero. Eso es lo bueno y lo malo."
+  ],
+  "dlg_gym_sueldos_pagados": [
+    "Nómina del día: {amount} en sueldos.\nEl sindicato guarda silencio. Hoy."
+  ],
+  "dlg_gym_patrocinio": [
+    "Patrocinio de la jornada: {amount}.\nLogo de una marca de aceite en la pared.",
+    "'Por su reputación de {rep}', dice la\ncarta. Han visto el cartel desde el coche."
+  ],
+
+  "dlg_jornada_inicio": [
+    "Jornada de {gym_name}. {count} retadores\nen la sala de espera. Tú, de pie.",
+    "Se abre la puerta. Se cierra el bolsillo\nde los que no traen el cambio justo."
+  ],
+  "dlg_jornada_fin": [
+    "Jornada cerrada. Caja: {total}.\nLos ayudantes miran el reloj. Y a ti.",
+    "Apagas la luz. Una paloma la vuelve a\nencender. Tiene llave. No preguntes."
+  ],
+
+  "dlg_ayudante_contratar": [
+    "Contrato firmado. Primera semana por\nadelantado: {wage}. Es la ley.",
+    "'Que conste que no soy un becario',\ndice. Consta. Lo apuntas igualmente."
+  ],
+  "dlg_ayudante_contratar_becario": [
+    "'¡Prácticas no remuneradas!', dice {name}.\nCorrección: remuneradas con {wage}.",
+    "'Ah.' Parece decepcionado. Esperaba\ncobrar en experiencia."
+  ],
+  "dlg_ayudante_contratar_cunado": [
+    "{name} llega con tupper y opiniones.\n'Soy cuñado, pero con titulación.'",
+    "Cobra {wage}. Te explica cómo lo haría él\nsin haber hecho nada aún."
+  ],
+  "dlg_ayudante_contratar_jubilado": [
+    "{name} se ajusta la gorra. 'Cuarenta años\nen la ruta 3 y nadie me ganaba.'",
+    "'Nadie venía.' Cobra {wage}. Mira obras\nde la almazara como quien supervisa."
+  ],
+  "dlg_ayudante_despedir": [
+    "'Esto lo recurro', dice {name}. Recoge\nel tupper y se va con dignidad.",
+    "Despido gratis. Lo caro es el comentario\nque deja en el tablón de empleo."
+  ],
+  "dlg_ayudante_huelga": [
+    "{helper} cruza los brazos. Pancarta:\n'Sin sueldo no hay combate'.",
+    "Debes {amount}. Mientras, los retadores\nde su turno te los comes tú."
+  ],
+  "dlg_ayudante_defiende": [
+    "{helper} defiende la plaza ante\n{challenger}. Medallas: {m}. Ni se inmuta.",
+    "Gana. Pide un 'plus de peligrosidad'.\nLo apuntas bajo 'ya veremos'."
+  ],
+  "dlg_ayudante_pierde": [
+    "{challenger} le gana a {helper}.\n'Trampas', dice. Trampas: ninguna.",
+    "Te toca a ti, {player_title}. {helper}\nse queda mirando. Con razón y sin café."
+  ],
+  "dlg_ayudante_convenio": [
+    "{helper} trae un papel: 'Propuesta de\nconvenio colectivo'. Son 43 páginas.",
+    "Pide café, sillas y un día libre en\nel cumpleaños del Pidgey. Lo estudias."
+  ],
+
+  "dlg_retador_pre_novato": [
+    "'¡Vengo a por la medalla de {gym_name}!\n¡Me han dicho que es fácil!'",
+    "Sonríe. Hay cosas que no se dicen en\nvoz alta delante del líder."
+  ],
+  "dlg_retador_gana_novato": [
+    "'¡He ganado! ¡He ganado a un líder!'\nDa saltos. Se cae. Se levanta.",
+    "'Es de segunda, pero es un líder.'\nTe sabes la frase de memoria."
+  ],
+  "dlg_retador_pierde_novato": [
+    "'Era mi primera vez.' 'Y la última', dices\ncon tacto. Se queda a probarlo otra vez."
+  ],
+  "dlg_retador_pre_aficionado": [
+    "'Llevo {m} medallas y mucha paciencia.\nUsted me suena de la Ruta 3.'",
+    "'Era el que perdía contra el de la gorra.\nAhora cobra por perder. Qué bien.'"
+  ],
+  "dlg_retador_gana_aficionado": [
+    "'Mi medalla {m}... ¡y la de aquí! Valía\nlo que costó. Que no es mucho.'",
+    "Te guiña el ojo. Ha entendido el chiste\ndel sector sin que se lo cuente nadie."
+  ],
+  "dlg_retador_pierde_aficionado": [
+    "'Culpa de los Zubat, que me han mirado.'\nSe va a repetir la frase en el pasillo."
+  ],
+  "dlg_retador_pre_veterano": [
+    "'Doy mi quinta... mi séptima medalla\naquí, {player_title}. Es la sede, no usted.'",
+    "'El sitio tiene mala fama.' 'Y goteras',\ncorrige un Slowpoke desde la ventana."
+  ],
+  "dlg_retador_gana_veterano": [
+    "'Gracias por el combate. Es un gimnasio\nde batalla, aunque no lo parezca.'",
+    "Se va con la medalla. Te deja el tique\ndel parking. Es sin validar."
+  ],
+  "dlg_retador_pierde_veterano": [
+    "'Me han dado la mejor reseña del mes:\nsolo me ha ganado un funcionario.'",
+    "Eso era antes. Ahora eres líder. Eso\nduele más. A él también."
+  ],
+  "dlg_retador_pre_casi_campeon": [
+    "El 'casi campeón' llega en limusina.\n'Mi octava medalla. Aquí, en este lugar.'",
+    "'La Liga me espera, pero mi agente dice\nque cualquier medalla suma. Disculpe.'"
+  ],
+  "dlg_retador_gana_casi_campeon": [
+    "'Tengo ocho. Y ya van nueve, contando\nla suya.' Mira las goteras. 'Rústico.'",
+    "Se lleva la medalla en un cojín.\nTu cartel 'Abierto' le queda pequeño."
+  ],
+  "dlg_retador_pierde_casi_campeon": [
+    "'Esto no sale en mi biografía.'\nSale en la tuya. En negrita, a ser posible."
+  ],
+  "dlg_retador_cola_repite": [
+    "El de la cola repite: '¡Un entrenador\nquiere combatir!'. Es su trabajo.",
+    "Lo ha dicho 14 veces. La paloma de\nla esquina empieza a imitarlo."
+  ],
+
+  "dlg_gotera_huye": [
+    "Una gota cae sobre {challenger}.\n'¡Esto no es un gimnasio, es una cueva!'",
+    "Se va sin pagar, y con razón. Lo apuntas\nen 'daños por goteras' (tú los pagas)."
+  ],
+  "dlg_palomas_echar": [
+    "Las palomas defienden su okupación con\nabogado: 'Derecho de posesión pacífica'.",
+    "Un Pidgeotto, de traje, enseña un papel\nde 1987. Está sellado. Maldición."
+  ],
+  "dlg_palomas_adios": [
+    "Las palomas se van con sus pertenencias.\nLa abogada te deja la tarjeta.",
+    "El cartel dice 'Libre de palomas (casi)'.\nEl 'casi' es por seguridad jurídica."
+  ],
+  "dlg_gym_inspeccion": [
+    "Inspección de Sanidad. Mira el suelo,\nlas goteras, las plumas, a ti.",
+    "'Esto es un foco de gripe aviar.'\nSello rojo. Multa: ninguna. Sí un sermón."
+  ],
+
+  "dlg_mejora_goteras": [
+    "El fontanero tarda tres días y cuatro\ncafés. Las goteras desaparecen.",
+    "Hay un cubo menos. Echas de menos el\nruido a lluvia. Un poco."
+  ],
+  "dlg_mejora_palomas": [
+    "Contratas a un halcón... a un señor con\nfaldas. Las palomas se mudan a Correos.",
+    "Se acabaron las plumas en el suelo.\nTe quedas con las del cabreo."
+  ],
+  "dlg_mejora_suelo": [
+    "Ponen baldosa lisa. Se ve el color del\ngimnasio {type}. ¡Hasta se ve el suelo!",
+    "Los retadores pagan {amount} por entrar.\nNadie sabe por qué, pero pagan."
+  ],
+  "dlg_mejora_decoracion": [
+    "Alfombra, banderines y una estatua que\nse parece a tu madre. Sin querer.",
+    "El patrocinador sonríe. Los Elegidos\nque pasen no mirarán. Pero está bonito."
+  ],
+  "dlg_mejora_ayudantes_1": [
+    "Un segundo puesto con mesa y silla.\nSe oye: '¿Y mi ordenador?'. Calma.",
+    "Cupo de ayudantes: +1. Aún no hay quórum\npara una asamblea. Pronto."
+  ],
+  "dlg_mejora_ayudantes_2": [
+    "Tercer puesto de ayudante y un panel\nde turnos. Todo con pegatinas.",
+    "Cupo de ayudantes: +1. Ahora ya sí hay\nquórum. El sindicato lo sabe."
+  ],
+  "dlg_mejora_sala_1": [
+    "Un banco más en la sala de espera.\nLa gente espera sentada. Los sueños, en pie.",
+    "+1 retador por jornada. Y una revista\nde 2009 con el crucigrama hecho."
+  ],
+  "dlg_mejora_sala_2": [
+    "Máquina de café en la sala. El café sale\nentre templado y teórico.",
+    "+1 retador por jornada. Alguien lleva\nhoras esperando. Bebe el café."
+  ],
+  "dlg_mejora_sala_3": [
+    "Un ficus. Dicen que da buen karma.\nO que lo dice la factura.",
+    "+1 retador por jornada. La sala tiene\nya 6 plazas. Ni una más. Es ley."
+  ],
+  "dlg_mejora_ya_comprada": [
+    "Eso ya está hecho. Lo dice el albarán,\nque lo firmó un tal 'Manolo'."
+  ],
+  "dlg_mejora_bloqueada": [
+    "Antes hay que arreglar otra cosa.\nLa burocracia tiene orden de llegada."
+  ],
+  "dlg_mejora_sin_dinero": [
+    "Te faltan {amount}. El albañil acepta\naplazamientos. A cambio, de mucho interés."
+  ],
+
+  "dlg_jefe_convalidado": [
+    "Ayuntamiento, Negociado de Convalidaciones.\n'Ya no le necesitamos, {player_title}.'",
+    "'La prueba ha pasado a su gimnasio.\nNo estoy enfadado. Estoy sin trabajo.'",
+    "Te mira. Mira la mesa vacía. Suspira.\n'Cuando quiera, firme una queja.'"
+  ],
+
+  "dlg_gym_elegido_llega": [
+    "Entra el de la gorra. No saluda. Ni\nmira el cartel. Ni las goteras.",
+    "Un NPC de la cola: 'Es él. Al fin, un\ncliente con prisa.' Se apartan todos."
+  ],
+  "dlg_gym_elegido_medalla8": [
+    "El Elegido gana y recoge la medalla 8.\nNo dice nada. Era de esperar.",
+    "Se va por la puerta. Una paloma lo\nsigue. La única que le ha dicho algo."
+  ],
+  "dlg_gym_elegido_medalla8_tramite": [
+    "Le has ganado. Un silencio muy raro.\nEl Elegido te mira. ('...').",
+    "Aparece el agente de Patrimonio:\n'Medalla por vía administrativa.'",
+    "El Elegido la coge y se va. El calendario\nno admite recursos de alzada."
+  ],
+  "dlg_gym_elegido_entregada": [
+    "Nadie abrió el gimnasio. El Elegido ha\nrecibido la medalla 8 por correo.",
+    "Un papel: 'Trámite de oficio. Lamentamos\nlas molestias que le causemos'."
+  ],
+  "dlg_gym_mc_llega": [
+    "Llega un MC. Mira el gimnasio, a ti y a\nlas goteras. 'Esto es de segunda'.",
+    "'Lo sé', respondes. Es tu eslogan\nnuevo: 'De segunda, pero con sello.'"
+  ],
+
+  "dlg_madre_gimnasio": [
+    "'¿Un gimnasio, {player_title}? El Elegido\na tu edad ya era Campeón.'",
+    "'Pero bueno. Tienes un trabajo. Con\ngoteras, pero un trabajo.'"
+  ],
+  "dlg_news_gimnasio": [
+    "POKENEWS: '{gym_name}, una almazara\nreconvertida, abre sus puertas.'",
+    "'Los vecinos: Ya era hora de que ese\nedificio sirviera para algo.'"
+  ],
+
+  "ui_gym_tab_tipo": ["Tipo y nombre"],
+  "ui_gym_tab_equipo": ["Equipo"],
+  "ui_gym_tab_ayudantes": ["Ayudantes"],
+  "ui_gym_tab_mejoras": ["Mejoras"],
+  "ui_gym_tab_informe": ["Informe"],
+  "ui_gym_abrir_jornada": ["Abrir jornada"],
+  "ui_gym_otra_tanda": ["Otra tanda de nombres"],
+  "ui_gym_confirmar": ["Confirmar"],
+  "ui_gym_volver": ["Volver"],
+  "ui_gym_pausa_linea": ["Gimnasio {name}: rep {rep} - semana: -{expense} / +{income}"],
+  "ui_gym_jornada_hecha": ["Jornada: hecha"],
+  "ui_gym_jornada_pendiente": ["Jornada: pendiente"],
+
+  "ui_gym_equipo_contador": ["Cuentan {count} de {total} - necesitas {need}"],
+  "ui_gym_equipo_mayoria": ["Falta mayoría: debe contar más de la mitad."],
+  "ui_gym_equipo_tamano_max": ["Demasiados: tu reputación admite {limit}."],
+  "ui_gym_equipo_tamano_min": ["Faltan Pokémon: mínimo {need}."],
+  "ui_gym_equipo_comodin_sobrante": ["Solo cuenta un comodín; el resto, no."],
+  "ui_gym_equipo_invalido_mon": ["{mon} ya no cumple. Revisa el equipo."],
+  "ui_gym_rol_tipo": ["Cuenta: {type}"],
+  "ui_gym_rol_comodin": ["Comodín: {move}"],
+  "ui_gym_rol_comodin_sobrante": ["Comodín sobrante: no cuenta"],
+  "ui_gym_rol_ninguno": ["No cuenta: sin tipo ni movimiento"],
+
+  "ui_gym_ayudantes_plantilla": ["Plantilla ({count}/{limit}) - sueldo semanal {total}"],
+  "ui_gym_ayudantes_tablon": ["Tablón de empleo (semana {day})"],
+  "ui_gym_ayudante_linea": ["{name} - nv {level} - {style} - {wage}/sem"],
+  "ui_gym_ayudante_huelga": ["{name}: EN HUELGA (debes {amount})"],
+  "ui_gym_ayudante_contratar": ["Contratar"],
+  "ui_gym_ayudante_despedir": ["Despedir"],
+  "ui_gym_ayudante_sin_cupo": ["Sin cupo: compra una mejora de ayudantes."],
+  "ui_gym_estilo_ofensivo": ["ofensivo"],
+  "ui_gym_estilo_defensivo": ["defensivo"],
+
+  "ui_gym_resumen_titulo": ["Resumen de ayudantes"],
+  "ui_gym_resumen_defendio": ["{challenger} ({m} med.) vs {helper}: defendió"],
+  "ui_gym_resumen_paso": ["{challenger} ({m} med.) vs {helper}: pasó"],
+  "ui_gym_resumen_sin_ayudante": ["{challenger} ({m} med.): te toca a ti"],
+
+  "ui_gym_informe_titulo": ["Informe del día {day}"],
+  "ui_gym_informe_ingresos": ["Tarifas {fees} + patrocinio {sponsor} = {total}"],
+  "ui_gym_informe_retadores": ["Retadores: {count} - llegaron a ti: {reached}"],
+  "ui_gym_informe_resultados": ["Defendidos: {helper_wins} - ganaste: {leader_wins}"],
+  "ui_gym_informe_rep": ["Reputación: {rep}"],
+  "ui_gym_informe_medallas": ["Medallas 'ganadas' por retadores: {count}"],
+  "ui_gym_informe_goteras": ["Se fueron por las goteras: {count}"],
+  "ui_gym_informe_elegido": ["Visita del Elegido: {result}"],
+  "ui_gym_informe_historial": ["Ver historial (14 días)"],
+  "ui_gym_informe_vacio": ["Aún no hay informes. Abre jornada."],
+
+  "name_prefixes": [
+    "Gimnasio",
+    "Academia",
+    "Gran Gimnasio",
+    "Gimnasio Municipal",
+    "Centro de Alto Rendimiento",
+    "Escuela Oficial",
+    "Tasca y Gimnasio",
+    "Casa de Combates"
+  ],
+  "name_suffixes": [
+    "'El Aceite Virgen'",
+    "'Sin Goteras (Próximamente)'",
+    "'De Segunda Mano'",
+    "'La Almazara'",
+    "'Hermanos Gómez e Hijos'",
+    "'Con Palomas Incluidas'",
+    "'El Último Recurso'",
+    "'Plaza Vacante'",
+    "'Ruta 3 Sur'",
+    "'Cuota Reducida'"
+  ],
+  "name_suffixes_tipo": {
+    "normal": "'Para Todos los Públicos'",
+    "fire": "'El Aceite Hirviendo'",
+    "water": "'Humedad Garantizada'",
+    "electric": "'Sin Factura de la Luz'",
+    "grass": "'El Huerto del Casero'",
+    "ice": "'Cámara Frigorífica'",
+    "fighting": "'Pelea con Seguro'",
+    "poison": "'Menú del Día'",
+    "ground": "'Obras en la Puerta'",
+    "flying": "'Corriente de Aire'",
+    "psychic": "'Pensándolo Mejor'",
+    "bug": "'Apto para Mosquitos'",
+    "rock": "'Piedra Sobre Piedra'",
+    "ghost": "'Solo Abierto a Medias'",
+    "dragon": "'Dragón de Segunda'",
+    "dark": "'Apagón Programado'",
+    "steel": "'Hecho en Fundición'",
+    "fairy": "'Rosa Pastel y Deuda'"
+  }
+}
