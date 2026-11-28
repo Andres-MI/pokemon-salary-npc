@@ -4,6 +4,7 @@ extends Screen
 ## El orden de seleccion es el orden de salida.
 
 var trainer_id: StringName = &""
+var mc_visit: StringName = &""  # visita de Elegido/MC (combate mode "mc"); vacio = entrenador normal
 var return_to: StringName = &""  # overworld: te han retado, no se puede volver atras
 var limit: int = 1
 var selected: Array[int] = []
@@ -15,6 +16,7 @@ var _rows: Array[Button] = []
 func _build() -> void:
 	var args: Dictionary = SceneRouter.take_args()
 	trainer_id = StringName(args.get("trainer_id", ""))
+	mc_visit = StringName(args.get("mc_visit", ""))
 	return_to = StringName(args.get("return_to", ""))
 	var party: Array[PokemonInstance] = GameState.player.party
 	limit = mini(GameState.trainer_team_limit(), BattleFactory.eligible_indices(party).size())
@@ -72,6 +74,9 @@ func _go() -> void:
 	var picked: Array[PokemonInstance] = BattleFactory.pick_team(GameState.player.party, selected, limit)
 	if picked.is_empty():
 		info.text = "Selección no válida."
+		return
+	if mc_visit != &"":
+		SceneRouter.goto(&"battle", {"mode": "mc", "visit": mc_visit, "picked": selected.duplicate(), "return_to": return_to})
 		return
 	SceneRouter.goto(&"battle", {"mode": "trainer", "trainer_id": trainer_id, "picked": selected.duplicate(), "return_to": return_to})
 

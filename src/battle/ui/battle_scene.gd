@@ -36,6 +36,7 @@ var _btn_bag: Button
 var _btn_switch: Button
 var _btn_run: Button
 var _rng := RandomNumberGenerator.new()
+var _mc_arch: StringName = &""  # arquetipo del Elegido/MC rival (combate mode "mc")
 
 
 func _ready() -> void:
@@ -59,6 +60,14 @@ func _make_engine(args: Dictionary) -> BattleEngine:
 			idxs.append(int(i))
 		var picked: Array[PokemonInstance] = BattleFactory.pick_team(pl.party, idxs, GameState.trainer_team_limit())
 		return BattleFactory.trainer(db, StringName(args.get("trainer_id", "")), pl.party, picked, pl.bag, _rng)
+	if String(args.get("mode", "")) == "mc":
+		var idxs_mc: Array[int] = []
+		for i: Variant in args.get("picked", []):
+			idxs_mc.append(int(i))
+		var limit: int = GameState.trainer_team_limit()
+		var app: Dictionary = GameState.mc_app_of(StringName(args.get("visit", "")))
+		_mc_arch = StringName(app.get("archetype", ""))
+		return BattleFactory.mc(db, pl.mc, app, pl.party, BattleFactory.pick_team(pl.party, idxs_mc, limit), pl.bag, limit, _rng)
 	if String(args.get("mode", "")) == "rental" and GameState.shift != null:
 		return BattleFactory.rental(db, db.exam(), GameState.shift.aspirants[int(args.get("n", 0))], pl.party, _rng)
 	return BattleFactory.wild(db, StringName(args.get("zone", "")), pl.party, pl.bag, _rng, StringName(args.get("slot", "")))
@@ -385,6 +394,10 @@ func _play_event(e: BattleEvent) -> void:
 		BattleEvent.Type.FAINT:
 			await _faint_anim(int(e.data["side"]))
 			await _say(text)
+			if int(e.data["side"]) == BattleState.ENEMY and _mc_arch != &"":
+				var cry: String = McScript.faint_line(db, _mc_arch, _rng)  # p. ej. el MC que llora al caer un Pokemon suyo
+				if cry != "":
+					await _say(cry)
 		BattleEvent.Type.CAPTURE_SHAKE:
 			await _shake_anim()
 		BattleEvent.Type.CAPTURE_RESULT:

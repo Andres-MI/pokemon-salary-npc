@@ -23,6 +23,8 @@ func pages(id: String) -> PackedStringArray:
 	if GameState.shift != null:
 		v["name"] = _aspirant_name(0)
 	v["price"] = PokeCenter.cost(GameState.player.party, DataDB.data.battle_cfg())  # precio del Centro por defecto
+	if GameState.world.last_battle.has("enemy_level"):
+		v["level"] = int(GameState.world.last_battle["enemy_level"])  # nivel real del rival (gag del nivel inflado)
 	v.merge(vars, true)
 	return DialogueText.resolve(_table, id, v)
 
@@ -108,6 +110,10 @@ func _exec(c: Dictionary, meta: Dictionary) -> bool:
 			return false
 		"exam_pay":
 			await _exam_pay()
+		"mc_say":
+			await _mc_say(String(c.get("kind", "news")))
+		"mc_board":
+			await scene.open_mc_board()
 		"pc":
 			SceneRouter.goto(&"pc", {"return_to": &"overworld"})
 			return false
@@ -116,6 +122,13 @@ func _exec(c: Dictionary, meta: Dictionary) -> bool:
 		"hide":
 			scene.hide_actor(StringName(c.get("who", "")))
 		"battle":
+			if String(c.get("kind", "")) == "mc":
+				w.pending = {"map": String(scene.map.id), "script": String(meta.get("script", "")), "index": queue.index,
+					"steps": int(meta.get("steps", 0)), "alert": bool(meta.get("alert", true)), "cmd": c}
+				w.cell = scene.player.cell
+				w.facing = scene.player.facing
+				scene.start_mc_battle(StringName(c.get("visit", "")))
+				return false
 			w.pending = {"map": String(scene.map.id), "script": String(meta.get("script", "")), "index": queue.index,
 				"steps": int(meta.get("steps", 0)), "alert": bool(meta.get("alert", true)), "cmd": c}
 			w.cell = scene.player.cell
@@ -199,3 +212,16 @@ func _exam_pay() -> void:
 	await scene.open_receipt(b)
 	GameState.finish_shift()
 	vars.merge(ExamTexts.receipt_vars(b), true)
+
+
+## Noticia, rumor o comentario de la madre sobre el Elegido de hoy (variante por semilla y dia).
+func _mc_say(kind: String) -> void:
+	var info: Dictionary = GameState.mc_info()
+	var key: StringName = &"dlg_madre_elegido"
+	if kind == "news":
+		key = McNews.news_key(info["phase"], int(info["medals"]))
+	elif kind == "rumor":
+		key = McNews.rumor_key(info["phase"], int(info["medals"]))
+	var id: StringName = McNews.pick(DataDB.data.world_text(), key, GameState.player.mc.rng_seed, GameState.player.calendar.day_index)
+	vars.merge(McNews.vars_for(info, DataDB.data), true)
+	await scene.dialogue.say_pages(pages(String(id)))

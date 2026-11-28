@@ -38,6 +38,7 @@ var fade_enabled: bool = true
 var navigate_on_encounter: bool = true
 var _notice: StringName = &""  # franja recien empezada: aviso breve cuando haya control
 var _sleeping: bool = false
+var mc_id: String = ""  # id ("mc:<visita>") del Elegido/MC presente en este mapa, "" si no hay
 
 
 func _ready() -> void:
@@ -129,6 +130,7 @@ func load_map(map_id: StringName, cell: Vector2i, facing: Dir.D) -> void:
 	npc_actors.clear()
 	trainer_actors.clear()
 	item_nodes.clear()
+	mc_id = ""
 	map = MapData.load_map(map_id)
 	if not map.errors.is_empty():
 		push_error("mapa %s: %s" % [map_id, "; ".join(map.errors)])
@@ -139,6 +141,7 @@ func load_map(map_id: StringName, cell: Vector2i, facing: Dir.D) -> void:
 	_block_locks()
 	_spawn_npcs()
 	_spawn_trainers_and_items()
+	_refresh_mc()
 	player.teleport(cell, facing)
 	controller.setup(player, grid, cfg)
 	controller.allow_run = map.outdoor
@@ -195,6 +198,8 @@ func _on_step_finished(cell: Vector2i) -> void:
 			step_resolved.emit(res)
 			run_trainer(res["trainer"], int(res["distance"]) - 1, true)
 		_:
+			if _mc_seen():
+				return
 			if menu_queued:
 				menu_queued = false
 				open_pause()
@@ -246,6 +251,7 @@ func _on_slot_changed(slot_id: StringName) -> void:
 func _idle_checks() -> void:
 	if busy():
 		return
+	_refresh_mc()
 	if GameState.player.calendar.forced_sleep_due(GameState.calendar_cfg()):
 		_notice = &""
 		run_cmds([{"cmd": "sleep", "forced": true}])
@@ -256,7 +262,8 @@ func _idle_checks() -> void:
 		run_cmds([{"cmd": "say", "text": id}])
 		return
 	_notice = &""
-	_check_sight()
+	if not _mc_seen():
+		_check_sight()
 
 
 ## Dormir: fundido, GameState.sleep(), despiertas en casa con el resumen del dia. Devuelve el resumen.
@@ -459,6 +466,98 @@ func start_trainer_battle(trainer_id: StringName) -> void:
 		SceneRouter.goto(&"team_picker", {"trainer_id": trainer_id, "return_to": &"overworld"})
 
 
+func start_mc_battle(visit: StringName) -> void:
+	if navigate_on_encounter:
+		SceneRouter.goto(&"team_picker", {"mc_visit": visit, "return_to": &"overworld"})
+
+
+# ---------------------------------------------------------------- Elegido / MC de la agenda
+
+func _mc_spot() -> Dictionary:
+	return DataDB.data.elegidos_schedule().get("visits", {}).get("ruta3", {}).get("spot", {})
+
+
+## Entrada de entrenador de una visita (resuelta o no) en el mapa de la agenda; {} si no hay.
+func _mc_entry_for(visit_id: String) -> Dictionary:
+	var app: Dictionary = GameState.mc_app_of(StringName(visit_id))
+	if app.is_empty():
+		return {}
+	return McScript.entry(GameState.player.mc, app, _mc_spot(), DataDB.data)
+
+
+## Quien debe estar ahora en este mapa segun la agenda (dia y franja actuales): entrada o {}.
+func _mc_wanted() -> Dictionary:
+	if String(_mc_spot().get("map", "")) != String(map.id):
+		return {}
+	var app: Dictionary = GameState.mc_appearance(&"ruta3")
+	return {} if app.is_empty() else McScript.entry(GameState.player.mc, app, _mc_spot(), DataDB.data)
+
+
+## Pone o quita al Elegido/MC para que el mapa coincida con la agenda (al cargar el mapa y al volver el control).
+func _refresh_mc() -> void:
+	var want: Dictionary = _mc_wanted()
+	if String(want.get("id", "")) == mc_id:
+		return
+	_remove_mc()
+	if not want.is_empty():
+		_add_mc(want, false)
+
+
+func _remove_mc() -> void:
+	if mc_id == "":
+		return
+	hide_actor(StringName(mc_id))
+	for i: int in range(map.trainers.size() - 1, -1, -1):
+		if String(map.trainers[i].get("id", "")) == mc_id:
+			map.trainers.remove_at(i)
+	mc_id = ""
+
+
+## Crea al MC. `near_player`: al reanudar tras el combate se coloca pegado al jugador, del lado del puesto.
+func _add_mc(e: Dictionary, near_player: bool) -> void:
+	if e.is_empty():
+		return
+	var at: Vector2i = MapData.cell_of(e["at"])
+	if near_player:
+		var c: Vector2i = McScript.resume_cell(at, player.cell)
+		at = c if grid.can_enter(c) else at
+	if grid.occupant(at) != &"" or map.is_solid(at):
+		return
+	var shown: Dictionary = e.duplicate()
+	shown["at"] = [at.x, at.y]
+	map.trainers.append(shown)
+	mc_id = String(e["id"])
+	trainer_actors[mc_id] = _make_actor(mc_id, String(e.get("sprite", "")), at, Dir.from_variant(e.get("facing", "down")))
+
+
+## El MC de este mapa ve al jugador a `trigger_dist` casillas: lanza el reto. true si empezo.
+func _mc_seen() -> bool:
+	if busy() or mc_id == "" or not trainer_actors.has(mc_id) or not GameState.mc_challengeable():
+		return false
+	var e: Dictionary = trainer_entry(mc_id)
+	var a: Actor = trainer_actors[mc_id]
+	var r: Dictionary = McScript.spot_check(a.cell, int(e.get("trigger_dist", 3)), player.cell)
+	if r.is_empty():
+		return false
+	run_mc(e, int(r["steps"]), String(r["dir"]), true)
+	return true
+
+
+func run_mc(entry: Dictionary, steps: int, dir: String, alert: bool) -> void:
+	var cmds: Array = McScript.build(entry, maxi(0, steps), dir, alert)
+	var v: Dictionary = McScript.vars_for(entry.get("app", {}), DataDB.data)
+	run_cmds(cmds, {"script": String(entry["id"]), "steps": maxi(0, steps), "alert": alert, "vars": v})
+
+
+## Tablon Pokenews (pestanas Actual / Historial).
+func open_mc_board() -> void:
+	var o := McBoard.new()
+	o.open(self)
+	_set_touch(false)
+	await o.closed
+	_set_touch(true)
+
+
 func open_shop(shop_id: StringName) -> void:
 	var m := ShopMenu.new()
 	ui.add_child(m)
@@ -538,7 +637,12 @@ func interact() -> void:
 			elif trainer_actors.has(id):
 				var t: Dictionary = trainer_entry(id)
 				face_towards_player(StringName(id))
-				if GameState.world.has_flag(WorldState.defeated_flag(id)):
+				if McScript.is_mc_id(id):
+					if GameState.mc_challengeable():
+						run_mc(t, 0, Dir.name_of(Dir.opposite(player.facing)), false)
+					else:
+						run_cmds([{"cmd": "say", "text": String(t.get("after", "")), "who": id}])
+				elif GameState.world.has_flag(WorldState.defeated_flag(id)):
 					run_cmds([{"cmd": "say", "text": String(t.get("after", "")), "who": id}])
 				else:
 					run_trainer(t, 0, false)
@@ -664,9 +768,13 @@ func _resume() -> void:
 			GameState.apply_overworld_result(cmd, bool(lb.get("won", false)))
 	if not pend.is_empty() and String(pend.get("map", "")) == String(map.id):
 		w.pending = {}
+		var meta: Dictionary = {"script": pend.get("script", ""), "steps": pend.get("steps", 0), "alert": pend.get("alert", true)}
+		if McScript.is_mc_id(String(pend.get("script", ""))):
+			var me: Dictionary = _mc_entry_for(McScript.visit_of(String(pend["script"])))
+			_add_mc(me, true)
+			meta["vars"] = McScript.vars_for(me.get("app", {}), DataDB.data)
 		var cmds: Array = _pending_cmds(pend)
-		await run_cmds(cmds, {"script": pend.get("script", ""), "steps": pend.get("steps", 0), "alert": pend.get("alert", true)},
-			int(pend.get("index", 0)))
+		await run_cmds(cmds, meta, int(pend.get("index", 0)))
 	w.pending = {}
 	w.last_battle = {}
 	if not rental and (lost or not GameState.player.has_able_pokemon()):
@@ -684,6 +792,9 @@ func _pending_cmds(pend: Dictionary) -> Array:
 		return TrainerScript.build(e, int(pend.get("steps", 0)), bool(pend.get("alert", true)))
 	if script_name.begins_with(ExamNpcScript.PREFIX):
 		return exam_cmds("", true)
+	if McScript.is_mc_id(script_name):
+		var e: Dictionary = _mc_entry_for(McScript.visit_of(script_name))
+		return McScript.build(e, int(pend.get("steps", 0)), "down", bool(pend.get("alert", true))) if not e.is_empty() else []
 	return map.scripts.get(script_name, [])
 
 
