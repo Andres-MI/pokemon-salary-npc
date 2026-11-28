@@ -45,7 +45,9 @@ static func player_team(db: GameData, profile: Dictionary, level: int, limit: in
 			pool = top
 		var id: StringName = pool[rng.randi_range(0, pool.size() - 1)]
 		picked.append(id)
-		out.append(PokemonInstance.create(db, id, level, rng))
+		var mon: PokemonInstance = PokemonInstance.create(db, id, level, rng)
+		McTeamBuilder.ensure_attacks(db, mon)
+		out.append(mon)
 	return out
 
 
