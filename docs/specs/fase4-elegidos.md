@@ -63,6 +63,15 @@ Formato exacto:
 - Guardado `version` 3: `elegidos{seed, losses_streak, visits_done[], history[{cycle,archetype,name,medals,crowned,results:{visit_id:"win|loss|missed"}}], rep_cycle{cycle,gained}}`. Migra v2 (PREGUNTA 7). Se retira `data/trainers/elegido_prueba.json` (el equipo se genera).
 - Diálogos (IDs e intención): `dlg_reto_cartel` (tarjeta del reto); por arquetipo `dlg_mc_<id>_{pre,derrota,victoria,post}` (frase marca de cada MC; "derrota" = pierde él); `dlg_elegido_{pre,derrota,victoria,post}` mudo ("..."); `dlg_mc_nuzlocker_llora`; `dlg_mc_ayto_{elegido,mc}` (el aspirante se cuela); `dlg_news_{llegada,medalla_1_3,medalla_4_7,hesperia,liga,coronado,nuevo}`; `dlg_rumor_{0,1_3,4_7,8,liga,campeon}`; `dlg_madre_elegido` (compara contigo según medallas); `ui_pokenews_{actual,historial,sin_datos}`, `ui_pausa_elegido`.
 
+## Notas de implementacion (bloque A)
+- Umbrales de pool validados con jq (>= 8 especies del juego base por filtro): `elegido` fuego sube a `max_bst 500` (con 420 solo hay 6; con 500 hay 9). El resto se queda como en la tabla: planta 9, agua 16, normal/volador 17, speedrunner 23, monotematico 54, coleccionista 90, nuzlocker 102.
+- Extensiones de `pool` (solo datos): `slot_per_filter:true` (el hueco i usa el filtro i % n; da el triangulo del Elegido) y `prefer_chance` (por defecto 0.5: prob. de sortear entre `prefer` si hay alguno en el pool). `base_game` por defecto true.
+- `size_plus_from_medals`: elegido, speedrunner y nuzlocker 5; coleccionista 1 (siempre limit+1); monotematico tamano fijo 1 (99).
+- Sprites de los MC: ya existen en `assets/ripped/frlg/people/<id>.png`; el formato por defecto de `data/characters.json` los cubre, no hace falta registrarlos.
+- `data/balance/elegidos.json` anade `sim_profiles` (jugador sintetico `prepared`/`careless`: `level_delta`, curva de bst por nivel, `best_type`, `heal_below`, `items`) y `sim_max_turns`. Los usa solo el simulador (`tools/sim/README.md`).
+- Guardado: clave `elegidos` {seed, losses_streak, visits_done, results (ciclo en curso), history, rep_cycle}; en codigo `PlayerState.mc: McState`. Visita: `c{cycle}:{ruta3|ayto}:{cday}`; aspirante MC solo piel: `c{cycle}:ayto_mc`.
+- Reputacion: la primera victoria del ciclo contra su Elegido da 8 en total (no 4+8). El aguantar (+1) queda fuera del tope. En el Ayuntamiento no hay rep ni racha.
+
 ## Casos borde
 - Dormir salta 1 día a la vez; si en un día no estás en el mapa (turno de trabajo) el puente ya no te espera: visita perdida "no te cruzaste".
 - Cruce de día con el Elegido a 3 casillas en noche: no hay reto en noche; si estás en combate al cambiar franja, el combate termina normal.
