@@ -6,16 +6,16 @@
     {"id": "medium",       "name": {"m": "Médium",       "f": "Médium"},       "type_theme": ["ghost", "psychic"], "starters": ["gastly", "gothita", "drowzee"], "sprite": {"m": "channeler", "f": "channeler"}},
     {"id": "fisher",       "name": {"m": "Pescador",     "f": "Pescadora"},    "type_theme": ["water"],           "starters": ["horsea", "goldeen", "poliwag"], "sprite": {"m": "fisher", "f": "swimmer_f_land"}},
     {"id": "biker",        "name": {"m": "Motorista",    "f": "Motorista"},    "type_theme": ["poison"],          "starters": ["koffing", "grimer", "ekans"], "sprite": {"m": "rocker", "f": "woman_2"}},
-    {"id": "bird_keeper",  "name": {"m": "Ornitólogo",   "f": "Ornitóloga"},   "type_theme": ["flying"],          "starters": ["pidgey", "spearow", "doduo"], "sprite": {"m": "boy", "f": "little_girl"}},
+    {"id": "bird_keeper",  "name": {"m": "Ornitólogo",   "f": "Ornitóloga"},   "type_theme": ["flying"],          "starters": ["pidgey", "spearow", "doduo"], "sprite": {"m": "boy", "f": "lorelei"}},
     {"id": "hiker",        "name": {"m": "Montañero",    "f": "Montañera"},    "type_theme": ["rock", "ground"],  "starters": ["geodude", "onix", "sandshrew"], "sprite": {"m": "hiker", "f": "woman_3"}},
     {"id": "scientist",    "name": {"m": "Científico",   "f": "Científica"},   "type_theme": ["electric"],        "starters": ["pikachu", "magnemite", "voltorb"], "sprite": {"m": "scientist", "f": "woman_1"}},
-    {"id": "gambler",      "name": {"m": "Jugador",      "f": "Jugadora"},     "type_theme": ["normal"],          "starters": ["meowth", "rattata", "eevee"], "sprite": {"m": "gentleman", "f": "beauty"}},
-    {"id": "burglar",      "name": {"m": "Ladrón",       "f": "Ladrona"},      "type_theme": ["fire"],            "starters": ["growlithe", "vulpix", "ponyta"], "sprite": {"m": "poke_maniac", "f": "cooltrainer_f"}},
-    {"id": "gardener",     "name": {"m": "Jardinero",    "f": "Jardinera"},    "type_theme": ["grass"],           "starters": ["oddish", "bellsprout", "exeggcute"], "sprite": {"m": "man", "f": "daisy"}},
+    {"id": "gambler",      "name": {"m": "Jugador",      "f": "Jugadora"},     "type_theme": ["normal"],          "starters": ["meowth", "rattata", "eevee"], "sprite": {"m": "rich_boy", "f": "beauty"}},
+    {"id": "burglar",      "name": {"m": "Ladrón",       "f": "Ladrona"},      "type_theme": ["fire"],            "starters": ["growlithe", "vulpix", "ponyta"], "sprite": {"m": "poke_maniac", "f": "sabrina"}},
+    {"id": "gardener",     "name": {"m": "Jardinero",    "f": "Jardinera"},    "type_theme": ["grass"],           "starters": ["oddish", "bellsprout", "exeggcute"], "sprite": {"m": "camper", "f": "erika"}},
     {"id": "skier",        "name": {"m": "Esquiador",    "f": "Esquiadora"},   "type_theme": ["ice"],             "starters": ["smoochum", "swinub", "snorunt"], "sprite": {"m": "youngster", "f": "lass"}},
-    {"id": "dragon_tamer", "name": {"m": "Domadragones", "f": "Domadragones"}, "type_theme": ["dragon"],          "starters": ["dratini", "bagon", "swablu"], "sprite": {"m": "cooltrainer_m", "f": "old_woman"}},
+    {"id": "dragon_tamer", "name": {"m": "Domadragones", "f": "Domadragones"}, "type_theme": ["dragon"],          "starters": ["dratini", "bagon", "swablu"], "sprite": {"m": "cooltrainer_m", "f": "cooltrainer_f"}},
     {"id": "worker",       "name": {"m": "Operario",     "f": "Operaria"},     "type_theme": ["steel"],           "starters": ["aron", "mawile", "magnemite"], "sprite": {"m": "worker_m", "f": "worker_f"}},
     {"id": "punk",         "name": {"m": "Pandillero",   "f": "Pandillera"},   "type_theme": ["dark"],            "starters": ["poochyena", "houndour", "murkrow"], "sprite": {"m": "rocket_m", "f": "rocket_f"}},
-    {"id": "dancer",       "name": {"m": "Bailarín",     "f": "Bailarina"},    "type_theme": ["fairy"],           "starters": ["clefairy", "jigglypuff", "snubbull"], "sprite": {"m": "rich_boy", "f": "woman_1"}}
+    {"id": "dancer",       "name": {"m": "Bailarín",     "f": "Bailarina"},    "type_theme": ["fairy"],           "starters": ["clefairy", "jigglypuff", "snubbull"], "sprite": {"m": "man", "f": "daisy"}}
   ]
 }
