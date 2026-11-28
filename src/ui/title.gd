@@ -29,7 +29,7 @@ func _build() -> void:
 	if not has_save and SaveSystem.last_error != "sin guardado":
 		info.text = "No se puede continuar: %s." % SaveSystem.last_error
 	root_box.add_child(info)
-	var ver: Label = UIKit.label("Prototipo - fase 2", UITheme.FONT_SMALL, UITheme.TEXT_DIM)
+	var ver: Label = UIKit.label("Prototipo - fase 4", UITheme.FONT_SMALL, UITheme.TEXT_DIM)
 	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_box.add_child(ver)
 	if has_save:

@@ -141,16 +141,30 @@ static func dim_button(b: Button, disabled: bool) -> void:
 
 
 ## Lista desplazable (arrastre tactil, rueda, foco). Devuelve [scroll, vbox].
+const SCROLL_DEADZONE := 8
+
+
 static func scroll_list() -> Array:
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.follow_focus = true
+	sc.scroll_deadzone = SCROLL_DEADZONE
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(v)
+	# Arrastrar con el dedo SOBRE los botones tambien desplaza la lista (no solo en los huecos):
+	# los hijos dejan pasar el evento al ScrollContainer.
+	v.child_entered_tree.connect(_pass_mouse_recursive)
 	return [sc, v]
+
+
+static func _pass_mouse_recursive(n: Node) -> void:
+	if n is Control and (n as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+		(n as Control).mouse_filter = Control.MOUSE_FILTER_PASS
+	for c: Node in n.get_children():
+		_pass_mouse_recursive(c)
 
 
 static func clear(node: Node) -> void:
