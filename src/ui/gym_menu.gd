@@ -34,12 +34,13 @@ func open_screen(start_tab: int = Tab.TEAM, can_open: bool = true) -> void:
 	box.add_child(_header)
 	var tabs := HBoxContainer.new()
 	box.add_child(tabs)
-	var ids: Array[String] = ["ui_gym_tab_equipo", "ui_gym_tab_ayudantes", "ui_gym_tab_mejoras", "ui_gym_tab_cambiar_tipo", "ui_gym_tab_informe"]
+	var ids: Array[String] = ["ui_gym_tab_equipo", "ui_gym_tab_ayudantes", "ui_gym_tab_mejoras", "ui_gym_tab_tipo_corto", "ui_gym_tab_informe"]
 	for i: int in ids.size():
 		var b: Button = UIKit.button(UIKit.text(ids[i]), _select.bind(i))
 		b.toggle_mode = true
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", UITheme.FONT_SMALL)
+		b.add_theme_font_size_override("font_size", UITheme.FONT_SMALL - 1)
+		b.clip_text = false
 		tabs.add_child(b)
 		_tab_buttons.append(b)
 	_body = VBoxContainer.new()
@@ -221,7 +222,10 @@ static func effect_text(upg: Dictionary) -> String:
 		var id: String = "ui_gym_mejora_efecto_" + key
 		if key == "remove_penalty":
 			id += "_" + String(eff[k])
-		out.append(UIKit.text(id, {"value": eff[k]}))
+		var v: Variant = eff[k]
+		if v is float and is_equal_approx(float(v), roundf(float(v))):
+			v = int(v)  # 10.0 -> 10
+		out.append(UIKit.text(id, {"value": v}))
 	return ", ".join(out)
 
 

@@ -63,9 +63,13 @@ func _run(kind: String, out: String) -> void:
 				o.type = &"fire"
 				o._show_step(1)
 				await _wait(3)
-				var u: Array[int] = [gs.player.party[0].uid]
+				for i: int in 2:  # dos Pokemon de otro tipo: el equipo no cumple la mayoria
+					gs.player.add_pokemon(PokemonInstance.create(db, GymFixtures.species_of(db, &"water", i), 14, RandomNumberGenerator.new()))
+				var pt: Array[PokemonInstance] = gs.player.party
+				var u: Array[int] = [pt[0].uid, pt[pt.size() - 2].uid, pt[pt.size() - 1].uid]
 				o.editor.uids = u
 				o.editor._rebuild()
+				await _wait(2)
 			await _wait(15)
 		"gimnasio":
 			_setup_gym(&"fire", ["goteras", "palomas", "ayudantes_1", "sala_1"], ["becario", "cunado"])

@@ -172,3 +172,22 @@ gym_close/gym_menu` + `mode:"gym"` + reanudación por prefijo. 3. `GymFound`, `G
 - Descartado: `TeamPicker` antes de cada retador (pesado en cola) → alineación fija en `GymMenu`.
 - Descartado: autoload `GymWorld` (estado perdido al cargar; vive en `PlayerState` como `McState`).
 - Descartado: simular también los combates del líder (pierde la gracia; solo en `run_many` para balance).
+
+## 10. Bloque B implementado (mapas, escenas y UI)
+Lo hecho difiere del plan solo en nombres; manda el código.
+- **Mapa**: `almazara` 14x10 (`tools/gen_maps.py`), puntos en `gym_spots` (`desk`, `leader`, `challenger`, `door`, `helpers[]`, `wait[]`; `MapData.spot/spots`).
+  Mejoras = parches de `data/gym/map_patches.json` (generado por `gen_maps.py`, clave = `visual` de `upgrades.json`; `decoracion` usa `by_family`
+  según `config.deco_family`). `MapPatch.apply` (puro) + `MapData.load_map(id, patches)` + `GameState.gym_map_patches(id)`; el battle_bg también
+  cambia (`cave` en ruinas, `indoor` con goteras arregladas).
+- **Gráficos**: `tools/fetch_frlg.sh` baja también `pewter_gym`; `tools/gen_gym_tiles.py` deriva `assets/ripped/frlg/tilesets/gym_extras.png`
+  (charcos, palomas, arena y alfombra/banderines/estatua por familia) de las hojas de Rojo Fuego.
+- **Scripts**: `GymScript` (puro) genera las cutscenes `gym:desk`, `gym:day`, `gym:sign`, `gym:helper:<i>` y los actores dinámicos del interior.
+  Comandos nuevos en `CutsceneRunner`: `gym_found`, `gym_menu`, `gym_open` (sustituye el resto del script por `GymScript.day`), `gym_vars`,
+  `gym_sim_summary`, `gym_show`, `gym_leave`, `gym_close`, `battle {kind:"gym", n}`. Al volver del combate `OverworldScene._resume` regenera
+  `GymScript.day(..., after=n)` (empieza por los comentarios del combate recién jugado y salta `leader_done`); los combates se encadenan.
+- **Combate**: `BattleScene` `mode:"gym"` (`BattleFactory.gym`); sin premio ni multa; el botiquín del local cura gratis (`GameState.heal_gym_free`).
+- **UI** (`src/ui/`): `GymFound` (tipo, equipo, nombre), `GymMenu` (Equipo, Ayudantes, Mejoras, Tipo, Informe), `GymReport` (resumen de ayudantes e
+  informe), `GymTeamEditor` (roles y razones de `GymRules`), estado del gimnasio en `PauseMenu` (la lista de botones ahora se desplaza) y líneas de
+  gimnasio en `DaySummary`. Textos nuevos en `data/dialogue/gym_ui_es.json`; gag de Sanidad en `data/gym/events.json`.
+- **Pruebas**: Opciones de prueba "Firmar almazara ya", "Abrir gimnasio rápido (tipo del inicial)", "Saltar a día de Elegido en el gimnasio"
+  (`GameState.debug_*`). Capturas: `tools/screenshot_fase5.gd`.

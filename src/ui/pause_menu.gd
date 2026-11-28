@@ -16,6 +16,8 @@ var money_label: Label
 var elegido_label: Label
 var gym_label: Label
 var gym_button: Button
+var menu_list: VBoxContainer
+var menu_scroll: ScrollContainer
 var savings: SavingsBar
 var is_open: bool = false
 var busy: bool = false
@@ -37,11 +39,17 @@ func _ready() -> void:
 	panel.offset_left = -236
 	panel.offset_top = 8
 	panel.offset_right = -8
+	panel.anchor_bottom = 1.0  # alto de la pantalla: la lista de botones se desplaza si no cabe
+	panel.offset_bottom = -8
 	add_child(panel)
 	box = VBoxContainer.new()
 	panel.add_child(box)
 	_build_info()
 	box.add_child(UIKit.label("Menú", UITheme.FONT_TITLE, UITheme.FOCUS))
+	var sl: Array = UIKit.scroll_list()
+	box.add_child(sl[0])
+	menu_scroll = sl[0]
+	menu_list = sl[1]
 	_add("Pokémon", func() -> void: _goto(&"team_view"))
 	_add("Mochila", func() -> void: _goto(&"bag"))
 	_add(UIKit.text("ui_mc_pausa_entrada"), _open_board)
@@ -126,7 +134,7 @@ func _open_gym() -> void:
 func _add(text: String, cb: Callable) -> Button:
 	var b: Button = UIKit.button(text, cb)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	box.add_child(b)
+	menu_list.add_child(b)
 	return b
 
 
@@ -136,6 +144,7 @@ func open() -> void:
 	refresh_info()
 	_opened_frame = Engine.get_process_frames()
 	UIKit.focus_first(box)
+	menu_scroll.scroll_vertical = 0.0
 
 
 func close() -> void:

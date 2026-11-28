@@ -409,11 +409,14 @@ func test_pause_menu_opens_locks_control_and_saves_with_confirmation() -> void:
 func test_pause_menu_has_the_required_entries() -> void:
 	await _spawn()
 	var texts: Array[String] = []
-	for c: Node in _sc.pause.box.get_children():
+	for c: Node in _sc.pause.menu_list.get_children():
 		if c is Button:
 			texts.append((c as Button).text)
 	for t: String in ["Pokémon", "Mochila", "Guardar", "Opciones de prueba", "Salir al título"]:
 		assert_true(texts.has(t), t)
+	_sc.open_pause()
+	assert_false(_sc.pause.gym_button.visible, "sin gimnasio no hay entrada")
+	_sc.pause.close()
 
 
 func test_touch_controls_buttons_and_visibility_option() -> void:

@@ -29,6 +29,7 @@
   "ui_gym_equipo_guardado": ["Equipo guardado."],
   "ui_gym_equipo_rechazado": ["No se guarda: no cumple la normativa."],
   "ui_gym_tab_cambiar_tipo": ["Cambiar tipo"],
+  "ui_gym_tab_tipo_corto": ["Tipo"],
   "ui_gym_tipo_actual": ["Tipo actual: {type}. Cambiarlo cuesta {amount}\ny vacía el equipo de gimnasio."],
   "ui_gym_tipo_cambiado": ["Tipo cambiado a {type}. Equipo vaciado."],
   "ui_gym_tipo_sin_dinero": ["No tienes {amount} para el impreso 9-Z."],
