@@ -39,7 +39,7 @@ Formato exacto:
 
 ## Dificultad (`data/balance/elegidos.json`)
 - `avg` = media de niveles del equipo seleccionable (los `limit` mejores por nivel, aptos). Equipo vacío: `avg = 5`.
-- Nivel base `B = clamp(avg + delta[m-1] - comp, 3, cap)`; `delta = [2,2,3,3,4,4,5]` (m 1..7); `comp = min(losses_streak, 3)` (-1 nivel por derrota seguida, oculto); `cap = 50`.
+- Nivel base `B = clamp(avg + delta[m-1] - comp, 3, cap)`; `delta = [2,2,2,2,2,2,1]` (m 1..7; balanceado, ver tools/sim/RESULTS.md); `comp = min(losses_streak, 3)` (-1 nivel por derrota seguida, oculto); `cap = 50`.
 - Cada Pokémon: `lvl = clamp(B + level_mod, 3, min(cap, floor(avg)+5))`.
 - Tamaño: `limit` (o +1 si `m >= size_plus_from_medals`; el clásico y el resto nunca superan `limit+1`).
 - `losses_streak`: +1 al perder contra un Elegido/MC, a 0 al ganar. No cambia si te lo pierdes.
@@ -58,7 +58,7 @@ Formato exacto:
 ## Datos nuevos
 - `data/mc/{elegido,speedrunner,monotematico,coleccionista,nuzlocker}.json` (formato arriba).
 - `data/elegidos/schedule.json`: `{"cycle_days":21,"medal_day":[1,3,5,7,9,11,13],"hesperia_days":[14,15],"liga_from":16,"crown_day":20,"visits":{"ruta3":{"elegido":[2,6,10],"mc":[4,8,12],"slots":["manana","tarde"],"spot":{"map":"ruta3","cell":[11,6],"trigger_dist":3}},"ayuntamiento":{"elegido":[14,15],"mc_chance":0.10}},"first_cycle_archetype":"elegido"}` (la celda se ajusta al puente real).
-- `data/balance/elegidos.json`: `{"delta":[2,2,3,3,4,4,5],"comp_per_loss":1,"comp_max":3,"cap":50,"min_level":3,"band_max":5,"prize_per_level":50,"fine_pct":25,"reputation":{"win":4,"win_first_of_cycle":8,"win_mc":2,"loss":1,"cycle_cap":16}}`.
+- `data/balance/elegidos.json`: `{"delta":[2,2,2,2,2,2,1],"comp_per_loss":1,"comp_max":3,"cap":50,"min_level":3,"band_max":5,"prize_per_level":50,"fine_pct":25,"reputation":{"win":4,"win_first_of_cycle":8,"win_mc":2,"loss":1,"cycle_cap":16}}`.
 - `data/dialogue/elegidos_es.json` (los escribe narrativa) con `names` por arquetipo (>=6 cada uno; clásico: solo "el de la gorra"). Aplicar `exam.json`: `elegido_chance` 0, `elegido.sprite` desde `data/mc`.
 - Guardado `version` 3: `elegidos{seed, losses_streak, visits_done[], history[{cycle,archetype,name,medals,crowned,results:{visit_id:"win|loss|missed"}}], rep_cycle{cycle,gained}}`. Migra v2 (PREGUNTA 7). Se retira `data/trainers/elegido_prueba.json` (el equipo se genera).
 - Diálogos (IDs e intención): `dlg_reto_cartel` (tarjeta del reto); por arquetipo `dlg_mc_<id>_{pre,derrota,victoria,post}` (frase marca de cada MC; "derrota" = pierde él); `dlg_elegido_{pre,derrota,victoria,post}` mudo ("..."); `dlg_mc_nuzlocker_llora`; `dlg_mc_ayto_{elegido,mc}` (el aspirante se cuela); `dlg_news_{llegada,medalla_1_3,medalla_4_7,hesperia,liga,coronado,nuevo}`; `dlg_rumor_{0,1_3,4_7,8,liga,campeon}`; `dlg_madre_elegido` (compara contigo según medallas); `ui_pokenews_{actual,historial,sin_datos}`, `ui_pausa_elegido`.
@@ -66,7 +66,7 @@ Formato exacto:
 ## Notas de implementacion (bloque A)
 - Umbrales de pool validados con jq (>= 8 especies del juego base por filtro): `elegido` fuego sube a `max_bst 500` (con 420 solo hay 6; con 500 hay 9). El resto se queda como en la tabla: planta 9, agua 16, normal/volador 17, speedrunner 23, monotematico 54, coleccionista 90, nuzlocker 102.
 - Extensiones de `pool` (solo datos): `slot_per_filter:true` (el hueco i usa el filtro i % n; da el triangulo del Elegido) y `prefer_chance` (por defecto 0.5: prob. de sortear entre `prefer` si hay alguno en el pool). `base_game` por defecto true.
-- `size_plus_from_medals`: elegido, speedrunner y nuzlocker 5; coleccionista 1 (siempre limit+1); monotematico tamano fijo 1 (99).
+- `size_plus_from_medals`: elegido, speedrunner y nuzlocker 7 (balanceado); coleccionista 1 (siempre limit+1); monotematico tamano fijo 1 (99).
 - Sprites de los MC: ya existen en `assets/ripped/frlg/people/<id>.png`; el formato por defecto de `data/characters.json` los cubre, no hace falta registrarlos.
 - `data/balance/elegidos.json` anade `sim_profiles` (jugador sintetico `prepared`/`careless`: `level_delta`, curva de bst por nivel, `best_type`, `heal_below`, `items`) y `sim_max_turns`. Los usa solo el simulador (`tools/sim/README.md`).
 - Guardado: clave `elegidos` {seed, losses_streak, visits_done, results (ciclo en curso), history, rep_cycle}; en codigo `PlayerState.mc: McState`. Visita: `c{cycle}:{ruta3|ayto}:{cday}`; aspirante MC solo piel: `c{cycle}:ayto_mc`.
@@ -107,3 +107,8 @@ Formato exacto:
 
 ## Fuera de alcance
 Gimnasio y Elegido como retador (fase 5), Liga y Alto Mando, finales (dejarlo ganar/frenarlo/entrenarlo), IA con cambio de Pokémon, rechazar el reto, minijuego de periódico, música/sfx, estaciones con efectos, MC como equipo rival en gimnasio.
+
+## Balance aplicado (agente balance, ver `tools/sim/RESULTS.md`)
+`delta` [2,2,2,2,2,2,1]; `level_mod`: elegido -2, nuzlocker +1, monotemático +2, speedrunner 0, coleccionista 0;
+`size_plus_from_medals` 7 (elegido, speedrunner, nuzlocker). Resultado "prepared" racha 0: media 50,6% (celdas 35-61%);
+racha 1: 60,9%; racha 2: 70,9%. Los equipos de MC llevan al menos 2 ataques (`ensure_attacks`). Manda `data/`.
