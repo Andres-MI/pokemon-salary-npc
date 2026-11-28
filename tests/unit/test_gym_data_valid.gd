@@ -78,7 +78,7 @@ func test_upgrades_valid() -> void:
 		assert_true(texts.has(String(row["dlg"])), String(row["dlg"]))
 		seen.append(String(row["id"]))
 	assert_eq(seen.size(), 9)
-	assert_eq(db.gym_upgrade(&"suelo")["cost"], 800.0)
+	assert_eq(db.gym_upgrade(&"suelo")["cost"], 700.0)
 
 
 func test_texts_for_names_reasons_and_roles() -> void:

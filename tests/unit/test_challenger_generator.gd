@@ -179,7 +179,8 @@ func test_resolve_strike_helper_gets_no_cap() -> void:
 	var r: Array[Dictionary] = GymDaySim.resolve(db, g, SEED, q, 10, 2)
 	assert_eq(int(r[0]["helper"]), 1)
 	assert_eq(int(r[1]["helper"]), 1)
-	assert_eq(r[2]["outcome"], &"leader", "el 3o va a ti: el 1o esta en huelga")
+	assert_eq(int(r[2]["helper"]), 1)
+	assert_eq(r.size(), 3, "el ayudante en huelga no recibe retadores: el 2o cubre los 3 (cap 3)")
 
 
 func test_duel_does_not_touch_anything_and_ends() -> void:

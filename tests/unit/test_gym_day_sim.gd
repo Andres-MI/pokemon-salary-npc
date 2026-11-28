@@ -37,7 +37,7 @@ func test_run_many_reproducible_and_shaped() -> void:
 		assert_between(float(r["helper_win_rate"]), 0.0, 1.0)
 		assert_between(float(r["reach_leader_rate"]), 0.0, 1.0)
 		assert_eq(float(r["challengers_day"]), 3.0)
-		assert_eq(int(r["wages_week"]), 250)
+		assert_eq(int(r["wages_week"]), 320)
 		assert_eq(int(r["rent_week"]), 600)
 	assert_eq(a["rows"][1]["limit"], 4)
 	assert_gt(float(a["rows"][1]["sponsor_day"]), 0.0)
@@ -50,8 +50,8 @@ func test_run_many_uses_game_income_formula() -> void:
 	o["upgrades"] = ["goteras", "palomas"]
 	var r: Dictionary = GymDaySim.run_many(db, o)["rows"][0]
 	assert_eq(float(r["arrived_day"]), 3.0)
-	assert_eq(float(r["income_day"]), 3.0 * 60.0 + 90.0)
-	assert_eq(float(r["net_week"]), (3.0 * 60.0 + 90.0) * 5 - 250 - 600)
+	assert_eq(float(r["income_day"]), 3.0 * 55.0 + 30.0)
+	assert_eq(float(r["net_week"]), (3.0 * 55.0 + 30.0) * 5 - 320 - 600)
 
 
 func test_run_many_with_real_leader_duel_terminates() -> void:

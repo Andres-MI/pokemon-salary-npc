@@ -7,7 +7,9 @@
   "pc": "building+pokemon_center.png",
   "mart": "building+mart.png",
   "lab": "building+lab.png",
-  "school": "building+school.png"
+  "school": "building+school.png",
+  "gym": "building+pewter_gym.png",
+  "gymx": "gym_extras.png"
  },
  "chars": {
   ",": {
@@ -2258,6 +2260,797 @@
    "tile": 28,
    "solid": true,
    "note": "interior school #28 (solido)"
+  },
+  "ȩ": {
+   "ts": "gymx",
+   "tile": 0,
+   "note": "interior gymx #0"
+  },
+  "Ȫ": {
+   "ts": "gymx",
+   "tile": 1,
+   "note": "interior gymx #1"
+  },
+  "ȫ": {
+   "ts": "gymx",
+   "tile": 2,
+   "note": "interior gymx #2"
+  },
+  "Ȭ": {
+   "ts": "gymx",
+   "tile": 3,
+   "note": "interior gymx #3"
+  },
+  "ȭ": {
+   "ts": "gymx",
+   "tile": 4,
+   "note": "interior gymx #4"
+  },
+  "Ȯ": {
+   "ts": "gymx",
+   "tile": 5,
+   "note": "interior gymx #5"
+  },
+  "ȯ": {
+   "ts": "gymx",
+   "tile": 6,
+   "note": "interior gymx #6"
+  },
+  "Ȱ": {
+   "ts": "gymx",
+   "tile": 7,
+   "note": "interior gymx #7"
+  },
+  "ȱ": {
+   "ts": "gymx",
+   "tile": 8,
+   "note": "interior gymx #8"
+  },
+  "Ȳ": {
+   "ts": "gymx",
+   "tile": 9,
+   "note": "interior gymx #9"
+  },
+  "ȳ": {
+   "ts": "gymx",
+   "tile": 10,
+   "note": "interior gymx #10"
+  },
+  "ȴ": {
+   "ts": "gymx",
+   "tile": 11,
+   "note": "interior gymx #11"
+  },
+  "ȵ": {
+   "ts": "gymx",
+   "tile": 12,
+   "note": "interior gymx #12"
+  },
+  "ȶ": {
+   "ts": "gymx",
+   "tile": 13,
+   "note": "interior gymx #13"
+  },
+  "ȷ": {
+   "ts": "gymx",
+   "tile": 14,
+   "note": "interior gymx #14"
+  },
+  "ȸ": {
+   "ts": "gymx",
+   "tile": 15,
+   "note": "interior gymx #15"
+  },
+  "ȹ": {
+   "ts": "gymx",
+   "tile": 16,
+   "note": "interior gymx #16"
+  },
+  "Ⱥ": {
+   "ts": "house",
+   "tiles": [
+    [
+     56,
+     57,
+     58
+    ]
+   ],
+   "solid": true,
+   "note": "mostrador del despacho (3x1)"
+  },
+  "Ȼ": {
+   "ts": "house",
+   "tiles": [
+    [
+     88,
+     89,
+     90
+    ]
+   ],
+   "solid": true,
+   "note": "banco largo (3x1)"
+  },
+  "ȼ": {
+   "ts": "gymx",
+   "tile": 131,
+   "note": "interior gymx #131"
+  },
+  "Ƚ": {
+   "ts": "gymx",
+   "tile": 132,
+   "note": "interior gymx #132"
+  },
+  "Ⱦ": {
+   "ts": "gymx",
+   "tile": 133,
+   "solid": true,
+   "note": "interior gymx #133 (solido)"
+  },
+  "ȿ": {
+   "ts": "gymx",
+   "tile": 134,
+   "solid": true,
+   "note": "interior gymx #134 (solido)"
+  },
+  "ɀ": {
+   "ts": "gymx",
+   "tile": 135,
+   "note": "interior gymx #135"
+  },
+  "Ɂ": {
+   "ts": "gymx",
+   "tile": 136,
+   "note": "interior gymx #136"
+  },
+  "ɂ": {
+   "ts": "gymx",
+   "tile": 137,
+   "note": "interior gymx #137"
+  },
+  "Ƀ": {
+   "ts": "gymx",
+   "tile": 138,
+   "solid": true,
+   "note": "interior gymx #138 (solido)"
+  },
+  "Ʉ": {
+   "ts": "gym",
+   "tile": 712,
+   "note": "interior gym #712"
+  },
+  "Ʌ": {
+   "ts": "gymx",
+   "tile": 17,
+   "note": "interior gymx #17"
+  },
+  "Ɇ": {
+   "ts": "gymx",
+   "tile": 18,
+   "note": "interior gymx #18"
+  },
+  "ɇ": {
+   "ts": "gymx",
+   "tile": 19,
+   "note": "interior gymx #19"
+  },
+  "Ɉ": {
+   "ts": "gymx",
+   "tile": 20,
+   "note": "interior gymx #20"
+  },
+  "ɉ": {
+   "ts": "gymx",
+   "tile": 21,
+   "note": "interior gymx #21"
+  },
+  "Ɋ": {
+   "ts": "gymx",
+   "tile": 22,
+   "note": "interior gymx #22"
+  },
+  "ɋ": {
+   "ts": "gymx",
+   "tile": 23,
+   "note": "interior gymx #23"
+  },
+  "Ɍ": {
+   "ts": "gymx",
+   "tile": 24,
+   "note": "interior gymx #24"
+  },
+  "ɍ": {
+   "ts": "gymx",
+   "tile": 25,
+   "note": "interior gymx #25"
+  },
+  "Ɏ": {
+   "ts": "gymx",
+   "tile": 26,
+   "note": "interior gymx #26"
+  },
+  "ɏ": {
+   "ts": "gymx",
+   "tile": 27,
+   "note": "interior gymx #27"
+  },
+  "ɐ": {
+   "ts": "gymx",
+   "tile": 28,
+   "note": "interior gymx #28"
+  },
+  "ɑ": {
+   "ts": "gymx",
+   "tile": 29,
+   "note": "interior gymx #29"
+  },
+  "ɒ": {
+   "ts": "gymx",
+   "tile": 30,
+   "note": "interior gymx #30"
+  },
+  "ɓ": {
+   "ts": "gymx",
+   "tile": 31,
+   "note": "interior gymx #31"
+  },
+  "ɔ": {
+   "ts": "gymx",
+   "tile": 32,
+   "note": "interior gymx #32"
+  },
+  "ɕ": {
+   "ts": "gymx",
+   "tile": 33,
+   "note": "interior gymx #33"
+  },
+  "ɖ": {
+   "ts": "gymx",
+   "tile": 34,
+   "note": "interior gymx #34"
+  },
+  "ɗ": {
+   "ts": "gymx",
+   "tile": 35,
+   "note": "interior gymx #35"
+  },
+  "ɘ": {
+   "ts": "gymx",
+   "tile": 36,
+   "note": "interior gymx #36"
+  },
+  "ə": {
+   "ts": "gymx",
+   "tile": 37,
+   "note": "interior gymx #37"
+  },
+  "ɚ": {
+   "ts": "gymx",
+   "tile": 38,
+   "note": "interior gymx #38"
+  },
+  "ɛ": {
+   "ts": "gymx",
+   "tile": 39,
+   "note": "interior gymx #39"
+  },
+  "ɜ": {
+   "ts": "gymx",
+   "tile": 40,
+   "note": "interior gymx #40"
+  },
+  "ɝ": {
+   "ts": "gymx",
+   "tile": 101,
+   "note": "interior gymx #101"
+  },
+  "ɞ": {
+   "ts": "gymx",
+   "tile": 102,
+   "solid": true,
+   "note": "interior gymx #102 (solido)"
+  },
+  "ɟ": {
+   "ts": "gymx",
+   "tile": 103,
+   "solid": true,
+   "note": "interior gymx #103 (solido)"
+  },
+  "ɠ": {
+   "ts": "gymx",
+   "tiles": [
+    [
+     104
+    ],
+    [
+     105
+    ]
+   ],
+   "solid": true,
+   "note": "estatua flame (1x2)"
+  },
+  "ɡ": {
+   "ts": "gymx",
+   "tile": 41,
+   "note": "interior gymx #41"
+  },
+  "ɢ": {
+   "ts": "gymx",
+   "tile": 42,
+   "note": "interior gymx #42"
+  },
+  "ɣ": {
+   "ts": "gymx",
+   "tile": 43,
+   "note": "interior gymx #43"
+  },
+  "ɤ": {
+   "ts": "gymx",
+   "tile": 44,
+   "note": "interior gymx #44"
+  },
+  "ɥ": {
+   "ts": "gymx",
+   "tile": 45,
+   "note": "interior gymx #45"
+  },
+  "ɦ": {
+   "ts": "gymx",
+   "tile": 46,
+   "note": "interior gymx #46"
+  },
+  "ɧ": {
+   "ts": "gymx",
+   "tile": 47,
+   "note": "interior gymx #47"
+  },
+  "ɨ": {
+   "ts": "gymx",
+   "tile": 48,
+   "note": "interior gymx #48"
+  },
+  "ɩ": {
+   "ts": "gymx",
+   "tile": 49,
+   "note": "interior gymx #49"
+  },
+  "ɪ": {
+   "ts": "gymx",
+   "tile": 50,
+   "note": "interior gymx #50"
+  },
+  "ɫ": {
+   "ts": "gymx",
+   "tile": 51,
+   "note": "interior gymx #51"
+  },
+  "ɬ": {
+   "ts": "gymx",
+   "tile": 52,
+   "note": "interior gymx #52"
+  },
+  "ɭ": {
+   "ts": "gymx",
+   "tile": 106,
+   "note": "interior gymx #106"
+  },
+  "ɮ": {
+   "ts": "gymx",
+   "tile": 107,
+   "solid": true,
+   "note": "interior gymx #107 (solido)"
+  },
+  "ɯ": {
+   "ts": "gymx",
+   "tile": 108,
+   "solid": true,
+   "note": "interior gymx #108 (solido)"
+  },
+  "ɰ": {
+   "ts": "gymx",
+   "tiles": [
+    [
+     109
+    ],
+    [
+     110
+    ]
+   ],
+   "solid": true,
+   "note": "estatua aqua (1x2)"
+  },
+  "ɱ": {
+   "ts": "gymx",
+   "tile": 53,
+   "note": "interior gymx #53"
+  },
+  "ɲ": {
+   "ts": "gymx",
+   "tile": 54,
+   "note": "interior gymx #54"
+  },
+  "ɳ": {
+   "ts": "gymx",
+   "tile": 55,
+   "note": "interior gymx #55"
+  },
+  "ɴ": {
+   "ts": "gymx",
+   "tile": 56,
+   "note": "interior gymx #56"
+  },
+  "ɵ": {
+   "ts": "gymx",
+   "tile": 57,
+   "note": "interior gymx #57"
+  },
+  "ɶ": {
+   "ts": "gymx",
+   "tile": 58,
+   "note": "interior gymx #58"
+  },
+  "ɷ": {
+   "ts": "gymx",
+   "tile": 59,
+   "note": "interior gymx #59"
+  },
+  "ɸ": {
+   "ts": "gymx",
+   "tile": 60,
+   "note": "interior gymx #60"
+  },
+  "ɹ": {
+   "ts": "gymx",
+   "tile": 61,
+   "note": "interior gymx #61"
+  },
+  "ɺ": {
+   "ts": "gymx",
+   "tile": 62,
+   "note": "interior gymx #62"
+  },
+  "ɻ": {
+   "ts": "gymx",
+   "tile": 63,
+   "note": "interior gymx #63"
+  },
+  "ɼ": {
+   "ts": "gymx",
+   "tile": 64,
+   "note": "interior gymx #64"
+  },
+  "ɽ": {
+   "ts": "gymx",
+   "tile": 111,
+   "note": "interior gymx #111"
+  },
+  "ɾ": {
+   "ts": "gymx",
+   "tile": 112,
+   "solid": true,
+   "note": "interior gymx #112 (solido)"
+  },
+  "ɿ": {
+   "ts": "gymx",
+   "tile": 113,
+   "solid": true,
+   "note": "interior gymx #113 (solido)"
+  },
+  "ʀ": {
+   "ts": "gymx",
+   "tiles": [
+    [
+     114
+    ],
+    [
+     115
+    ]
+   ],
+   "solid": true,
+   "note": "estatua leaf (1x2)"
+  },
+  "ʁ": {
+   "ts": "gymx",
+   "tile": 65,
+   "note": "interior gymx #65"
+  },
+  "ʂ": {
+   "ts": "gymx",
+   "tile": 66,
+   "note": "interior gymx #66"
+  },
+  "ʃ": {
+   "ts": "gymx",
+   "tile": 67,
+   "note": "interior gymx #67"
+  },
+  "ʄ": {
+   "ts": "gymx",
+   "tile": 68,
+   "note": "interior gymx #68"
+  },
+  "ʅ": {
+   "ts": "gymx",
+   "tile": 69,
+   "note": "interior gymx #69"
+  },
+  "ʆ": {
+   "ts": "gymx",
+   "tile": 70,
+   "note": "interior gymx #70"
+  },
+  "ʇ": {
+   "ts": "gymx",
+   "tile": 71,
+   "note": "interior gymx #71"
+  },
+  "ʈ": {
+   "ts": "gymx",
+   "tile": 72,
+   "note": "interior gymx #72"
+  },
+  "ʉ": {
+   "ts": "gymx",
+   "tile": 73,
+   "note": "interior gymx #73"
+  },
+  "ʊ": {
+   "ts": "gymx",
+   "tile": 74,
+   "note": "interior gymx #74"
+  },
+  "ʋ": {
+   "ts": "gymx",
+   "tile": 75,
+   "note": "interior gymx #75"
+  },
+  "ʌ": {
+   "ts": "gymx",
+   "tile": 76,
+   "note": "interior gymx #76"
+  },
+  "ʍ": {
+   "ts": "gymx",
+   "tile": 116,
+   "note": "interior gymx #116"
+  },
+  "ʎ": {
+   "ts": "gymx",
+   "tile": 117,
+   "solid": true,
+   "note": "interior gymx #117 (solido)"
+  },
+  "ʏ": {
+   "ts": "gymx",
+   "tile": 118,
+   "solid": true,
+   "note": "interior gymx #118 (solido)"
+  },
+  "ʐ": {
+   "ts": "gymx",
+   "tiles": [
+    [
+     119
+    ],
+    [
+     120
+    ]
+   ],
+   "solid": true,
+   "note": "estatua volt (1x2)"
+  },
+  "ʑ": {
+   "ts": "gymx",
+   "tile": 77,
+   "note": "interior gymx #77"
+  },
+  "ʒ": {
+   "ts": "gymx",
+   "tile": 78,
+   "note": "interior gymx #78"
+  },
+  "ʓ": {
+   "ts": "gymx",
+   "tile": 79,
+   "note": "interior gymx #79"
+  },
+  "ʔ": {
+   "ts": "gymx",
+   "tile": 80,
+   "note": "interior gymx #80"
+  },
+  "ʕ": {
+   "ts": "gymx",
+   "tile": 81,
+   "note": "interior gymx #81"
+  },
+  "ʖ": {
+   "ts": "gymx",
+   "tile": 82,
+   "note": "interior gymx #82"
+  },
+  "ʗ": {
+   "ts": "gymx",
+   "tile": 83,
+   "note": "interior gymx #83"
+  },
+  "ʘ": {
+   "ts": "gymx",
+   "tile": 84,
+   "note": "interior gymx #84"
+  },
+  "ʙ": {
+   "ts": "gymx",
+   "tile": 85,
+   "note": "interior gymx #85"
+  },
+  "ʚ": {
+   "ts": "gymx",
+   "tile": 86,
+   "note": "interior gymx #86"
+  },
+  "ʛ": {
+   "ts": "gymx",
+   "tile": 87,
+   "note": "interior gymx #87"
+  },
+  "ʜ": {
+   "ts": "gymx",
+   "tile": 88,
+   "note": "interior gymx #88"
+  },
+  "ʝ": {
+   "ts": "gymx",
+   "tile": 121,
+   "note": "interior gymx #121"
+  },
+  "ʞ": {
+   "ts": "gymx",
+   "tile": 122,
+   "solid": true,
+   "note": "interior gymx #122 (solido)"
+  },
+  "ʟ": {
+   "ts": "gymx",
+   "tile": 123,
+   "solid": true,
+   "note": "interior gymx #123 (solido)"
+  },
+  "ʠ": {
+   "ts": "gymx",
+   "tiles": [
+    [
+     124
+    ],
+    [
+     125
+    ]
+   ],
+   "solid": true,
+   "note": "estatua stone (1x2)"
+  },
+  "ʡ": {
+   "ts": "gymx",
+   "tile": 89,
+   "note": "interior gymx #89"
+  },
+  "ʢ": {
+   "ts": "gymx",
+   "tile": 90,
+   "note": "interior gymx #90"
+  },
+  "ʣ": {
+   "ts": "gymx",
+   "tile": 91,
+   "note": "interior gymx #91"
+  },
+  "ʤ": {
+   "ts": "gymx",
+   "tile": 92,
+   "note": "interior gymx #92"
+  },
+  "ʥ": {
+   "ts": "gymx",
+   "tile": 93,
+   "note": "interior gymx #93"
+  },
+  "ʦ": {
+   "ts": "gymx",
+   "tile": 94,
+   "note": "interior gymx #94"
+  },
+  "ʧ": {
+   "ts": "gymx",
+   "tile": 95,
+   "note": "interior gymx #95"
+  },
+  "ʨ": {
+   "ts": "gymx",
+   "tile": 96,
+   "note": "interior gymx #96"
+  },
+  "ʩ": {
+   "ts": "gymx",
+   "tile": 97,
+   "note": "interior gymx #97"
+  },
+  "ʪ": {
+   "ts": "gymx",
+   "tile": 98,
+   "note": "interior gymx #98"
+  },
+  "ʫ": {
+   "ts": "gymx",
+   "tile": 99,
+   "note": "interior gymx #99"
+  },
+  "ʬ": {
+   "ts": "gymx",
+   "tile": 100,
+   "note": "interior gymx #100"
+  },
+  "ʭ": {
+   "ts": "gymx",
+   "tile": 126,
+   "note": "interior gymx #126"
+  },
+  "ʮ": {
+   "ts": "gymx",
+   "tile": 127,
+   "solid": true,
+   "note": "interior gymx #127 (solido)"
+  },
+  "ʯ": {
+   "ts": "gymx",
+   "tile": 128,
+   "solid": true,
+   "note": "interior gymx #128 (solido)"
+  },
+  "ʰ": {
+   "ts": "gymx",
+   "tiles": [
+    [
+     129
+    ],
+    [
+     130
+    ]
+   ],
+   "solid": true,
+   "note": "estatua mystic (1x2)"
+  },
+  "ʱ": {
+   "ts": "house",
+   "tiles": [
+    [
+     16,
+     17
+    ]
+   ],
+   "solid": true,
+   "note": "mesa con mantel (2x1)"
+  },
+  "ʲ": {
+   "ts": "gymx",
+   "tiles": [
+    [
+     139,
+     140
+    ]
+   ],
+   "solid": true,
+   "note": "panel de turnos (2x1)"
+  },
+  "ʳ": {
+   "ts": "house",
+   "tile": 115,
+   "solid": true,
+   "note": "interior house #115 (solido)"
+  },
+  "ʴ": {
+   "ts": "house",
+   "tile": 71,
+   "solid": true,
+   "note": "interior house #71 (solido)"
   }
  }
 }

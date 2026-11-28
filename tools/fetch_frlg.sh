@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CACHE="$ROOT/tools/.cache/pokefirered"
 OUT="$ROOT/assets/ripped/frlg"
 SECONDARY_OUT=(pallet_town viridian_city cave)
-SECONDARY_IN=(pokemon_center mart generic_building_1 lab school)
+SECONDARY_IN=(pokemon_center mart generic_building_1 lab school pewter_gym)
 if [ ! -d "$CACHE/.git" ]; then
   git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/pret/pokefirered "$CACHE"
 fi

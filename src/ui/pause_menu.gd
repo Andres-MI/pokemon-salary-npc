@@ -14,6 +14,8 @@ var info_panel: PanelContainer
 var date_label: Label
 var money_label: Label
 var elegido_label: Label
+var gym_label: Label
+var gym_button: Button
 var savings: SavingsBar
 var is_open: bool = false
 var busy: bool = false
@@ -43,6 +45,7 @@ func _ready() -> void:
 	_add("Pokémon", func() -> void: _goto(&"team_view"))
 	_add("Mochila", func() -> void: _goto(&"bag"))
 	_add(UIKit.text("ui_mc_pausa_entrada"), _open_board)
+	gym_button = _add(UIKit.text("ui_gym_pausa_boton"), _open_gym)
 	_add("Guardar", _save)
 	_add("Opciones de prueba", func() -> void: _goto(&"debug_options"))
 	_add("Salir al título", _exit_to_title)
@@ -68,6 +71,8 @@ func _build_info() -> void:
 	v.add_child(savings)
 	elegido_label = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT_DIM, true)
 	v.add_child(elegido_label)
+	gym_label = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT, true)
+	v.add_child(gym_label)
 	GameState.money_changed.connect(func(_m: int) -> void: refresh_info())
 	GameState.slot_changed.connect(func(_s: StringName) -> void: refresh_info())
 	GameState.day_changed.connect(func(_d: int) -> void: refresh_info())
@@ -78,6 +83,44 @@ func refresh_info() -> void:
 	money_label.text = "%d ₽" % GameState.player.money
 	savings.refresh()
 	elegido_label.text = McBoard.status_line()
+	var has_gym: bool = GameState.player.gym.open
+	gym_label.visible = has_gym
+	gym_button.visible = has_gym
+	gym_label.text = gym_status(GameState.player, DataDB.data, GameState.calendar_cfg()) if has_gym else ""
+
+
+## Estado del gimnasio para la pausa (puro respecto a los nodos): linea de rep y semana, jornada, abierto/cerrado,
+## proximo pago y deuda.
+static func gym_status(p: PlayerState, db: GameData, cal_cfg: Dictionary) -> String:
+	var g: GymState = p.gym
+	var lines: PackedStringArray = [UIKit.text("ui_gym_pausa_linea", {"name": g.name, "rep": p.reputation,
+		"expense": GymEconomy.weekly_expense(p, db), "income": GymEconomy.weekly_income(p)})]
+	lines.append(UIKit.text("ui_gym_jornada_hecha" if g.jornada_done_day == p.calendar.day_index else "ui_gym_jornada_pendiente"))
+	var av: Dictionary = GymEconomy.availability(p, db, cal_cfg)
+	if GymEconomy.evicted(p, db):
+		lines.append(UIKit.text("ui_gym_pausa_estado_desalojo"))
+	else:
+		lines.append(UIKit.text("ui_gym_pausa_estado_abierto" if bool(av["open"]) else "ui_gym_pausa_estado_cerrado"))
+	if p.rent != null:
+		lines.append(UIKit.text("ui_gym_pausa_proximo_pago", {"day": Calendar.short_day_text(cal_cfg, p.rent.next_due)}))
+	var debt: int = (p.rent.debt if p.rent != null else 0) + g.wage_debt()
+	if debt > 0:
+		lines.append(UIKit.text("ui_gym_pausa_deuda", {"amount": debt}))
+	return "\n".join(lines)
+
+
+func _open_gym() -> void:
+	if busy:
+		return
+	busy = true
+	var o := GymMenu.new()
+	add_child(o)
+	o.open_screen(GymMenu.Tab.TEAM, false)
+	await o.finished
+	o.queue_free()
+	busy = false
+	refresh_info()
+	UIKit.focus_first(box)
 
 
 func _add(text: String, cb: Callable) -> Button:

@@ -49,3 +49,30 @@ func remove(id: StringName) -> void:
 		if _occupants.get(c, &"") == id:
 			_occupants.erase(c)
 		_cells.erase(id)
+
+
+## Camino mas corto (BFS) de `from` a `to` por casillas libres, como cadena de letras "DULR" para Actor/walk_actor.
+## "" si ya esta o no hay camino.
+func path_letters(from: Vector2i, to: Vector2i) -> String:
+	if from == to:
+		return ""
+	var prev: Dictionary = {from: from}
+	var queue: Array[Vector2i] = [from]
+	var head: int = 0
+	while head < queue.size():
+		var c: Vector2i = queue[head]
+		head += 1
+		for i: int in 4:
+			var n: Vector2i = c + Dir.vec(i as Dir.D)
+			if prev.has(n) or not can_enter(n):
+				continue
+			prev[n] = c
+			if n == to:
+				var out: String = ""
+				var k: Vector2i = n
+				while k != from:
+					out = Dir.letter(Dir.from_vec(k - (prev[k] as Vector2i))) + out
+					k = prev[k]
+				return out
+			queue.append(n)
+	return ""

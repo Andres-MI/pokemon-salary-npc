@@ -89,16 +89,16 @@ func test_validate_requires_gym() -> void:
 
 func test_gym_state_effects_from_upgrades() -> void:
 	var g := GymState.new()
-	assert_eq(g.fee(db), 60)
+	assert_eq(g.fee(db), 55)
 	assert_eq(g.helper_slots(db), 1)
 	assert_eq(g.challenger_count(db), 3)
 	assert_almost_eq(g.sponsor_mult(db), 0.75, 0.0001)
 	assert_almost_eq(g.flee_chance(db), 0.2, 0.0001)
 	g.upgrades = [&"goteras", &"palomas", &"suelo", &"decoracion", &"ayudantes_1", &"ayudantes_2", &"sala_1", &"sala_2", &"sala_3"]
-	assert_eq(g.fee(db), 70)
+	assert_eq(g.fee(db), 65)
 	assert_eq(g.helper_slots(db), 3)
 	assert_eq(g.challenger_count(db), 6)
-	assert_almost_eq(g.sponsor_mult(db), 1.25, 0.0001)
+	assert_almost_eq(g.sponsor_mult(db), 1.5, 0.0001)
 	assert_eq(g.flee_chance(db), 0.0)
 
 

@@ -242,6 +242,16 @@ func gym_upgrades() -> Array:
 	return _gym_file("upgrades").get("upgrades", [])
 
 
+## data/gym/events.json (gags de la jornada: inspeccion de Sanidad).
+func gym_events() -> Dictionary:
+	return _gym_file("events")
+
+
+## data/gym/map_patches.json: {mapa: {visual de mejora: parche}} (ver MapPatch).
+func gym_map_patches(map_id: StringName) -> Dictionary:
+	return _gym_file("map_patches").get(String(map_id), {})
+
+
 func gym_upgrade(id: StringName) -> Dictionary:
 	for row: Variant in gym_upgrades():
 		if String((row as Dictionary).get("id", "")) == String(id):
@@ -311,7 +321,7 @@ func dialogue(file: StringName) -> Dictionary:
 func world_text() -> Dictionary:
 	if _world_text.is_empty():
 		var t: Dictionary = (dialogue(&"overworld_es") as Dictionary).duplicate()
-		for file: StringName in [&"fase3_es", &"elegidos_es", &"elegidos_ui_es", &"gym_es"]:
+		for file: StringName in [&"fase3_es", &"elegidos_es", &"elegidos_ui_es", &"gym_es", &"gym_ui_es"]:
 			for k: Variant in dialogue(file):
 				if not String(k).begins_with("_") and dialogue(file)[k] is Array:
 					t[k] = dialogue(file)[k]

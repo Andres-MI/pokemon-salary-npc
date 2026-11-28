@@ -435,6 +435,31 @@ func close_gym_day() -> Dictionary:
 	return r
 
 
+## Parches de mapa de las mejoras compradas (en el orden de upgrades.json) para `map_id` (MapPatch).
+func gym_map_patches(map_id: StringName) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not player.gym.open:
+		return out
+	var table: Dictionary = DataDB.data.gym_map_patches(map_id)
+	if table.is_empty():
+		return out
+	var family: String = String(DataDB.data.gym_cfg().get("deco_family", {}).get(String(player.gym.type), ""))
+	for row: Dictionary in DataDB.data.gym_upgrades():
+		if not player.gym.has_upgrade(StringName(row["id"])):
+			continue
+		var patch: Dictionary = MapPatch.resolve(table.get(String(row.get("visual", row["id"])), {}), family)
+		if not patch.is_empty():
+			out.append(patch)
+	return out
+
+
+## Botiquin del local: cura gratis al equipo de aventura y al de gimnasio (que puede estar en la PC).
+func heal_gym_free() -> void:
+	heal_party_free()
+	for m: PokemonInstance in player.gym.leader_team(player):
+		m.heal_full()
+
+
 func buy_gym_upgrade(id: StringName) -> bool:
 	var ok: bool = GymEconomy.buy_upgrade(player, DataDB.data, id)
 	if ok:

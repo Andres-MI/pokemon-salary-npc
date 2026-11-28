@@ -22,14 +22,14 @@ func _report(p: PlayerState, fees: int, sponsor: int, rep: int, day: int = 0) ->
 
 func test_fee_and_sponsor_modifiers() -> void:
 	var g := GymState.new()
-	assert_eq(g.fee(db), 60)
+	assert_eq(g.fee(db), 55)
 	g.upgrades = [&"goteras"]
-	assert_eq(GymEconomy.sponsor(db, g, 40), roundi(3 * 40 * 0.75), "palomas: x0,75")
+	assert_eq(GymEconomy.sponsor(db, g, 40), roundi(1 * 40 * 0.75), "palomas: x0,75")
 	g.upgrades = [&"goteras", &"palomas"]
-	assert_eq(GymEconomy.sponsor(db, g, 40), 120)
+	assert_eq(GymEconomy.sponsor(db, g, 40), 40)
 	g.upgrades = [&"goteras", &"palomas", &"suelo", &"decoracion"]
-	assert_eq(g.fee(db), 70)
-	assert_eq(GymEconomy.sponsor(db, g, 40), 150, "decoracion x1,25")
+	assert_eq(g.fee(db), 65)
+	assert_eq(GymEconomy.sponsor(db, g, 40), 60, "decoracion x1,5")
 
 
 func test_apply_day_pays_through_ledger_and_closes() -> void:
@@ -56,7 +56,7 @@ func test_reputation_never_negative_and_history_capped() -> void:
 
 func test_typical_day_numbers() -> void:
 	var p: PlayerState = _p(0, 25)
-	assert_eq(3 * p.gym.fee(db) + GymEconomy.sponsor(db, p.gym, p.reputation), 255)
+	assert_eq(3 * p.gym.fee(db) + GymEconomy.sponsor(db, p.gym, p.reputation), 190)
 
 
 # ---------------------------------------------------------------- calendario / jornada
@@ -153,12 +153,12 @@ func test_first_week_wage_is_prepaid_on_hire() -> void:
 	var p: PlayerState = _p(5000)
 	p.calendar.day_index = 5
 	GymFixtures.hire(p, db, "cunado")
-	assert_eq(p.money, 5000 - 150)
+	assert_eq(p.money, 5000 - 220)
 	var money: int = p.money
 	_advance(p, 7)  # el cobro del dia 7 cae dentro de la primera semana prepagada
 	assert_eq(p.money, money - 600)
 	_advance(p, 14)
-	assert_eq(p.money, money - 1200 - 150)
+	assert_eq(p.money, money - 1200 - 220)
 
 
 func test_no_money_means_unpaid_events_never_negative() -> void:
@@ -277,23 +277,23 @@ func test_upgrade_requirements_cost_and_once() -> void:
 	assert_eq(GymEconomy.upgrade_state(p, db, &"suelo"), &"locked")
 	assert_false(GymEconomy.buy_upgrade(p, db, &"suelo"))
 	assert_true(GymEconomy.buy_upgrade(p, db, &"goteras"))
-	assert_eq(p.money, 9400)
+	assert_eq(p.money, 9550)
 	assert_false(GymEconomy.buy_upgrade(p, db, &"goteras"), "una sola vez")
 	assert_eq(GymEconomy.upgrade_state(p, db, &"goteras"), &"owned")
 	assert_true(GymEconomy.buy_upgrade(p, db, &"suelo"))
-	assert_eq(p.gym.fee(db), 70)
+	assert_eq(p.gym.fee(db), 65)
 	assert_false(GymEconomy.buy_upgrade(p, db, &"decoracion"), "falta palomas")
 	assert_true(GymEconomy.buy_upgrade(p, db, &"palomas"))
 	assert_true(GymEconomy.buy_upgrade(p, db, &"decoracion"))
-	assert_eq(p.ledger.totals()["gym_upgrade"], -(600 + 800 + 300 + 1000))
+	assert_eq(p.ledger.totals()["gym_upgrade"], -(450 + 700 + 100 + 400))
 
 
 func test_upgrade_without_money_fails() -> void:
-	var p: PlayerState = _p(599)
+	var p: PlayerState = _p(449)
 	p.gym.upgrades.clear()
 	assert_eq(GymEconomy.upgrade_state(p, db, &"goteras"), &"unaffordable")
 	assert_false(GymEconomy.buy_upgrade(p, db, &"goteras"))
-	assert_eq(p.money, 599)
+	assert_eq(p.money, 449)
 
 
 func test_upgrade_effects_slots_and_waiting_room() -> void:
@@ -343,7 +343,7 @@ func test_hire_needs_slot_money_and_listed_candidate() -> void:
 			cheap = c
 		if c["profile"] == "jubilado":
 			dear = c
-	assert_false(GymEconomy.hire(p, db, dear), "200 > 120")
+	assert_false(GymEconomy.hire(p, db, dear), "600 > 120")
 	assert_false(GymEconomy.hire(p, db, {"profile": "becario", "seed": 1}), "no esta en el tablon")
 	assert_true(GymEconomy.hire(p, db, cheap))
 	assert_eq(p.money, 20)
@@ -354,7 +354,7 @@ func test_hire_needs_slot_money_and_listed_candidate() -> void:
 	p.gym.upgrades.append(&"ayudantes_1")
 	assert_true(GymEconomy.hire(p, db, dear))
 	assert_eq(p.gym.helpers[1]["uid"], 2)
-	assert_eq(GymEconomy.weekly_wages(p, db), 300)
+	assert_eq(GymEconomy.weekly_wages(p, db), 700)
 
 
 func test_fire_is_free_and_frees_slot() -> void:

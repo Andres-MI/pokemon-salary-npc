@@ -59,7 +59,7 @@ func test_leader_queue_is_those_who_beat_the_helper() -> void:
 			expect += 1
 	assert_eq(d.leader_queue.size(), expect)
 	assert_gte(d.sim.size(), 3)
-	assert_eq(d.sim[2]["outcome"], &"leader", "con 1 ayudante y cap 2 el 3o es tuyo")
+	assert_ne(int(d.sim[2]["helper"]), -1, "con 1 ayudante y cap 3 los 3 primeros son suyos")
 
 
 func test_goteras_make_some_flee_and_repair_stops_it() -> void:
@@ -107,9 +107,9 @@ func test_report_income_typical_day() -> void:
 	var d: GymDay = GymDay.open(db, p, &"manana")
 	var r: Dictionary = d.report(db, p.gym)
 	assert_eq(r["arrived"], 3)
-	assert_eq(r["fees"], 180)
-	assert_eq(r["sponsor"], 75)
-	assert_eq(r["income"], 255)
+	assert_eq(r["fees"], 165)
+	assert_eq(r["sponsor"], 25)
+	assert_eq(r["income"], 190)
 
 
 func test_elegido_visit_goes_last_and_only_once() -> void:
@@ -157,7 +157,7 @@ func test_sim_lines_format() -> void:
 	var d: GymDay = GymDay.open(db, p, &"manana")
 	var lines: Array[Dictionary] = d.sim_lines(db, p.gym)
 	assert_eq(lines.size(), d.arrivals.size())
-	assert_eq(lines[2]["key"], &"ui_gym_resumen_sin_ayudante")
+	assert_true([&"ui_gym_resumen_defendio", &"ui_gym_resumen_paso"].has(lines[2]["key"]), "cap 3: los 3 pasan por el ayudante")
 	assert_true([&"ui_gym_resumen_defendio", &"ui_gym_resumen_paso"].has(lines[0]["key"]))
 	assert_ne(lines[0]["vars"]["helper"], "")
 	var texts: Dictionary = db.dialogue(&"gym_es")

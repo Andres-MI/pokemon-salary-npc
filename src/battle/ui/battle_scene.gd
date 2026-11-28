@@ -1,7 +1,7 @@
 class_name BattleScene
 extends Control
 ## Escena de combate: reproduce los eventos del BattleEngine, recoge acciones y aplica el resultado.
-## args (SceneRouter): {"mode":"wild","zone":id,"slot":id} | {"mode":"rental","n":i} | {"mode":"trainer","trainer_id":id,"picked":[idx]} | {"engine": BattleEngine}
+## args (SceneRouter): {"mode":"wild","zone":id,"slot":id} | {"mode":"rental","n":i} | {"mode":"gym","n":i} (cola del lider) | {"mode":"trainer","trainer_id":id,"picked":[idx]} | {"engine": BattleEngine}
 
 signal battle_finished(outcome: int)
 signal _advance
@@ -95,6 +95,13 @@ func _make_engine(args: Dictionary) -> BattleEngine:
 		var app: Dictionary = GameState.mc_app_of(StringName(args.get("visit", "")))
 		_mc_arch = StringName(app.get("archetype", ""))
 		return BattleFactory.mc(db, pl.mc, app, pl.party, BattleFactory.pick_team(pl.party, idxs_mc, limit), pl.bag, limit, _rng)
+	if String(args.get("mode", "")) == "gym":
+		var gd: GymDay = GameState.current_gym_day()
+		if gd != null and int(args.get("n", -1)) >= 0 and int(args.get("n", -1)) < gd.leader_queue.size():
+			var entry: Dictionary = gd.leader_queue[int(args["n"])]
+			if entry["kind"] == &"mc":
+				_mc_arch = StringName(entry["profile"])
+			return BattleFactory.gym(db, pl, gd, int(args["n"]), _rng)
 	if String(args.get("mode", "")) == "rental" and GameState.shift != null:
 		return BattleFactory.rental(db, db.exam(), GameState.shift.aspirants[int(args.get("n", 0))], pl.party, _rng)
 	return BattleFactory.wild(db, StringName(args.get("zone", "")), pl.party, pl.bag, _rng, StringName(args.get("slot", "")))
@@ -255,7 +262,7 @@ func _apply_backdrop(args: Dictionary) -> void:
 	var outdoor: bool = true
 	var map_id: StringName = GameState.world.map_id if GameState.world != null else &""
 	if map_id != &"" and MapData.map_exists(map_id):
-		var m: MapData = MapData.load_map(map_id)
+		var m: MapData = MapData.load_map(map_id, GameState.gym_map_patches(map_id))
 		map_bg = m.battle_bg
 		outdoor = m.outdoor
 	backdrop_id = BattleBackdrop.resolve(String(args.get("bg", "")), map_bg, outdoor, eng == null or eng.state.is_wild)
@@ -650,12 +657,16 @@ func _finish() -> void:
 	var delta: int = int(result.get("money_delta", 0))
 	match st.outcome:
 		BattleState.Outcome.WIN:
-			if st.rental:
+			if st.gym_n >= 0:
+				await _say(UIKit.text("ui_gym_combate_gana"))
+			elif st.rental:
 				await _say(UIKit.msg("battle_won_rental"))
 			elif not st.is_wild:
 				await _say(UIKit.msg("battle_won_prize", {"money": delta}))
 		BattleState.Outcome.LOSE:
-			if st.rental:
+			if st.gym_n >= 0:
+				await _say(UIKit.text("ui_gym_combate_pierde"))
+			elif st.rental:
 				await _say(UIKit.msg("battle_lost_rental"))
 			else:
 				await _say(UIKit.msg("battle_lost_wild" if st.is_wild else "battle_lost_fine", {"money": -delta}))

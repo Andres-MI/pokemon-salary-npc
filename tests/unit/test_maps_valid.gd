@@ -75,6 +75,9 @@ func _script_cmds_ok(m: MapData, script_name: String, where: String, table: Dict
 		var shift_id: String = script_name.trim_prefix(ExamNpcScript.PREFIX)
 		assert_eq(shift_id, String(DataDB.data.exam().get("shift_id", "")), "%s: turno de examen existente" % where)
 		return
+	if GymScript.is_gym(script_name):  # los genera GymScript (ver test_gym_script)
+		assert_true([GymScript.DESK, GymScript.SIGN].has(script_name) or script_name.begins_with("gym:helper:"), "%s: script del gimnasio '%s'" % [where, script_name])
+		return
 	assert_true(m.scripts.has(script_name), "%s: script inexistente '%s'" % [where, script_name])
 	var cmds: Array = m.scripts.get(script_name, [])
 	var labels: Array[String] = []

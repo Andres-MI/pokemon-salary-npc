@@ -23,6 +23,7 @@ var signs: Array[Dictionary] = []
 var items: Array[Dictionary] = []
 var triggers: Array[Dictionary] = []
 var scripts: Dictionary = {}
+var gym_spots: Dictionary = {}  # solo el gimnasio: desk, leader, challenger, door, helpers[], wait[] (casillas [x, y])
 
 var _layers: Dictionary = {}  # StringName -> Array[String]
 var _solid: PackedByteArray = PackedByteArray()
@@ -52,15 +53,19 @@ static func map_ids() -> Array[String]:
 	return out
 
 
-## Carga data/maps/<id>.json. Si no existe devuelve un MapData con errors.
-static func load_map(map_id: StringName) -> MapData:
+## Carga data/maps/<id>.json (con los `patches` de MapPatch encima, p. ej. mejoras del gimnasio).
+## Si no existe devuelve un MapData con errors.
+static func load_map(map_id: StringName, patches: Array[Dictionary] = []) -> MapData:
 	var row: Variant = GameData.read_json("%s%s.json" % [MAPS_ROOT, map_id])
 	if not (row is Dictionary):
 		var m := MapData.new()
 		m.id = map_id
 		m.errors.append("mapa no encontrado o JSON invalido: %s" % map_id)
 		return m
-	return parse(row as Dictionary, load_legend())
+	var d: Dictionary = row as Dictionary
+	if not patches.is_empty():
+		d = MapPatch.apply(d, patches)
+	return parse(d, load_legend())
 
 
 static func parse(d: Dictionary, legend_value: Dictionary) -> MapData:
@@ -105,6 +110,7 @@ static func parse(d: Dictionary, legend_value: Dictionary) -> MapData:
 	m.items = m._dicts(d.get("items", []))
 	m.triggers = m._dicts(d.get("triggers", []))
 	m.scripts = d.get("scripts", {})
+	m.gym_spots = d.get("gym_spots", {})
 	m._validate_entities()
 	return m
 
@@ -190,6 +196,19 @@ static func _cell_of(a: Variant) -> Vector2i:
 
 static func cell_of(a: Variant) -> Vector2i:
 	return _cell_of(a)
+
+
+## Casilla de un punto del gimnasio (`desk`, `leader`, `challenger`, `door`) o (-9999, -9999).
+func spot(key: String) -> Vector2i:
+	return _cell_of(gym_spots.get(key, []))
+
+
+## Casillas de una lista de puntos (`helpers`, `wait`).
+func spots(key: String) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for c: Variant in gym_spots.get(key, []):
+		out.append(_cell_of(c))
+	return out
 
 
 func _compute_cells() -> void:
