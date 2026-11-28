@@ -116,32 +116,7 @@
    "facing": "down"
   }
  ],
- "npcs": [
-  {
-   "id": "elegido",
-   "sprite": "red_normal",
-   "at": [
-    10,
-    6
-   ],
-   "facing": "down",
-   "behavior": "still",
-   "talk": "dlg_elegido_post",
-   "hide_if_flag": "elegido_met"
-  },
-  {
-   "id": "elegido_post",
-   "sprite": "red_normal",
-   "at": [
-    12,
-    6
-   ],
-   "facing": "down",
-   "behavior": "still",
-   "talk": "dlg_elegido_post",
-   "show_if_flag": "elegido_met"
-  }
- ],
+ "npcs": [],
  "trainers": [
   {
    "id": "t_ruta3_1",
@@ -250,66 +225,6 @@
    "qty": 1
   }
  ],
- "triggers": [
-  {
-   "rect": [
-    2,
-    9,
-    18,
-    1
-   ],
-   "script": "elegido_intro",
-   "if_not_flag": "elegido_met"
-  }
- ],
- "scripts": {
-  "elegido_intro": [
-   {
-    "cmd": "say",
-    "text": "dlg_elegido_pre",
-    "who": "elegido"
-   },
-   {
-    "cmd": "battle",
-    "trainer": "elegido_prueba",
-    "id": "elegido",
-    "kind": "elegido"
-   },
-   {
-    "cmd": "if_lost",
-    "goto": "perdio"
-   },
-   {
-    "cmd": "say",
-    "text": "dlg_elegido_derrota",
-    "who": "elegido"
-   },
-   {
-    "cmd": "goto",
-    "goto": "fin"
-   },
-   {
-    "cmd": "label",
-    "name": "perdio"
-   },
-   {
-    "cmd": "say",
-    "text": "dlg_elegido_victoria",
-    "who": "elegido"
-   },
-   {
-    "cmd": "label",
-    "name": "fin"
-   },
-   {
-    "cmd": "set_flag",
-    "flag": "elegido_met"
-   },
-   {
-    "cmd": "move",
-    "who": "elegido",
-    "path": "RR"
-   }
-  ]
- }
+ "triggers": [],
+ "scripts": {}
 }

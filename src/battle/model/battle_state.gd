@@ -16,6 +16,7 @@ var leveled_up: Array[PokemonInstance] = []  # candidatos a evolucion tras el co
 var trainer_id: StringName = &""
 var prize_money: int = 0
 var fine_pct: int = 0
+var mc_app: StringName = &""  # visit_id si es un combate contra Elegido/MC
 var rental: bool = false  # combate de alquiler (turno de funcionario): sin exp, sin dinero, sin capturas
 
 

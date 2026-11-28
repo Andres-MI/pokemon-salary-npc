@@ -3,7 +3,7 @@
 Los Elegidos (y otros MC) son **minibosses**: a veces pierdes, pero siempre se les puede ganar.
 
 ## Reglas de dificultad
-1. **Nivel relativo a ti**: nivel medio de tu equipo + 2..5, con tope. El nº de medallas
+1. **Nivel relativo a ti**: nivel medio de tu equipo + 1..2 (ajustado por simulación, ver `tools/sim/RESULTS.md`), con tope. El nº de medallas
    (1-7, ganadas fuera de escena) solo decide dónde cae dentro de esa banda.
 2. **Equipo**: tu límite de equipo, o como mucho +1.
 3. **Debilidad explotable** por arquetipo:

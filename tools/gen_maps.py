@@ -316,14 +316,15 @@ def casa():
         'name_es': 'Casa', 'outdoor': False,
         'warps': [{'at': [x, 8], 'to': 'pueblo', 'to_at': [6, 9], 'facing': 'down'} for x in (3, 4, 5)],
         'npcs': [npc('madre', 'mom', (4, 4), 'down', talk='', script='madre')],
-        'signs': [{'at': [6, 2], 'text': 'dlg_cartel_casa'}] + [{'at': [x, y], 'script': 'cama'} for x in (1, 2) for y in (4, 5)],
+        'signs': [{'at': [6, 2], 'script': 'tv'}] + [{'at': [x, y], 'script': 'cama'} for x in (1, 2) for y in (4, 5)],
         'triggers': [{'rect': [3, 7, 3, 1], 'script': 'madre', 'if_not_flag': 'got_start_kit'}],
         'scripts': {'madre': [
             {'cmd': 'if_flag', 'flag': 'got_start_kit', 'goto': 'vuelta'},
             say('dlg_madre_inicio', 'madre'), {'cmd': 'start_kit'}, {'cmd': 'set_flag', 'flag': 'got_start_kit'},
             {'cmd': 'goto', 'goto': 'fin'},
-            {'cmd': 'label', 'name': 'vuelta'}, say('dlg_madre_vuelta', 'madre'),
+            {'cmd': 'label', 'name': 'vuelta'}, say('dlg_madre_vuelta', 'madre'), {'cmd': 'mc_say', 'kind': 'mother'},
             {'cmd': 'label', 'name': 'fin'}],
+            'tv': [{'cmd': 'mc_say', 'kind': 'news'}],
             'cama': [{'cmd': 'ask', 'text': 'dlg_cama_confirmar', 'yes': 'dormir', 'no': 'fin'},
                      {'cmd': 'label', 'name': 'dormir'}, {'cmd': 'sleep'}, {'cmd': 'label', 'name': 'fin'}]}})
 
@@ -336,9 +337,10 @@ def centro():
         'warps': [{'at': [x, 8], 'to': 'pueblo', 'to_at': [7, 17], 'facing': 'down'} for x in (6, 7, 8)],
         'npcs': [npc('enfermera', 'nurse', (7, 2), 'down', script='enfermera'),
                  npc('espera', 'old_man_1', (10, 6), 'left', talk='dlg_centro_espera', behavior='look_around')],
-        'signs': [{'at': [11, 2], 'script': 'pc'}],
+        'signs': [{'at': [11, 2], 'script': 'pc'}, {'at': [12, 1], 'script': 'pokenews_board'}, {'at': [13, 1], 'script': 'pokenews_board'}],
         'scripts': {
             'pc': [{'cmd': 'pc'}],
+            'pokenews_board': [{'cmd': 'mc_board'}],
             'enfermera': [
                 say('dlg_enfermera_saludo', 'enfermera'),
                 {'cmd': 'ask', 'text': 'dlg_enfermera_cobro', 'yes': 'curar', 'no': 'adios'},
@@ -494,7 +496,7 @@ def pueblo():
                   {'at': [14, 0], 'to': 'ruta3', 'to_at': [10, 38], 'facing': 'up'}],
         'npcs': [npc('sindicalista', 'gym_guy', (13, 13), 'up', script='sindicalista', behavior='look_around'),
                  npc('agente', 'policeman', (14, 1), 'down', script='agente', hide_if_flag='free_movement'),
-                 npc('anciano', 'old_man_2', (21, 20), 'down', talk='dlg_anciano', behavior='look_around'),
+                 npc('anciano', 'old_man_2', (21, 20), 'down', script='anciano', behavior='look_around'),
                  npc('nino', 'little_boy', (20, 18), 'up', talk='dlg_nino'),
                  npc('agente_inmo', 'gentleman', (28, 16), 'left', script='inmo')],
         'signs': [{'at': [13, 18], 'text': 'dlg_cartel_pueblo'}, {'at': [23, 9], 'text': 'dlg_cartel_ayuntamiento'},
@@ -508,7 +510,9 @@ def pueblo():
                 say('dlg_sindicalista', 'sindicalista'), {'cmd': 'set_flag', 'flag': 'met_union'},
                 {'cmd': 'goto', 'goto': 'fin'},
                 {'cmd': 'label', 'name': 'despues'}, say('dlg_sindicalista_despues', 'sindicalista'),
+                {'cmd': 'mc_say', 'kind': 'rumor'},
                 {'cmd': 'label', 'name': 'fin'}],
+            'anciano': [say('dlg_anciano', 'anciano'), {'cmd': 'mc_say', 'kind': 'rumor'}],
             'agente': [
                 {'cmd': 'if_flag', 'flag': 'free_movement', 'goto': 'fin'},
                 {'cmd': 'if_flag', 'flag': 'met_union', 'goto': 'licencia'},
@@ -565,7 +569,7 @@ def ruta3():
     for _, at, _ in items: keep |= {(at[0] + dx, at[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
     for at in signs: keep |= {(at[0] + dx, at[1] + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
     for x in range(2, 20):
-        for y in range(6, 11): keep.add((x, y))   # zona del Elegido despejada
+        for y in range(6, 11): keep.add((x, y))   # zona del puente despejada (el Elegido/MC la ocupa segun la agenda: data/elegidos/schedule.json)
     rnd = random.Random(11)
     placed = 0
     for _ in range(600):
@@ -590,27 +594,16 @@ def ruta3():
     for tid, sp, at, f, s in trainers: assert any((at[0] + dx, at[1] + dy) in reach for dx, dy in vec.values()), tid
     for _, at, _ in items: assert at in reach or any((at[0] + dx, at[1] + dy) in reach for dx, dy in vec.values()), at
     assert (10, 2) in reach or (10, 3) in reach
-    elegido = [
-        say('dlg_elegido_pre', 'elegido'),
-        {'cmd': 'battle', 'trainer': 'elegido_prueba', 'id': 'elegido', 'kind': 'elegido'},
-        {'cmd': 'if_lost', 'goto': 'perdio'},
-        say('dlg_elegido_derrota', 'elegido'), {'cmd': 'goto', 'goto': 'fin'},
-        {'cmd': 'label', 'name': 'perdio'}, say('dlg_elegido_victoria', 'elegido'),
-        {'cmd': 'label', 'name': 'fin'},
-        {'cmd': 'set_flag', 'flag': 'elegido_met'}, {'cmd': 'move', 'who': 'elegido', 'path': 'RR'}]
     save('ruta3', m, {
         'name_es': 'Ruta 3', 'encounter_zone': 'ruta3_prueba', 'outdoor': True,
         'warps': [{'at': [10, 39], 'to': 'pueblo', 'to_at': [14, 1], 'facing': 'down'},
                   {'at': [11, 39], 'to': 'pueblo', 'to_at': [14, 1], 'facing': 'down'}],
-        'npcs': [npc('elegido', 'red_normal', (10, 6), 'down', talk='dlg_elegido_post', hide_if_flag='elegido_met'),
-                 npc('elegido_post', 'red_normal', (12, 6), 'down', talk='dlg_elegido_post', show_if_flag='elegido_met')],
         'trainers': [{'id': tid, 'trainer': tid, 'sprite': sp, 'at': list(at), 'facing': f, 'sight': s,
                       'before': 'dlg_%s_pre' % tid, 'defeat': 'dlg_%s_derrota' % tid,
                       'after': 'dlg_%s_post' % tid} for tid, sp, at, f, s in trainers],
         'signs': [{'at': [12, 37], 'text': 'dlg_cartel_ruta3'}] + [{'at': [x, 2], 'text': 'dlg_fin_prototipo'} for x in (9, 10, 11)],
         'items': [{'id': i, 'at': list(at), 'item': it, 'qty': 1} for i, at, it in items],
-        'triggers': [{'rect': [2, 9, 18, 1], 'script': 'elegido_intro', 'if_not_flag': 'elegido_met'}],
-        'scripts': {'elegido_intro': elegido}})
+        })
 
 
 casa(); centro(); tienda(); ayuntamiento(); sala(); almazara(); pueblo(); ruta3()

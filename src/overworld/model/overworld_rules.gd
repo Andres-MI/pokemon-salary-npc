@@ -7,6 +7,8 @@ extends RefCounted
 ## Aplica el resultado de un combate de un comando `battle` {id, kind} y devuelve el cambio de reputacion.
 ## kind "trainer" (defecto): ganar = flag defeated:<id> y +rep una sola vez.
 ## kind "elegido": ganar = +rep y flag elegido_beaten; perder = +rep menor (una vez). En ambos casos elegido_met.
+## kind "mc" (Elegido/MC de la agenda, fase 4): sin flag de derrotado ni reputacion aqui (la visita y la reputacion
+## las lleva McSimulation.record_visit al acabar el combate); solo deja `elegido_met` como "ya lo conoces".
 ## Perder contra un entrenador NO lo marca derrotado.
 static func apply_battle_result(player: PlayerState, cmd: Dictionary, won: bool, cfg: Dictionary) -> int:
 	var w: WorldState = player.world
@@ -14,6 +16,9 @@ static func apply_battle_result(player: PlayerState, cmd: Dictionary, won: bool,
 	var kind: String = String(cmd.get("kind", "trainer"))
 	var reps: Dictionary = cfg.get("reputation", {})
 	var delta: int = 0
+	if kind == "mc":
+		w.set_flag("elegido_met")
+		return 0
 	if won:
 		var flag: String = WorldState.defeated_flag(id)
 		if not w.has_flag(flag):

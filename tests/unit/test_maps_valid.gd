@@ -85,7 +85,7 @@ func _script_cmds_ok(m: MapData, script_name: String, where: String, table: Dict
 		var cmd: String = String(c.get("cmd", ""))
 		assert_true(["say", "ask", "move", "face", "wait", "battle", "set_flag", "if_flag", "if_won", "if_lost", "goto", "label",
 			"give_item", "money", "reputation", "heal", "shop", "pc", "warp", "hide", "start_kit", "alert", "approach",
-			"if_money", "if_period", "rent_info", "rent", "sleep"].has(cmd),
+			"if_money", "if_period", "rent_info", "rent", "sleep", "mc_say", "mc_board"].has(cmd),
 			"%s/%s: comando desconocido '%s'" % [m.id, script_name, cmd])
 		if c.has("text"):
 			_check_text(table, String(c["text"]), "%s/%s" % [m.id, script_name])

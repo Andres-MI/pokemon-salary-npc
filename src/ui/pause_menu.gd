@@ -13,6 +13,7 @@ var box: VBoxContainer
 var info_panel: PanelContainer
 var date_label: Label
 var money_label: Label
+var elegido_label: Label
 var savings: SavingsBar
 var is_open: bool = false
 var busy: bool = false
@@ -41,6 +42,7 @@ func _ready() -> void:
 	box.add_child(UIKit.label("Menú", UITheme.FONT_TITLE, UITheme.FOCUS))
 	_add("Pokémon", func() -> void: _goto(&"team_view"))
 	_add("Mochila", func() -> void: _goto(&"bag"))
+	_add(UIKit.text("ui_mc_pausa_entrada"), _open_board)
 	_add("Guardar", _save)
 	_add("Opciones de prueba", func() -> void: _goto(&"debug_options"))
 	_add("Salir al título", _exit_to_title)
@@ -64,6 +66,8 @@ func _build_info() -> void:
 	v.add_child(money_label)
 	savings = SavingsBar.new()
 	v.add_child(savings)
+	elegido_label = UIKit.label("", UITheme.FONT_SMALL, UITheme.TEXT_DIM, true)
+	v.add_child(elegido_label)
 	GameState.money_changed.connect(func(_m: int) -> void: refresh_info())
 	GameState.slot_changed.connect(func(_s: StringName) -> void: refresh_info())
 	GameState.day_changed.connect(func(_d: int) -> void: refresh_info())
@@ -73,6 +77,7 @@ func refresh_info() -> void:
 	date_label.text = GameState.date_text()
 	money_label.text = "%d ₽" % GameState.player.money
 	savings.refresh()
+	elegido_label.text = McBoard.status_line()
 
 
 func _add(text: String, cb: Callable) -> Button:
@@ -96,6 +101,18 @@ func close() -> void:
 	is_open = false
 	visible = false
 	closed.emit()
+
+
+## Tablon Pokenews desde la pausa (Actual / Historial).
+func _open_board() -> void:
+	if busy:
+		return
+	busy = true
+	var o := McBoard.new()
+	o.open(self)
+	await o.closed
+	busy = false
+	UIKit.focus_first(box)
 
 
 func _goto(scene: StringName) -> void:

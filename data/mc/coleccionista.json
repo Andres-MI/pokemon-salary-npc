@@ -1,0 +1,39 @@
+{
+ "id": "coleccionista",
+ "name_es": "Coleccionista",
+ "weight": 2,
+ "classic": false,
+ "sprites": [
+  "bug_catcher",
+  "cooltrainer_f"
+ ],
+ "names_key": "coleccionista",
+ "weakness": "attrition",
+ "ai": {
+  "base": "typical_player",
+  "heal_below": 0.0,
+  "items": {}
+ },
+ "team": {
+  "size": "limit",
+  "size_plus_from_medals": 1,
+  "level_mod": 0
+ },
+ "pool": {
+  "filters": [
+   {
+    "max_bst": 400
+   }
+  ],
+  "distinct_types": true,
+  "prefer": []
+ },
+ "prize_mult": 1.0,
+ "exam_skill": 0.5,
+ "dlg": {
+  "pre": "dlg_mc_coleccionista_pre",
+  "win": "dlg_mc_coleccionista_derrota",
+  "lose": "dlg_mc_coleccionista_victoria",
+  "post": "dlg_mc_coleccionista_post"
+ }
+}

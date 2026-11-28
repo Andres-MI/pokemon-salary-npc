@@ -2,7 +2,7 @@ class_name SaveCodec
 extends RefCounted
 ## Formato del guardado (puro): version, migraciones y validacion. Sin E/S.
 
-const VERSION := 2
+const VERSION := 3
 
 
 static func encode(player: PlayerState, saved_at: int = 0) -> Dictionary:
@@ -24,9 +24,25 @@ static func migrate(d: Dictionary, cfg_calendar: Dictionary = {}) -> Dictionary:
 					pl["ledger"] = {"day": day, "entries": []}
 					pl["rent"] = {}
 					pl["counters"] = {}
+			2:  # v2 -> v3: Elegidos por ciclos; un elegido_beaten previo cuenta como victoria del ciclo 0 (sin repetir el +8)
+				var pl2: Variant = out.get("player")
+				if pl2 is Dictionary:
+					pl2["elegidos"] = _elegidos_from_v2(pl2, int(out.get("saved_at", 0)))
 		v += 1
 		out["version"] = v
 	return out
+
+
+## Estado inicial de `elegidos` al migrar: seed derivado de saved_at y class_id.
+static func _elegidos_from_v2(pl: Dictionary, saved_at: int) -> Dictionary:
+	var e: Dictionary = {"seed": McSimulation.derive_seed(saved_at, String(pl.get("class_id", ""))), "losses_streak": 0,
+		"visits_done": [], "results": {}, "history": [], "rep_cycle": {"cycle": 0, "gained": 0}}
+	var flags: Variant = (pl.get("world", {}) as Dictionary).get("flags", {})
+	if flags is Dictionary and (flags as Dictionary).has("elegido_beaten"):
+		e["visits_done"] = ["c0:ruta3:2"]
+		e["results"] = {"c0:ruta3:2": "win"}
+		e["rep_cycle"] = {"cycle": 0, "gained": 8}
+	return e
 
 
 ## Lista de problemas; vacia = valido.
@@ -44,7 +60,7 @@ static func validate(d: Dictionary) -> PackedStringArray:
 		errs.append("falta player")
 		return errs
 	var pd: Dictionary = p
-	for k: String in ["class_id", "gender", "money", "bag", "party", "box", "reputation", "world", "calendar", "ledger", "rent"]:
+	for k: String in ["class_id", "gender", "money", "bag", "party", "box", "reputation", "world", "calendar", "ledger", "rent", "elegidos"]:
 		if not pd.has(k):
 			errs.append("player sin %s" % k)
 	if not errs.is_empty():
@@ -53,6 +69,8 @@ static func validate(d: Dictionary) -> PackedStringArray:
 		errs.append("equipo vacio")
 	if not (pd["box"] is Array) or not (pd["bag"] is Dictionary):
 		errs.append("box/bag con tipo invalido")
+	if not (pd["elegidos"] is Dictionary):
+		errs.append("elegidos invalido")
 	if not (pd["world"] is Dictionary):
 		errs.append("world invalido")
 	else:

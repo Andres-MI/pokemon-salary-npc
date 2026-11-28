@@ -30,7 +30,7 @@ static func create(db: GameData, species_id_value: StringName, level_value: int,
 
 
 static func _roll_gender(sp: Dictionary, rng: RandomNumberGenerator) -> StringName:
-	var ratio: Dictionary = sp.get("gender_ratio", {})
+	var ratio: Dictionary = sp["gender_ratio"] if sp.get("gender_ratio") is Dictionary else {}  # sin genero: null
 	var m: float = float(ratio.get("m", 0.0))
 	var f: float = float(ratio.get("f", 0.0))
 	if m + f <= 0.0:

@@ -167,7 +167,7 @@
    ],
    "facing": "down",
    "behavior": "look_around",
-   "talk": "dlg_anciano"
+   "script": "anciano"
   },
   {
    "id": "nino",
@@ -370,8 +370,23 @@
     "who": "sindicalista"
    },
    {
+    "cmd": "mc_say",
+    "kind": "rumor"
+   },
+   {
     "cmd": "label",
     "name": "fin"
+   }
+  ],
+  "anciano": [
+   {
+    "cmd": "say",
+    "text": "dlg_anciano",
+    "who": "anciano"
+   },
+   {
+    "cmd": "mc_say",
+    "kind": "rumor"
    }
   ],
   "agente": [

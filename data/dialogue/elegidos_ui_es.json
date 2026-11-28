@@ -1,0 +1,59 @@
+{
+  "_notas": [
+    "Textos de la UI de Elegidos/MC (tablon Pokenews, pausa, resumen al dormir). Los ids de narrativa viven en elegidos_es.json."
+  ],
+  "ui_mc_tab_actual": [
+    "Actual"
+  ],
+  "ui_mc_tab_historial": [
+    "Historial"
+  ],
+  "ui_mc_volver": [
+    "Volver"
+  ],
+  "ui_mc_proxima": [
+    "Próxima visita: {place}, día {day}/21 ({name})."
+  ],
+  "ui_mc_proxima_ninguna": [
+    "Sin más visitas conocidas por ahora."
+  ],
+  "ui_mc_ultima": [
+    "Última noticia:"
+  ],
+  "ui_mc_lugar_ruta3": [
+    "Ruta 3"
+  ],
+  "ui_mc_lugar_ayto": [
+    "Ayuntamiento"
+  ],
+  "ui_mc_res_win": [
+    "ganado"
+  ],
+  "ui_mc_res_loss": [
+    "perdido"
+  ],
+  "ui_mc_res_missed": [
+    "no te cruzaste"
+  ],
+  "ui_mc_visita": [
+    "  {place}, día {day}: {result}"
+  ],
+  "ui_mc_victorias": [
+    "  Victorias tuyas: {wins}"
+  ],
+  "ui_mc_coronado": [
+    "Coronado el día {day}."
+  ],
+  "ui_pausa_campeon": [
+    "Elegido: Campeón - día {day}/21"
+  ],
+  "ui_mc_pausa_entrada": [
+    "Elegidos"
+  ],
+  "ui_mc_resumen_titulo": [
+    "Pokénews"
+  ],
+  "ui_mc_resumen_perdida": [
+    "No te cruzaste con {name}."
+  ]
+}

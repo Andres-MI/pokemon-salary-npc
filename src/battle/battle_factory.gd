@@ -118,8 +118,7 @@ static func trainer(db: GameData, trainer_id: StringName, full_party: Array[Poke
 	enemy.trainer_name = String(row.get("name_es", ""))
 	var prize_level: int = level if range_lv.size() < 2 else level_sum / maxi(1, count)
 	state.prize_money = int(row.get("prize_per_level", 0)) * prize_level
-	var ai: BattleAI = TrainerAI.new() if String(row.get("ai", "")) == "typical_player" else WildAI.new()
-	return _engine(db, state, rng, ai)
+	return _engine(db, state, rng, BattleAIFactory.make(StringName(row.get("ai", ""))))
 
 
 ## Nivel del equipo de alquiler: clamp(round(nivel medio del equipo), min, max); equipo vacio -> min.
@@ -147,6 +146,15 @@ static func rental(db: GameData, cfg_exam: Dictionary, aspirant: Dictionary, pla
 	for id: Variant in row.get("team", []):
 		mine.append(PokemonInstance.create(db, StringName(id), level, rng))
 	_player_side(state, mine, {})
+	var mc_app: Dictionary = aspirant.get("mc_app", {})
+	if not mc_app.is_empty():  # Elegido del calendario: nivel L + level_delta del examen, equipo del arquetipo
+		var ecfg: Dictionary = cfg_exam.get("elegido", {})
+		var enemy_mc: BattleSide = mc_enemy_side(db, db.mc(StringName(mc_app["archetype"])), {"m": int(mc_app.get("m", 1)),
+			"base_level": level + int(ecfg.get("level_delta", 2)), "avg": level, "limit": int(ecfg.get("team_size", 3)),
+			"name": String(aspirant.get("name", mc_app.get("name", "")))}, rng)
+		state.sides[BattleState.ENEMY] = enemy_mc
+		state.mc_app = StringName(mc_app.get("visit_id", ""))
+		return _engine(db, state, rng, mc_ai(db, StringName(mc_app["archetype"])))
 	var elegido: bool = bool(aspirant.get("elegido", false))
 	var acfg: Dictionary = cfg_exam.get("elegido" if elegido else "aspirant", {})
 	var delta: Array = [int(acfg["level_delta"]), int(acfg["level_delta"])] if acfg.get("level_delta") is float or acfg.get("level_delta") is int \
@@ -163,3 +171,55 @@ static func rental(db: GameData, cfg_exam: Dictionary, aspirant: Dictionary, pla
 		enemy.party.append(PokemonInstance.create(db, StringName(pool[i]), lv, rng))
 	enemy.trainer_name = String(aspirant.get("name", ""))
 	return _engine(db, state, rng, WildAI.new())
+
+
+## IA del arquetipo (data/mc ai: base + params).
+static func mc_ai(db: GameData, archetype: StringName) -> BattleAI:
+	var ai_cfg: Dictionary = db.mc(archetype).get("ai", {})
+	return BattleAIFactory.make(StringName(ai_cfg.get("base", "typical_player")), ai_cfg)
+
+
+## Bando rival de un Elegido/MC (compartido por el juego, el alquiler y el simulador de balance).
+## p = {m: medallas, base_level: B, avg: media del jugador, limit: limite de equipo, name}.
+static func mc_enemy_side(db: GameData, arch: Dictionary, p: Dictionary, rng: RandomNumberGenerator) -> BattleSide:
+	var cfg: Dictionary = db.elegidos_cfg()
+	var team_rule: Dictionary = arch.get("team", {})
+	var size: int = DifficultyModel.team_size(team_rule, int(p["limit"]), int(p["m"]))
+	var lv: int = DifficultyModel.mon_level(cfg, int(p["base_level"]), int(team_rule.get("level_mod", 0)), int(p["avg"]))
+	var side := BattleSide.new()
+	side.party = McTeamBuilder.instantiate(db, McTeamBuilder.build(db, arch.get("pool", {}), size, lv, rng), rng)
+	side.active = 0
+	for item_id: Variant in arch.get("ai", {}).get("items", {}):
+		side.bag[String(item_id)] = int(arch["ai"]["items"][item_id])
+	side.trainer_name = String(p.get("name", ""))
+	return side
+
+
+## Nivel medio del bando (para el premio).
+static func side_avg_level(side: BattleSide) -> int:
+	var sum: int = 0
+	for m: PokemonInstance in side.party:
+		sum += m.level
+	return sum / maxi(1, side.party.size())
+
+
+## Combate contra un Elegido/MC en el mapa. `app` = visita (McSimulation.appearance_at). El equipo sale de
+## McSimulation.team_rng (reintentar = mismo equipo); `rng` solo para el motor.
+static func mc(db: GameData, s: McState, app: Dictionary, full_party: Array[PokemonInstance], picked: Array[PokemonInstance],
+		bag: Dictionary, team_limit: int, rng: RandomNumberGenerator) -> BattleEngine:
+	var arch_id := StringName(app["archetype"])
+	var arch: Dictionary = db.mc(arch_id)
+	var cfg: Dictionary = db.elegidos_cfg()
+	var avg: int = DifficultyModel.average_level(DifficultyModel.able_levels(full_party), team_limit)
+	var base: int = DifficultyModel.base_level(cfg, avg, int(app["m"]), s.losses_streak)
+	var state := BattleState.new()
+	state.is_wild = false
+	state.trainer_id = &"mc"
+	state.mc_app = StringName(app["visit_id"])
+	state.fine_pct = int(cfg.get("fine_pct", 25))
+	_player_side(state, picked, bag)
+	var side: BattleSide = mc_enemy_side(db, arch, {"m": int(app["m"]), "base_level": base, "avg": avg, "limit": team_limit,
+		"name": String(app.get("name", ""))}, McSimulation.team_rng(s, app))
+	state.sides[BattleState.ENEMY] = side
+	state.prize_money = DifficultyModel.prize(cfg, side_avg_level(side), float(arch.get("prize_mult", 1.0)))
+	return _engine(db, state, rng, mc_ai(db, arch_id))
