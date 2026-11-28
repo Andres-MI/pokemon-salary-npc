@@ -1,0 +1,46 @@
+{
+ "id": "monotematico",
+ "name_es": "Monotematico",
+ "weight": 2,
+ "classic": false,
+ "sprites": [
+  "rich_boy"
+ ],
+ "names_key": "monotematico",
+ "weakness": "type_counter",
+ "ai": {
+  "base": "typical_player",
+  "heal_below": 0.5,
+  "items": {
+   "hyper_potion": 1
+  }
+ },
+ "team": {
+  "size": 1,
+  "size_plus_from_medals": 99,
+  "level_mod": 3
+ },
+ "pool": {
+  "filters": [
+   {
+    "min_bst": 480,
+    "final_only": true
+   }
+  ],
+  "distinct_types": false,
+  "prefer": [
+   "gyarados",
+   "arcanine",
+   "gengar",
+   "alakazam"
+  ]
+ },
+ "prize_mult": 1.0,
+ "exam_skill": 0.7,
+ "dlg": {
+  "pre": "dlg_mc_monotematico_pre",
+  "win": "dlg_mc_monotematico_derrota",
+  "lose": "dlg_mc_monotematico_victoria",
+  "post": "dlg_mc_monotematico_post"
+ }
+}

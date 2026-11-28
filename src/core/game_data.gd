@@ -26,6 +26,9 @@ var _exam_loaded: bool = false
 var _buildings: Dictionary = {}
 var _buildings_loaded: bool = false
 var _rentals: Dictionary = {}
+var _mc: Dictionary = {}
+var _schedule: Dictionary = {}
+var _schedule_loaded: bool = false
 var _classes: Array = []
 var _classes_loaded: bool = false
 
@@ -59,6 +62,9 @@ static func from_dicts(d: Dictionary) -> GameData:
 	g._buildings = d.get("buildings", {})
 	g._buildings_loaded = true
 	g._rentals = d.get("rentals", {})
+	g._mc = d.get("mc", {})
+	g._schedule = d.get("schedule", {})
+	g._schedule_loaded = true
 	g._classes_loaded = true
 	return g
 
@@ -167,6 +173,44 @@ func rental(id: StringName) -> Dictionary:
 	return _rentals.get(key, {})
 
 
+## data/mc/<id>.json (arquetipo de Elegido/MC).
+func mc(id: StringName) -> Dictionary:
+	var key := String(id)
+	if not _mc.has(key) and _from_disk:
+		var row: Variant = read_json("%smc/%s.json" % [DATA_ROOT, key])
+		if row is Dictionary:
+			_mc[key] = row
+	return _mc.get(key, {})
+
+
+## Ids de arquetipos MC, orden estable.
+func mc_ids() -> Array[String]:
+	var out: Array[String] = []
+	if _from_disk:
+		for f: String in DirAccess.get_files_at(DATA_ROOT + "mc/"):
+			if f.ends_with(".json"):
+				out.append(f.trim_suffix(".json"))
+	else:
+		for k: String in _mc.keys():
+			out.append(k)
+	out.sort()
+	return out
+
+
+## data/elegidos/schedule.json (ciclo de 21 dias, visitas).
+func elegidos_schedule() -> Dictionary:
+	if not _schedule_loaded:
+		var row: Variant = read_json(DATA_ROOT + "elegidos/schedule.json")
+		_schedule = row if row is Dictionary else {}
+		_schedule_loaded = true
+	return _schedule
+
+
+## data/balance/elegidos.json (dificultad, premios, reputacion).
+func elegidos_cfg() -> Dictionary:
+	return balance(&"elegidos")
+
+
 func trainer(id: StringName) -> Dictionary:
 	var key := String(id)
 	if not _trainers.has(key) and _from_disk:
@@ -215,9 +259,10 @@ func dialogue(file: StringName) -> Dictionary:
 func world_text() -> Dictionary:
 	if _world_text.is_empty():
 		var t: Dictionary = (dialogue(&"overworld_es") as Dictionary).duplicate()
-		for k: Variant in dialogue(&"fase3_es"):
-			if not String(k).begins_with("_"):
-				t[k] = dialogue(&"fase3_es")[k]
+		for file: StringName in [&"fase3_es", &"elegidos_es"]:
+			for k: Variant in dialogue(file):
+				if not String(k).begins_with("_") and dialogue(file)[k] is Array:
+					t[k] = dialogue(file)[k]
 		_world_text = t
 	return _world_text
 

@@ -1,0 +1,25 @@
+{
+ "delta": [
+  2,
+  2,
+  3,
+  3,
+  4,
+  4,
+  5
+ ],
+ "comp_per_loss": 1,
+ "comp_max": 3,
+ "cap": 50,
+ "min_level": 3,
+ "band_max": 5,
+ "prize_per_level": 50,
+ "fine_pct": 25,
+ "reputation": {
+  "win": 4,
+  "win_first_of_cycle": 8,
+  "win_mc": 2,
+  "loss": 1,
+  "cycle_cap": 16
+ }
+}

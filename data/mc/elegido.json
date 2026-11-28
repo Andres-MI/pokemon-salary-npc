@@ -1,0 +1,66 @@
+{
+ "id": "elegido",
+ "name_es": "Elegido",
+ "weight": 3,
+ "classic": true,
+ "sprites": [
+  "red_normal",
+  "green_normal",
+  "rs_brendan",
+  "rs_may"
+ ],
+ "names_key": "elegido",
+ "weakness": "none",
+ "ai": {
+  "base": "typical_player",
+  "heal_below": 0.5,
+  "items": {
+   "hyper_potion": 1
+  }
+ },
+ "team": {
+  "size": "limit",
+  "size_plus_from_medals": 5,
+  "level_mod": 0
+ },
+ "pool": {
+  "filters": [
+   {
+    "types": [
+     "grass"
+    ],
+    "max_bst": 420
+   },
+   {
+    "types": [
+     "fire"
+    ],
+    "max_bst": 500
+   },
+   {
+    "types": [
+     "water"
+    ],
+    "max_bst": 420
+   },
+   {
+    "types": [
+     "normal",
+     "flying"
+    ],
+    "max_bst": 420
+   }
+  ],
+  "slot_per_filter": true,
+  "distinct_types": false,
+  "prefer": []
+ },
+ "prize_mult": 1.0,
+ "exam_skill": 1.0,
+ "dlg": {
+  "pre": "dlg_mc_elegido_pre",
+  "win": "dlg_mc_elegido_derrota",
+  "lose": "dlg_mc_elegido_victoria",
+  "post": "dlg_mc_elegido_post"
+ }
+}
