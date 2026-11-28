@@ -50,7 +50,7 @@ func test_v4_round_trip_keeps_gym_and_uids() -> void:
 	p.gym.team_uids = [1]
 	p.gym.upgrades = [&"goteras"]
 	p.gym.helpers = [{"uid": 1, "profile": "becario", "seed": 5, "hired_day": 2, "wage_unpaid": 100}]
-	p.gym.today = {"day": 3, "rep": 4, "avg": 9, "limit": 2, "visit": "", "leader_done": [true, false]}
+	p.gym.today = {"day": 3, "rep": 4, "avg": 9, "limit": 2, "size": 2, "visit": "", "leader_done": [true, false], "leader_won": [true, false]}
 	var d: Dictionary = SaveCodec.migrate(JSON.parse_string(JSON.stringify(SaveCodec.encode(p, 5))))
 	assert_eq(SaveCodec.validate(d).size(), 0, str(SaveCodec.validate(d)))
 	var r: PlayerState = SaveCodec.decode(d, db)

@@ -15,7 +15,7 @@ var medals_lost: int = 0  # medallas "entregadas" (el Elegido llego y el gimnasi
 var opened_day: int = -1
 var next_helper_uid: int = 1
 var history: Array[Dictionary] = []  # informes de los ultimos dias (el mas nuevo al final)
-var today: Dictionary = {}  # jornada en curso: {day, rep, avg, limit, visit, leader_done: [bool]}; {} si no hay
+var today: Dictionary = {}  # jornada en curso: {day, rep, avg, limit, size, visit, leader_done: [bool], leader_won: [bool]}; {} si no hay
 
 
 func has_upgrade(id: StringName) -> bool:
@@ -172,5 +172,9 @@ static func _clean_today(t: Dictionary) -> Dictionary:
 	var done: Array = []
 	for b: Variant in t.get("leader_done", []):
 		done.append(bool(b))
+	var won: Array = []
+	for b: Variant in t.get("leader_won", []):
+		won.append(bool(b))
 	return {"day": int(t.get("day", 0)), "rep": int(t.get("rep", 0)), "avg": int(t.get("avg", 5)),
-		"limit": int(t.get("limit", 2)), "visit": String(t.get("visit", "")), "leader_done": done}
+		"limit": int(t.get("limit", 2)), "size": int(t.get("size", 2)), "visit": String(t.get("visit", "")),
+		"leader_done": done, "leader_won": won}

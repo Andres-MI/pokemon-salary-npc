@@ -17,6 +17,7 @@ var trainer_id: StringName = &""
 var prize_money: int = 0
 var fine_pct: int = 0
 var mc_app: StringName = &""  # visit_id si es un combate contra Elegido/MC
+var gym_n: int = -1  # >= 0: combate manual de la jornada del gimnasio (indice en GymDay.leader_queue): sin premio ni multa
 var rental: bool = false  # combate de alquiler (turno de funcionario): sin exp, sin dinero, sin capturas
 
 

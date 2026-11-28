@@ -111,11 +111,13 @@ func pay(cfg_exam: Dictionary) -> int:
 
 
 ## Disponibilidad ahora mismo -> {open: bool, reason: String, text: String}. reason vacia si abierto;
-## si no: no_access, not_applied, pending, closed_day, night, done_today. text = id de dialogo.
+## si no: gym_open, no_access, not_applied, pending, closed_day, night, done_today. text = id de dialogo.
 static func availability(p: PlayerState, cfg_exam: Dictionary, cfg_cal: Dictionary, _shift_id: StringName = &"") -> Dictionary:
 	var reason: String = ""
 	var day: int = p.calendar.day_index
-	if not p.world.has_flag("free_movement"):
+	if p.gym.open:  # con tu gimnasio abierto el Ayuntamiento ya no te necesita (dlg_jefe_convalidado)
+		reason = "gym_open"
+	elif not p.world.has_flag("free_movement"):
 		reason = "no_access"
 	elif not p.world.has_flag("civil_applied"):
 		reason = "not_applied"

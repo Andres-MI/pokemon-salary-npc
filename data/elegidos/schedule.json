@@ -46,6 +46,19 @@
     15
    ],
    "mc_chance": 0.1
+  },
+  "gimnasio": {
+   "elegido": [
+    14,
+    15
+   ],
+   "mc": [
+    17
+   ],
+   "slots": [
+    "manana",
+    "tarde"
+   ]
   }
  },
  "first_cycle_archetype": "elegido"
