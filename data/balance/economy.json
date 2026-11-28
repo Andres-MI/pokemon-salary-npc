@@ -1,0 +1,5 @@
+{
+  "_doc": "Meta de ahorro y alquiler (fase 3). Los importes del edificio salen de data/buildings.json.",
+  "goals": [{"id": "almazara", "building": "almazara", "until_flag": "gym_rented"}],
+  "rent_unpaid": {"reputation": 0}
+}

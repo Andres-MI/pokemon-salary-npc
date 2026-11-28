@@ -59,3 +59,11 @@ func test_errors_uneven_rows_unknown_char_bad_warp() -> void:
 func test_stamp_out_of_map_is_error() -> void:
 	var m: MapData = MapData.parse({"id": "x", "fill": ",", "layers": {"ground": ["..."], "over": ["..T"]}}, MapFixtures.LEGEND)
 	assert_gt(m.errors.size(), 0)
+
+
+func test_warp_open_by_flag() -> void:
+	var w := WorldState.new()
+	assert_true(MapData.warp_open({"at": [1, 1]}, w))
+	assert_false(MapData.warp_open({"if_flag": "f", "locked_text": "x"}, w))
+	w.set_flag("f")
+	assert_true(MapData.warp_open({"if_flag": "f"}, w))

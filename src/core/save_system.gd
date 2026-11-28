@@ -61,7 +61,7 @@ func _read() -> Dictionary:
 	if not (parsed is Dictionary):
 		last_error = "guardado corrupto"
 		return {}
-	var d: Dictionary = SaveCodec.migrate(parsed)
+	var d: Dictionary = SaveCodec.migrate(parsed, DataDB.balance(&"calendar"))
 	var errs: PackedStringArray = SaveCodec.validate(d)
 	if not errs.is_empty():
 		last_error = "guardado no valido: %s" % ", ".join(errs)

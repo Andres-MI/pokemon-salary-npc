@@ -25,6 +25,9 @@ func _build() -> void:
 	list.add_child(UIKit.button("+1000 dinero", _add_money.bind(1000)))
 	list.add_child(UIKit.button("+5 %s" % _item_name(ball), _add_item.bind(ball, 5)))
 	list.add_child(UIKit.button("+5 %s" % _item_name(heal), _add_item.bind(heal, 5)))
+	list.add_child(UIKit.button("+1 franja", _next_slot))
+	list.add_child(UIKit.button("Dormir ya", _sleep_now))
+	list.add_child(UIKit.button("Desbloquear funcionario", _unlock_civil))
 	list.add_child(UIKit.button("Curar equipo gratis", _heal))
 	list.add_child(UIKit.button("+5 niveles al primero", _level_up))
 	touch_button = UIKit.button("", _toggle_touch)
@@ -60,7 +63,7 @@ func _item_name(id: StringName) -> String:
 func _refresh() -> void:
 	_refresh_touch_button()
 	var pl: PlayerState = GameState.player
-	status.text = "Dinero %d  Rep. %d  Límite de equipo %d" % [pl.money, pl.reputation, GameState.trainer_team_limit()]
+	status.text = "Dinero %d  Rep. %d  Límite de equipo %d\n%s" % [pl.money, pl.reputation, GameState.trainer_team_limit(), GameState.date_text()]
 
 
 func _add_rep(delta: int) -> void:
@@ -70,7 +73,7 @@ func _add_rep(delta: int) -> void:
 
 
 func _add_money(delta: int) -> void:
-	GameState.add_money(delta)
+	GameState.add_money(delta, &"debug")
 	info.text = "+%d de dinero." % delta
 	_refresh()
 
@@ -78,6 +81,24 @@ func _add_money(delta: int) -> void:
 func _add_item(id: StringName, qty: int) -> void:
 	GameState.add_item(id, qty)
 	info.text = "+%d %s." % [qty, _item_name(id)]
+
+
+func _next_slot() -> void:
+	GameState.debug_next_slot()
+	info.text = "Franja: %s" % GameState.date_text()
+	_refresh()
+
+
+func _sleep_now() -> void:
+	var sm: Dictionary = GameState.debug_sleep_now()
+	info.text = "Dormido: %s -> %s (balance %+d ₽). Apareces en casa." % [sm["from_text"], sm["to_text"], int(sm["ledger"]["net"])]
+	_refresh()
+
+
+func _unlock_civil() -> void:
+	GameState.debug_unlock_civil_service()
+	info.text = "Funcionario desbloqueado: licencia y solicitud listas (turno disponible hoy)."
+	_refresh()
 
 
 func _heal() -> void:

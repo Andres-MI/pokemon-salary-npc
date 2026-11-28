@@ -31,7 +31,7 @@ static func max_affordable(money: int, price: int) -> int:
 static func buy(p: PlayerState, item_id: StringName, qty: int, price: int) -> bool:
 	if qty < 1 or qty > MAX_QTY or price < 0:
 		return false
-	if not p.add_money(-total(price, qty)):
+	if not p.add_money(-total(price, qty), &"shop", String(item_id)):
 		return false
 	p.add_item(item_id, qty)
 	return true

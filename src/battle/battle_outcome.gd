@@ -6,14 +6,16 @@ extends RefCounted
 ## Devuelve {"money_delta": int, "captured": "" | "party" | "box"}.
 static func apply(state: BattleState, player: PlayerState) -> Dictionary:
 	var result: Dictionary = {"money_delta": 0, "captured": ""}
+	if state.rental:  # alquiler: no toca dinero ni equipo
+		return result
 	match state.outcome:
 		BattleState.Outcome.WIN:
 			if not state.is_wild:
-				player.money += state.prize_money
+				player.add_money(state.prize_money, &"prize", String(state.trainer_id))
 				result["money_delta"] = state.prize_money
 		BattleState.Outcome.LOSE:
 			var fine: int = player.money * state.fine_pct / 100
-			player.money -= fine
+			player.add_money(-fine, &"fine", String(state.trainer_id))
 			result["money_delta"] = -fine
 		BattleState.Outcome.CAPTURED:
 			if state.captured != null:

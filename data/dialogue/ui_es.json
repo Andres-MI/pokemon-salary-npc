@@ -6,5 +6,7 @@
     "psychic": "Psíquico", "bug": "Bicho", "rock": "Roca", "ghost": "Fantasma", "dragon": "Dragón",
     "dark": "Siniestro", "steel": "Acero", "fairy": "Hada"
   },
+  "ledger_reasons": {"prize": "Premios", "fine": "Multas", "shop": "Tienda", "center": "Centro Pokémon", "exam": "Nómina de examinador",
+    "rent": "Alquiler", "script": "Varios", "start": "Paga de la madre", "debug": "Prueba", "other": "Otros"},
   "status": {"par": "PAR", "brn": "QUE", "psn": "ENV", "tox": "TOX", "slp": "DOR", "frz": "CON"}
 }

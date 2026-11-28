@@ -510,6 +510,8 @@ func _next_alive(sd: BattleSide) -> int:
 
 
 func _award_exp(events: Array[BattleEvent]) -> void:
+	if state.rental:
+		return
 	var player: BattleSide = state.side(BattleState.PLAYER)
 	var foe: PokemonInstance = state.side(BattleState.ENEMY).mon()
 	var base_exp: int = int(db.species(foe.species_id).get("base_exp", 0))

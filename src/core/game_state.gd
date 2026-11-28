@@ -6,8 +6,13 @@ signal party_changed()
 signal bag_changed()
 signal reputation_changed(value: int)
 signal flag_changed(flag: String)
+signal slot_changed(slot: StringName)  # cambio de franja (manana/tarde/noche)
+signal day_changed(day: int)
+signal rent_processed(events: Array)
+signal forced_sleep_due()  # noche llena: quien controle el mapa debe llamar a sleep() tras volver al mapa
 
 var player: PlayerState = PlayerState.new()
+var shift: ExamShift = null  # turno de examen en curso (transitorio, no se guarda)
 var world: WorldState:
 	get:
 		return player.world
@@ -16,13 +21,14 @@ var world: WorldState:
 ## Partida nueva. Sin dinero ni mochila: los entrega la madre en la casa (comando start_kit).
 func new_game(class_id: StringName, gender: StringName, starter_id: StringName) -> void:
 	player = PlayerState.new_game(DataDB.data, class_id, gender, starter_id, RandomNumberGenerator.new(), false)
+	shift = null
 	money_changed.emit(player.money)
 	party_changed.emit()
 	bag_changed.emit()
 
 
-func add_money(delta: int) -> bool:
-	var ok: bool = player.add_money(delta)
+func add_money(delta: int, reason: StringName = &"other") -> bool:
+	var ok: bool = player.add_money(delta, reason)
 	if ok:
 		money_changed.emit(player.money)
 	return ok
@@ -107,6 +113,7 @@ func trainer_team_limit() -> int:
 ## Cobra y cura en el Centro. Devuelve lo cobrado.
 func visit_center() -> int:
 	var charged: int = PokeCenter.visit(player, DataDB.data.battle_cfg())
+	advance_time(&"heal")
 	money_changed.emit(player.money)
 	party_changed.emit()
 	return charged
@@ -115,12 +122,151 @@ func visit_center() -> int:
 ## Aplica premio/multa/captura de un combate terminado.
 func apply_battle_outcome(state: BattleState) -> Dictionary:
 	var result: Dictionary = BattleOutcome.apply(state, player)
-	player.world.last_battle = {"won": state.outcome == BattleState.Outcome.WIN,
-		"lost": state.outcome == BattleState.Outcome.LOSE, "wild": state.is_wild}
+	var won: bool = state.outcome == BattleState.Outcome.WIN
+	player.world.last_battle = {"won": won, "lost": state.outcome == BattleState.Outcome.LOSE,
+		"wild": state.is_wild, "rental": state.rental}
+	if state.rental:
+		if shift != null:
+			shift.record_battle(won)
+	else:
+		advance_time(&"combat")
 	money_changed.emit(player.money)
 	party_changed.emit()
 	bag_changed.emit()
 	return result
+
+
+# ---------------------------------------------------------------- tiempo y economia
+
+func calendar_cfg() -> Dictionary:
+	return DataDB.balance(&"calendar")
+
+
+## Suma los puntos de una accion (combat, warp, heal, shop). Emite slot_changed y, si la noche
+## se llena, forced_sleep_due (no duerme solo: lo hace el mapa al estar libre).
+func advance_time(action: StringName) -> void:
+	var cfg: Dictionary = calendar_cfg()
+	var r: Dictionary = player.calendar.advance(action, cfg)
+	if bool(r["slot_changed"]):
+		slot_changed.emit(player.calendar.slot_id(cfg))
+	if player.calendar.forced_sleep_due(cfg):
+		forced_sleep_due.emit()
+
+
+## Dormir (o sueno forzado): amanece el dia siguiente. Devuelve el resumen
+## {from_day, to_day, from_text, to_text, ledger: {day, entries, totals, net}, rent: [eventos]}.
+func sleep() -> Dictionary:
+	var cfg: Dictionary = calendar_cfg()
+	var from_day: int = player.calendar.day_index
+	player.calendar.sleep()
+	var closed: Dictionary = player.ledger.close_day(player.calendar.day_index)
+	var events: Array[Dictionary] = Economy.on_new_day(player, player.calendar.day_index)
+	slot_changed.emit(player.calendar.slot_id(cfg))
+	day_changed.emit(player.calendar.day_index)
+	if not events.is_empty():
+		rent_processed.emit(events)
+	money_changed.emit(player.money)
+	return {"from_day": from_day, "to_day": player.calendar.day_index,
+		"from_text": Calendar.short_day_text(cfg, from_day), "to_text": Calendar.short_day_text(cfg, player.calendar.day_index),
+		"ledger": closed, "rent": events}
+
+
+## Donde despiertas al dormir: overworld.json -> home (o start). {map: StringName, cell: Vector2i, facing: Dir.D}.
+func home_spot() -> Dictionary:
+	var ow: Dictionary = DataDB.balance(&"overworld")
+	var h: Dictionary = ow.get("home", ow.get("start", {}))
+	var c: Array = h.get("cell", [0, 0])
+	return {"map": StringName(h.get("map", "")), "cell": Vector2i(int(c[0]), int(c[1])), "facing": Dir.from_name(String(h.get("facing", "down")))}
+
+
+# ---- opciones de prueba del tiempo
+
+## +1 franja: pasa a la siguiente; de noche llena la franja (el overworld dormira al volver).
+func debug_next_slot() -> void:
+	var cfg: Dictionary = calendar_cfg()
+	var before: int = player.calendar.slot
+	player.calendar.consume_slot(cfg)
+	if player.calendar.slot != before:
+		slot_changed.emit(player.calendar.slot_id(cfg))
+	else:
+		player.calendar.points = maxi(player.calendar.points, int(cfg.get("points_per_slot", 12)))
+		forced_sleep_due.emit()
+
+
+## Dormir ya: amanece al dia siguiente y te coloca en casa (sin pasar por la cama). Devuelve el resumen.
+func debug_sleep_now() -> Dictionary:
+	var summary: Dictionary = sleep()
+	var h: Dictionary = home_spot()
+	var cell: Vector2i = h["cell"]
+	world.map_id = h["map"]
+	world.cell = cell
+	world.facing = h["facing"]
+	return summary
+
+
+## Desbloquear funcionario: licencia, solicitud presentada y tramite cumplido.
+func debug_unlock_civil_service() -> void:
+	set_flag("free_movement")
+	set_flag("civil_applied")
+	player.counters["civil_start_day"] = player.calendar.day_index
+
+
+func building(id: StringName) -> Dictionary:
+	return DataDB.data.buildings().get(String(id), {})
+
+
+## Firma el alquiler del edificio (fianza + 1a semana). false si falta dinero o ya hay contrato.
+func sign_rent(building_id: StringName) -> bool:
+	var ok: bool = Economy.sign(player, building_id, building(building_id))
+	if ok:
+		flag_changed.emit("gym_rented")
+		money_changed.emit(player.money)
+	return ok
+
+
+## Meta de ahorro activa para la UI: {id, target, current} o {}.
+func active_goal() -> Dictionary:
+	return Economy.active_goal(player, DataDB.balance(&"economy"), DataDB.data.buildings())
+
+
+## "Lunes 3 de Primavera - Tarde".
+func date_text() -> String:
+	return player.calendar.date_text(calendar_cfg())
+
+
+## Solicita la oposicion interina: el tramite tarda un dia.
+func apply_civil_service() -> void:
+	set_flag("civil_applied")
+	player.counters["civil_start_day"] = player.calendar.day_index + 1
+
+
+## {open: bool, reason: String} del turno de funcionario ahora mismo (ver ExamShift.availability).
+func shift_availability(shift_id: StringName) -> Dictionary:
+	return ExamShift.availability(player, DataDB.data.exam(), calendar_cfg(), shift_id)
+
+
+## Crea el turno de examen (aspirantes y preguntas sorteados). null si no esta disponible.
+func begin_shift(rng: RandomNumberGenerator = null) -> ExamShift:
+	var cfg: Dictionary = DataDB.data.exam()
+	if not bool(shift_availability(StringName(cfg.get("shift_id", "")))["open"]):
+		return null
+	shift = ExamShift.start(DataDB.data, cfg, rng if rng != null else RandomNumberGenerator.new())
+	return shift
+
+
+## Cierra el turno: cobra, marca el dia trabajado y consume la franja. Devuelve lo cobrado.
+func finish_shift() -> int:
+	var pay: int = 0
+	if shift != null:
+		pay = shift.pay(DataDB.data.exam())
+		player.add_money(pay, &"exam", String(shift.shift_id))
+		money_changed.emit(player.money)
+	player.counters["work_done_day"] = player.calendar.day_index
+	var cfg: Dictionary = calendar_cfg()
+	player.calendar.consume_slot(cfg)
+	slot_changed.emit(player.calendar.slot_id(cfg))
+	shift = null
+	return pay
 
 
 func to_dict() -> Dictionary:
@@ -129,6 +275,7 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	player = PlayerState.from_dict(d, DataDB.data)
+	shift = null
 	money_changed.emit(player.money)
 	party_changed.emit()
 	bag_changed.emit()

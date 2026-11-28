@@ -1,0 +1,102 @@
+{
+ "id": "almazara",
+ "name_es": "Almazara en ruinas",
+ "encounter_zone": "",
+ "outdoor": false,
+ "fill": "Ā",
+ "layers": {
+  "ground": [
+   "ĀāąĆāāąĆāĀ",
+   "ĀċčĎċċčĎċĀ",
+   "ĀĕĚĚĚĚĚĚĚĀ",
+   "ĀĕĚĚĚĚĚĚĚĀ",
+   "ĀĕĚĚĚĚĚĚĚĀ",
+   "ĀĕĚĚĚĚĚĚĚĀ",
+   "ĀĕĚĚĲĳĴĚĚĀ",
+   "ĀĀĀĀĵĶķĀĀĀ"
+  ],
+  "over": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "at": [
+    4,
+    6
+   ],
+   "to": "pueblo",
+   "to_at": [
+    27,
+    15
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    5,
+    6
+   ],
+   "to": "pueblo",
+   "to_at": [
+    27,
+    15
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    6,
+    6
+   ],
+   "to": "pueblo",
+   "to_at": [
+    27,
+    15
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [],
+ "trainers": [],
+ "signs": [
+  {
+   "at": [
+    2,
+    3
+   ],
+   "text": "dlg_almazara_palomas"
+  },
+  {
+   "at": [
+    7,
+    4
+   ],
+   "text": "dlg_almazara_palomas"
+  },
+  {
+   "at": [
+    5,
+    2
+   ],
+   "text": "dlg_almazara_goteras"
+  },
+  {
+   "at": [
+    3,
+    5
+   ],
+   "text": "dlg_almazara_goteras"
+  }
+ ],
+ "items": [],
+ "triggers": [],
+ "scripts": {}
+}

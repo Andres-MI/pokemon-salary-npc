@@ -124,6 +124,7 @@ func _buy() -> void:
 	var price: int = int(current["price"])
 	var name: String = _item_name(String(id))
 	if Shop.buy(GameState.player, id, qty, price):
+		GameState.advance_time(&"shop")
 		GameState.money_changed.emit(GameState.player.money)
 		GameState.bag_changed.emit()
 		message.text = _text("dlg_dependiente_compra_ok", {"item": name})

@@ -6,11 +6,11 @@ enum Kind { NONE, WARP, SCRIPT, TRAINER, ENCOUNTER }
 
 
 ## Devuelve {"kind": Kind, ...}: WARP {warp}, SCRIPT {script, trigger}, TRAINER {trainer, distance, dir},
-## ENCOUNTER {zone}. `grace` = sin encuentro (primera casilla tras un warp o un combate).
+## ENCOUNTER {zone, slot}. `grace` = sin encuentro (primera casilla tras un warp o un combate).
 static func resolve(map: MapData, grid: MapGrid, world: WorldState, cell: Vector2i, cfg: Dictionary,
-		rng: RandomNumberGenerator, running: bool = false, grace: bool = false) -> Dictionary:
+		rng: RandomNumberGenerator, running: bool = false, grace: bool = false, slot_id: StringName = &"") -> Dictionary:
 	var w: Dictionary = map.warp_at(cell)
-	if not w.is_empty():
+	if not w.is_empty() and MapData.warp_open(w, world):
 		return {"kind": Kind.WARP, "warp": w}
 	for t: Dictionary in map.triggers_at(cell):
 		var need: String = String(t.get("if_not_flag", ""))
@@ -22,6 +22,6 @@ static func resolve(map: MapData, grid: MapGrid, world: WorldState, cell: Vector
 	var seen: Dictionary = Sight.spotter(grid, map.trainers, cell, world)
 	if not seen.is_empty():
 		return {"kind": Kind.TRAINER, "trainer": seen["trainer"], "distance": seen["distance"], "dir": seen["dir"]}
-	if not grace and map.encounter_zone != &"" and map.is_tall_grass(cell) and EncounterCheck.roll(cfg, rng, running):
-		return {"kind": Kind.ENCOUNTER, "zone": map.encounter_zone}
+	if not grace and map.encounter_zone != &"" and map.is_tall_grass(cell) and EncounterCheck.roll(cfg, rng, running, slot_id):
+		return {"kind": Kind.ENCOUNTER, "zone": map.encounter_zone, "slot": slot_id}
 	return {"kind": Kind.NONE}

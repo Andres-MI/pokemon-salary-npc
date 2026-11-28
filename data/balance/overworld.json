@@ -7,6 +7,7 @@
   "encounter_chance_walk": 0.10,
   "encounter_chance_run": 0.10,
   "start": {"map": "casa", "cell": [4, 5], "facing": "down"},
+  "home": {"map": "casa", "cell": [2, 6], "facing": "down"},
   "prize_per_level": 50,
   "reputation": {"trainer": 4, "elegido": 8, "elegido_loss": 1},
   "fine_pct": {"trainer": 15, "elegido": 25}

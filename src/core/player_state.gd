@@ -12,12 +12,18 @@ var party: Array[PokemonInstance] = []
 var box: Array[PokemonInstance] = []
 var reputation: int = 0
 var world: WorldState = WorldState.new()
+var calendar: Calendar = Calendar.new()
+var ledger: Ledger = Ledger.new()
+var rent: RentContract = null  # null = sin contrato
+var counters: Dictionary = {}  # String -> int (civil_start_day, work_done_day...)
 
 
 ## Partida nueva: dinero y objetos de balance/battle.json -> start, inicial a nivel 5.
 static func new_game(db: GameData, class_id_value: StringName, gender_value: StringName,
 		starter_id: StringName, rng: RandomNumberGenerator, grant_start_kit: bool = true) -> PlayerState:
 	var p := PlayerState.new()
+	p.calendar = Calendar.from_cfg(db.balance(&"calendar"))
+	p.ledger.day = p.calendar.day_index
 	p.class_id = class_id_value
 	p.gender = gender_value
 	if grant_start_kit:
@@ -34,17 +40,22 @@ static func new_game(db: GameData, class_id_value: StringName, gender_value: Str
 ## Dinero y objetos iniciales de balance/battle.json -> start (la madre los entrega en el juego).
 func grant_start_kit(db: GameData) -> void:
 	var start: Dictionary = db.battle_cfg().get("start", {})
-	money += int(start.get("money", 0))
+	add_money(int(start.get("money", 0)), &"start")
 	for id: String in start.get("items", {}):
 		bag[id] = int(bag.get(id, 0)) + int(start["items"][id])
 
 
-## false si el dinero resultante seria negativo (no se aplica).
-func add_money(delta: int) -> bool:
+## UNICO punto que cambia `money` y lo anota en el Ledger. false si el resultado seria negativo (no se aplica).
+func add_money(delta: int, reason: StringName = &"other", detail: String = "") -> bool:
 	if money + delta < 0:
 		return false
 	money += delta
+	ledger.record(delta, reason, detail)
 	return true
+
+
+func counter(key: String, default_value: int = -1) -> int:
+	return int(counters.get(key, default_value))
 
 
 func add_item(id: StringName, qty: int) -> void:
@@ -126,7 +137,9 @@ func to_dict() -> Dictionary:
 	for p: PokemonInstance in box:
 		bx.append(p.to_dict())
 	return {"class_id": String(class_id), "gender": String(gender), "money": money, "bag": bag.duplicate(),
-		"party": pa, "box": bx, "reputation": reputation, "world": world.to_dict()}
+		"party": pa, "box": bx, "reputation": reputation, "world": world.to_dict(),
+		"calendar": calendar.to_dict(), "ledger": ledger.to_dict(),
+		"rent": rent.to_dict() if rent != null else {}, "counters": counters.duplicate()}
 
 
 static func from_dict(d: Dictionary, db: GameData) -> PlayerState:
@@ -142,4 +155,10 @@ static func from_dict(d: Dictionary, db: GameData) -> PlayerState:
 		s.box.append(PokemonInstance.from_dict(pd, db))
 	s.reputation = int(d.get("reputation", 0))
 	s.world = WorldState.from_dict(d.get("world", {}))
+	s.calendar = Calendar.from_dict(d.get("calendar", {}))
+	s.ledger = Ledger.from_dict(d.get("ledger", {}))
+	var rd: Dictionary = d.get("rent", {})
+	s.rent = RentContract.from_dict(rd) if not rd.is_empty() else null
+	for k: Variant in d.get("counters", {}):
+		s.counters[String(k)] = int(d["counters"][k])
 	return s

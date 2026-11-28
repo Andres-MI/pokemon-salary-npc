@@ -1,21 +1,26 @@
 class_name CutsceneQueue
 extends RefCounted
-## Cola de comandos de un script de mapa (pura). Resuelve internamente set_flag, if_flag, if_won, if_lost, goto y label;
+## Cola de comandos de un script de mapa (pura). Resuelve internamente set_flag, if_flag, if_won, if_lost, if_money, if_period, goto y label;
 ## el resto (say, move, battle...) se devuelve a quien lo ejecute con nodos.
 
 const MAX_STEPS := 5000
 
 var cmds: Array
 var world: WorldState
+var player: PlayerState = null  # opcional: habilita if_money / if_period
+var cfg_calendar: Dictionary = {}
 var index: int = 0  # siguiente comando a leer (sirve para reanudar tras un combate)
 var errors: PackedStringArray = []
 var _steps: int = 0
 
 
-func _init(cmds_value: Array, world_value: WorldState, start: int = 0) -> void:
+func _init(cmds_value: Array, world_value: WorldState, start: int = 0, player_value: PlayerState = null,
+		cfg_calendar_value: Dictionary = {}) -> void:
 	cmds = cmds_value
 	world = world_value
 	index = start
+	player = player_value
+	cfg_calendar = cfg_calendar_value
 
 
 ## Siguiente comando que necesita nodos, o {} al terminar.
@@ -41,6 +46,12 @@ func next() -> Dictionary:
 					jump(String(c.get("goto", "")))
 			"if_lost":
 				if bool(world.last_battle.get("lost", false)):
+					jump(String(c.get("goto", "")))
+			"if_money":  # salta si money >= amount
+				if player != null and player.money >= int(c.get("amount", 0)):
+					jump(String(c.get("goto", "")))
+			"if_period":  # salta si la franja actual es `period` (id de calendar.json:slots)
+				if player != null and String(player.calendar.slot_id(cfg_calendar)) == String(c.get("period", "")):
 					jump(String(c.get("goto", "")))
 			"label":
 				pass
