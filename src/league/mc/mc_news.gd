@@ -99,3 +99,46 @@ static func history_rows(s: McState) -> Array[Dictionary]:
 		out.append({"cycle": int(h["cycle"]), "archetype": String(h.get("archetype", "")), "name": String(h.get("name", "")),
 			"medals": int(h.get("medals", 0)), "crowned": bool(h.get("crowned", false)), "wins": wins, "results": rows})
 	return out
+
+
+## Proxima visita conocida desde `day` (franja `slot`; hoy cuenta si aun no ha pasado y sigue abierta):
+## {place: "ruta3"|"ayto", day, cday, kind, name} o {}. Mira hasta el final del ciclo siguiente.
+static func next_visit(s: McState, db: GameData, day: int, slot: StringName) -> Dictionary:
+	var sched: Dictionary = db.elegidos_schedule()
+	var slots: Array = sched.get("visits", {}).get("ruta3", {}).get("slots", [])
+	for d: int in range(day, day + ElegidoSchedule.cycle_days(sched) + 1):
+		var cycle: int = ElegidoSchedule.cycle_of(sched, d)
+		var cday: int = ElegidoSchedule.cday_of(sched, d)
+		for place: String in ["ruta3", "ayto"]:
+			var kind: String = ElegidoSchedule.visit_kind_at(sched, place, cday)
+			if kind == "":
+				continue
+			var vid: String = ElegidoSchedule.visit_id(cycle, place, cday)
+			if place == "ayto" and not McSimulation.appearance_at(s, db, d, &"manana", &"ayuntamiento").is_empty() \
+					and bool(McSimulation.appearance_at(s, db, d, &"manana", &"ayuntamiento").get("done", false)):
+				continue
+			if s.is_done(vid) or (d == day and place == "ruta3" and not slots.has(String(slot))):
+				continue
+			return {"place": place, "day": d, "cday": cday, "kind": kind, "name": String(McSimulation.who(s, db, cycle, kind).get("name", ""))}
+	return {}
+
+
+## Fila del ciclo en curso con el mismo formato que history_rows (sin coronar): resultados de lo ya resuelto.
+static func current_row(s: McState, db: GameData, day: int) -> Dictionary:
+	var info: Dictionary = McSimulation.cycle_info(s, db, day)
+	var w: Dictionary = info.get("elegido", {})
+	var rows: Array[Dictionary] = []
+	var wins: int = 0
+	var prefix: String = "c%d:" % int(info["cycle"])
+	var ids: Array = []
+	for k: Variant in s.results.keys():
+		if String(k).begins_with(prefix):
+			ids.append(String(k))
+	ids.sort_custom(func(a: String, b: String) -> bool:
+		return int(ElegidoSchedule.parse_visit_id(a).get("cday", 0)) < int(ElegidoSchedule.parse_visit_id(b).get("cday", 0)))
+	for id: String in ids:
+		var r: String = String(s.results[id])
+		wins += int(r == "win")
+		rows.append({"id": id, "result": r})
+	return {"cycle": int(info["cycle"]), "archetype": String(w.get("archetype", "")), "name": String(w.get("name", "")),
+		"medals": int(info["medals"]), "crowned": false, "wins": wins, "results": rows, "current": true}

@@ -155,6 +155,15 @@ static func appearance_at(s: McState, db: GameData, day: int, slot: StringName, 
 	return {}
 
 
+## Visita a partir de su id ("c3:ruta3:6"), aunque ya este resuelta (reanudar la cutscene tras el combate). {} si no es valida.
+static func app_from_id(s: McState, db: GameData, visit_id: String) -> Dictionary:
+	var info: Dictionary = ElegidoSchedule.parse_visit_id(visit_id)
+	if info.is_empty():
+		return {}
+	var kind: String = ElegidoSchedule.visit_kind_at(db.elegidos_schedule(), String(info["place"]), int(info["cday"]))
+	return {} if kind == "" else _app(s, db, int(info["cycle"]), int(info["cday"]), String(info["place"]), kind)
+
+
 ## Contexto del turno de examen para ExamShift.start: {app: visita del Elegido o {}, skin: aspirante MC o {}, skin_chance}.
 static func exam_context(s: McState, db: GameData, day: int) -> Dictionary:
 	var sched: Dictionary = db.elegidos_schedule()
