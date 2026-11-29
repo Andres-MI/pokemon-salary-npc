@@ -3,7 +3,7 @@
     "?¿Dormir? Mañana será {next_weekday} {next_day}. Sin cura, que eso lo cobra el Centro."
   ],
   "dlg_dormir": [
-    "Zzz... Los NPC sueñan con ser protagonistas.",
+    "Zzz... Los NPC sueñan con ser Elegidos.",
     "Amanece. Hoy es {weekday} {day}. El Elegido ya va por la tercera medalla."
   ],
   "dlg_sueno_forzado": [
@@ -57,7 +57,7 @@
   "dlg_ventanilla": [
     "Ventanilla 2. Para ventanilla 1, vaya a ventanilla 3.",
     "Cierro a las once y media. Por el café, no por otra cosa.",
-    "Es mi trabajo repetir esto. Gracias por no saltárselo."
+    "Es mi trabajo repetir esto. Gracias por escucharlo entero."
   ],
   "dlg_ciudadano_1": [
     "Llevo en esta cola desde antes de que naciera el Elegido.",
@@ -256,7 +256,7 @@
       "{name}": "nombre del aspirante (exam_es.json aspirant_names)",
       "{atk}, {def}": "tipos en español (types_es.json)",
       "{answer}": "respuesta del aspirante (x0, x0,5, x1, x2)",
-      "{correct}": "marcas correctas del jugador",
+      "{correct}": "marcas correctas del examinador",
       "{result}": "texto de resultado compuesto por código (aprobado/suspendido)",
       "{base}, {perfect}, {wins}, {penalty}": "desglose del recibo (importes en ₽)"
     },

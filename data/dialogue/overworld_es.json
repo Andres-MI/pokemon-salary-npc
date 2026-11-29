@@ -31,23 +31,23 @@
     "Alto. Sin licencia de movimiento libre no se pasa.",
     "Rellene el impreso 27-B, por triplicado, en tinta azul.",
     "Antes hable con el delegado sindical. Es el protocolo.",
-    "Vuelva usted mañana. Bueno, vuelva usted a la casilla."
+    "Vuelva usted mañana. Bueno, vuelva usted a su sitio."
   ],
   "dlg_agente_licencia": [
     "Ah, viene de parte del delegado. Un momento.",
     "Sello... firma... otro sello... fotocopia.",
     "Aquí tiene: licencia de movimiento libre, válida de por vida.",
     "Ahora puede caminar. Con moderación, eso sí.",
-    "Que tenga un buen tutorial."
+    "Que tenga un buen paseo."
   ],
   "dlg_anciano": [
     "Esta valla la pintaron hace veinte años.",
     "Siempre digo lo mismo. Esta valla la pintaron hace veinte años.",
-    "No es que no tenga otra frase. Es que no me pagan por más."
+    "No es que no tenga otra frase. Es que el convenio fija esta."
   ],
   "dlg_nino": [
     "No puedes pasar. Esta puerta no lleva a ninguna parte.",
-    "Pero es mi puerta. Me la asignaron en el casting.",
+    "Pero es mi puerta. Me la asignó el Ayuntamiento.",
     "El Elegido sí pasó. Con las botas puestas."
   ],
   "dlg_enfermera_saludo": [
@@ -88,20 +88,20 @@
     "Hasta pronto. Mi frase de despedida está en el contrato."
   ],
   "dlg_centro_espera": [
-    "Llevo aquí sentado desde la fase uno.",
+    "Llevo aquí sentado desde el lunes de la semana pasada.",
     "Espero turno. El Elegido entró, curó y salió en 3 segundos.",
     "Yo tengo el número 4.612. Me lo han cambiado dos veces."
   ],
   "dlg_cartel_ruta3": [
-    "Ruta 3. Prohibido ser protagonista.",
+    "Ruta 3. Prohibido ser Elegido.",
     "Abstenerse el niño de la gorra. Sanción: ninguna, nunca."
   ],
   "dlg_t_ruta3_1_pre": [
-    "¡Eh, {player_title}! Te he visto. Mis ojos tienen cuatro casillas.",
-    "Soy cazador y me han dicho que luche. ¡A ello!"
+    "¡Eh, {player_title}! Te he visto. Mi vista llega a cuatro metros.",
+    "Soy cazador y hoy me toca combatir. ¡A ello!"
   ],
   "dlg_t_ruta3_1_derrota": [
-    "Perdí. Otra vez el guion me deja mal.",
+    "Perdí. Otra vez el cuadrante de turnos me deja mal.",
     "Toma tu premio, que lo pone el convenio."
   ],
   "dlg_t_ruta3_1_post": [
@@ -110,19 +110,19 @@
   ],
   "dlg_t_ruta3_2_pre": [
     "¡Mis Pokémon son poquitos pero muy motivados!",
-    "Mi mami dice que solo me ves a tres casillas. ¡Combate!"
+    "Mi mami dice que solo me ves a tres metros. ¡Combate!"
   ],
   "dlg_t_ruta3_2_derrota": [
     "¡Buaaa! Se lo digo a mi madre.",
     "Y a la tuya. Seguro que se conocen."
   ],
   "dlg_t_ruta3_2_post": [
-    "Ya no lloro. Es parte de mi animación.",
-    "Cuando crezca seré NPC de nivel medio."
+    "Ya no lloro. Es parte de mi rutina.",
+    "Cuando crezca, funcionario de grupo B."
   ],
   "dlg_t_ruta3_3_pre": [
     "Silencio. He venido a meditar y me has pillado.",
-    "Cinco casillas de mirada serena. Ahora, combate."
+    "Cinco metros de mirada serena. Ahora, combate."
   ],
   "dlg_t_ruta3_3_derrota": [
     "He perdido. Qué paz.",
@@ -134,7 +134,7 @@
   ],
   "dlg_t_ruta3_4_pre": [
     "¿No me ves? Voy de camuflaje, ¡pero tú sí me ves a mí!",
-    "Cinco casillas me bastan para plantarte cara. ¡Va!"
+    "Cinco metros me bastan para plantarte cara. ¡Va!"
   ],
   "dlg_t_ruta3_4_derrota": [
     "Imposible. Si estaba perfectamente integrado.",
@@ -147,13 +147,13 @@
   "dlg_elegido_pre": [
     "...",
     "(El Elegido te mira bajo la gorra. No dice nada. Nunca dice nada.)",
-    "(Parece que tiene prisa. Gana la Liga en 21 días, ya sabes.)"
+    "(Parece que tiene prisa. Dicen que gana la Liga en 21 días.)"
   ],
   "dlg_elegido_derrota": [
     "...",
-    "(¡Le has ganado! Pone cara de tutorial de derrotas.)",
-    "(Es la primera vez que pierde. El guion está confuso.)",
-    "(Se aparta y mira el suelo. Los narradores no sabían qué hacer.)"
+    "(¡Le has ganado! Pone cara de no haber perdido jamás.)",
+    "(Es la primera vez que pierde. La prensa está confusa.)",
+    "(Se aparta y mira el suelo. Las cámaras no saben qué enfocar.)"
   ],
   "dlg_elegido_victoria": [
     "...",
@@ -172,27 +172,27 @@
     "No hay nada. El Elegido ya pasó por aquí."
   ],
   "dlg_fin_prototipo": [
-    "Fin del prototipo.",
-    "Más allá, la cordillera. Allí viven los protagonistas de verdad.",
+    "Paso cerrado por obras. Reapertura: próxima legislatura.",
+    "Más allá, la cordillera. Allí manda otra comarca.",
     "Vuelve a casa. Tu madre te espera con la comparación lista."
   ],
   "dlg_guardado": [
-    "Guardado.",
-    "El progreso se archiva en el registro. Sin papeleo extra."
+    "Anotado.",
+    "Tu expediente queda archivado. Sin papeleo extra."
   ],
   "dlg_confirmar_guardar": [
-    "?¿Guardar la partida? Se sobrescribe la anterior."
+    "?¿Archivar tu expediente? Sustituye al anterior."
   ],
   "dlg_confirmar_nueva_partida": [
-    "?Ya existe una partida guardada. ¿Empezar otra?",
-    "Se sobrescribirá al guardar, no antes."
+    "?Ya existe un expediente archivado. ¿Abrir otro?",
+    "Sustituirá al anterior al archivar, no antes."
   ],
   "dlg_confirmar_salir": [
-    "?¿Salir al título? Lo no guardado se pierde."
+    "?¿Volver al inicio? Lo no archivado se pierde."
   ],
   "dlg_cartel_pueblo": [
     "Villanueva del Cupo. Población: la justa.",
-    "Cupo de habitantes completo. No se admiten protagonistas."
+    "Cupo de habitantes completo. No se admiten más Elegidos."
   ],
   "_notas": {
     "formato": "Cada id es una lista de páginas. Una página que empieza por '?' es pregunta Sí/No (se muestra sin el '?').",
@@ -214,6 +214,7 @@
       "dlg_cartel_pueblo: cartel del pueblo (añadido por programación)"
     ],
     "variables": "{player_title} {price} {money} {item} {pokemon}",
-    "elegido": "elegido_derrota = ganas tú; elegido_victoria = pierdes tú; elegido_post = después de cualquiera"
+    "elegido": "elegido_derrota = ganas tú; elegido_victoria = pierdes tú; elegido_post = después de cualquiera",
+    "tono": "Sin cuarta pared: todo ocurre dentro del mundo (sociedad real, NPC con sindicato). Guardar/cargar se dice como archivar el expediente."
   }
 }
