@@ -1,0 +1,2998 @@
+{
+  "_doc": "Propuesta de distribucion de especies por zona de Hesperia (revision del usuario). Ruta 3 esta IMPLEMENTADA (tabla respetada tal cual); el resto es PROPUESTA. Rejilla 40x34 (x,y = esquina superior izquierda). Cada franja (dia/noche) suma 100 de peso; la noche REEMPLAZA a la tabla de dia. Cuevas, Paso, Costa y agua: noche = dia salvo donde se indica. 'fishing' es una lista unica (sin franja). Sin legendarios en el juego base (articuno, zapdos, moltres, mew, mewtwo). Evolucionados solo en zonas de nivel alto (Costa, Cuevas, Paso, Islote) y con pesos bajos. Curva: Ruta 3 2-6; Ciudad/Ruta 1/Dehesa/Ruta 2/Meseta 5-17; Rias/Ruta 4/Marismas/Ruta 5/Desierto 10-24; Costa/Picos/Cuevas 20-34; Paso 35-45; Islote 40-50. 'levels' [0,0] = sin combates salvajes.",
+  "map": {
+    "width": 40,
+    "height": 34
+  },
+  "zones": [
+    {
+      "id": "cordillera",
+      "name_es": "Cordillera Infranqueable",
+      "kind": "especial",
+      "inspiracion": "Pirineos / Cantabrico (limite norte)",
+      "x": 0,
+      "y": 0,
+      "w": 40,
+      "h": 3,
+      "connects": [],
+      "status": "propuesta",
+      "progress_order": 99,
+      "levels": [
+        0,
+        0
+      ],
+      "notes": "Solo fondo grafico del limite norte; la Liga se dibuja encima. Sin acceso.",
+      "encounters": {
+        "dia": [],
+        "noche": []
+      }
+    },
+    {
+      "id": "liga",
+      "name_es": "Liga Hesperia",
+      "kind": "especial",
+      "inspiracion": "Cima de la cordillera (Teide/Mulhacen de ficcion)",
+      "x": 14,
+      "y": 0,
+      "w": 10,
+      "h": 2,
+      "connects": [
+        "paso_victoria"
+      ],
+      "status": "propuesta",
+      "progress_order": 17,
+      "levels": [
+        0,
+        0
+      ],
+      "notes": "Sin mapa de exploracion ni encuentros (ver 08-liga). El staff entra por funicular/servicio.",
+      "encounters": {
+        "dia": [],
+        "noche": []
+      }
+    },
+    {
+      "id": "paso_victoria",
+      "name_es": "Paso de la Victoria",
+      "kind": "cueva",
+      "inspiracion": "Puertos de montana pirenaicos",
+      "x": 14,
+      "y": 3,
+      "w": 10,
+      "h": 8,
+      "connects": [
+        "cuevas",
+        "liga"
+      ],
+      "status": "propuesta",
+      "progress_order": 15,
+      "levels": [
+        35,
+        45
+      ],
+      "notes": "Pre-Liga, lleno de entrenadores; formas evolucionadas, la primera zona donde Dragon y Roca/Tierra evolucionan.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "golbat",
+            "min": 35,
+            "max": 43,
+            "weight": 14
+          },
+          {
+            "species": "graveler",
+            "min": 35,
+            "max": 42,
+            "weight": 12
+          },
+          {
+            "species": "golem",
+            "min": 40,
+            "max": 45,
+            "weight": 6
+          },
+          {
+            "species": "lairon",
+            "min": 35,
+            "max": 42,
+            "weight": 10
+          },
+          {
+            "species": "machoke",
+            "min": 35,
+            "max": 42,
+            "weight": 8
+          },
+          {
+            "species": "primeape",
+            "min": 35,
+            "max": 42,
+            "weight": 8
+          },
+          {
+            "species": "onix",
+            "min": 35,
+            "max": 42,
+            "weight": 8
+          },
+          {
+            "species": "rhydon",
+            "min": 40,
+            "max": 45,
+            "weight": 4
+          },
+          {
+            "species": "sableye",
+            "min": 35,
+            "max": 42,
+            "weight": 6
+          },
+          {
+            "species": "dusclops",
+            "min": 37,
+            "max": 45,
+            "weight": 6
+          },
+          {
+            "species": "glalie",
+            "min": 42,
+            "max": 45,
+            "weight": 4
+          },
+          {
+            "species": "piloswine",
+            "min": 38,
+            "max": 45,
+            "weight": 4
+          },
+          {
+            "species": "shelgon",
+            "min": 38,
+            "max": 45,
+            "weight": 4
+          },
+          {
+            "species": "dragonair",
+            "min": 38,
+            "max": 45,
+            "weight": 4
+          },
+          {
+            "species": "skarmory",
+            "min": 35,
+            "max": 42,
+            "weight": 2
+          }
+        ],
+        "noche": [
+          {
+            "species": "golbat",
+            "min": 35,
+            "max": 43,
+            "weight": 14
+          },
+          {
+            "species": "graveler",
+            "min": 35,
+            "max": 42,
+            "weight": 12
+          },
+          {
+            "species": "golem",
+            "min": 40,
+            "max": 45,
+            "weight": 6
+          },
+          {
+            "species": "lairon",
+            "min": 35,
+            "max": 42,
+            "weight": 10
+          },
+          {
+            "species": "machoke",
+            "min": 35,
+            "max": 42,
+            "weight": 8
+          },
+          {
+            "species": "primeape",
+            "min": 35,
+            "max": 42,
+            "weight": 8
+          },
+          {
+            "species": "onix",
+            "min": 35,
+            "max": 42,
+            "weight": 8
+          },
+          {
+            "species": "rhydon",
+            "min": 40,
+            "max": 45,
+            "weight": 4
+          },
+          {
+            "species": "sableye",
+            "min": 35,
+            "max": 42,
+            "weight": 6
+          },
+          {
+            "species": "dusclops",
+            "min": 37,
+            "max": 45,
+            "weight": 6
+          },
+          {
+            "species": "glalie",
+            "min": 42,
+            "max": 45,
+            "weight": 4
+          },
+          {
+            "species": "piloswine",
+            "min": 38,
+            "max": 45,
+            "weight": 4
+          },
+          {
+            "species": "shelgon",
+            "min": 38,
+            "max": 45,
+            "weight": 4
+          },
+          {
+            "species": "dragonair",
+            "min": 38,
+            "max": 45,
+            "weight": 4
+          },
+          {
+            "species": "skarmory",
+            "min": 35,
+            "max": 42,
+            "weight": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "cuevas",
+      "name_es": "Cuevas de Covadonga",
+      "kind": "cueva",
+      "inspiracion": "Picos de Europa (Covadonga)",
+      "x": 25,
+      "y": 3,
+      "w": 14,
+      "h": 5,
+      "connects": [
+        "picos",
+        "paso_victoria"
+      ],
+      "status": "propuesta",
+      "progress_order": 14,
+      "levels": [
+        24,
+        34
+      ],
+      "notes": "Roca y fosiles (kabuto, omanyte, aerodactyl); primeras evoluciones (golbat, graveler) con peso bajo.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "zubat",
+            "min": 24,
+            "max": 30,
+            "weight": 18
+          },
+          {
+            "species": "geodude",
+            "min": 24,
+            "max": 30,
+            "weight": 14
+          },
+          {
+            "species": "onix",
+            "min": 26,
+            "max": 34,
+            "weight": 10
+          },
+          {
+            "species": "aron",
+            "min": 24,
+            "max": 30,
+            "weight": 8
+          },
+          {
+            "species": "kabuto",
+            "min": 26,
+            "max": 32,
+            "weight": 8
+          },
+          {
+            "species": "omanyte",
+            "min": 26,
+            "max": 32,
+            "weight": 8
+          },
+          {
+            "species": "machop",
+            "min": 24,
+            "max": 30,
+            "weight": 6
+          },
+          {
+            "species": "graveler",
+            "min": 28,
+            "max": 34,
+            "weight": 4
+          },
+          {
+            "species": "golbat",
+            "min": 28,
+            "max": 34,
+            "weight": 8
+          },
+          {
+            "species": "aerodactyl",
+            "min": 30,
+            "max": 34,
+            "weight": 4
+          },
+          {
+            "species": "sableye",
+            "min": 26,
+            "max": 32,
+            "weight": 6
+          },
+          {
+            "species": "duskull",
+            "min": 26,
+            "max": 32,
+            "weight": 6
+          }
+        ],
+        "noche": [
+          {
+            "species": "zubat",
+            "min": 24,
+            "max": 30,
+            "weight": 18
+          },
+          {
+            "species": "geodude",
+            "min": 24,
+            "max": 30,
+            "weight": 14
+          },
+          {
+            "species": "onix",
+            "min": 26,
+            "max": 34,
+            "weight": 10
+          },
+          {
+            "species": "aron",
+            "min": 24,
+            "max": 30,
+            "weight": 8
+          },
+          {
+            "species": "kabuto",
+            "min": 26,
+            "max": 32,
+            "weight": 8
+          },
+          {
+            "species": "omanyte",
+            "min": 26,
+            "max": 32,
+            "weight": 8
+          },
+          {
+            "species": "machop",
+            "min": 24,
+            "max": 30,
+            "weight": 6
+          },
+          {
+            "species": "graveler",
+            "min": 28,
+            "max": 34,
+            "weight": 4
+          },
+          {
+            "species": "golbat",
+            "min": 28,
+            "max": 34,
+            "weight": 8
+          },
+          {
+            "species": "aerodactyl",
+            "min": 30,
+            "max": 34,
+            "weight": 4
+          },
+          {
+            "species": "sableye",
+            "min": 26,
+            "max": 32,
+            "weight": 6
+          },
+          {
+            "species": "duskull",
+            "min": 26,
+            "max": 32,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "picos",
+      "name_es": "Picos Nevados",
+      "kind": "ruta",
+      "inspiracion": "Picos de Europa, Pirineos",
+      "x": 25,
+      "y": 8,
+      "w": 14,
+      "h": 4,
+      "connects": [
+        "meseta",
+        "cuevas"
+      ],
+      "status": "propuesta",
+      "progress_order": 13,
+      "levels": [
+        20,
+        32
+      ],
+      "notes": "Tipos Roca y Hielo; acero (aron, mawile, skarmory) y dragones bebe (bagon, dratini en el lago).",
+      "encounters": {
+        "dia": [
+          {
+            "species": "aron",
+            "min": 20,
+            "max": 28,
+            "weight": 12
+          },
+          {
+            "species": "geodude",
+            "min": 20,
+            "max": 28,
+            "weight": 10
+          },
+          {
+            "species": "onix",
+            "min": 22,
+            "max": 30,
+            "weight": 8
+          },
+          {
+            "species": "rhyhorn",
+            "min": 22,
+            "max": 30,
+            "weight": 6
+          },
+          {
+            "species": "snorunt",
+            "min": 20,
+            "max": 28,
+            "weight": 14
+          },
+          {
+            "species": "swinub",
+            "min": 20,
+            "max": 28,
+            "weight": 12
+          },
+          {
+            "species": "smoochum",
+            "min": 20,
+            "max": 28,
+            "weight": 10
+          },
+          {
+            "species": "mawile",
+            "min": 22,
+            "max": 30,
+            "weight": 6
+          },
+          {
+            "species": "skarmory",
+            "min": 24,
+            "max": 32,
+            "weight": 6
+          },
+          {
+            "species": "zubat",
+            "min": 20,
+            "max": 26,
+            "weight": 8
+          },
+          {
+            "species": "bagon",
+            "min": 24,
+            "max": 30,
+            "weight": 4
+          },
+          {
+            "species": "lapras",
+            "min": 26,
+            "max": 32,
+            "weight": 2
+          },
+          {
+            "species": "seel",
+            "min": 20,
+            "max": 28,
+            "weight": 2
+          }
+        ],
+        "noche": [
+          {
+            "species": "aron",
+            "min": 20,
+            "max": 28,
+            "weight": 12
+          },
+          {
+            "species": "geodude",
+            "min": 20,
+            "max": 28,
+            "weight": 10
+          },
+          {
+            "species": "onix",
+            "min": 22,
+            "max": 30,
+            "weight": 8
+          },
+          {
+            "species": "rhyhorn",
+            "min": 22,
+            "max": 30,
+            "weight": 6
+          },
+          {
+            "species": "snorunt",
+            "min": 20,
+            "max": 28,
+            "weight": 10
+          },
+          {
+            "species": "swinub",
+            "min": 20,
+            "max": 28,
+            "weight": 10
+          },
+          {
+            "species": "sableye",
+            "min": 22,
+            "max": 30,
+            "weight": 8
+          },
+          {
+            "species": "duskull",
+            "min": 22,
+            "max": 30,
+            "weight": 8
+          },
+          {
+            "species": "misdreavus",
+            "min": 22,
+            "max": 30,
+            "weight": 6
+          },
+          {
+            "species": "zubat",
+            "min": 20,
+            "max": 26,
+            "weight": 12
+          },
+          {
+            "species": "mawile",
+            "min": 22,
+            "max": 30,
+            "weight": 4
+          },
+          {
+            "species": "skarmory",
+            "min": 24,
+            "max": 32,
+            "weight": 4
+          },
+          {
+            "species": "bagon",
+            "min": 24,
+            "max": 30,
+            "weight": 2
+          }
+        ]
+      },
+      "fishing": [
+        {
+          "species": "magikarp",
+          "min": 20,
+          "max": 28,
+          "weight": 26
+        },
+        {
+          "species": "goldeen",
+          "min": 20,
+          "max": 28,
+          "weight": 24
+        },
+        {
+          "species": "seel",
+          "min": 20,
+          "max": 28,
+          "weight": 22
+        },
+        {
+          "species": "dratini",
+          "min": 22,
+          "max": 30,
+          "weight": 12
+        },
+        {
+          "species": "poliwag",
+          "min": 20,
+          "max": 28,
+          "weight": 10
+        },
+        {
+          "species": "lapras",
+          "min": 26,
+          "max": 32,
+          "weight": 6
+        }
+      ]
+    },
+    {
+      "id": "rias",
+      "name_es": "Rias Bajas",
+      "kind": "ruta",
+      "inspiracion": "Galicia (rias, marisqueo)",
+      "x": 1,
+      "y": 4,
+      "w": 12,
+      "h": 7,
+      "connects": [
+        "dehesa"
+      ],
+      "status": "propuesta",
+      "progress_order": 7,
+      "levels": [
+        10,
+        18
+      ],
+      "notes": "Agua y Veneno: orilla con veneno y anfibios, pesca de marisco.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "grimer",
+            "min": 10,
+            "max": 16,
+            "weight": 14
+          },
+          {
+            "species": "koffing",
+            "min": 10,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "ekans",
+            "min": 10,
+            "max": 16,
+            "weight": 10
+          },
+          {
+            "species": "zubat",
+            "min": 10,
+            "max": 16,
+            "weight": 10
+          },
+          {
+            "species": "nidoranf",
+            "min": 10,
+            "max": 16,
+            "weight": 8
+          },
+          {
+            "species": "nidoranm",
+            "min": 10,
+            "max": 16,
+            "weight": 8
+          },
+          {
+            "species": "weedle",
+            "min": 10,
+            "max": 14,
+            "weight": 6
+          },
+          {
+            "species": "poliwag",
+            "min": 10,
+            "max": 16,
+            "weight": 10
+          },
+          {
+            "species": "psyduck",
+            "min": 10,
+            "max": 16,
+            "weight": 8
+          },
+          {
+            "species": "krabby",
+            "min": 10,
+            "max": 16,
+            "weight": 10
+          },
+          {
+            "species": "slowpoke",
+            "min": 12,
+            "max": 18,
+            "weight": 4
+          }
+        ],
+        "noche": [
+          {
+            "species": "grimer",
+            "min": 10,
+            "max": 16,
+            "weight": 14
+          },
+          {
+            "species": "koffing",
+            "min": 10,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "ekans",
+            "min": 10,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "zubat",
+            "min": 10,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "venonat",
+            "min": 10,
+            "max": 16,
+            "weight": 10
+          },
+          {
+            "species": "gastly",
+            "min": 10,
+            "max": 16,
+            "weight": 10
+          },
+          {
+            "species": "krabby",
+            "min": 10,
+            "max": 16,
+            "weight": 10
+          },
+          {
+            "species": "psyduck",
+            "min": 10,
+            "max": 16,
+            "weight": 8
+          },
+          {
+            "species": "poliwag",
+            "min": 10,
+            "max": 16,
+            "weight": 8
+          },
+          {
+            "species": "misdreavus",
+            "min": 12,
+            "max": 18,
+            "weight": 4
+          }
+        ]
+      },
+      "fishing": [
+        {
+          "species": "magikarp",
+          "min": 8,
+          "max": 15,
+          "weight": 20
+        },
+        {
+          "species": "goldeen",
+          "min": 10,
+          "max": 16,
+          "weight": 20
+        },
+        {
+          "species": "tentacool",
+          "min": 10,
+          "max": 16,
+          "weight": 16
+        },
+        {
+          "species": "horsea",
+          "min": 10,
+          "max": 16,
+          "weight": 14
+        },
+        {
+          "species": "shellder",
+          "min": 10,
+          "max": 16,
+          "weight": 10
+        },
+        {
+          "species": "poliwag",
+          "min": 10,
+          "max": 16,
+          "weight": 8
+        },
+        {
+          "species": "staryu",
+          "min": 12,
+          "max": 18,
+          "weight": 6
+        },
+        {
+          "species": "krabby",
+          "min": 10,
+          "max": 16,
+          "weight": 6
+        }
+      ]
+    },
+    {
+      "id": "ruta1",
+      "name_es": "Ruta 1",
+      "kind": "ruta",
+      "inspiracion": "Camino rural de Extremadura",
+      "x": 14,
+      "y": 15,
+      "w": 2,
+      "h": 2,
+      "connects": [
+        "villanueva",
+        "dehesa"
+      ],
+      "status": "propuesta",
+      "progress_order": 3,
+      "levels": [
+        5,
+        9
+      ],
+      "notes": "Primer camino al oeste: normales, venenosos y bichos basicos.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "rattata",
+            "min": 5,
+            "max": 9,
+            "weight": 14
+          },
+          {
+            "species": "pidgey",
+            "min": 5,
+            "max": 9,
+            "weight": 14
+          },
+          {
+            "species": "weedle",
+            "min": 5,
+            "max": 8,
+            "weight": 14
+          },
+          {
+            "species": "nidoranf",
+            "min": 5,
+            "max": 9,
+            "weight": 12
+          },
+          {
+            "species": "nidoranm",
+            "min": 5,
+            "max": 9,
+            "weight": 12
+          },
+          {
+            "species": "spearow",
+            "min": 5,
+            "max": 9,
+            "weight": 10
+          },
+          {
+            "species": "bellsprout",
+            "min": 5,
+            "max": 9,
+            "weight": 10
+          },
+          {
+            "species": "mankey",
+            "min": 6,
+            "max": 9,
+            "weight": 8
+          },
+          {
+            "species": "doduo",
+            "min": 6,
+            "max": 9,
+            "weight": 6
+          }
+        ],
+        "noche": [
+          {
+            "species": "rattata",
+            "min": 5,
+            "max": 9,
+            "weight": 12
+          },
+          {
+            "species": "poochyena",
+            "min": 5,
+            "max": 9,
+            "weight": 14
+          },
+          {
+            "species": "nidoranf",
+            "min": 5,
+            "max": 9,
+            "weight": 12
+          },
+          {
+            "species": "nidoranm",
+            "min": 5,
+            "max": 9,
+            "weight": 12
+          },
+          {
+            "species": "venonat",
+            "min": 5,
+            "max": 9,
+            "weight": 12
+          },
+          {
+            "species": "weedle",
+            "min": 5,
+            "max": 8,
+            "weight": 8
+          },
+          {
+            "species": "meowth",
+            "min": 5,
+            "max": 9,
+            "weight": 10
+          },
+          {
+            "species": "ekans",
+            "min": 5,
+            "max": 9,
+            "weight": 8
+          },
+          {
+            "species": "houndour",
+            "min": 6,
+            "max": 9,
+            "weight": 6
+          },
+          {
+            "species": "gastly",
+            "min": 6,
+            "max": 9,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "dehesa",
+      "name_es": "Dehesa de las Encinas",
+      "kind": "ruta",
+      "inspiracion": "Extremadura (dehesa, encinas, toros)",
+      "x": 1,
+      "y": 13,
+      "w": 13,
+      "h": 8,
+      "connects": [
+        "ruta1",
+        "rias",
+        "marismas"
+      ],
+      "status": "propuesta",
+      "progress_order": 4,
+      "levels": [
+        7,
+        13
+      ],
+      "notes": "Bicho y Planta; de noche aparecen fantasmas y siniestros de campo. Pinsir/scyther raros.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "caterpie",
+            "min": 7,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "weedle",
+            "min": 7,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "paras",
+            "min": 7,
+            "max": 13,
+            "weight": 13
+          },
+          {
+            "species": "pineco",
+            "min": 7,
+            "max": 13,
+            "weight": 11
+          },
+          {
+            "species": "oddish",
+            "min": 7,
+            "max": 13,
+            "weight": 10
+          },
+          {
+            "species": "bellsprout",
+            "min": 7,
+            "max": 13,
+            "weight": 12
+          },
+          {
+            "species": "exeggcute",
+            "min": 8,
+            "max": 13,
+            "weight": 8
+          },
+          {
+            "species": "venonat",
+            "min": 8,
+            "max": 13,
+            "weight": 8
+          },
+          {
+            "species": "tangela",
+            "min": 10,
+            "max": 13,
+            "weight": 4
+          },
+          {
+            "species": "pinsir",
+            "min": 10,
+            "max": 13,
+            "weight": 3
+          },
+          {
+            "species": "scyther",
+            "min": 10,
+            "max": 13,
+            "weight": 3
+          },
+          {
+            "species": "tauros",
+            "min": 10,
+            "max": 13,
+            "weight": 4
+          }
+        ],
+        "noche": [
+          {
+            "species": "venonat",
+            "min": 7,
+            "max": 13,
+            "weight": 14
+          },
+          {
+            "species": "paras",
+            "min": 7,
+            "max": 13,
+            "weight": 14
+          },
+          {
+            "species": "oddish",
+            "min": 7,
+            "max": 13,
+            "weight": 12
+          },
+          {
+            "species": "poochyena",
+            "min": 7,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "gastly",
+            "min": 8,
+            "max": 13,
+            "weight": 10
+          },
+          {
+            "species": "shuppet",
+            "min": 8,
+            "max": 13,
+            "weight": 10
+          },
+          {
+            "species": "murkrow",
+            "min": 8,
+            "max": 13,
+            "weight": 8
+          },
+          {
+            "species": "houndour",
+            "min": 8,
+            "max": 13,
+            "weight": 6
+          },
+          {
+            "species": "pineco",
+            "min": 7,
+            "max": 13,
+            "weight": 6
+          },
+          {
+            "species": "exeggcute",
+            "min": 8,
+            "max": 13,
+            "weight": 4
+          },
+          {
+            "species": "tangela",
+            "min": 10,
+            "max": 13,
+            "weight": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "villanueva",
+      "name_es": "Villanueva del Cupo",
+      "kind": "pueblo",
+      "inspiracion": "Pueblo castellano (plaza, ayuntamiento)",
+      "x": 16,
+      "y": 14,
+      "w": 8,
+      "h": 5,
+      "connects": [
+        "ruta1",
+        "ruta2",
+        "ruta3"
+      ],
+      "status": "implementada",
+      "progress_order": 0,
+      "levels": [
+        0,
+        0
+      ],
+      "notes": "Pueblo inicial sin hierba: casa, ayuntamiento (papeleo) y solar para el gimnasio. Sin combates salvajes. Ya en el juego (casa, Centro, Tienda, Ayuntamiento, almazara).",
+      "encounters": {
+        "dia": [],
+        "noche": []
+      }
+    },
+    {
+      "id": "ruta2",
+      "name_es": "Ruta 2",
+      "kind": "ruta",
+      "inspiracion": "Camino de la Mancha",
+      "x": 24,
+      "y": 15,
+      "w": 2,
+      "h": 2,
+      "connects": [
+        "villanueva",
+        "meseta"
+      ],
+      "status": "propuesta",
+      "progress_order": 5,
+      "levels": [
+        8,
+        12
+      ],
+      "notes": "Camino al este: normales y luchadores; kangaskhan y lickitung raros.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "rattata",
+            "min": 8,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "spearow",
+            "min": 8,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "doduo",
+            "min": 8,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "mankey",
+            "min": 8,
+            "max": 12,
+            "weight": 14
+          },
+          {
+            "species": "machop",
+            "min": 8,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "meowth",
+            "min": 8,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "farfetchd",
+            "min": 9,
+            "max": 12,
+            "weight": 6
+          },
+          {
+            "species": "makuhita",
+            "min": 8,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "tyrogue",
+            "min": 8,
+            "max": 12,
+            "weight": 6
+          },
+          {
+            "species": "lickitung",
+            "min": 10,
+            "max": 12,
+            "weight": 4
+          },
+          {
+            "species": "kangaskhan",
+            "min": 10,
+            "max": 12,
+            "weight": 4
+          }
+        ],
+        "noche": [
+          {
+            "species": "mankey",
+            "min": 8,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "meowth",
+            "min": 8,
+            "max": 12,
+            "weight": 14
+          },
+          {
+            "species": "poochyena",
+            "min": 8,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "houndour",
+            "min": 8,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "murkrow",
+            "min": 8,
+            "max": 12,
+            "weight": 8
+          },
+          {
+            "species": "rattata",
+            "min": 8,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "makuhita",
+            "min": 8,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "machop",
+            "min": 8,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "tyrogue",
+            "min": 8,
+            "max": 12,
+            "weight": 6
+          },
+          {
+            "species": "ekans",
+            "min": 8,
+            "max": 12,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "meseta",
+      "name_es": "Meseta de los Molinos",
+      "kind": "ruta",
+      "inspiracion": "La Mancha (molinos, trigo)",
+      "x": 26,
+      "y": 13,
+      "w": 13,
+      "h": 8,
+      "connects": [
+        "ruta2",
+        "picos",
+        "desierto"
+      ],
+      "status": "propuesta",
+      "progress_order": 6,
+      "levels": [
+        10,
+        17
+      ],
+      "notes": "Normal, Planta y Lucha. Snorlax y chansey muy raros.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "doduo",
+            "min": 10,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "mankey",
+            "min": 10,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "makuhita",
+            "min": 10,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "machop",
+            "min": 10,
+            "max": 16,
+            "weight": 10
+          },
+          {
+            "species": "tyrogue",
+            "min": 10,
+            "max": 16,
+            "weight": 6
+          },
+          {
+            "species": "bellsprout",
+            "min": 10,
+            "max": 16,
+            "weight": 8
+          },
+          {
+            "species": "oddish",
+            "min": 10,
+            "max": 16,
+            "weight": 6
+          },
+          {
+            "species": "exeggcute",
+            "min": 10,
+            "max": 16,
+            "weight": 8
+          },
+          {
+            "species": "lickitung",
+            "min": 12,
+            "max": 17,
+            "weight": 8
+          },
+          {
+            "species": "tauros",
+            "min": 12,
+            "max": 17,
+            "weight": 8
+          },
+          {
+            "species": "kangaskhan",
+            "min": 13,
+            "max": 17,
+            "weight": 4
+          },
+          {
+            "species": "snorlax",
+            "min": 15,
+            "max": 17,
+            "weight": 2
+          },
+          {
+            "species": "chansey",
+            "min": 14,
+            "max": 17,
+            "weight": 2
+          },
+          {
+            "species": "jigglypuff",
+            "min": 10,
+            "max": 15,
+            "weight": 2
+          }
+        ],
+        "noche": [
+          {
+            "species": "meowth",
+            "min": 10,
+            "max": 16,
+            "weight": 14
+          },
+          {
+            "species": "mankey",
+            "min": 10,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "makuhita",
+            "min": 10,
+            "max": 16,
+            "weight": 10
+          },
+          {
+            "species": "poochyena",
+            "min": 10,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "houndour",
+            "min": 10,
+            "max": 16,
+            "weight": 8
+          },
+          {
+            "species": "murkrow",
+            "min": 10,
+            "max": 16,
+            "weight": 8
+          },
+          {
+            "species": "lickitung",
+            "min": 12,
+            "max": 17,
+            "weight": 6
+          },
+          {
+            "species": "tauros",
+            "min": 12,
+            "max": 17,
+            "weight": 8
+          },
+          {
+            "species": "kangaskhan",
+            "min": 13,
+            "max": 17,
+            "weight": 4
+          },
+          {
+            "species": "snorlax",
+            "min": 15,
+            "max": 17,
+            "weight": 4
+          },
+          {
+            "species": "machop",
+            "min": 10,
+            "max": 16,
+            "weight": 8
+          },
+          {
+            "species": "tyrogue",
+            "min": 10,
+            "max": 16,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "ruta3",
+      "name_es": "Ruta 3",
+      "kind": "ruta",
+      "inspiracion": "Camino de salida al sur del pueblo",
+      "x": 17,
+      "y": 19,
+      "w": 6,
+      "h": 3,
+      "connects": [
+        "villanueva",
+        "gran_ciudad"
+      ],
+      "status": "implementada",
+      "progress_order": 1,
+      "levels": [
+        2,
+        6
+      ],
+      "notes": "Ya implementada; tabla tal cual. Une el pueblo con la gran ciudad.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "rattata",
+            "min": 2,
+            "max": 5,
+            "weight": 24
+          },
+          {
+            "species": "pidgey",
+            "min": 2,
+            "max": 5,
+            "weight": 18
+          },
+          {
+            "species": "caterpie",
+            "min": 2,
+            "max": 4,
+            "weight": 14
+          },
+          {
+            "species": "zubat",
+            "min": 3,
+            "max": 6,
+            "weight": 10
+          },
+          {
+            "species": "geodude",
+            "min": 3,
+            "max": 6,
+            "weight": 8
+          },
+          {
+            "species": "oddish",
+            "min": 3,
+            "max": 6,
+            "weight": 8
+          },
+          {
+            "species": "machop",
+            "min": 3,
+            "max": 6,
+            "weight": 6
+          },
+          {
+            "species": "magikarp",
+            "min": 2,
+            "max": 5,
+            "weight": 5
+          },
+          {
+            "species": "sandshrew",
+            "min": 3,
+            "max": 6,
+            "weight": 4
+          },
+          {
+            "species": "pikachu",
+            "min": 3,
+            "max": 5,
+            "weight": 3
+          }
+        ],
+        "noche": [
+          {
+            "species": "rattata",
+            "min": 2,
+            "max": 5,
+            "weight": 10
+          },
+          {
+            "species": "poochyena",
+            "min": 2,
+            "max": 5,
+            "weight": 16
+          },
+          {
+            "species": "zubat",
+            "min": 3,
+            "max": 6,
+            "weight": 14
+          },
+          {
+            "species": "venonat",
+            "min": 3,
+            "max": 6,
+            "weight": 12
+          },
+          {
+            "species": "meowth",
+            "min": 2,
+            "max": 5,
+            "weight": 12
+          },
+          {
+            "species": "ekans",
+            "min": 3,
+            "max": 5,
+            "weight": 8
+          },
+          {
+            "species": "houndour",
+            "min": 3,
+            "max": 5,
+            "weight": 6
+          },
+          {
+            "species": "murkrow",
+            "min": 3,
+            "max": 6,
+            "weight": 4
+          },
+          {
+            "species": "gastly",
+            "min": 3,
+            "max": 5,
+            "weight": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "gran_ciudad",
+      "name_es": "Ciudad de Valdecastro",
+      "kind": "ciudad",
+      "inspiracion": "Madrid / Barcelona (parque urbano, metro)",
+      "x": 15,
+      "y": 22,
+      "w": 10,
+      "h": 6,
+      "connects": [
+        "ruta3",
+        "ruta4",
+        "ruta5",
+        "costa"
+      ],
+      "status": "propuesta",
+      "progress_order": 2,
+      "levels": [
+        6,
+        14
+      ],
+      "notes": "Calles sin hierba; solo el Parque Central tiene encuentros: psiquicos, hadas, electricos urbanos y venenosos de alcantarilla.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "abra",
+            "min": 6,
+            "max": 12,
+            "weight": 8
+          },
+          {
+            "species": "drowzee",
+            "min": 6,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "clefairy",
+            "min": 6,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "jigglypuff",
+            "min": 6,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "snubbull",
+            "min": 6,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "magnemite",
+            "min": 6,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "voltorb",
+            "min": 6,
+            "max": 12,
+            "weight": 8
+          },
+          {
+            "species": "grimer",
+            "min": 6,
+            "max": 12,
+            "weight": 8
+          },
+          {
+            "species": "koffing",
+            "min": 6,
+            "max": 12,
+            "weight": 6
+          },
+          {
+            "species": "mrmime",
+            "min": 10,
+            "max": 14,
+            "weight": 4
+          },
+          {
+            "species": "ditto",
+            "min": 8,
+            "max": 14,
+            "weight": 6
+          },
+          {
+            "species": "eevee",
+            "min": 8,
+            "max": 14,
+            "weight": 4
+          },
+          {
+            "species": "porygon",
+            "min": 10,
+            "max": 14,
+            "weight": 2
+          },
+          {
+            "species": "rattata",
+            "min": 6,
+            "max": 10,
+            "weight": 2
+          }
+        ],
+        "noche": [
+          {
+            "species": "gothita",
+            "min": 6,
+            "max": 12,
+            "weight": 14
+          },
+          {
+            "species": "drowzee",
+            "min": 6,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "abra",
+            "min": 6,
+            "max": 12,
+            "weight": 6
+          },
+          {
+            "species": "grimer",
+            "min": 6,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "koffing",
+            "min": 6,
+            "max": 12,
+            "weight": 12
+          },
+          {
+            "species": "magnemite",
+            "min": 6,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "voltorb",
+            "min": 6,
+            "max": 12,
+            "weight": 10
+          },
+          {
+            "species": "clefairy",
+            "min": 6,
+            "max": 12,
+            "weight": 6
+          },
+          {
+            "species": "meowth",
+            "min": 6,
+            "max": 10,
+            "weight": 8
+          },
+          {
+            "species": "gastly",
+            "min": 8,
+            "max": 12,
+            "weight": 6
+          },
+          {
+            "species": "ditto",
+            "min": 8,
+            "max": 14,
+            "weight": 2
+          },
+          {
+            "species": "porygon",
+            "min": 10,
+            "max": 14,
+            "weight": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "ruta4",
+      "name_es": "Ruta 4",
+      "kind": "ruta",
+      "inspiracion": "Camino hacia Donana",
+      "x": 12,
+      "y": 24,
+      "w": 3,
+      "h": 2,
+      "connects": [
+        "gran_ciudad",
+        "marismas"
+      ],
+      "status": "propuesta",
+      "progress_order": 8,
+      "levels": [
+        12,
+        17
+      ],
+      "notes": "Transicion a las marismas: voladores y bichos de humedal.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "pidgey",
+            "min": 12,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "spearow",
+            "min": 12,
+            "max": 16,
+            "weight": 14
+          },
+          {
+            "species": "doduo",
+            "min": 12,
+            "max": 17,
+            "weight": 12
+          },
+          {
+            "species": "psyduck",
+            "min": 12,
+            "max": 17,
+            "weight": 12
+          },
+          {
+            "species": "poliwag",
+            "min": 12,
+            "max": 17,
+            "weight": 12
+          },
+          {
+            "species": "oddish",
+            "min": 12,
+            "max": 16,
+            "weight": 10
+          },
+          {
+            "species": "bellsprout",
+            "min": 12,
+            "max": 16,
+            "weight": 10
+          },
+          {
+            "species": "farfetchd",
+            "min": 13,
+            "max": 17,
+            "weight": 6
+          },
+          {
+            "species": "swablu",
+            "min": 13,
+            "max": 17,
+            "weight": 6
+          },
+          {
+            "species": "slowpoke",
+            "min": 13,
+            "max": 17,
+            "weight": 6
+          }
+        ],
+        "noche": [
+          {
+            "species": "murkrow",
+            "min": 12,
+            "max": 17,
+            "weight": 12
+          },
+          {
+            "species": "zubat",
+            "min": 12,
+            "max": 16,
+            "weight": 14
+          },
+          {
+            "species": "venonat",
+            "min": 12,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "psyduck",
+            "min": 12,
+            "max": 17,
+            "weight": 10
+          },
+          {
+            "species": "poliwag",
+            "min": 12,
+            "max": 17,
+            "weight": 10
+          },
+          {
+            "species": "oddish",
+            "min": 12,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "poochyena",
+            "min": 12,
+            "max": 16,
+            "weight": 12
+          },
+          {
+            "species": "ekans",
+            "min": 12,
+            "max": 16,
+            "weight": 8
+          },
+          {
+            "species": "gastly",
+            "min": 12,
+            "max": 17,
+            "weight": 6
+          },
+          {
+            "species": "houndour",
+            "min": 12,
+            "max": 16,
+            "weight": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "marismas",
+      "name_es": "Marismas del Guadalete",
+      "kind": "ruta",
+      "inspiracion": "Donana (aves, humedal)",
+      "x": 1,
+      "y": 22,
+      "w": 11,
+      "h": 6,
+      "connects": [
+        "dehesa",
+        "ruta4"
+      ],
+      "status": "propuesta",
+      "progress_order": 9,
+      "levels": [
+        14,
+        22
+      ],
+      "notes": "Volador y Agua; de noche, fantasmas del pantano (gastly, misdreavus, shuppet).",
+      "encounters": {
+        "dia": [
+          {
+            "species": "spearow",
+            "min": 14,
+            "max": 20,
+            "weight": 12
+          },
+          {
+            "species": "doduo",
+            "min": 14,
+            "max": 20,
+            "weight": 12
+          },
+          {
+            "species": "farfetchd",
+            "min": 15,
+            "max": 20,
+            "weight": 8
+          },
+          {
+            "species": "swablu",
+            "min": 15,
+            "max": 22,
+            "weight": 10
+          },
+          {
+            "species": "pidgey",
+            "min": 14,
+            "max": 18,
+            "weight": 8
+          },
+          {
+            "species": "psyduck",
+            "min": 14,
+            "max": 20,
+            "weight": 12
+          },
+          {
+            "species": "poliwag",
+            "min": 14,
+            "max": 20,
+            "weight": 12
+          },
+          {
+            "species": "goldeen",
+            "min": 14,
+            "max": 20,
+            "weight": 8
+          },
+          {
+            "species": "slowpoke",
+            "min": 15,
+            "max": 22,
+            "weight": 6
+          },
+          {
+            "species": "staryu",
+            "min": 15,
+            "max": 22,
+            "weight": 4
+          },
+          {
+            "species": "shellder",
+            "min": 15,
+            "max": 22,
+            "weight": 4
+          },
+          {
+            "species": "tentacool",
+            "min": 15,
+            "max": 22,
+            "weight": 4
+          }
+        ],
+        "noche": [
+          {
+            "species": "murkrow",
+            "min": 14,
+            "max": 20,
+            "weight": 14
+          },
+          {
+            "species": "zubat",
+            "min": 14,
+            "max": 20,
+            "weight": 14
+          },
+          {
+            "species": "misdreavus",
+            "min": 16,
+            "max": 22,
+            "weight": 8
+          },
+          {
+            "species": "shuppet",
+            "min": 14,
+            "max": 20,
+            "weight": 8
+          },
+          {
+            "species": "psyduck",
+            "min": 14,
+            "max": 20,
+            "weight": 10
+          },
+          {
+            "species": "poliwag",
+            "min": 14,
+            "max": 20,
+            "weight": 10
+          },
+          {
+            "species": "goldeen",
+            "min": 14,
+            "max": 20,
+            "weight": 8
+          },
+          {
+            "species": "slowpoke",
+            "min": 15,
+            "max": 22,
+            "weight": 8
+          },
+          {
+            "species": "farfetchd",
+            "min": 15,
+            "max": 20,
+            "weight": 6
+          },
+          {
+            "species": "venonat",
+            "min": 14,
+            "max": 20,
+            "weight": 6
+          },
+          {
+            "species": "gastly",
+            "min": 14,
+            "max": 20,
+            "weight": 4
+          },
+          {
+            "species": "ekans",
+            "min": 14,
+            "max": 20,
+            "weight": 4
+          }
+        ]
+      },
+      "fishing": [
+        {
+          "species": "goldeen",
+          "min": 14,
+          "max": 22,
+          "weight": 24
+        },
+        {
+          "species": "poliwag",
+          "min": 14,
+          "max": 22,
+          "weight": 20
+        },
+        {
+          "species": "psyduck",
+          "min": 14,
+          "max": 22,
+          "weight": 18
+        },
+        {
+          "species": "magikarp",
+          "min": 12,
+          "max": 20,
+          "weight": 14
+        },
+        {
+          "species": "horsea",
+          "min": 14,
+          "max": 22,
+          "weight": 10
+        },
+        {
+          "species": "shellder",
+          "min": 14,
+          "max": 22,
+          "weight": 8
+        },
+        {
+          "species": "staryu",
+          "min": 16,
+          "max": 22,
+          "weight": 6
+        }
+      ]
+    },
+    {
+      "id": "ruta5",
+      "name_es": "Ruta 5",
+      "kind": "ruta",
+      "inspiracion": "Rambla almeriense",
+      "x": 25,
+      "y": 24,
+      "w": 3,
+      "h": 2,
+      "connects": [
+        "gran_ciudad",
+        "desierto"
+      ],
+      "status": "propuesta",
+      "progress_order": 10,
+      "levels": [
+        13,
+        18
+      ],
+      "notes": "Aridez creciente: Tierra con algo de Fuego.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "sandshrew",
+            "min": 13,
+            "max": 18,
+            "weight": 16
+          },
+          {
+            "species": "diglett",
+            "min": 13,
+            "max": 18,
+            "weight": 14
+          },
+          {
+            "species": "geodude",
+            "min": 13,
+            "max": 18,
+            "weight": 14
+          },
+          {
+            "species": "cubone",
+            "min": 13,
+            "max": 18,
+            "weight": 10
+          },
+          {
+            "species": "ponyta",
+            "min": 14,
+            "max": 18,
+            "weight": 8
+          },
+          {
+            "species": "vulpix",
+            "min": 14,
+            "max": 18,
+            "weight": 8
+          },
+          {
+            "species": "growlithe",
+            "min": 14,
+            "max": 18,
+            "weight": 8
+          },
+          {
+            "species": "rattata",
+            "min": 13,
+            "max": 17,
+            "weight": 10
+          },
+          {
+            "species": "spearow",
+            "min": 13,
+            "max": 17,
+            "weight": 12
+          }
+        ],
+        "noche": [
+          {
+            "species": "sandshrew",
+            "min": 13,
+            "max": 18,
+            "weight": 14
+          },
+          {
+            "species": "diglett",
+            "min": 13,
+            "max": 18,
+            "weight": 14
+          },
+          {
+            "species": "geodude",
+            "min": 13,
+            "max": 18,
+            "weight": 12
+          },
+          {
+            "species": "cubone",
+            "min": 13,
+            "max": 18,
+            "weight": 12
+          },
+          {
+            "species": "houndour",
+            "min": 13,
+            "max": 18,
+            "weight": 14
+          },
+          {
+            "species": "poochyena",
+            "min": 13,
+            "max": 17,
+            "weight": 10
+          },
+          {
+            "species": "meowth",
+            "min": 13,
+            "max": 17,
+            "weight": 8
+          },
+          {
+            "species": "ekans",
+            "min": 13,
+            "max": 17,
+            "weight": 8
+          },
+          {
+            "species": "gastly",
+            "min": 14,
+            "max": 18,
+            "weight": 4
+          },
+          {
+            "species": "murkrow",
+            "min": 14,
+            "max": 18,
+            "weight": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "desierto",
+      "name_es": "Desierto de Tabernas",
+      "kind": "ruta",
+      "inspiracion": "Tabernas (Almeria, decorados de western)",
+      "x": 28,
+      "y": 22,
+      "w": 11,
+      "h": 6,
+      "connects": [
+        "meseta",
+        "ruta5"
+      ],
+      "status": "propuesta",
+      "progress_order": 11,
+      "levels": [
+        14,
+        24
+      ],
+      "notes": "Tierra y Fuego; de noche cae el calor y salen siniestros y espiritus.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "sandshrew",
+            "min": 14,
+            "max": 22,
+            "weight": 14
+          },
+          {
+            "species": "diglett",
+            "min": 14,
+            "max": 22,
+            "weight": 13
+          },
+          {
+            "species": "cubone",
+            "min": 14,
+            "max": 22,
+            "weight": 13
+          },
+          {
+            "species": "trapinch",
+            "min": 14,
+            "max": 22,
+            "weight": 14
+          },
+          {
+            "species": "vulpix",
+            "min": 15,
+            "max": 22,
+            "weight": 10
+          },
+          {
+            "species": "growlithe",
+            "min": 15,
+            "max": 22,
+            "weight": 10
+          },
+          {
+            "species": "ponyta",
+            "min": 16,
+            "max": 24,
+            "weight": 8
+          },
+          {
+            "species": "rhyhorn",
+            "min": 18,
+            "max": 24,
+            "weight": 8
+          },
+          {
+            "species": "geodude",
+            "min": 14,
+            "max": 20,
+            "weight": 6
+          },
+          {
+            "species": "onix",
+            "min": 18,
+            "max": 24,
+            "weight": 4
+          }
+        ],
+        "noche": [
+          {
+            "species": "sandshrew",
+            "min": 14,
+            "max": 22,
+            "weight": 12
+          },
+          {
+            "species": "diglett",
+            "min": 14,
+            "max": 22,
+            "weight": 12
+          },
+          {
+            "species": "cubone",
+            "min": 14,
+            "max": 22,
+            "weight": 14
+          },
+          {
+            "species": "trapinch",
+            "min": 14,
+            "max": 22,
+            "weight": 10
+          },
+          {
+            "species": "houndour",
+            "min": 15,
+            "max": 22,
+            "weight": 14
+          },
+          {
+            "species": "vulpix",
+            "min": 15,
+            "max": 22,
+            "weight": 8
+          },
+          {
+            "species": "ponyta",
+            "min": 16,
+            "max": 24,
+            "weight": 6
+          },
+          {
+            "species": "rhyhorn",
+            "min": 18,
+            "max": 24,
+            "weight": 6
+          },
+          {
+            "species": "sableye",
+            "min": 18,
+            "max": 24,
+            "weight": 4
+          },
+          {
+            "species": "murkrow",
+            "min": 15,
+            "max": 22,
+            "weight": 6
+          },
+          {
+            "species": "duskull",
+            "min": 16,
+            "max": 22,
+            "weight": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "costa",
+      "name_es": "Costa y Puerto de Mar Menor",
+      "kind": "agua",
+      "inspiracion": "Mediterraneo (puerto, playa, central electrica)",
+      "x": 10,
+      "y": 28,
+      "w": 20,
+      "h": 3,
+      "connects": [
+        "gran_ciudad",
+        "islote"
+      ],
+      "status": "propuesta",
+      "progress_order": 12,
+      "levels": [
+        20,
+        30
+      ],
+      "notes": "Agua y Electrico. Llegada del ferry de los Elegidos. Pesca abundante; electrode/magneton raros.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "voltorb",
+            "min": 20,
+            "max": 28,
+            "weight": 14
+          },
+          {
+            "species": "magnemite",
+            "min": 20,
+            "max": 28,
+            "weight": 14
+          },
+          {
+            "species": "pikachu",
+            "min": 20,
+            "max": 26,
+            "weight": 10
+          },
+          {
+            "species": "electabuzz",
+            "min": 24,
+            "max": 30,
+            "weight": 4
+          },
+          {
+            "species": "krabby",
+            "min": 20,
+            "max": 28,
+            "weight": 14
+          },
+          {
+            "species": "shellder",
+            "min": 20,
+            "max": 28,
+            "weight": 8
+          },
+          {
+            "species": "staryu",
+            "min": 20,
+            "max": 28,
+            "weight": 8
+          },
+          {
+            "species": "meowth",
+            "min": 20,
+            "max": 26,
+            "weight": 8
+          },
+          {
+            "species": "rattata",
+            "min": 20,
+            "max": 24,
+            "weight": 6
+          },
+          {
+            "species": "tentacool",
+            "min": 20,
+            "max": 28,
+            "weight": 10
+          },
+          {
+            "species": "magneton",
+            "min": 28,
+            "max": 30,
+            "weight": 2
+          },
+          {
+            "species": "electrode",
+            "min": 28,
+            "max": 30,
+            "weight": 2
+          }
+        ],
+        "noche": [
+          {
+            "species": "voltorb",
+            "min": 20,
+            "max": 28,
+            "weight": 14
+          },
+          {
+            "species": "magnemite",
+            "min": 20,
+            "max": 28,
+            "weight": 14
+          },
+          {
+            "species": "meowth",
+            "min": 20,
+            "max": 26,
+            "weight": 14
+          },
+          {
+            "species": "krabby",
+            "min": 20,
+            "max": 28,
+            "weight": 12
+          },
+          {
+            "species": "tentacool",
+            "min": 20,
+            "max": 28,
+            "weight": 10
+          },
+          {
+            "species": "staryu",
+            "min": 20,
+            "max": 28,
+            "weight": 10
+          },
+          {
+            "species": "murkrow",
+            "min": 20,
+            "max": 26,
+            "weight": 8
+          },
+          {
+            "species": "houndour",
+            "min": 20,
+            "max": 26,
+            "weight": 6
+          },
+          {
+            "species": "pikachu",
+            "min": 20,
+            "max": 26,
+            "weight": 6
+          },
+          {
+            "species": "electabuzz",
+            "min": 24,
+            "max": 30,
+            "weight": 2
+          },
+          {
+            "species": "magneton",
+            "min": 28,
+            "max": 30,
+            "weight": 2
+          },
+          {
+            "species": "electrode",
+            "min": 28,
+            "max": 30,
+            "weight": 2
+          }
+        ]
+      },
+      "fishing": [
+        {
+          "species": "magikarp",
+          "min": 20,
+          "max": 28,
+          "weight": 20
+        },
+        {
+          "species": "tentacool",
+          "min": 20,
+          "max": 28,
+          "weight": 20
+        },
+        {
+          "species": "horsea",
+          "min": 20,
+          "max": 28,
+          "weight": 16
+        },
+        {
+          "species": "shellder",
+          "min": 20,
+          "max": 28,
+          "weight": 12
+        },
+        {
+          "species": "staryu",
+          "min": 20,
+          "max": 28,
+          "weight": 12
+        },
+        {
+          "species": "krabby",
+          "min": 20,
+          "max": 28,
+          "weight": 10
+        },
+        {
+          "species": "seadra",
+          "min": 28,
+          "max": 30,
+          "weight": 3
+        },
+        {
+          "species": "tentacruel",
+          "min": 28,
+          "max": 30,
+          "weight": 4
+        },
+        {
+          "species": "gyarados",
+          "min": 25,
+          "max": 30,
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "islote",
+      "name_es": "Islote del Teide Chico",
+      "kind": "especial",
+      "inspiracion": "Canarias (Teide, malpais volcanico)",
+      "x": 16,
+      "y": 32,
+      "w": 8,
+      "h": 2,
+      "connects": [
+        "costa"
+      ],
+      "status": "propuesta",
+      "progress_order": 16,
+      "levels": [
+        40,
+        50
+      ],
+      "notes": "Endgame / New Game+. Fuego y Dragon, todo evolucionado. Sin legendarios (quedan fuera del juego base); sin dragonite/salamence salvajes.",
+      "encounters": {
+        "dia": [
+          {
+            "species": "magmar",
+            "min": 40,
+            "max": 46,
+            "weight": 16
+          },
+          {
+            "species": "rapidash",
+            "min": 40,
+            "max": 48,
+            "weight": 12
+          },
+          {
+            "species": "arcanine",
+            "min": 40,
+            "max": 48,
+            "weight": 10
+          },
+          {
+            "species": "ninetales",
+            "min": 40,
+            "max": 48,
+            "weight": 8
+          },
+          {
+            "species": "houndoom",
+            "min": 40,
+            "max": 48,
+            "weight": 8
+          },
+          {
+            "species": "charmeleon",
+            "min": 40,
+            "max": 46,
+            "weight": 4
+          },
+          {
+            "species": "vibrava",
+            "min": 40,
+            "max": 46,
+            "weight": 10
+          },
+          {
+            "species": "flygon",
+            "min": 45,
+            "max": 50,
+            "weight": 8
+          },
+          {
+            "species": "shelgon",
+            "min": 40,
+            "max": 48,
+            "weight": 8
+          },
+          {
+            "species": "dragonair",
+            "min": 40,
+            "max": 48,
+            "weight": 8
+          },
+          {
+            "species": "altaria",
+            "min": 42,
+            "max": 50,
+            "weight": 6
+          },
+          {
+            "species": "rhydon",
+            "min": 42,
+            "max": 50,
+            "weight": 2
+          }
+        ],
+        "noche": [
+          {
+            "species": "houndoom",
+            "min": 40,
+            "max": 48,
+            "weight": 14
+          },
+          {
+            "species": "magmar",
+            "min": 40,
+            "max": 46,
+            "weight": 14
+          },
+          {
+            "species": "ninetales",
+            "min": 40,
+            "max": 48,
+            "weight": 8
+          },
+          {
+            "species": "arcanine",
+            "min": 40,
+            "max": 48,
+            "weight": 8
+          },
+          {
+            "species": "rapidash",
+            "min": 40,
+            "max": 48,
+            "weight": 8
+          },
+          {
+            "species": "banette",
+            "min": 40,
+            "max": 48,
+            "weight": 6
+          },
+          {
+            "species": "shelgon",
+            "min": 40,
+            "max": 48,
+            "weight": 8
+          },
+          {
+            "species": "dragonair",
+            "min": 40,
+            "max": 48,
+            "weight": 8
+          },
+          {
+            "species": "vibrava",
+            "min": 40,
+            "max": 46,
+            "weight": 8
+          },
+          {
+            "species": "flygon",
+            "min": 45,
+            "max": 50,
+            "weight": 8
+          },
+          {
+            "species": "altaria",
+            "min": 42,
+            "max": 50,
+            "weight": 4
+          },
+          {
+            "species": "charmeleon",
+            "min": 40,
+            "max": 46,
+            "weight": 4
+          },
+          {
+            "species": "rhydon",
+            "min": 42,
+            "max": 50,
+            "weight": 2
+          }
+        ]
+      },
+      "fishing": [
+        {
+          "species": "seadra",
+          "min": 40,
+          "max": 48,
+          "weight": 30
+        },
+        {
+          "species": "gyarados",
+          "min": 40,
+          "max": 48,
+          "weight": 20
+        },
+        {
+          "species": "tentacruel",
+          "min": 40,
+          "max": 48,
+          "weight": 20
+        },
+        {
+          "species": "kingdra",
+          "min": 44,
+          "max": 50,
+          "weight": 6
+        },
+        {
+          "species": "dragonair",
+          "min": 40,
+          "max": 48,
+          "weight": 10
+        },
+        {
+          "species": "magikarp",
+          "min": 30,
+          "max": 40,
+          "weight": 10
+        },
+        {
+          "species": "lapras",
+          "min": 42,
+          "max": 50,
+          "weight": 4
+        }
+      ]
+    }
+  ],
+  "_cobertura": {
+    "no_asignadas": [
+      {
+        "species": "bulbasaur",
+        "motivo": "Inicial: se obtiene como regalo/evento (no salvaje)."
+      },
+      {
+        "species": "charmander",
+        "motivo": "Inicial: se obtiene como regalo/evento (no salvaje); charmeleon si aparece salvaje en el islote."
+      },
+      {
+        "species": "squirtle",
+        "motivo": "Inicial: se obtiene como regalo/evento (no salvaje)."
+      }
+    ],
+    "fuera_del_juego_base": [
+      "articuno",
+      "zapdos",
+      "moltres",
+      "mew",
+      "mewtwo"
+    ],
+    "tipos_3plus_en_una_zona": {
+      "normal": "ruta2 / meseta",
+      "fire": "desierto (vulpix, growlithe, ponyta, houndour)",
+      "water": "rias / marismas / costa",
+      "electric": "costa (voltorb, magnemite, pikachu, electabuzz)",
+      "grass": "dehesa (oddish, bellsprout, exeggcute, paras, tangela)",
+      "ice": "picos (snorunt, swinub, smoochum, seel, lapras)",
+      "fighting": "meseta (mankey, machop, makuhita, tyrogue)",
+      "poison": "rias (grimer, koffing, ekans, zubat, nidoran)",
+      "ground": "desierto (sandshrew, diglett, cubone, trapinch, rhyhorn)",
+      "flying": "marismas (spearow, doduo, farfetchd, swablu, murkrow, zubat)",
+      "psychic": "gran_ciudad (abra, drowzee, gothita, mrmime)",
+      "bug": "dehesa (caterpie, weedle, paras, pineco, venonat, pinsir, scyther)",
+      "rock": "cuevas (geodude, onix, aron, kabuto, omanyte, aerodactyl)",
+      "ghost": "marismas de noche (gastly, misdreavus, shuppet)",
+      "dragon": "islote (dragonair, shelgon, vibrava, flygon, altaria, kingdra); bases bagon/dratini en picos",
+      "dark": "ruta3 de noche (poochyena, houndour, murkrow)",
+      "steel": "picos (aron, mawile, skarmory)",
+      "fairy": "gran_ciudad (clefairy, jigglypuff, snubbull, mrmime)"
+    }
+  }
+}

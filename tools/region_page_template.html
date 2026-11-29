@@ -1,0 +1,214 @@
+<meta charset="utf-8">
+<title>Atlas de Hesperia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* Layout: guía de campo — mapa de la región arriba, fichas de zona en orden de progreso debajo */
+:root {
+  --bg: #eef3f1; --surface: #ffffff; --fg: #15211f; --muted: #5b6b68; --line: #cfdad6;
+  --sea: #a9d0dc; --sea-ink: #6fa3b5; --accent: #c7372a; --accent-soft: #f6dcd8;
+  --k-ruta: #8cc56d; --k-pueblo: #e8c27a; --k-ciudad: #b4bcc4; --k-cueva: #b08b6a; --k-agua: #6fb0d8; --k-especial: #b49ad6;
+  --display: "Pixelify Sans", "Courier New", monospace; --body: "Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1716; --surface: #172220; --fg: #e3ece9; --muted: #92a39f; --line: #2a3936;
+  --sea: #1d3a46; --sea-ink: #2f5a6b; --accent: #ef6a5c; --accent-soft: #3a2220;
+  --k-ruta: #4f8a3a; --k-pueblo: #a6823e; --k-ciudad: #6b7580; --k-cueva: #7a5c42; --k-agua: #3d7ea6; --k-especial: #7a62a3;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1716; --surface: #172220; --fg: #e3ece9; --muted: #92a39f; --line: #2a3936;
+  --sea: #1d3a46; --sea-ink: #2f5a6b; --accent: #ef6a5c; --accent-soft: #3a2220;
+  --k-ruta: #4f8a3a; --k-pueblo: #a6823e; --k-ciudad: #6b7580; --k-cueva: #7a5c42; --k-agua: #3d7ea6; --k-especial: #7a62a3;
+  color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px; display: grid; gap: 28px; }
+h1, h2 { font-family: var(--display); font-weight: 700; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); letter-spacing: .01em; }
+h2 { font-size: 1.35rem; }
+.lede { color: var(--muted); max-width: 65ch; margin: 6px 0 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .82rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.map-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; overflow-x: auto; }
+svg.map { display: block; width: 100%; min-width: 560px; height: auto; }
+svg.map .zone rect { stroke: var(--fg); stroke-width: 1.2; cursor: pointer; transition: filter .15s; }
+svg.map .zone.propuesta rect { stroke-dasharray: 5 4; stroke-opacity: .55; }
+svg.map .zone.sel rect { stroke: var(--accent); stroke-width: 3; stroke-dasharray: none; stroke-opacity: 1; }
+svg.map .zone:hover rect, svg.map .zone:focus rect { filter: brightness(1.08); }
+svg.map .zone:focus { outline: none; }
+svg.map text { font-family: var(--display); fill: var(--fg); pointer-events: none; }
+svg.map .lvl { font-family: var(--body); fill: var(--muted); }
+svg.map .link { stroke: var(--fg); stroke-opacity: .35; stroke-width: 2; stroke-dasharray: 2 4; fill: none; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+.seg button { font: 600 .9rem var(--body); border: 0; background: none; color: var(--muted); padding: 6px 16px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.seg button:focus-visible, .chipbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.zones { display: grid; gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; scroll-margin-top: 16px; }
+.card.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.meta { color: var(--muted); font-size: .85rem; }
+.pill { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.pill.impl { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.kind { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); }
+.notes { margin: 0; color: var(--muted); font-size: .9rem; max-width: 70ch; }
+.tbl-box { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 3px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.spr { width: 44px; padding: 0 4px; }
+td.spr img { width: 40px; height: 40px; image-rendering: pixelated; display: block; }
+.t { display: inline-block; font-size: .7rem; font-weight: 600; color: #fff; padding: 1px 7px; border-radius: 4px; margin-right: 4px; text-shadow: 0 1px 0 rgba(0,0,0,.35); }
+.w { display: flex; align-items: center; gap: 8px; min-width: 120px; }
+.w i { display: block; height: 6px; border-radius: 3px; background: var(--accent); }
+.sub { font-family: var(--display); font-size: 1rem; margin: 4px 0 0; }
+.empty { color: var(--muted); font-size: .9rem; margin: 0; }
+.cover { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.cover ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Atlas de Hesperia</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section class="map-box" aria-label="Mapa de la región">
+    <svg class="map" id="map" role="img" aria-label="Mapa de Hesperia con sus zonas"></svg>
+  </section>
+  <div class="legend" id="legend"></div>
+
+  <div class="bar">
+    <h2>Encuentros por zona</h2>
+    <div class="seg" role="group" aria-label="Franja">
+      <button id="b-dia" aria-pressed="true">Día</button>
+      <button id="b-noche" aria-pressed="false">Noche</button>
+    </div>
+  </div>
+  <div class="zones" id="zones"></div>
+  <section class="cover" id="cover" hidden></section>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const TYPE_COLORS = { normal:"#9a9a6e", fire:"#e0692c", water:"#4f7fe0", grass:"#5fa83e", electric:"#d4ae1c", ice:"#5bb5b2",
+  fighting:"#b3302a", poison:"#924492", ground:"#c49b4a", flying:"#8a77d6", psychic:"#e04f78", bug:"#8fa01e", rock:"#a68e35",
+  ghost:"#655590", dragon:"#6233e6", dark:"#5f4b3e", steel:"#8f8fab", fairy:"#d0739a" };
+const KIND_ES = { ruta:"Ruta", pueblo:"Pueblo", ciudad:"Ciudad", cueva:"Cueva", agua:"Agua", especial:"Especial" };
+const R = DATA.region, SP = DATA.species, TES = DATA.types_es;
+let slot = "dia", selected = null;
+const zones = [...R.zones].sort((a, b) => (a.progress_order ?? 99) - (b.progress_order ?? 99));
+const el = (t, a = {}, ...c) => { const e = document.createElementNS(a.svg ? "http://www.w3.org/2000/svg" : "http://www.w3.org/1999/xhtml", t);
+  for (const [k, v] of Object.entries(a)) if (k !== "svg") e.setAttribute(k, v); for (const x of c) e.append(x); return e; };
+
+const nSpecies = new Set(zones.flatMap(z => [...(z.encounters?.dia || []), ...(z.encounters?.noche || []), ...(z.fishing || [])].map(e => e.species))).size;
+document.getElementById("lede").textContent =
+  `${zones.length} zonas · ${nSpecies} especies salvajes. Las zonas con borde continuo ya están en el juego; las de borde discontinuo son propuesta. Toca una zona para ver su tabla.`;
+
+// Leyenda
+const lg = document.getElementById("legend");
+for (const [k, v] of Object.entries(KIND_ES)) {
+  const s = el("span"); const sw = el("i", { class: "sw", style: `background: var(--k-${k})` }); s.append(sw, v); lg.append(s);
+}
+
+// Mapa
+const CELL = 20, W = (R.map?.width || 40) * CELL, H = (R.map?.height || 30) * CELL;
+const svg = document.getElementById("map");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+svg.append(el("rect", { svg: 1, x: 0, y: 0, width: W, height: H, fill: "var(--sea)" }));
+for (let i = 1; i < 8; i++) svg.append(el("path", { svg: 1, d: `M0 ${H * i / 8} Q ${W / 4} ${H * i / 8 - 8} ${W / 2} ${H * i / 8} T ${W} ${H * i / 8}`, stroke: "var(--sea-ink)", "stroke-opacity": ".35", fill: "none" }));
+const center = z => [(z.x + z.w / 2) * CELL, (z.y + z.h / 2) * CELL];
+const byId = Object.fromEntries(zones.map(z => [z.id, z]));
+const drawn = new Set();
+for (const z of zones) for (const c of z.connects || []) {
+  const o = byId[c]; if (!o) continue; const key = [z.id, c].sort().join("|"); if (drawn.has(key)) continue; drawn.add(key);
+  const [x1, y1] = center(z), [x2, y2] = center(o);
+  svg.append(el("line", { svg: 1, class: "link", x1, y1, x2, y2 }));
+}
+const zoneNodes = {};
+for (const z of [...zones].sort((a, b) => b.w * b.h - a.w * a.h)) {
+  const g = el("g", { svg: 1, class: `zone ${z.status === "implementada" ? "impl" : "propuesta"}`, tabindex: 0, role: "button", "aria-label": z.name_es });
+  g.append(el("rect", { svg: 1, x: z.x * CELL + 2, y: z.y * CELL + 2, width: z.w * CELL - 4, height: z.h * CELL - 4, rx: 8, fill: `var(--k-${z.kind || "ruta"})` }));
+  let [cx, cy] = center(z);
+  // Si otra zona va dentro de esta (la Liga en la cordillera), la etiqueta va a la izquierda.
+  const holds = zones.some(o => o !== z && o.x >= z.x && o.y >= z.y && o.x + o.w <= z.x + z.w && o.y + o.h <= z.y + z.h);
+  const anchor = holds ? "start" : "middle";
+  if (holds) cx = z.x * CELL + 14;
+  const tiny = z.w * z.h <= 6;
+  const fs = tiny ? 10 : Math.max(11, Math.min(18, z.w * CELL / Math.max(6, z.name_es.length) * 1.4));
+  const showLvl = z.levels && z.levels[1] > 0 && !tiny;
+  g.append(el("text", { svg: 1, x: cx, y: cy + (showLvl ? -4 : 4), "text-anchor": anchor, "font-size": fs }, z.name_es));
+  if (showLvl) g.append(el("text", { svg: 1, class: "lvl", x: cx, y: cy + fs - 2, "text-anchor": anchor, "font-size": 11 }, `Nv ${z.levels[0]}–${z.levels[1]}`));
+  g.addEventListener("click", () => select(z.id, true));
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(z.id, true); } });
+  svg.append(g); zoneNodes[z.id] = g;
+}
+
+// Fichas
+const typeChip = t => el("span", { class: "t", style: `background:${TYPE_COLORS[t] || "#777"}` }, TES[t] || t);
+function table(entries) {
+  if (!entries?.length) return el("p", { class: "empty" }, "Sin encuentros.");
+  const total = entries.reduce((s, e) => s + e.weight, 0) || 1;
+  const max = Math.max(...entries.map(e => e.weight));
+  const tb = el("tbody");
+  for (const e of [...entries].sort((a, b) => b.weight - a.weight)) {
+    const s = SP[e.species] || { n: e.species, t: [] };
+    const img = el("img", { src: s.img || `sprites/${e.species}.png`, alt: "", loading: "lazy" });
+    const types = el("td"); s.t.forEach(t => types.append(typeChip(t)));
+    const pct = Math.round(e.weight * 100 / total);
+    const w = el("div", { class: "w" }, el("i", { style: `width:${Math.max(4, e.weight / max * 80)}px` }), `${pct} %`);
+    tb.append(el("tr", {}, el("td", { class: "spr" }, img), el("td", {}, s.n), types, el("td", {}, `${e.min}–${e.max}`), el("td", {}, w)));
+  }
+  return el("div", { class: "tbl-box" }, el("table", {},
+    el("thead", {}, el("tr", {}, el("th", {}, ""), el("th", {}, "Pokémon"), el("th", {}, "Tipo"), el("th", {}, "Nivel"), el("th", {}, "Aparición"))), tb));
+}
+const cards = {};
+function render() {
+  const box = document.getElementById("zones"); box.replaceChildren();
+  for (const z of zones) {
+    const c = el("article", { class: "card" + (selected === z.id ? " sel" : ""), id: `zona-${z.id}` });
+    const head = el("div", { class: "card-head" }, el("h2", {}, z.name_es),
+      el("span", { class: "kind" }, el("i", { class: "sw", style: `background: var(--k-${z.kind || "ruta"})` }), KIND_ES[z.kind] || z.kind),
+      el("span", { class: "pill" + (z.status === "implementada" ? " impl" : "") }, z.status === "implementada" ? "En el juego" : "Propuesta"));
+    const meta = [z.levels && z.levels[1] > 0 ? `Nivel ${z.levels[0]}–${z.levels[1]}` : null, z.inspiracion].filter(Boolean).join(" · ");
+    c.append(head);
+    if (meta) c.append(el("div", { class: "meta" }, meta));
+    if (z.notes) c.append(el("p", { class: "notes" }, z.notes));
+    const enc = z.encounters || {};
+    const list = slot === "noche" ? (enc.noche?.length ? enc.noche : enc.dia) : enc.dia;
+    if (enc.dia?.length || enc.noche?.length) {
+      if (slot === "noche" && !enc.noche?.length) c.append(el("p", { class: "empty" }, "De noche aparecen los mismos que de día."));
+      c.append(table(list));
+    } else c.append(el("p", { class: "empty" }, "Zona sin hierba: no hay Pokémon salvajes."));
+    if (z.fishing?.length) { c.append(el("h3", { class: "sub" }, "Pesca")); c.append(table(z.fishing)); }
+    box.append(c); cards[z.id] = c;
+  }
+}
+function select(id, scroll) {
+  selected = id;
+  for (const [k, g] of Object.entries(zoneNodes)) g.classList.toggle("sel", k === id);
+  for (const [k, c] of Object.entries(cards)) c.classList.toggle("sel", k === id);
+  if (scroll) cards[id]?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function setSlot(s) {
+  slot = s;
+  document.getElementById("b-dia").setAttribute("aria-pressed", s === "dia");
+  document.getElementById("b-noche").setAttribute("aria-pressed", s === "noche");
+  render(); if (selected) select(selected, false);
+}
+document.getElementById("b-dia").onclick = () => setSlot("dia");
+document.getElementById("b-noche").onclick = () => setSlot("noche");
+render();
+
+const cov = R._cobertura?.no_asignadas;
+if (cov?.length) {
+  const sec = document.getElementById("cover"); sec.hidden = false;
+  const ul = el("ul"); cov.forEach(x => ul.append(el("li", {}, typeof x === "string" ? (SP[x]?.n || x) : `${x.species || x.id}: ${x.motivo || x.reason || ""}`)));
+  sec.append(el("h2", {}, "Especies sin zona"), el("p", { class: "empty" }, "Quedan fuera de los encuentros salvajes:"), ul);
+}
+</script>
