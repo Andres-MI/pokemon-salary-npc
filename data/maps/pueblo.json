@@ -3,6 +3,7 @@
  "name_es": "Villanueva del Cupo",
  "encounter_zone": "",
  "outdoor": true,
+ "battle_bg": "grass",
  "fill": "l",
  "layers": {
   "ground": [
@@ -114,8 +115,8 @@
    ],
    "to": "almazara",
    "to_at": [
-    5,
-    5
+    7,
+    7
    ],
    "facing": "up",
    "if_flag": "gym_rented",
@@ -213,7 +214,7 @@
     26,
     15
    ],
-   "text": "dlg_cartel_almazara"
+   "script": "gym:sign"
   }
  ],
  "items": [

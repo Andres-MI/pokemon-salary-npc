@@ -8,6 +8,8 @@ static func apply(state: BattleState, player: PlayerState) -> Dictionary:
 	var result: Dictionary = {"money_delta": 0, "captured": ""}
 	if state.rental:  # alquiler: no toca dinero ni equipo
 		return result
+	if state.gym_n >= 0:  # jornada del gimnasio: sin premio, sin multa; las capturas no existen contra entrenadores
+		return result
 	match state.outcome:
 		BattleState.Outcome.WIN:
 			if not state.is_wild:

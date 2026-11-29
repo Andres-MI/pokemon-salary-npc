@@ -30,6 +30,9 @@ func _build() -> void:
 	list.add_child(UIKit.button("Avanzar día del ciclo", _next_cycle_day))
 	list.add_child(UIKit.button("Forzar visita MC hoy", _force_visit))
 	list.add_child(UIKit.button("Desbloquear funcionario", _unlock_civil))
+	list.add_child(UIKit.button("Firmar almazara ya", _sign_rent))
+	list.add_child(UIKit.button("Abrir gimnasio rápido (tipo del inicial)", _open_gym))
+	list.add_child(UIKit.button("Saltar a día de Elegido en el gimnasio", _jump_elegido_gym))
 	list.add_child(UIKit.button("Curar equipo gratis", _heal))
 	list.add_child(UIKit.button("+5 niveles al primero", _level_up))
 	touch_button = UIKit.button("", _toggle_touch)
@@ -113,6 +116,27 @@ func _force_visit() -> void:
 func _unlock_civil() -> void:
 	GameState.debug_unlock_civil_service()
 	info.text = "Funcionario desbloqueado: licencia y solicitud listas (turno disponible hoy)."
+	_refresh()
+
+
+func _sign_rent() -> void:
+	info.text = "Almazara firmada: ve a la almazara." if GameState.debug_sign_rent() else "Ya había contrato de alquiler."
+	_refresh()
+
+
+func _open_gym() -> void:
+	var r: Dictionary = GameState.debug_open_gym()
+	if bool(r["ok"]):
+		info.text = "Gimnasio abierto: %s (tipo %s). Despacho de la almazara para abrir jornada." % [GameState.player.gym.name,
+			GymRules.type_name(UIKit.db(), GameState.player.gym.type)]
+	else:
+		info.text = "No se pudo abrir el gimnasio: %s" % String(r.get("reason", ""))
+	_refresh()
+
+
+func _jump_elegido_gym() -> void:
+	var cday: int = GameState.debug_jump_elegido_gym()
+	info.text = "Sin visitas del Elegido al gimnasio en los datos." if cday < 0 else "Día %d/21 (Elegido en el gimnasio, mañana). %s" % [cday + 1, GameState.date_text()]
 	_refresh()
 
 

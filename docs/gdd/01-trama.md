@@ -18,14 +18,19 @@ Los NPC lo llaman "el de la gorra". Tú eres uno de los entrenadores que pierden
 - Las otras 7 medallas se ganan en otras regiones, fuera de escena.
 - Al abrir tu gimnasio, la prueba desaparece y el funcionario se queja de que le quitas el puesto.
 
+## Tono (regla)
+Humor meta **desde dentro**: el mundo es real para sus habitantes y **nunca se rompe la cuarta pared**
+(nadie sabe que está en un juego: sin guion, jugador, partida, pantalla, botones, bugs...). "NPC" es en Hesperia
+el nombre de una clase trabajadora (con sindicato); el Elegido es un fenómeno social y mediático.
+
 ## Gags recurrentes
 - NPC que repiten su frase "porque es su trabajo"; puedes saltártela y se ofenden.
 - Sindicato de NPC: el Elegido entra en casas sin llamar y se lleva objetos.
 - La Enfermera cobra a los NPC; al Elegido no.
 - MC variados: speedrunner que atraviesa paredes, nuzlocker que llora, el del Charizard nivel 90.
 - Tu madre: "el Elegido a tu edad ya era Campeón".
-- Al norte, la cordillera: "al otro lado viven los protagonistas de verdad".
+- Al norte, la cordillera: "al otro lado vive la gente importante" (sin decir "protagonistas").
 
 ## Finales (borrador)
 Cuando llega el Elegido del año siguiente a tu gimnasio: dejarlo ganar (el sistema), frenarlo (final meta: el juego
-"se cuelga") o entrenarlo. Ver [99-pendiente](99-pendiente.md).
+"se colapsa" (crisis burocrática, nunca un fallo técnico)) o entrenarlo. Ver [99-pendiente](99-pendiente.md).

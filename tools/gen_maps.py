@@ -8,10 +8,12 @@ Los mapas son datos (se pueden editar a mano), pero la leyenda y las casillas sa
 - Exteriores: se construyen con los metatiles identificados a mano (ver EXT_* mas abajo).
 Uso: bash tools/fetch_frlg.sh && python3 tools/gen_maps.py
 """
-import json, random, os, struct
+import json, random, os, struct, sys
 from collections import deque
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import gen_gym_tiles
 OUT = os.path.join(HERE, '..', 'data', 'maps') + '/'
 LAYOUTS = os.path.join(HERE, '.cache', 'pokefirered', 'data', 'layouts') + '/'
 
@@ -33,6 +35,8 @@ LEGEND = {
         'mart': 'building+mart.png',
         'lab': 'building+lab.png',              # ayuntamiento (laboratorio de Pueblo Paleta)
         'school': 'building+school.png',        # sala de examen (escuela de Ciudad Verde)
+        'gym': 'building+pewter_gym.png',       # gimnasio (Ciudad Plateada): baldosa lisa, arena
+        'gymx': 'gym_extras.png',               # baldosas derivadas del gimnasio (tools/gen_gym_tiles.py)
     },
     'chars': {},
 }
@@ -140,6 +144,7 @@ class M:
         s.w, s.h, s.fill = w, h, fill
         s.g = [[fill] * w for _ in range(h)]
         s.o = [['.'] * w for _ in range(h)]
+        s.dd = [['.'] * w for _ in range(h)]  # capa opcional "deco" (sobre el suelo)
 
     def gset(s, x, y, c):
         if 0 <= x < s.w and 0 <= y < s.h:
@@ -164,7 +169,7 @@ class M:
         out = set()
         for y in range(s.h):
             for x in range(s.w):
-                for layer in (s.g[y][x], s.o[y][x]):
+                for layer in (s.g[y][x], s.o[y][x], s.dd[y][x]):
                     if layer in LEG and LEG[layer].get('solid'):
                         e = LEG[layer]
                         sw, sh = size_of(e)
@@ -176,7 +181,7 @@ class M:
         return out
 
     def rows(s, which):
-        g = s.g if which == 'g' else s.o
+        g = {'g': s.g, 'o': s.o, 'd': s.dd}[which]
         return [''.join(r) for r in g]
 
 
@@ -198,7 +203,9 @@ def save(name, m, d):
     d = dict(d)
     d['id'] = name
     d['layers'] = {'ground': m.rows('g'), 'over': m.rows('o')}
-    order = ['id', 'name_es', 'encounter_zone', 'outdoor', 'fill', 'respawn_at', 'layers', 'warps', 'npcs', 'trainers',
+    if any(c != '.' for r in m.dd for c in r):
+        d['layers']['deco'] = m.rows('d')
+    order = ['id', 'name_es', 'encounter_zone', 'outdoor', 'battle_bg', 'fill', 'respawn_at', 'gym_spots', 'layers', 'warps', 'npcs', 'trainers',
              'signs', 'items', 'triggers', 'scripts']
     d.setdefault('encounter_zone', '')
     d.setdefault('fill', m.fill)
@@ -323,6 +330,8 @@ def casa():
             say('dlg_madre_inicio', 'madre'), {'cmd': 'start_kit'}, {'cmd': 'set_flag', 'flag': 'got_start_kit'},
             {'cmd': 'goto', 'goto': 'fin'},
             {'cmd': 'label', 'name': 'vuelta'}, say('dlg_madre_vuelta', 'madre'), {'cmd': 'mc_say', 'kind': 'mother'},
+            {'cmd': 'if_flag', 'flag': 'gym_open', 'goto': 'gimnasio'}, {'cmd': 'goto', 'goto': 'fin'},
+            {'cmd': 'label', 'name': 'gimnasio'}, say('dlg_madre_gimnasio', 'madre'),
             {'cmd': 'label', 'name': 'fin'}],
             'tv': [{'cmd': 'mc_say', 'kind': 'news'}],
             'cama': [{'cmd': 'ask', 'text': 'dlg_cama_confirmar', 'yes': 'dormir', 'no': 'fin'},
@@ -390,31 +399,175 @@ def sala():
                                {'cmd': 'warp', 'to': 'ayuntamiento', 'to_at': [4, 4], 'facing': 'up'}]}})
 
 
-# ---------------------------------------------------------------- almazara (10x8, ruinosa; casa vacia con ventanas)
+# ---------------------------------------------------------------- almazara / gimnasio (14x10, ruinosa; casa vacia con ventanas)
+# Mapa base = el local en ruinas (charcos, palomas, tierra). Cada mejora de data/gym/upgrades.json es un parche
+# (data/gym/map_patches.json, generado aqui) que MapPatch aplica sobre este mapa al cargarlo.
+GX, GXN = gen_gym_tiles.build()
+GYM_FAMILIES = gen_gym_tiles.FAMILIES
+
+
+def gx(name, solid=False):
+    return raw('gymx', GXN[name], solid)
+
+
+_ent_cache = {}
+
+
+def ent(ts, tiles, solid, note):
+    """Sello de metatiles (ancho x alto) con caracter automatico de la leyenda."""
+    k = (ts, str(tiles), solid, note)
+    if k not in _ent_cache:
+        ch = next(_pool)
+        e = {'ts': ts, 'tiles': tiles}
+        if solid:
+            e['solid'] = True
+        e['note'] = note
+        LEG[ch] = e
+        _ent_cache[k] = ch
+    return _ent_cache[k]
+
+
+# posiciones (x, y) de la almazara; las leen tambien los parches y los scripts (gym_spots)
+GW, GH = 14, 10
+G_DESK, G_LEADER, G_CHALLENGER = (2, 3), (6, 3), (6, 6)
+G_HELPERS = [(4, 5), (9, 5), (8, 3)]
+G_WAIT = [(10, 7), (11, 7), (12, 7), (10, 6), (11, 6), (12, 6)]
+G_DOOR = (7, 8)
+G_ARENA = (5, 4, 4, 3)  # x, y, ancho, alto
+G_LEAKS = [(3, 6), (8, 2), (12, 4)]
+G_BUCKETS = [(4, 6), (9, 2), (12, 5)]
+G_PIGEONS = [(4, 2), (10, 3), (1, 7), (5, 8)]
+G_FEATHERS = [(4, 3), (10, 4), (2, 7), (5, 7)]
+G_STAINS = [(6, 1), (11, 1)]
+G_CRACKS = [(2, 0), (8, 0)]
+G_DOORMATS = [(6, 8), (7, 8), (8, 8)]
+
+
+def g_floor_cells():
+    """Casillas de suelo interior (x1..12, y2..8) sin la arena ni las alfombrillas de la puerta."""
+    ax, ay, aw, ah = G_ARENA
+    return [(x, y) for y in range(2, 9) for x in range(1, 13)
+            if not (ax <= x < ax + aw and ay <= y < ay + ah) and (x, y) not in G_DOORMATS]
+
+
 def almazara():
-    W, H = 10, 8
+    W, H = GW, GH
+    rnd = random.Random(5)
     m = M(W, H, raw('house', 8, True))
+    wall_top, wall_low = raw('house', 32, True), raw('house', 40, True)
     for x in range(1, W - 1):
-        m.g[0][x] = raw('house', 32, True)
-        m.g[1][x] = raw('house', 40, True)
-        for y in range(2, 7):
-            m.g[y][x] = raw('house', 9 if x == 1 else 1)
-    for x0 in (2, 6):  # dos ventanas
+        m.g[0][x] = wall_top
+        m.g[1][x] = wall_low
+    for x0 in (3, 9):  # dos ventanas
         for dx, (t0, t1) in enumerate(((33, 41), (34, 42))):
             m.g[0][x0 + dx] = raw('house', t0, True)
             m.g[1][x0 + dx] = raw('house', t1, True)
+    ruin = [gx('floor_ruin_0')] * 6 + [gx('floor_ruin_1')] * 2 + [gx('floor_ruin_2')] * 2 + [gx('floor_dirt'), gx('floor_dirt2')]
+    for (x, y) in g_floor_cells():
+        m.g[y][x] = rnd.choice(ruin)
+    ax, ay, aw, ah = G_ARENA
+    for ry in range(ah):
+        for rx in range(aw):
+            m.g[ay + ry][ax + rx] = gx('arena_dirty_%d%d' % (rx, ry))
     for dx, (t0, t1) in enumerate(((18, 26), (19, 27), (20, 28))):
-        m.g[6][4 + dx] = raw('house', t0)
-        m.g[7][4 + dx] = raw('house', t1, True)
+        m.g[8][6 + dx] = raw('house', t0)
+        m.g[9][6 + dx] = raw('house', t1, True)
+    # mostrador y banco viejo (sellos solidos)
+    counter = ent('house', [[56, 57, 58]], True, 'mostrador del despacho (3x1)')
+    bench = ent('house', [[88, 89, 90]], True, 'banco largo (3x1)')
+    m.stamp(1, 4, counter)
+    m.stamp(10, 8, bench)
+    # ruinas en la capa deco: charcos, cubos, manchas, grietas, palomas y plumas
+    for (x, y) in G_LEAKS:
+        m.dd[y][x] = gx('puddle')
+    for (x, y) in G_BUCKETS:
+        m.dd[y][x] = gx('bucket')
+    for (x, y) in G_STAINS:
+        m.dd[y][x] = gx('stain_wall', True)
+    for (x, y) in G_CRACKS:
+        m.dd[y][x] = gx('crack_wall', True)
+    for i, (x, y) in enumerate(G_PIGEONS):
+        m.dd[y][x] = gx('pigeon_%d' % (i % 2))
+    for (x, y) in G_FEATHERS:
+        m.dd[y][x] = gx('feathers')
+    spots = {'desk': list(G_DESK), 'leader': list(G_LEADER), 'challenger': list(G_CHALLENGER), 'door': list(G_DOOR),
+             'helpers': [list(c) for c in G_HELPERS], 'wait': [list(c) for c in G_WAIT]}
+    # todo punto de interes debe ser transitable y alcanzable desde la puerta (con el mapa base)
+    solid = m.solid_cells()
+    reach = bfs(m, G_DOOR)
+    for c in [G_LEADER, G_CHALLENGER, G_DOOR] + G_HELPERS + G_WAIT:
+        assert c not in solid and c in reach, c
+    assert (G_DESK[0], G_DESK[1] + 2) in reach  # delante del mostrador (mostrador solido entre medias)
     gag = lambda x, y, t: {'at': [x, y], 'text': t}
     save('almazara', m, {
-        'name_es': 'Almazara en ruinas', 'outdoor': False,
-        'warps': [{'at': [x, 6], 'to': 'pueblo', 'to_at': [PUEBLO_ALMAZARA_EXIT[0], PUEBLO_ALMAZARA_EXIT[1]], 'facing': 'down'} for x in (4, 5, 6)],
-        'npcs': [],
-        # sin sprites de pajaro en FRLG: las palomas y las goteras son puntos de interaccion en el suelo
-        'signs': [gag(2, 3, 'dlg_almazara_palomas'), gag(7, 4, 'dlg_almazara_palomas'), gag(5, 2, 'dlg_almazara_goteras'),
-                  gag(3, 5, 'dlg_almazara_goteras')],
+        'name_es': 'Almazara en ruinas', 'outdoor': False, 'battle_bg': 'cave', 'gym_spots': spots,
+        'warps': [{'at': [x, 8], 'to': 'pueblo', 'to_at': [PUEBLO_ALMAZARA_EXIT[0], PUEBLO_ALMAZARA_EXIT[1]], 'facing': 'down'} for x in (6, 7, 8)],
+        'npcs': [npc('mostrador', 'clerk', G_DESK, 'down', script='gym:desk')],
+        # sin sprites de pajaro en FRLG: las palomas y las goteras son baldosas con punto de interaccion
+        'signs': [gag(x, y, 'dlg_almazara_palomas') for (x, y) in G_PIGEONS] + [gag(x, y, 'dlg_almazara_goteras') for (x, y) in G_LEAKS],
         'scripts': {}})
+    gym_patches()
+
+
+def _grid(base, changes):
+    """Filas de W x H con '_' (conservar) salvo las casillas de `changes` {(x, y): char}."""
+    rows = [['_'] * GW for _ in range(GH)]
+    for (x, y), c in changes.items():
+        rows[y][x] = c
+    return {'at': [0, 0], 'rows': [''.join(r) for r in rows]}
+
+
+def gym_patches():
+    """data/gym/map_patches.json: parche del mapa por `visual` de cada mejora (MapPatch).
+    Claves: layers {capa: {at, rows}} ('_' = conservar, '.' = vacio), signs_remove [[x, y]], signs_add, npcs_add, battle_bg.
+    `by_family` (solo decoracion): un parche por familia de data/gym/config.json -> deco_family."""
+    bench = ent('house', [[88, 89, 90]], True, 'banco largo (3x1)')
+    P = {}
+    # --- goteras: sin charcos, cubos ni manchas oscuras; el techo se arregla
+    ch = {c: '.' for c in G_LEAKS + G_BUCKETS + G_STAINS + G_CRACKS}
+    P['goteras'] = {'layers': {'deco': _grid(None, ch)}, 'signs_remove': [list(c) for c in G_LEAKS], 'battle_bg': 'indoor'}
+    # --- palomas: fuera palomas y plumas; cartel "Libre de palomas (casi)" en la pared
+    ch = {c: '.' for c in G_PIGEONS + G_FEATHERS}
+    ch[(7, 1)] = gx('sign_birds', True)
+    P['palomas'] = {'layers': {'deco': _grid(None, ch)}, 'signs_remove': [list(c) for c in G_PIGEONS],
+                    'signs_add': [{'at': [7, 1], 'text': 'dlg_palomas_adios'}]}
+    # --- suelo: baldosa lisa (color arena) y arena limpia
+    ch = {c: raw('gym', 712) for c in g_floor_cells()}
+    ax, ay, aw, ah = G_ARENA
+    for ry in range(ah):
+        for rx in range(aw):
+            ch[(ax + rx, ay + ry)] = gx('arena_clean_%d%d' % (rx, ry))
+    P['suelo'] = {'layers': {'ground': _grid(None, ch)}}
+    # --- decoracion: alfombra, banderines, estatua y arena en la paleta de la familia
+    by_family = {}
+    for fam in GYM_FAMILIES:
+        g = {}
+        for ry in range(ah):
+            for rx in range(aw):
+                g[(ax + rx, ay + ry)] = gx('arena_%s_%d%d' % (fam, rx, ry))
+        for x in (6, 7, 8):
+            g[(x, 7)] = gx('carpet_' + fam)
+        d = {}
+        for x in (2, 5, 11):  # banderines colgados en la pared
+            d[(x, 0)] = gx('banner_%s_top' % fam, True)
+            d[(x, 1)] = gx('banner_%s_bot' % fam, True)
+        statue = ent('gymx', [[GXN['statue_%s_top' % fam]], [GXN['statue_%s_bot' % fam]]], True, 'estatua %s (1x2)' % fam)
+        o = {(1, 5): statue, (1, 6): '.'}
+        by_family[fam] = {'layers': {'ground': _grid(None, g), 'deco': _grid(None, d), 'over': _grid(None, o)}}
+    P['decoracion'] = {'by_family': by_family}
+    # --- ayudantes: puestos (mesa) del 2o y 3er ayudante; panel de turnos en la pared
+    table = ent('house', [[16, 17]], True, 'mesa con mantel (2x1)')
+    P['ayudantes_1'] = {'layers': {'over': _grid(None, {(10, 4): table, (11, 4): '.'})}}
+    table3 = ent('house', [[16, 17]], True, 'mesa con mantel (2x1)')
+    panel = ent('gymx', [[GXN['panel_0'], GXN['panel_1']]], True, 'panel de turnos (2x1)')
+    P['ayudantes_2'] = {'layers': {'over': _grid(None, {(8, 2): table3, (9, 2): '.'}), 'deco': _grid(None, {(7, 0): panel, (8, 0): '.'})},
+                        'signs_add': [{'at': [7, 0], 'text': 'dlg_almazara_panel'}]}
+    # --- sala de espera: bancos, maquina de cafe + revistero, ficus
+    P['sala_1'] = {'layers': {'over': _grid(None, {(10, 5): bench, (11, 5): '.', (12, 5): '.'})}}
+    P['sala_2'] = {'layers': {'over': _grid(None, {(12, 2): raw('house', 53, True), (11, 2): raw('house', 115, True)})}}
+    P['sala_3'] = {'layers': {'over': _grid(None, {(12, 3): raw('house', 71, True)})}}
+    out = {'_doc': 'Parches de mapa por `visual` de cada mejora (generado por tools/gen_maps.py). Ver MapPatch.', 'almazara': P}
+    open(os.path.join(_data, 'gym', 'map_patches.json'), 'w').write(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
 
 
 # ---------------------------------------------------------------- pueblo (estilo Pueblo Paleta / Ciudad Verde)
@@ -486,12 +639,12 @@ def pueblo():
         {'cmd': 'label', 'name': 'firmado'}, say('dlg_inmo_firmado', 'agente_inmo'),
         {'cmd': 'label', 'name': 'fin'}]
     save('pueblo', m, {
-        'name_es': 'Villanueva del Cupo', 'outdoor': True,
+        'name_es': 'Villanueva del Cupo', 'outdoor': True, 'battle_bg': 'grass',
         'warps': [{'at': [6, 8], 'to': 'casa', 'to_at': [4, 7], 'facing': 'up'},
                   {'at': [7, 16], 'to': 'centro', 'to_at': [7, 7], 'facing': 'up'},
                   {'at': [20, 15], 'to': 'tienda', 'to_at': [4, 6], 'facing': 'up'},
                   {'at': [20, 8], 'to': 'ayuntamiento', 'to_at': [6, 11], 'facing': 'up'},
-                  {'at': [27, 14], 'to': 'almazara', 'to_at': [5, 5], 'facing': 'up', 'if_flag': 'gym_rented',
+                  {'at': [27, 14], 'to': 'almazara', 'to_at': [7, 7], 'facing': 'up', 'if_flag': 'gym_rented',
                    'locked_text': 'dlg_almazara_cerrada'},
                   {'at': [14, 0], 'to': 'ruta3', 'to_at': [10, 38], 'facing': 'up'}],
         'npcs': [npc('sindicalista', 'gym_guy', (13, 13), 'up', script='sindicalista', behavior='look_around'),
@@ -500,7 +653,7 @@ def pueblo():
                  npc('nino', 'little_boy', (20, 18), 'up', talk='dlg_nino'),
                  npc('agente_inmo', 'gentleman', (28, 16), 'left', script='inmo')],
         'signs': [{'at': [13, 18], 'text': 'dlg_cartel_pueblo'}, {'at': [23, 9], 'text': 'dlg_cartel_ayuntamiento'},
-                  {'at': [26, 15], 'text': 'dlg_cartel_almazara'}],
+                  {'at': [26, 15], 'script': 'gym:sign'}],
         'items': [{'id': 'pocion', 'at': [4, 10], 'item': 'potion', 'qty': 1}],
         'triggers': [{'rect': [14, 2, 1, 1], 'script': 'agente', 'if_not_flag': 'free_movement'}],
         'scripts': {
@@ -595,7 +748,7 @@ def ruta3():
     for _, at, _ in items: assert at in reach or any((at[0] + dx, at[1] + dy) in reach for dx, dy in vec.values()), at
     assert (10, 2) in reach or (10, 3) in reach
     save('ruta3', m, {
-        'name_es': 'Ruta 3', 'encounter_zone': 'ruta3_prueba', 'outdoor': True,
+        'name_es': 'Ruta 3', 'encounter_zone': 'ruta3_prueba', 'outdoor': True, 'battle_bg': 'longgrass',
         'warps': [{'at': [10, 39], 'to': 'pueblo', 'to_at': [14, 1], 'facing': 'down'},
                   {'at': [11, 39], 'to': 'pueblo', 'to_at': [14, 1], 'facing': 'down'}],
         'trainers': [{'id': tid, 'trainer': tid, 'sprite': sp, 'at': list(at), 'facing': f, 'sight': s,

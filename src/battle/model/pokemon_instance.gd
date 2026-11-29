@@ -4,6 +4,7 @@ extends RefCounted
 
 const MAX_MOVES := 4
 
+var uid: int = 0  # identificador estable (0 = sin asignar; lo da PlayerState al entrar en su equipo/PC)
 var species_id: StringName = &""
 var level: int = 1
 var exp: int = 0
@@ -76,13 +77,14 @@ func to_dict() -> Dictionary:
 	for s: MoveSlot in moves:
 		ms.append(s.to_dict())
 	return {
-		"species_id": String(species_id), "level": level, "exp": exp, "gender": String(gender),
+		"uid": uid, "species_id": String(species_id), "level": level, "exp": exp, "gender": String(gender),
 		"hp": hp, "status": String(status), "status_counter": status_counter, "moves": ms,
 	}
 
 
 static func from_dict(d: Dictionary, db: GameData) -> PokemonInstance:
 	var p := PokemonInstance.new()
+	p.uid = int(d.get("uid", 0))
 	p.species_id = StringName(d.get("species_id", ""))
 	p.level = int(d.get("level", 1))
 	p.exp = int(d.get("exp", 0))

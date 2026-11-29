@@ -52,10 +52,10 @@ static func phase(sched: Dictionary, cday: int) -> StringName:
 	return &"touring"
 
 
-## Ids de visita de un dia de ciclo: [{place: "ruta3"|"ayto", kind: "elegido"|"mc"}] (maximo 1 por dia).
+## Tipo de visita de un lugar ("ruta3" | "ayto" | "gym") en un dia de ciclo: "elegido" | "mc" | "" (maximo 1 por dia).
 static func visit_kind_at(sched: Dictionary, place: String, cday: int) -> String:
 	var v: Dictionary = sched.get("visits", {})
-	var key: String = "ayuntamiento" if place == "ayto" else place
+	var key: String = {"ayto": "ayuntamiento", "gym": "gimnasio"}.get(place, place)
 	var row: Dictionary = v.get(key, {})
 	if has_day(row.get("elegido", []), cday):
 		return "elegido"

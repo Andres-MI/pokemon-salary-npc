@@ -11,10 +11,15 @@ signal day_changed(day: int)
 signal rent_processed(events: Array)
 signal mc_events(events: Array)  # eventos de McSimulation.on_new_day tras dormir
 signal mc_changed()  # tras resolver una visita de Elegido/MC
+signal gym_changed()  # registro, equipo, ayudantes, mejoras o informe del gimnasio
+signal gym_day_opened(day: GymDay)
+signal gym_day_closed(report: Dictionary)
+signal gym_events(events: Array)  # eventos de GymEconomy.on_new_day tras dormir (sueldos, desalojo, penalizaciones)
 signal forced_sleep_due()  # noche llena: quien controle el mapa debe llamar a sleep() tras volver al mapa
 
 var player: PlayerState = PlayerState.new()
 var shift: ExamShift = null  # turno de examen en curso (transitorio, no se guarda)
+var gym_day: GymDay = null  # jornada del gimnasio en curso (transitoria: se reconstruye desde player.gym.today)
 var world: WorldState:
 	get:
 		return player.world
@@ -24,6 +29,7 @@ var world: WorldState:
 func new_game(class_id: StringName, gender: StringName, starter_id: StringName) -> void:
 	player = PlayerState.new_game(DataDB.data, class_id, gender, starter_id, RandomNumberGenerator.new(), false)
 	shift = null
+	gym_day = null
 	money_changed.emit(player.money)
 	party_changed.emit()
 	bag_changed.emit()
@@ -127,7 +133,16 @@ func apply_battle_outcome(state: BattleState) -> Dictionary:
 	var won: bool = state.outcome == BattleState.Outcome.WIN
 	player.world.last_battle = {"won": won, "lost": state.outcome == BattleState.Outcome.LOSE,
 		"wild": state.is_wild, "rental": state.rental}
-	if state.rental:
+	if state.gym_n >= 0:  # jornada del gimnasio: no consume tiempo (la jornada ya consumio la franja)
+		player.world.last_battle["gym"] = true
+		if gym_day == null:
+			gym_day = GymDay.rebuild(DataDB.data, player)
+		if gym_day != null:
+			gym_day.record_leader(player, state.gym_n, won)
+		if state.mc_app != &"":
+			player.world.last_battle["enemy_level"] = BattleFactory.side_avg_level(state.side(BattleState.ENEMY))
+			result["mc"] = mc_record(state.mc_app, won)
+	elif state.rental:
 		if shift != null:
 			shift.record_battle(won)
 	else:
@@ -196,12 +211,19 @@ func advance_time(action: StringName) -> void:
 func sleep() -> Dictionary:
 	var cfg: Dictionary = calendar_cfg()
 	var from_day: int = player.calendar.day_index
+	if not player.gym.today.is_empty():  # jornada sin cerrar: se liquida con lo jugado
+		close_gym_day()
 	player.calendar.sleep()
 	var closed: Dictionary = player.ledger.close_day(player.calendar.day_index)
-	var events: Array[Dictionary] = Economy.on_new_day(player, player.calendar.day_index)
+	var gym_ev: Array[Dictionary] = GymEconomy.on_new_day(player, DataDB.data, player.calendar.day_index)
+	var events: Array[Dictionary] = []
+	for e: Dictionary in gym_ev:
+		if e["kind"] == &"rent":
+			events.append(e)
 	var mc_ev: Array[Dictionary] = []
 	for d: int in range(from_day + 1, player.calendar.day_index + 1):
-		mc_ev.append_array(McSimulation.on_new_day(player.mc, DataDB.data, d))
+		mc_ev.append_array(McSimulation.on_new_day(player.mc, DataDB.data, d, player.gym.open))
+	gym_ev.append_array(GymEconomy.on_mc_events(player, DataDB.data, mc_ev))
 	slot_changed.emit(player.calendar.slot_id(cfg))
 	day_changed.emit(player.calendar.day_index)
 	if not events.is_empty():
@@ -209,10 +231,14 @@ func sleep() -> Dictionary:
 	if not mc_ev.is_empty():
 		mc_events.emit(mc_ev)
 		mc_changed.emit()
+	if not gym_ev.is_empty() or player.gym.open:
+		reputation_changed.emit(player.reputation)
+		gym_events.emit(gym_ev)
+		gym_changed.emit()
 	money_changed.emit(player.money)
 	return {"from_day": from_day, "to_day": player.calendar.day_index,
 		"from_text": Calendar.short_day_text(cfg, from_day), "to_text": Calendar.short_day_text(cfg, player.calendar.day_index),
-		"ledger": closed, "rent": events, "mc": mc_ev}
+		"ledger": closed, "rent": events, "mc": mc_ev, "gym": gym_ev}
 
 
 ## Donde despiertas al dormir: overworld.json -> home (o start). {map: StringName, cell: Vector2i, facing: Dir.D}.
@@ -297,6 +323,70 @@ func debug_unlock_civil_service() -> void:
 	player.counters["civil_start_day"] = player.calendar.day_index
 
 
+## Opciones de prueba: firma el alquiler de la almazara ya (pone el dinero que falte). false si ya habia contrato.
+func debug_sign_rent() -> bool:
+	if player.rent != null:
+		return false
+	var id: StringName = &"almazara"
+	var cost: int = RentContract.sign_cost(building(id))
+	if player.money < cost:
+		add_money(cost - player.money, &"debug")
+	return sign_rent(id)
+
+
+## Opciones de prueba: abre el gimnasio ya (firma la almazara si falta) con el tipo del inicial (o el primero valido) y un
+## equipo valido: el inicial y Pokemon extra de ese tipo. Devuelve el resultado de found_gym ({ok: false, reason} si no pudo).
+func debug_open_gym() -> Dictionary:
+	if player.gym.open:
+		return {"ok": false, "reason": "already_open", "check": {}}
+	debug_sign_rent()
+	var db: GameData = DataDB.data
+	var types: Array[StringName] = GymRules.types(db)
+	var type: StringName = types[0]
+	if not player.party.is_empty():
+		for t: Variant in db.species(player.party[0].species_id).get("types", []):
+			if types.has(StringName(t)):
+				type = StringName(t)
+				break
+	var uids: Array[int] = []
+	var level: int = player.party[0].level if not player.party.is_empty() else 5
+	var need: int = int(db.gym_cfg().get("min_team_size", 2))
+	for m: PokemonInstance in player.party:
+		if uids.size() < need and GymRules.classify(db, type, m.species_id, [] as Array[StringName]) == &"type":
+			uids.append(m.uid)
+	var pool: Array[StringName] = McTeamBuilder.candidates(db, [{"types": [String(type)], "max_bst": 450}])
+	var i: int = 0
+	var rng := RandomNumberGenerator.new()
+	while uids.size() < need and i < pool.size():
+		var extra: PokemonInstance = PokemonInstance.create(db, pool[i], level, rng)
+		i += 1
+		add_pokemon(extra)
+		uids.append(extra.uid)
+	var names: Array[String] = GymRules.name_options(db, type, player.mc.rng_seed, 0)
+	return found_gym(type, names[0] if not names.is_empty() else "Gimnasio", uids)
+
+
+## Opciones de prueba: salta a la manana del proximo dia de visita del Elegido en el gimnasio (abre el gimnasio si falta).
+## Devuelve el dia de ciclo al que llega (-1 si no hay en los datos).
+func debug_jump_elegido_gym() -> int:
+	if not player.gym.open:
+		debug_open_gym()
+	var sched: Dictionary = DataDB.data.elegidos_schedule()
+	var today: int = player.calendar.day_index
+	for d: int in range(today, today + 2 * ElegidoSchedule.cycle_days(sched) + 1):
+		var cday: int = ElegidoSchedule.cday_of(sched, d)
+		if ElegidoSchedule.visit_kind_at(sched, "gym", cday) != "elegido":
+			continue
+		if player.mc.is_done(ElegidoSchedule.visit_id(ElegidoSchedule.cycle_of(sched, d), "gym", cday)):
+			continue
+		if d == today and player.calendar.slot_id(calendar_cfg()) == &"noche":
+			continue
+		if d > today:
+			debug_set_day(d)
+		return cday
+	return -1
+
+
 func building(id: StringName) -> Dictionary:
 	return DataDB.data.buildings().get(String(id), {})
 
@@ -361,6 +451,117 @@ func finish_shift() -> int:
 	return pay
 
 
+# ---------------------------------------------------------------- gimnasio
+
+## Registro del gimnasio en el despacho: tipo, nombre y equipo (uids). Devuelve GymEconomy.open_gym.
+func found_gym(type: StringName, gym_name: String, uids: Array[int]) -> Dictionary:
+	var r: Dictionary = GymEconomy.open_gym(player, DataDB.data, type, gym_name, uids)
+	if bool(r["ok"]):
+		flag_changed.emit("gym_open")
+		gym_changed.emit()
+	return r
+
+
+## {open, reason, text, check}: ver GymEconomy.availability.
+func gym_availability() -> Dictionary:
+	return GymEconomy.availability(player, DataDB.data, calendar_cfg())
+
+
+## Abre la jornada de hoy (consume la franja). null si no esta disponible.
+func open_gym_day() -> GymDay:
+	var d: GymDay = GymEconomy.start_day(player, DataDB.data, calendar_cfg())
+	if d == null:
+		return null
+	gym_day = d
+	slot_changed.emit(player.calendar.slot_id(calendar_cfg()))
+	gym_day_opened.emit(d)
+	return d
+
+
+## Jornada en curso (la reconstruye desde el save si hace falta); null si no hay.
+func current_gym_day() -> GymDay:
+	if gym_day == null:
+		gym_day = GymDay.rebuild(DataDB.data, player)
+	return gym_day
+
+
+## Cierra la jornada: cobra, reputacion e historial. Devuelve el informe ({} si no habia jornada).
+func close_gym_day() -> Dictionary:
+	var d: GymDay = current_gym_day()
+	if d == null:
+		return {}
+	var r: Dictionary = GymEconomy.finish_day(player, DataDB.data, d)
+	gym_day = null
+	money_changed.emit(player.money)
+	reputation_changed.emit(player.reputation)
+	gym_changed.emit()
+	gym_day_closed.emit(r)
+	return r
+
+
+## Parches de mapa de las mejoras compradas (en el orden de upgrades.json) para `map_id` (MapPatch).
+func gym_map_patches(map_id: StringName) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not player.gym.open:
+		return out
+	var table: Dictionary = DataDB.data.gym_map_patches(map_id)
+	if table.is_empty():
+		return out
+	var family: String = String(DataDB.data.gym_cfg().get("deco_family", {}).get(String(player.gym.type), ""))
+	for row: Dictionary in DataDB.data.gym_upgrades():
+		if not player.gym.has_upgrade(StringName(row["id"])):
+			continue
+		var patch: Dictionary = MapPatch.resolve(table.get(String(row.get("visual", row["id"])), {}), family)
+		if not patch.is_empty():
+			out.append(patch)
+	return out
+
+
+## Botiquin del local: cura gratis al equipo de aventura y al de gimnasio (que puede estar en la PC).
+func heal_gym_free() -> void:
+	heal_party_free()
+	for m: PokemonInstance in player.gym.leader_team(player):
+		m.heal_full()
+
+
+func buy_gym_upgrade(id: StringName) -> bool:
+	var ok: bool = GymEconomy.buy_upgrade(player, DataDB.data, id)
+	if ok:
+		money_changed.emit(player.money)
+		gym_changed.emit()
+	return ok
+
+
+func hire_helper(candidate: Dictionary) -> bool:
+	var ok: bool = GymEconomy.hire(player, DataDB.data, candidate)
+	if ok:
+		money_changed.emit(player.money)
+		gym_changed.emit()
+	return ok
+
+
+func fire_helper(i: int) -> bool:
+	var ok: bool = GymEconomy.fire(player, i)
+	if ok:
+		gym_changed.emit()
+	return ok
+
+
+func set_gym_team(uids: Array[int]) -> Dictionary:
+	var r: Dictionary = GymEconomy.set_team(player, DataDB.data, uids)
+	if bool(r["ok"]):
+		gym_changed.emit()
+	return r
+
+
+func change_gym_type(type: StringName) -> bool:
+	var ok: bool = GymEconomy.change_type(player, DataDB.data, type)
+	if ok:
+		money_changed.emit(player.money)
+		gym_changed.emit()
+	return ok
+
+
 func to_dict() -> Dictionary:
 	return player.to_dict()
 
@@ -368,6 +569,7 @@ func to_dict() -> Dictionary:
 func from_dict(d: Dictionary) -> void:
 	player = PlayerState.from_dict(d, DataDB.data)
 	shift = null
+	gym_day = GymDay.rebuild(DataDB.data, player)
 	money_changed.emit(player.money)
 	party_changed.emit()
 	bag_changed.emit()

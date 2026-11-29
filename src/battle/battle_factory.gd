@@ -223,3 +223,29 @@ static func mc(db: GameData, s: McState, app: Dictionary, full_party: Array[Poke
 	state.sides[BattleState.ENEMY] = side
 	state.prize_money = DifficultyModel.prize(cfg, side_avg_level(side), float(arch.get("prize_mult", 1.0)))
 	return _engine(db, state, rng, mc_ai(db, arch_id))
+
+
+## Combate manual de la jornada del gimnasio: `n` = indice en day.leader_queue. Tu equipo = el de gimnasio (curado gratis
+## antes, Pokemon tuyos por uid), con tu mochila. Retador NPC = ChallengerGenerator.enemy_side (igual que la simulacion);
+## Elegido/MC = como en la Ruta 3 pero con el nivel medio del equipo de gimnasio. Sin premio ni multa (BattleState.gym_n).
+static func gym(db: GameData, p: PlayerState, day: GymDay, n: int, rng: RandomNumberGenerator) -> BattleEngine:
+	var entry: Dictionary = day.leader_queue[n]
+	var state := BattleState.new()
+	state.is_wild = false
+	state.trainer_id = &"gym"
+	state.gym_n = n
+	var picked: Array[PokemonInstance] = p.gym.leader_team(p)
+	for mon: PokemonInstance in picked:
+		mon.heal_full()
+	_player_side(state, picked, p.bag)
+	if entry["kind"] == &"mc":
+		var app: Dictionary = McSimulation.app_from_id(p.mc, db, String(entry["visit_id"]))
+		var arch_id := StringName(app["archetype"])
+		var cfg: Dictionary = db.elegidos_cfg()
+		var base: int = DifficultyModel.base_level(cfg, day.avg, int(app["m"]), p.mc.losses_streak)
+		state.mc_app = StringName(app["visit_id"])
+		state.sides[BattleState.ENEMY] = mc_enemy_side(db, db.mc(arch_id), {"m": int(app["m"]), "base_level": base, "avg": day.avg,
+			"limit": day.limit, "name": String(app.get("name", ""))}, McSimulation.team_rng(p.mc, app))
+		return _engine(db, state, rng, mc_ai(db, arch_id))
+	state.sides[BattleState.ENEMY] = ChallengerGenerator.enemy_side(db, entry, ChallengerGenerator.side_rng(p.mc.rng_seed, entry))
+	return _engine(db, state, rng, ChallengerGenerator.make_ai(entry.get("ai", {})))

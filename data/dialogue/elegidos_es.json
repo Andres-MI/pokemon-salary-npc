@@ -1,15 +1,15 @@
 {
   "names": {
     "elegido": ["el de la gorra"],
-    "speedrunner": ["Any%", "Frame Perfect", "Glitchy", "Skipper", "Splitman", "Reset Pablo", "Wrong Warp", "Zip Zap"],
+    "speedrunner": ["Cronos", "Veloz", "Atajo Toni", "Récord Ramón", "Mejor Marca", "Tic Tac", "Segundero", "Zas Zas"],
     "monotematico": ["Cayetano III", "Don Alfredo", "Sir Brasas", "Fortunato", "Marqués de Llama", "Borja Monopoke", "Gonzalo Alfa", "Rico Mc Pato"],
-    "coleccionista": ["Pokedex Paco", "Completista", "Gotta Lola", "Nacho 151", "Catalogador", "Marisa Sobres", "Tengo Todos", "Fichero Fede"],
-    "nuzlocker": ["Lágrimas", "Luto Lucía", "Sin Reset", "Epitafio", "Viuda de Ruta", "Mari Funeral", "Duelo Dani", "Pésame"]
+    "coleccionista": ["Pokedex Paco", "Completista", "Atrápalos Lola", "Nacho 151", "Catalogador", "Marisa Sobres", "Tengo Todos", "Fichero Fede"],
+    "nuzlocker": ["Lágrimas", "Luto Lucía", "Sin Excepción", "Epitafio", "Viuda de Ruta", "Mari Funeral", "Duelo Dani", "Pésame"]
   },
 
   "dlg_reto_cartel": [
     "{name}\nElegido nº{cycle}  -  {badges} medallas",
-    "{name} ({archetype}) te reta. No hay botón \"No\"."
+    "{name} ({archetype}) te reta. No se admite un 'No'."
   ],
   "dlg_reto_cartel_b": [
     "RETO OFICIAL: {name}\nElegido nº{cycle}. Medallas: {badges}.",
@@ -29,7 +29,7 @@
   "dlg_elegido_victoria": [
     "...",
     "... (Asiente. Lo ha hecho mil veces.)",
-    "(Se marcha. Tú sigues en tu casilla.)"
+    "(Se marcha. Tú sigues en tu sitio.)"
   ],
   "dlg_elegido_post": [
     "...",
@@ -37,20 +37,20 @@
   ],
 
   "dlg_mc_speedrunner_pre": [
-    "¡Shh! Estoy en un run. Cada frame cuenta.",
-    "Tú eres un skip de dos segundos. Vamos."
+    "¡Shh! Voy a por la plusmarca. Cada segundo cuenta.",
+    "Tú eres un atajo de dos segundos. Vamos."
   ],
   "dlg_mc_speedrunner_derrota": [
-    "¡Noooo! ¡He perdido el split! ¡Reset!",
-    "Esto no entra en mi PB. Me vuelvo al Centro."
+    "¡Noooo! ¡Se me va la marca! ¡Otra vez desde el principio!",
+    "Esto no entra en mi mejor marca. Me vuelvo al Centro."
   ],
   "dlg_mc_speedrunner_victoria": [
-    "GG. Has sido un lag menor de lo previsto.",
-    "Te saltaba hasta con los ojos cerrados."
+    "Marca intacta. Has sido un retraso menor de lo previsto.",
+    "Te adelantaba hasta con los ojos cerrados."
   ],
   "dlg_mc_speedrunner_post": [
-    "Si me atraviesas la pared te enseño el glitch.",
-    "No, no es legal. Sí, funciona."
+    "Si me sigues por el atajo del seto, te lo enseño.",
+    "No, no es legal. Sí, ahorra cuatro segundos."
   ],
 
   "dlg_mc_monotematico_pre": [
@@ -88,11 +88,11 @@
   ],
 
   "dlg_mc_nuzlocker_pre": [
-    "Si cae uno, no vuelve. Es mi norma.",
-    "Que no lo olvide: hoy puede ser el último día."
+    "Si uno de los míos se retira, no vuelve.",
+    "Es mi norma. Y no piso las rayas del suelo."
   ],
   "dlg_mc_nuzlocker_derrota": [
-    "He ganado... pero Chispita no lo vio.",
+    "He perdido... y Chispita no está para verlo.",
     "Se me cae el alma. Y la Poción."
   ],
   "dlg_mc_nuzlocker_victoria": [
@@ -100,14 +100,14 @@
     "Chispita y Brasas te saludan desde arriba."
   ],
   "dlg_mc_nuzlocker_post": [
-    "Visito a mis caídos cada domingo.",
+    "Visito a mis retirados cada domingo.",
     "Hay cola en el cementerio de Ruta 3."
   ],
   "dlg_mc_nuzlocker_llora": [
     "¡NOOO! ¡Chispita! ¡Tenías toda la vida!",
     "¡Brasas, mi pobre Brasas! Te vengaré.",
-    "Adiós, Manolo. Te prometí una casa con jardín.",
-    "Se acabó, Rayito. Te enterraré con la gorra."
+    "Adiós, Manolo. Disfruta la jubilación. Te debo un jardín.",
+    "Se acabó, Rayito. Te jubilo con mi gorra."
   ],
 
   "dlg_mc_ayto_elegido": [
@@ -171,7 +171,7 @@
     "El Elegido, Campeón de la Liga.\nSu discurso: '...'. Cinco minutos de aplausos."
   ],
   "dlg_news_coronado_c": [
-    "Fiesta en Hesperia: tenemos Campeón.\nTú sigues en tu casilla. Enhorabuena."
+    "Fiesta en Hesperia: tenemos Campeón.\nTú sigues en tu sitio. Enhorabuena."
   ],
   "dlg_news_nuevo": [
     "Se abre un nuevo ciclo: llega {name},\nun {archetype}. El anterior ya es historia."
@@ -189,7 +189,7 @@
   ],
   "dlg_rumor_0_b": [
     "Aún no ha llegado. Cuando llegue, te caerá.",
-    "Me lo contó mi primo, que no existe."
+    "Me lo contó mi primo, el que sabe de todo."
   ],
   "dlg_rumor_1_3": [
     "{name} lleva {badges} medallas. Ni 'hola' ha dicho.",
@@ -251,15 +251,16 @@
     "formato": "id -> lista de páginas (strings). Sin '?': ninguna página es pregunta Sí/No. '\\n' = salto de línea dentro de la página (2 líneas de ~44 caracteres). 'names' no es diálogo: nombres por arquetipo (elegido: solo 'el de la gorra'; >=6 en el resto).",
     "variantes": "Para variar, cada titular/rumor/cartel tiene una base y variantes con sufijo _b, _c (p.ej. dlg_news_coronado, dlg_news_coronado_b). El código elige entre base+variantes por seed/día; los ids base de la spec existen todos. Si el motor no soporta variantes, usar solo la base.",
     "variables": {
-      "{name}": "nombre del Elegido/MC del ciclo (de 'names')",
-      "{archetype}": "name_es del arquetipo (Speedrunner, Monotemático...)",
+      "{name}": "nombre del Elegido del ciclo (de 'names')",
+      "{archetype}": "name_es del arquetipo (Plusmarquista, Monotemático, Supersticioso...)",
       "{badges}": "medallas del Elegido (0-8)",
       "{day}": "cday+1 (1-21) en news/rumor/pokenews/pausa",
       "{cycle}": "cycle+1 (Elegido nº)",
-      "{player_title}": "tratamiento del jugador sin asumir género",
+      "{player_title}": "tratamiento de quien habla con el NPC, sin asumir género",
       "{level}": "solo en dlg_mc_monotematico_derrota: nivel real capado del rival"
     },
-    "gags": "Monotemático: Charizard 'nivel 90' pero nivel real {level}. Nuzlocker: dlg_mc_nuzlocker_llora tiene 4 páginas alternativas (el código elige 1 al caer un Pokémon, no las enlaza). Elegido: solo '...' con matices entre paréntesis.",
-    "especiales": "dlg_reto_cartel y dlg_reto_cartel_b: 1ª pág. tarjeta, 2ª aviso. dlg_mc_ayto_*: líneas descriptivas, no habladas."
+    "gags": "Plusmarquista (ids dlg_mc_speedrunner_*): obseso de marcas, cronómetros y atajos. Monotemático: Charizard 'nivel 90' pero nivel real {level}. Supersticioso (ids dlg_mc_nuzlocker_*): normas autoimpuestas estrictas; sus Pokémon caídos 'se retiran/jubilan' y los llora. dlg_mc_nuzlocker_llora tiene 4 páginas alternativas (el código elige 1 al caer un Pokémon, no las enlaza). Elegido: solo '...' con matices entre paréntesis.",
+    "especiales": "dlg_reto_cartel y dlg_reto_cartel_b: 1ª pág. tarjeta, 2ª aviso. dlg_mc_ayto_*: líneas descriptivas, no habladas.",
+    "tono": "Sin cuarta pared: Hesperia es una sociedad real; los NPC no saben que están en un juego."
   }
 }

@@ -133,7 +133,19 @@ static func _ayto_done(s: McState, cycle: int) -> bool:
 	return false
 
 
-## Visita presente ahora: place "ruta3" (manana/tarde) o "ayuntamiento" (al empezar tu turno). {} si no hay.
+## Ya se resolvio la visita del gimnasio de ese tipo en el ciclo (o, para el Elegido, la tomaste en el Ayuntamiento).
+static func _gym_done(s: McState, sched: Dictionary, cycle: int, kind: String) -> bool:
+	if kind == "elegido" and _ayto_done(s, cycle):
+		return true
+	for id: String in s.visits_done:
+		var info: Dictionary = ElegidoSchedule.parse_visit_id(id)
+		if not info.is_empty() and int(info["cycle"]) == cycle and info["place"] == "gym" \
+				and ElegidoSchedule.visit_kind_at(sched, "gym", int(info["cday"])) == kind:
+			return true
+	return false
+
+
+## Visita presente ahora: place "ruta3" (manana/tarde), "ayuntamiento" (al empezar tu turno) o "gimnasio" (tu jornada). {} si no hay.
 ## La visita resuelta sale con done=true (quien llame decide ignorarla).
 static func appearance_at(s: McState, db: GameData, day: int, slot: StringName, place: StringName) -> Dictionary:
 	var sched: Dictionary = db.elegidos_schedule()
@@ -145,6 +157,17 @@ static func appearance_at(s: McState, db: GameData, day: int, slot: StringName, 
 			return {}
 		var kind: String = ElegidoSchedule.visit_kind_at(sched, "ruta3", cday)
 		return {} if kind == "" else _app(s, db, cycle, cday, "ruta3", kind)
+	if place == &"gimnasio":
+		var gslots: Array = sched.get("visits", {}).get("gimnasio", {}).get("slots", [])
+		if not gslots.has(String(slot)):
+			return {}
+		var gkind: String = ElegidoSchedule.visit_kind_at(sched, "gym", cday)
+		if gkind == "":
+			return {}
+		var gapp: Dictionary = _app(s, db, cycle, cday, "gym", gkind)
+		if not gapp.is_empty() and _gym_done(s, sched, cycle, gkind):
+			gapp["done"] = true
+		return gapp
 	if place == &"ayuntamiento":
 		if ElegidoSchedule.visit_kind_at(sched, "ayto", cday) != "elegido":
 			return {}
@@ -204,7 +227,7 @@ static func record_visit(s: McState, db: GameData, visit_id: String, won: bool) 
 	out["place"] = place
 	s.visits_done.append(visit_id)
 	s.results[visit_id] = "win" if won else "loss"
-	if place != "ruta3":
+	if place != "ruta3" and place != "gym":
 		return out
 	s.losses_streak = DifficultyModel.next_streak(s.losses_streak, won)
 	if int(s.rep_cycle["cycle"]) != cycle:
@@ -227,17 +250,17 @@ static func _had_elegido_win(s: McState, sched: Dictionary, cycle: int, except_i
 		if String(id) == except_id or String(s.results[id]) != "win":
 			continue
 		var info: Dictionary = ElegidoSchedule.parse_visit_id(String(id))
-		if not info.is_empty() and int(info["cycle"]) == cycle and info["place"] == "ruta3" \
-				and ElegidoSchedule.visit_kind_at(sched, "ruta3", int(info["cday"])) == "elegido":
+		if not info.is_empty() and int(info["cycle"]) == cycle and (info["place"] == "ruta3" or info["place"] == "gym") \
+				and ElegidoSchedule.visit_kind_at(sched, String(info["place"]), int(info["cday"])) == "elegido":
 			return true
 	return false
 
 
 # ---------------------------------------------------------------- avance diario
 
-## Llamar una vez por dia que amanece (`day` = el nuevo dia). Eventos:
+## Llamar una vez por dia que amanece (`day` = el nuevo dia; `gym_open` = tu gimnasio esta abierto). Eventos:
 ## {kind: &"missed", visit_id} {kind: &"badge", n, cycle} {kind: &"crowned", cycle} {kind: &"cycle_end", cycle, archetype, name} {kind: &"new_mc", cycle, archetype, name}
-static func on_new_day(s: McState, db: GameData, day: int) -> Array[Dictionary]:
+static func on_new_day(s: McState, db: GameData, day: int, gym_open: bool = false) -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	var sched: Dictionary = db.elegidos_schedule()
 	var cycle: int = ElegidoSchedule.cycle_of(sched, day)
@@ -249,6 +272,11 @@ static func on_new_day(s: McState, db: GameData, day: int) -> Array[Dictionary]:
 		var vid: String = ""
 		if ElegidoSchedule.visit_kind_at(sched, "ruta3", pd) != "":
 			vid = ElegidoSchedule.visit_id(pc, "ruta3", pd)
+		elif gym_open:  # con gimnasio abierto las visitas son tuyas (ver appearance_at "gimnasio")
+			var gk: String = ElegidoSchedule.visit_kind_at(sched, "gym", pd)
+			var glast: Array = sched.get("visits", {}).get("gimnasio", {}).get(gk, [])
+			if gk != "" and pd == int(glast.back()) and not _gym_done(s, sched, pc, gk):
+				vid = ElegidoSchedule.visit_id(pc, "gym", pd)
 		elif pd == int((sched.get("visits", {}).get("ayuntamiento", {}).get("elegido", [0, 0]) as Array).back()) \
 				and not _ayto_done(s, pc):
 			vid = ElegidoSchedule.visit_id(pc, "ayto", pd)

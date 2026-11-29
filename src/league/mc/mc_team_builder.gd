@@ -45,7 +45,7 @@ static func base_roster(db: GameData) -> Array[StringName]:
 	return candidates(db, [{}])
 
 
-static func _without_max_bst(filters: Array) -> Array:
+static func without_max_bst(filters: Array) -> Array:
 	var out: Array = []
 	for f: Variant in filters:
 		var c: Dictionary = (f as Dictionary).duplicate()
@@ -68,7 +68,7 @@ static func _pick_slot(db: GameData, pool_cfg: Dictionary, slot: int, picked: Ar
 	if bool(pool_cfg.get("slot_per_filter", false)) and not filters.is_empty():
 		active = [filters[slot % filters.size()]]
 	var distinct: bool = bool(pool_cfg.get("distinct_types", false))
-	var attempts: Array = [active, _without_max_bst(active), [{}]]
+	var attempts: Array = [active, without_max_bst(active), [{}]]
 	for fl: Array in attempts:
 		var pool: Array[StringName] = []
 		for id: StringName in candidates(db, fl):

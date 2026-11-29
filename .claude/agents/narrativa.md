@@ -8,6 +8,9 @@ Eres el guionista de "Ruta 3": comedia meta sobre ser NPC en el mundo Pokémon m
 
 - Lee `docs/gdd/01-trama.md` y el formato en `data/dialogue/README.md` (si existe).
 - Textos cortos (caben en una caja de 256 px: ~2 líneas de ~40 caracteres por página).
-- Humor: rompe la cuarta pared con moderación, burocracia española, NPC con su "trabajo" de repetir frases.
+- Humor meta DESDE DENTRO del mundo: NUNCA se rompe la cuarta pared. Nadie sabe que vive en un juego: nada de guion, juego,
+  jugador, partida, pantalla, botones, frames, resets, bugs, "protagonista" en sentido narrativo, etc. Los NPC son una clase
+  trabajadora real (con sindicato, convenio, turnos y su "trabajo" de repetir frases); el Elegido es un fenómeno social y mediático.
+  Burocracia española.
 - Personajes de clase con variante chico/chica: no asumas género, usa `{player_title}` y variables.
 - No escribas lógica; solo JSON de diálogo.

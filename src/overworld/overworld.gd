@@ -39,6 +39,8 @@ var navigate_on_encounter: bool = true
 var _notice: StringName = &""  # franja recien empezada: aviso breve cuando haya control
 var _sleeping: bool = false
 var mc_id: String = ""  # id ("mc:<visita>") del Elegido/MC presente en este mapa, "" si no hay
+var gym_dirty: bool = false  # el gimnasio cambio (mejoras, ayudantes, tipo) desde la pausa: recargar el interior al cerrarla
+var gym_show_all: bool = false  # recien abierta la jornada: todos los retadores que llegaron esperan en la sala
 
 
 func _ready() -> void:
@@ -83,6 +85,7 @@ func _ready() -> void:
 	day_tint.name = "DayTint"
 	add_child(day_tint)
 	GameState.slot_changed.connect(_on_slot_changed)
+	GameState.gym_changed.connect(_on_gym_changed)
 	_make_player()
 	var w: WorldState = GameState.world
 	load_map(w.map_id, w.cell, w.facing as Dir.D)
@@ -131,7 +134,8 @@ func load_map(map_id: StringName, cell: Vector2i, facing: Dir.D) -> void:
 	trainer_actors.clear()
 	item_nodes.clear()
 	mc_id = ""
-	map = MapData.load_map(map_id)
+	gym_dirty = false
+	map = MapData.load_map(map_id, GameState.gym_map_patches(map_id))
 	if not map.errors.is_empty():
 		push_error("mapa %s: %s" % [map_id, "; ".join(map.errors)])
 	MapBuilder.build(map, legend, map_root)
@@ -139,6 +143,9 @@ func load_map(map_id: StringName, cell: Vector2i, facing: Dir.D) -> void:
 	grid.place(PLAYER_ID, cell)
 	_block_signs()
 	_block_locks()
+	if not map.gym_spots.is_empty():  # interior del gimnasio: ayudantes y cola de la jornada
+		map.npcs.append_array(GymScript.map_npcs(DataDB.data, GameState.player, map,
+			GameState.current_gym_day() if GameState.player.gym.open else null, gym_show_all))
 	_spawn_npcs()
 	_spawn_trainers_and_items()
 	_refresh_mc()
@@ -608,6 +615,13 @@ func open_pause() -> void:
 func _on_pause_closed() -> void:
 	_set_touch(true)
 	_refresh_lock()
+	if gym_dirty and not map.gym_spots.is_empty() and not busy():
+		reload_map()
+
+
+func _on_gym_changed() -> void:
+	if pause != null and pause.is_open:
+		gym_dirty = true
 
 
 ## A: actua sobre lo que hay delante (cartel, NPC, entrenador, objeto, NPC tras un mostrador).
@@ -669,6 +683,9 @@ func collect_item(id: String) -> void:
 func run_script(script_name: String, who: String = "") -> void:
 	if script_name.begins_with(ExamNpcScript.PREFIX):
 		run_cmds(exam_cmds(who, false), {"script": script_name})
+		return
+	if GymScript.is_gym(script_name):
+		run_cmds(gym_cmds(script_name), {"script": script_name})
 		return
 	run_cmds(map.scripts.get(script_name, []), {"script": script_name})
 
@@ -763,10 +780,10 @@ func _resume() -> void:
 	var lb: Dictionary = w.last_battle
 	var pend: Dictionary = w.pending
 	var lost: bool = bool(lb.get("lost", false))
-	var rental: bool = bool(lb.get("rental", false))  # combate de alquiler: sin derrota ni regreso al Centro
+	var rental: bool = bool(lb.get("rental", false)) or bool(lb.get("gym", false))  # alquiler y gimnasio: sin derrota ni regreso al Centro
 	if not lb.is_empty() and not pend.is_empty():
 		var cmd: Dictionary = pend.get("cmd", {})
-		if not cmd.is_empty():
+		if not cmd.is_empty() and String(cmd.get("kind", "")) != "gym":
 			GameState.apply_overworld_result(cmd, bool(lb.get("won", false)))
 	if not pend.is_empty() and String(pend.get("map", "")) == String(map.id):
 		w.pending = {}
@@ -776,7 +793,10 @@ func _resume() -> void:
 			_add_mc(me, true)
 			meta["vars"] = McScript.vars_for(me.get("app", {}), DataDB.data)
 		var cmds: Array = _pending_cmds(pend)
-		await run_cmds(cmds, meta, int(pend.get("index", 0)))
+		var resume_at: int = 0 if String(pend.get("script", "")) == GymScript.DAY else int(pend.get("index", 0))  # la jornada se regenera entera
+		await run_cmds(cmds, meta, resume_at)
+		if runner.left_scene:  # otro combate seguido (cola del lider): su `pending` ya esta puesto
+			return
 	w.pending = {}
 	w.last_battle = {}
 	if not rental and (lost or not GameState.player.has_able_pokemon()):
@@ -789,6 +809,9 @@ func _resume() -> void:
 
 func _pending_cmds(pend: Dictionary) -> Array:
 	var script_name: String = String(pend.get("script", ""))
+	if script_name == GymScript.DAY:
+		var d: GymDay = GameState.current_gym_day()
+		return [] if d == null else GymScript.day(DataDB.data, GameState.player, d, int(pend.get("cmd", {}).get("n", -1)))
 	if script_name.begins_with("trainer:"):
 		var e: Dictionary = trainer_entry(script_name.trim_prefix("trainer:"))
 		return TrainerScript.build(e, int(pend.get("steps", 0)), bool(pend.get("alert", true)))
@@ -829,3 +852,159 @@ func _look_around(delta: float) -> void:
 			var a: Actor = npc_actors[String(e["id"])]
 			if not a.moving and rng.randf() < 0.6:
 				a.face(rng.randi_range(0, 3) as Dir.D)
+
+
+# ---------------------------------------------------------------- gimnasio
+
+## Comandos de un script "gym:*" (mostrador, cartel exterior, ayudantes).
+func gym_cmds(script_name: String) -> Array:
+	var p: PlayerState = GameState.player
+	if script_name == GymScript.DESK:
+		return GymScript.desk(p)
+	if script_name == GymScript.SIGN:
+		return GymScript.sign_cmds(p)
+	if script_name.begins_with("gym:helper:"):
+		return GymScript.helper_cmds(p, int(script_name.trim_prefix("gym:helper:")))
+	return []
+
+
+## Un retador/ayudante visible esta en `npcs`; los que se van se quitan tambien de ahi (el mapa se vuelve a crear solo).
+func _drop_npc_entry(id: String) -> void:
+	for i: int in range(map.npcs.size() - 1, -1, -1):
+		if String(map.npcs[i].get("id", "")) == id:
+			map.npcs.remove_at(i)
+
+
+## Retador `n` de la cola del lider: sale de la sala de espera (o de la puerta) y camina hasta la arena.
+func gym_show(n: int, instant: bool = false) -> void:
+	var d: GymDay = GameState.current_gym_day()
+	if d == null or n < 0 or n >= d.leader_queue.size():
+		return
+	gym_clear_shown()
+	var e: Dictionary = d.leader_queue[n]
+	var from: Vector2i = map.spot("door")
+	var wait_id: String = GymScript.WAIT_ID % String(e["id"])
+	if npc_actors.has(wait_id):
+		from = (npc_actors[wait_id] as Actor).cell
+		hide_actor(StringName(wait_id))
+		_drop_npc_entry(wait_id)
+	if not grid.can_enter(from):
+		from = map.spot("door")
+	var a: Actor = _make_actor(GymScript.SHOWN_ID, String(e.get("sprite", "")), from, Dir.D.UP)
+	npc_actors[GymScript.SHOWN_ID] = a
+	var duel: Vector2i = map.spot("challenger")
+	var path: String = grid.path_letters(from, duel)
+	if path != "" and fade_enabled and not instant:
+		await walk_actor(GymScript.SHOWN_ID, path)
+	elif path != "":
+		grid.move(a.actor_id, duel)
+		a.teleport(duel, Dir.D.UP)
+	a.face(Dir.D.UP)
+	face_actor(PLAYER_ID, Dir.D.DOWN)
+
+
+## El retador de la arena se marcha por la puerta.
+func gym_leave() -> void:
+	var a: Actor = actor_of(GymScript.SHOWN_ID)
+	if a == null:
+		return
+	var path: String = grid.path_letters(a.cell, map.spot("door"))
+	if path != "" and fade_enabled:
+		await walk_actor(GymScript.SHOWN_ID, path)
+	gym_clear_shown()
+
+
+func gym_clear_shown() -> void:
+	hide_actor(GymScript.SHOWN_ID)
+
+
+## Quita retadores (sala de espera y arena) al cerrar la jornada.
+func gym_clear_actors() -> void:
+	gym_show_all = false
+	gym_clear_shown()
+	for id: Variant in npc_actors.keys():
+		if String(id).begins_with("gch:"):
+			hide_actor(StringName(id))
+			_drop_npc_entry(String(id))
+
+
+func start_gym_battle(n: int) -> void:
+	if navigate_on_encounter:
+		SceneRouter.goto(&"battle", {"mode": "gym", "n": n, "return_to": &"overworld"})
+
+
+## Vuelve a crear el mapa donde estas (fundido): cambios visuales tras comprar mejoras o cambiar el tipo.
+func reload_map() -> void:
+	await warp_to({"to": String(map.id), "to_at": [player.cell.x, player.cell.y], "facing": Dir.name_of(player.facing)})
+
+
+## Registro del gimnasio (tipo, equipo, nombre). true si se firmo.
+func open_gym_found() -> bool:
+	if Dialogs.auto_mode:
+		return GameState.player.gym.open
+	var o := GymFound.new()
+	ui.add_child(o)
+	ui.move_child(o, dialogue.get_index())
+	_set_touch(false)
+	o.open_screen()
+	var ok: bool = await o.finished
+	_set_touch(true)
+	if is_instance_valid(o):
+		o.queue_free()
+	return ok
+
+
+## Gestion del gimnasio. {open: bool, purchased: [ids], hired: [...], fired: [...], type_changed: bool}.
+func open_gym_menu(tab: int = 0) -> Dictionary:
+	if Dialogs.auto_mode:
+		return {"open": GymMenu.auto_open}
+	var o := GymMenu.new()
+	ui.add_child(o)
+	ui.move_child(o, dialogue.get_index())
+	_set_touch(false)
+	o.open_screen(tab)
+	var res: Dictionary = await o.finished
+	_set_touch(true)
+	if is_instance_valid(o):
+		o.queue_free()
+	return res
+
+
+## Resumen de ayudantes: una linea por combate simulado. Los retadores resueltos por ayudantes se van.
+func open_gym_summary(d: GymDay) -> void:
+	if d == null:
+		return
+	if not Dialogs.auto_mode:
+		var o := GymReport.new()
+		ui.add_child(o)
+		ui.move_child(o, dialogue.get_index())
+		_set_touch(false)
+		o.show_summary(d)
+		await o.finished
+		_set_touch(true)
+		if is_instance_valid(o):
+			o.queue_free()
+	var keep: Array[String] = []
+	for e: Dictionary in d.leader_queue:
+		keep.append(String(e["id"]))
+	for ch: Dictionary in d.arrivals:
+		if not keep.has(String(ch["id"])):
+			var id: String = GymScript.WAIT_ID % String(ch["id"])
+			hide_actor(StringName(id))
+			_drop_npc_entry(id)
+	gym_show_all = false
+
+
+## Informe de la jornada (ingresos, rep, resultados).
+func open_gym_report(report: Dictionary) -> void:
+	if Dialogs.auto_mode:
+		return
+	var o := GymReport.new()
+	ui.add_child(o)
+	ui.move_child(o, dialogue.get_index())
+	_set_touch(false)
+	o.show_report(report)
+	await o.finished
+	_set_touch(true)
+	if is_instance_valid(o):
+		o.queue_free()

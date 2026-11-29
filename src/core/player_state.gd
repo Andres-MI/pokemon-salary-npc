@@ -16,6 +16,8 @@ var calendar: Calendar = Calendar.new()
 var ledger: Ledger = Ledger.new()
 var rent: RentContract = null  # null = sin contrato
 var mc: McState = McState.new()  # Elegidos/MC (save: `elegidos`)
+var gym: GymState = GymState.new()  # gimnasio (save: `gym`)
+var next_uid: int = 1  # siguiente uid de Pokemon propio
 var counters: Dictionary = {}  # String -> int (civil_start_day, work_done_day...)
 
 
@@ -30,7 +32,7 @@ static func new_game(db: GameData, class_id_value: StringName, gender_value: Str
 	p.gender = gender_value
 	if grant_start_kit:
 		p.grant_start_kit(db)
-	p.party.append(PokemonInstance.create(db, starter_id, 5, rng))
+	p.add_pokemon(PokemonInstance.create(db, starter_id, 5, rng))
 	var st: Dictionary = db.balance(&"overworld").get("start", {})
 	p.world.map_id = StringName(st.get("map", ""))
 	var c: Array = st.get("cell", [0, 0])
@@ -77,6 +79,7 @@ func use_item(id: StringName) -> bool:
 
 ## true si entra en el equipo; false si va a la PC (equipo lleno).
 func add_pokemon(p: PokemonInstance, max_party: int = MAX_PARTY) -> bool:
+	assign_uid(p)
 	if party.size() < max_party:
 		party.append(p)
 		return true
@@ -120,6 +123,24 @@ func swap_party(a: int, b: int) -> bool:
 	return true
 
 
+## Da un uid unico a un Pokemon propio que aun no lo tiene.
+func assign_uid(mon: PokemonInstance) -> void:
+	if mon.uid <= 0:
+		mon.uid = next_uid
+		next_uid += 1
+
+
+## Pokemon propio (equipo o PC) por uid; null si no esta (liberado).
+func find_by_uid(uid: int) -> PokemonInstance:
+	for m: PokemonInstance in party:
+		if m.uid == uid:
+			return m
+	for m: PokemonInstance in box:
+		if m.uid == uid:
+			return m
+	return null
+
+
 func trainer_team_limit(db: GameData) -> int:
 	return db.team_size_for_reputation(reputation)
 
@@ -141,7 +162,7 @@ func to_dict() -> Dictionary:
 	return {"class_id": String(class_id), "gender": String(gender), "money": money, "bag": bag.duplicate(),
 		"party": pa, "box": bx, "reputation": reputation, "world": world.to_dict(),
 		"calendar": calendar.to_dict(), "ledger": ledger.to_dict(),
-		"rent": rent.to_dict() if rent != null else {}, "elegidos": mc.to_dict(), "counters": counters.duplicate()}
+		"rent": rent.to_dict() if rent != null else {}, "elegidos": mc.to_dict(), "gym": gym.to_dict(), "next_uid": next_uid, "counters": counters.duplicate()}
 
 
 static func from_dict(d: Dictionary, db: GameData) -> PlayerState:
@@ -162,6 +183,13 @@ static func from_dict(d: Dictionary, db: GameData) -> PlayerState:
 	var rd: Dictionary = d.get("rent", {})
 	s.rent = RentContract.from_dict(rd) if not rd.is_empty() else null
 	s.mc = McState.from_dict(d.get("elegidos", {}))
+	s.gym = GymState.from_dict(d.get("gym", {}))
+	s.next_uid = maxi(1, int(d.get("next_uid", 1)))
+	for m: PokemonInstance in s.party + s.box:  # saves sin uid o mezclados: nunca dos iguales
+		if m.uid <= 0:
+			s.assign_uid(m)
+		else:
+			s.next_uid = maxi(s.next_uid, m.uid + 1)
 	for k: Variant in d.get("counters", {}):
 		s.counters[String(k)] = int(d["counters"][k])
 	return s

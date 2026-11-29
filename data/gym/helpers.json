@@ -1,0 +1,11 @@
+{
+  "_doc": "Perfiles de ayudante (candidatos del tablon). Traen sus propios Pokemon generados por tipo del gimnasio.",
+  "profiles": [
+    {"id": "becario", "weight": 3, "wage": 100, "level_offset": -1, "size_minus": 1, "style": "ofensivo", "sprites": ["camper"],
+      "ai": {"base": "typical_player", "heal_below": 0, "items": {}}, "max_bst": 380, "names_key": "becario"},
+    {"id": "cunado", "weight": 3, "wage": 220, "level_offset": -1, "size_minus": 1, "style": "defensivo", "sprites": ["hiker"],
+      "ai": {"base": "typical_player", "heal_below": 0.5, "items": {"potion": 2}}, "max_bst": 430, "names_key": "cunado"},
+    {"id": "jubilado", "weight": 2, "wage": 600, "level_offset": -1, "size_minus": 1, "style": "ofensivo", "sprites": ["channeler"],
+      "ai": {"base": "typical_player", "heal_below": 0.5, "items": {"hyper_potion": 1}}, "max_bst": 520, "names_key": "jubilado"}
+  ]
+}
