@@ -41,6 +41,8 @@ docs/gdd      diseño   docs/specs  specs por feature   docs/arch  decisiones de
 - Ramas: `main` (releases por fase), `develop` (integración), `feature/<nombre>`, `fix/<nombre>`.
 - Trabaja siempre en `feature/*` o `fix/*` salidas de `develop`; merge `--no-ff` a `develop`.
 - `develop` → `main` solo al cerrar una fase (tag `fase-N`).
+- CI (ahorro de minutos): los **tests** corren solo en PR; los **builds** solo a mano (Actions → Builds → Run workflow),
+  al publicar una Release (tags `proto-*`/`fase-*`) o al mergear a `main`. No lances builds sin que el usuario lo pida.
 - Commits pequeños, mensaje en español con prefijo: `feat:`, `fix:`, `docs:`, `chore:`, `test:`, `data:`.
 - Autor: Andres-MI. Última línea del mensaje, exactamente: `Co-Authored-By: Claude` (sin modelo ni sesión).
 
