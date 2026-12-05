@@ -1,0 +1,4 @@
+{
+  "_doc": "Eventos de la jornada del gimnasio (fase 5, programacion). inspection: Sanidad pasa con probabilidad `chance` por jornada mientras no se hayan quitado las palomas; es solo un gag (sin multa).",
+  "inspection": {"chance": 0.3, "while_penalty": "palomas", "dlg": "dlg_gym_inspeccion"}
+}

@@ -8,7 +8,8 @@
     "smoochum", "swinub", "piloswine", "snorunt", "glalie",
     "aron", "lairon", "aggron", "mawile", "skarmory", "pineco", "forretress", "steelix", "scizor",
     "poochyena", "mightyena", "houndour", "houndoom", "murkrow", "umbreon",
-    "snubbull", "granbull"
+    "snubbull", "granbull",
+    "gothita", "gothorita", "gothitelle"
   ],
   "excluded_from_base_game": ["articuno", "zapdos", "moltres", "mewtwo", "mew"]
 }

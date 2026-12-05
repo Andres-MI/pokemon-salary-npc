@@ -17,3 +17,4 @@ Thumbs.db
 .vscode/
 *.tmp
 tools/.cache/
+.claude/worktrees/

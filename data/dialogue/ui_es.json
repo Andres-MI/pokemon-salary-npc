@@ -1,0 +1,12 @@
+{
+  "_doc": "Textos de interfaz: nombres de tipos y estados.",
+  "types": {
+    "normal": "Normal", "fire": "Fuego", "water": "Agua", "grass": "Planta", "electric": "Eléctrico",
+    "ice": "Hielo", "fighting": "Lucha", "poison": "Veneno", "ground": "Tierra", "flying": "Volador",
+    "psychic": "Psíquico", "bug": "Bicho", "rock": "Roca", "ghost": "Fantasma", "dragon": "Dragón",
+    "dark": "Siniestro", "steel": "Acero", "fairy": "Hada"
+  },
+  "ledger_reasons": {"prize": "Premios", "fine": "Multas", "shop": "Tienda", "center": "Centro Pokémon", "exam": "Nómina de examinador",
+    "rent": "Alquiler", "script": "Varios", "start": "Paga de la madre", "debug": "Prueba", "other": "Otros"},
+  "status": {"par": "PAR", "brn": "QUE", "psn": "ENV", "tox": "TOX", "slp": "DOR", "frz": "CON"}
+}

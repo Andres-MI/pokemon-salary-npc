@@ -1,0 +1,48 @@
+{
+ "delta": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1
+ ],
+ "comp_per_loss": 1,
+ "comp_max": 3,
+ "cap": 50,
+ "min_level": 3,
+ "band_max": 5,
+ "prize_per_level": 50,
+ "fine_pct": 25,
+ "reputation": {
+  "win": 4,
+  "win_first_of_cycle": 8,
+  "win_mc": 2,
+  "loss": 1,
+  "cycle_cap": 16
+ },
+ "sim_profiles": {
+  "prepared": {
+   "level_delta": 0,
+   "bst_base": 250,
+   "bst_per_level": 8,
+   "band": 90,
+   "best_type": true,
+   "heal_below": 0.5,
+   "items": {
+    "potion": 5
+   }
+  },
+  "careless": {
+   "level_delta": -3,
+   "bst_base": 250,
+   "bst_per_level": 8,
+   "band": 90,
+   "best_type": false,
+   "heal_below": 0.0,
+   "items": {}
+  }
+ },
+ "sim_max_turns": 60
+}

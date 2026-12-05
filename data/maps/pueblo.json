@@ -1,0 +1,437 @@
+{
+ "id": "pueblo",
+ "name_es": "Villanueva del Cupo",
+ "encounter_zone": "",
+ "outdoor": true,
+ "battle_bg": "grass",
+ "fill": "l",
+ "layers": {
+  "ground": [
+   ",,,,,,,,,,,,,,l,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,l,,,,,,,,,,,,,,,,,,,,,",
+   ",,qwwwwwwwwwwwlwwwwwwwwwwwwwwwwwwe,,",
+   ",,rlllllllllllllllllllllllllllllly,,",
+   ",,rlllllllllllllllllllllllllllllly,,",
+   ",,rQiiiiiiRllllllQiiiiiiiRllllllly,,",
+   ",,ry;;:\",,Ulllllly,;,:,:\"Ullllllly,,",
+   ",,ry\":;;\"\"Ulllllly\"\"\"\";:,Ullllllly,,",
+   ",,ry\";;;\",Ulllllly,;\";:\":Ullllllly,,",
+   ",,rIwwwwwwOllllllIwwwwwwwOllllllly,,",
+   ",,rlllllllllllllllllllllllllllllly,,",
+   ",,rl_______lllllllllllllll_____lly,,",
+   ",,rl_______llllllllllllllQiiiiiRly,,",
+   ",,rlQiiiiiRllllllQiiiiRlly,:\"\",Uly,,",
+   ",,rly\"\":\";Ulllllly,\"\",Ully,,\"::Uly,,",
+   ",,rly:,:;:Ulllllly:,\";UllIwwwwwOly,,",
+   ",,rly,;::,UllllllIwwwwOlllllllllly,,",
+   ",,rlIwwwwwOlQiiiiiRlllllllllllllly,,",
+   ",,rllllllllly*****Ulll78889lllllly,,",
+   ",,rllllllllly*****Ulll4~~~6lllllly,,",
+   ",,rlllllllllIwwwwwOlll22222lllllly,,",
+   ",,uiiiiiiiiiiiiiiiiiiiiiiiiiiiiiio,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+   ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+  ],
+  "over": [
+   "P.T.T.P.T.T.P..T.T.P.T.T.P.T.T.P.bP.",
+   ".................................b..",
+   "T.................................P.",
+   "....................................",
+   "T....H............L...............P.",
+   "....................................",
+   "P.................................T.",
+   "....m...............................",
+   "T.................................P.",
+   ".......................S............",
+   "T.................................P.",
+   "..........................Z.........",
+   "P....C............K...............T.",
+   "....................................",
+   "T.................................P.",
+   "..........................S.........",
+   "T.................................P.",
+   "....................................",
+   "P............S....................T.",
+   "....................................",
+   "T.................................P.",
+   "....................................",
+   "P.T.T.P.T.T.P.T.T.P.T.T.P.T.T.P.T.T.",
+   "...................................."
+  ]
+ },
+ "warps": [
+  {
+   "at": [
+    6,
+    8
+   ],
+   "to": "casa",
+   "to_at": [
+    4,
+    7
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    7,
+    16
+   ],
+   "to": "centro",
+   "to_at": [
+    7,
+    7
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    20,
+    15
+   ],
+   "to": "tienda",
+   "to_at": [
+    4,
+    6
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    20,
+    8
+   ],
+   "to": "ayuntamiento",
+   "to_at": [
+    6,
+    11
+   ],
+   "facing": "up"
+  },
+  {
+   "at": [
+    27,
+    14
+   ],
+   "to": "almazara",
+   "to_at": [
+    7,
+    7
+   ],
+   "facing": "up",
+   "if_flag": "gym_rented",
+   "locked_text": "dlg_almazara_cerrada"
+  },
+  {
+   "at": [
+    14,
+    0
+   ],
+   "to": "ruta3",
+   "to_at": [
+    10,
+    38
+   ],
+   "facing": "up"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "sindicalista",
+   "sprite": "gym_guy",
+   "at": [
+    13,
+    13
+   ],
+   "facing": "up",
+   "behavior": "look_around",
+   "script": "sindicalista"
+  },
+  {
+   "id": "agente",
+   "sprite": "policeman",
+   "at": [
+    14,
+    1
+   ],
+   "facing": "down",
+   "behavior": "still",
+   "script": "agente",
+   "hide_if_flag": "free_movement"
+  },
+  {
+   "id": "anciano",
+   "sprite": "old_man_2",
+   "at": [
+    21,
+    20
+   ],
+   "facing": "down",
+   "behavior": "look_around",
+   "script": "anciano"
+  },
+  {
+   "id": "nino",
+   "sprite": "little_boy",
+   "at": [
+    20,
+    18
+   ],
+   "facing": "up",
+   "behavior": "still",
+   "talk": "dlg_nino"
+  },
+  {
+   "id": "agente_inmo",
+   "sprite": "gentleman",
+   "at": [
+    28,
+    16
+   ],
+   "facing": "left",
+   "behavior": "still",
+   "script": "inmo"
+  }
+ ],
+ "trainers": [],
+ "signs": [
+  {
+   "at": [
+    13,
+    18
+   ],
+   "text": "dlg_cartel_pueblo"
+  },
+  {
+   "at": [
+    23,
+    9
+   ],
+   "text": "dlg_cartel_ayuntamiento"
+  },
+  {
+   "at": [
+    26,
+    15
+   ],
+   "script": "gym:sign"
+  }
+ ],
+ "items": [
+  {
+   "id": "pocion",
+   "at": [
+    4,
+    10
+   ],
+   "item": "potion",
+   "qty": 1
+  }
+ ],
+ "triggers": [
+  {
+   "rect": [
+    14,
+    2,
+    1,
+    1
+   ],
+   "script": "agente",
+   "if_not_flag": "free_movement"
+  }
+ ],
+ "scripts": {
+  "inmo": [
+   {
+    "cmd": "if_flag",
+    "flag": "gym_rented",
+    "goto": "firmado"
+   },
+   {
+    "cmd": "rent_info",
+    "contract": "almazara"
+   },
+   {
+    "cmd": "if_flag",
+    "flag": "inmo_met",
+    "goto": "oferta"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_inmo_info",
+    "who": "agente_inmo"
+   },
+   {
+    "cmd": "set_flag",
+    "flag": "inmo_met"
+   },
+   {
+    "cmd": "label",
+    "name": "oferta"
+   },
+   {
+    "cmd": "if_money",
+    "amount": 3000,
+    "goto": "firmar"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_inmo_sin_dinero",
+    "who": "agente_inmo"
+   },
+   {
+    "cmd": "goto",
+    "goto": "fin"
+   },
+   {
+    "cmd": "label",
+    "name": "firmar"
+   },
+   {
+    "cmd": "ask",
+    "text": "dlg_inmo_firmar",
+    "yes": "si",
+    "no": "fin"
+   },
+   {
+    "cmd": "label",
+    "name": "si"
+   },
+   {
+    "cmd": "rent",
+    "contract": "almazara"
+   },
+   {
+    "cmd": "if_flag",
+    "flag": "gym_rented",
+    "goto": "ok"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_inmo_sin_dinero",
+    "who": "agente_inmo"
+   },
+   {
+    "cmd": "goto",
+    "goto": "fin"
+   },
+   {
+    "cmd": "label",
+    "name": "ok"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_inmo_firmado",
+    "who": "agente_inmo"
+   },
+   {
+    "cmd": "goto",
+    "goto": "fin"
+   },
+   {
+    "cmd": "label",
+    "name": "firmado"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_inmo_firmado",
+    "who": "agente_inmo"
+   },
+   {
+    "cmd": "label",
+    "name": "fin"
+   }
+  ],
+  "sindicalista": [
+   {
+    "cmd": "if_flag",
+    "flag": "met_union",
+    "goto": "despues"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_sindicalista",
+    "who": "sindicalista"
+   },
+   {
+    "cmd": "set_flag",
+    "flag": "met_union"
+   },
+   {
+    "cmd": "goto",
+    "goto": "fin"
+   },
+   {
+    "cmd": "label",
+    "name": "despues"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_sindicalista_despues",
+    "who": "sindicalista"
+   },
+   {
+    "cmd": "mc_say",
+    "kind": "rumor"
+   },
+   {
+    "cmd": "label",
+    "name": "fin"
+   }
+  ],
+  "anciano": [
+   {
+    "cmd": "say",
+    "text": "dlg_anciano",
+    "who": "anciano"
+   },
+   {
+    "cmd": "mc_say",
+    "kind": "rumor"
+   }
+  ],
+  "agente": [
+   {
+    "cmd": "if_flag",
+    "flag": "free_movement",
+    "goto": "fin"
+   },
+   {
+    "cmd": "if_flag",
+    "flag": "met_union",
+    "goto": "licencia"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_agente_sin_licencia",
+    "who": "agente"
+   },
+   {
+    "cmd": "move",
+    "who": "player",
+    "path": "D"
+   },
+   {
+    "cmd": "goto",
+    "goto": "fin"
+   },
+   {
+    "cmd": "label",
+    "name": "licencia"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_agente_licencia",
+    "who": "agente"
+   },
+   {
+    "cmd": "set_flag",
+    "flag": "free_movement"
+   },
+   {
+    "cmd": "label",
+    "name": "fin"
+   }
+  ]
+ }
+}

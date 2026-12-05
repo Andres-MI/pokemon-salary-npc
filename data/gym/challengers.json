@@ -1,0 +1,13 @@
+{
+  "_doc": "Perfiles de retador. badges/delta/size = [min, max]; el nivel interpola delta segun las medallas m del retador.",
+  "profiles": [
+    {"id": "novato", "weight": 5, "min_rep": 0, "badges": [0, 1], "delta": [-5, -3], "size": [2, 3], "sprites": ["camper", "little_boy"],
+      "names_key": "novato", "ai": {"base": "typical_player", "heal_below": 0, "items": {}}, "pool": {"filters": [{"max_bst": 380}]}},
+    {"id": "aficionado", "weight": 4, "min_rep": 10, "badges": [2, 4], "delta": [-3, -1], "size": [3, 4], "sprites": ["hiker", "channeler"],
+      "names_key": "aficionado", "ai": {"base": "typical_player", "heal_below": 0.5, "items": {"potion": 1}}, "pool": {"filters": [{"max_bst": 450}]}},
+    {"id": "veterano", "weight": 2, "min_rep": 30, "badges": [5, 7], "delta": [-1, 1], "size": [4, 5], "sprites": ["cooltrainer_f"],
+      "names_key": "veterano", "ai": {"base": "typical_player", "heal_below": 0.5, "items": {"hyper_potion": 1}}, "pool": {"filters": [{"min_bst": 400, "max_bst": 520}]}},
+    {"id": "casi_campeon", "weight": 1, "min_rep": 50, "badges": [8, 8], "delta": [1, 2], "size": [5, 6], "sprites": ["rich_boy"],
+      "names_key": "casi_campeon", "ai": {"base": "typical_player", "heal_below": 0.5, "items": {"hyper_potion": 2}}, "pool": {"filters": [{"min_bst": 450, "final_only": true}]}}
+  ]
+}

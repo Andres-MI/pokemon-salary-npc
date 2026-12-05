@@ -1,0 +1,39 @@
+{
+ "id": "speedrunner",
+ "name_es": "Plusmarquista",
+ "weight": 2,
+ "classic": false,
+ "sprites": [
+  "gba_kid"
+ ],
+ "names_key": "speedrunner",
+ "weakness": "frail",
+ "ai": {
+  "base": "typical_player",
+  "heal_below": 0.0,
+  "items": {}
+ },
+ "team": {
+  "size": "limit",
+  "size_plus_from_medals": 7,
+  "level_mod": 0
+ },
+ "pool": {
+  "filters": [
+   {
+    "min_spe": 85,
+    "max_bst": 470
+   }
+  ],
+  "distinct_types": false,
+  "prefer": []
+ },
+ "prize_mult": 1.0,
+ "exam_skill": 0.55,
+ "dlg": {
+  "pre": "dlg_mc_speedrunner_pre",
+  "win": "dlg_mc_speedrunner_derrota",
+  "lose": "dlg_mc_speedrunner_victoria",
+  "post": "dlg_mc_speedrunner_post"
+ }
+}

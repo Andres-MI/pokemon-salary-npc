@@ -1,0 +1,100 @@
+{
+  "id": "gothorita",
+  "num": 575,
+  "gen": 5,
+  "name_en": "Gothorita",
+  "name_es": "Gothorita",
+  "genus_es": "Pokémon Manipulador",
+  "types": [
+    "psychic"
+  ],
+  "base_stats": {
+    "hp": 60,
+    "atk": 45,
+    "def": 70,
+    "spa": 75,
+    "spd": 85,
+    "spe": 55
+  },
+  "bst": 390,
+  "gender_ratio": {
+    "m": 0.25,
+    "f": 0.75
+  },
+  "weight_kg": 18,
+  "family": "gothita",
+  "prevo": "gothita",
+  "evolutions": [
+    {
+      "to": "gothitelle",
+      "method": "level",
+      "level": 41,
+      "item": null,
+      "condition": null
+    }
+  ],
+  "in_base_game": true,
+  "learnset_level": [
+    [
+      1,
+      "confusion"
+    ],
+    [
+      1,
+      "playnice"
+    ],
+    [
+      1,
+      "pound"
+    ],
+    [
+      1,
+      "tickle"
+    ],
+    [
+      12,
+      "psybeam"
+    ],
+    [
+      16,
+      "charm"
+    ],
+    [
+      20,
+      "psyshock"
+    ],
+    [
+      24,
+      "hypnosis"
+    ],
+    [
+      28,
+      "faketears"
+    ],
+    [
+      35,
+      "psychup"
+    ],
+    [
+      46,
+      "flatter"
+    ],
+    [
+      52,
+      "futuresight"
+    ],
+    [
+      58,
+      "magicroom"
+    ]
+  ],
+  "learnset_source_gen": 9,
+  "catch_rate": 100,
+  "base_exp": 137,
+  "growth_rate": "medium_slow",
+  "base_happiness": 70,
+  "sprites": {
+    "front": "res://assets/sprites/pokemon/front/gothorita.png",
+    "back": "res://assets/sprites/pokemon/back/gothorita.png"
+  }
+}

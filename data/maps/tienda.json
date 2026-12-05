@@ -1,0 +1,104 @@
+{
+ "id": "tienda",
+ "name_es": "Tienda",
+ "encounter_zone": "",
+ "outdoor": false,
+ "fill": "Ɗ",
+ "layers": {
+  "ground": [
+   "ƋƌƍƌƎƎƎƏƐƑƒ",
+   "ƓƔƕƖƗƗƗƘƙƚƛ",
+   "ƜƝƞƟƠƞƞơƢƣƤ",
+   "ƥƦƧƨƩƪƪƫƬƪƫ",
+   "ƭƮƯưƩƪƪƱƲƩƱ",
+   "ƳƴƵƞƶƪƪƷƸƩƷ",
+   "ƳƹƺƩƪƪƪƻƼƩƻ",
+   "ƽƾƞƿǀǁƪƾƞƶǂ",
+   "ƊƊƊǃǄǅƊƊƊƊƊ"
+  ],
+  "over": [
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   "..........."
+  ]
+ },
+ "warps": [
+  {
+   "at": [
+    3,
+    7
+   ],
+   "to": "pueblo",
+   "to_at": [
+    20,
+    16
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    4,
+    7
+   ],
+   "to": "pueblo",
+   "to_at": [
+    20,
+    16
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    5,
+    7
+   ],
+   "to": "pueblo",
+   "to_at": [
+    20,
+    16
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "dependiente",
+   "sprite": "clerk",
+   "at": [
+    1,
+    3
+   ],
+   "facing": "down",
+   "behavior": "still",
+   "script": "tienda"
+  }
+ ],
+ "trainers": [],
+ "signs": [],
+ "items": [],
+ "triggers": [],
+ "scripts": {
+  "tienda": [
+   {
+    "cmd": "say",
+    "text": "dlg_dependiente_bienvenida",
+    "who": "dependiente"
+   },
+   {
+    "cmd": "shop",
+    "shop": "tienda_pueblo"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_dependiente_adios",
+    "who": "dependiente"
+   }
+  ]
+ }
+}

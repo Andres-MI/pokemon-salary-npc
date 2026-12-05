@@ -1,0 +1,220 @@
+{
+  "dlg_madre_inicio": [
+    "¡Por fin despiertas, {player_title}! Toma 1000 ₽ y la mochila.",
+    "Ocho Poké Balls y cinco Pociones. Es el presupuesto familiar.",
+    "Ha llegado el Elegido al pueblo. Ese niño mudo de la gorra.",
+    "A tu edad ya era Campeón. Yo solo lo comento.",
+    "Anda, sal ahí fuera y haz lo que hacen los NPC: estorbar."
+  ],
+  "dlg_madre_vuelta": [
+    "El Elegido a tu edad ya era Campeón, ¿eh?",
+    "No me hagas caso. Es mi trabajo repetirlo.",
+    "Come algo. Y no pierdas contra niños con gorra."
+  ],
+  "dlg_cartel_casa": [
+    "La tele emite la Liga: el niño de la gorra gana otra vez.",
+    "Sale en todos los canales. Y en la estantería, también.",
+    "Estantería: 'Guía del NPC feliz'. Solo tiene el prólogo."
+  ],
+  "dlg_sindicalista": [
+    "Soy delegado del Sindicato de NPC. Afiliación gratis.",
+    "El Elegido entra en casas sin llamar y se lleva objetos.",
+    "Exigimos el cupo de un solo robo por persona y semana.",
+    "¿Quieres salir a la ruta? Pues necesitas la licencia.",
+    "Habla con el Agente de Movimiento. Dile que va de mi parte."
+  ],
+  "dlg_sindicalista_despues": [
+    "Ya sabes: licencia de movimiento libre y a caminar.",
+    "Recuerda: horas extra, ni una. Y pausa para el bocadillo."
+  ],
+  "dlg_agente_sin_licencia": [
+    "Alto. Sin licencia de movimiento libre no se pasa.",
+    "Rellene el impreso 27-B, por triplicado, en tinta azul.",
+    "Antes hable con el delegado sindical. Es el protocolo.",
+    "Vuelva usted mañana. Bueno, vuelva usted a su sitio."
+  ],
+  "dlg_agente_licencia": [
+    "Ah, viene de parte del delegado. Un momento.",
+    "Sello... firma... otro sello... fotocopia.",
+    "Aquí tiene: licencia de movimiento libre, válida de por vida.",
+    "Ahora puede caminar. Con moderación, eso sí.",
+    "Que tenga un buen paseo."
+  ],
+  "dlg_anciano": [
+    "Esta valla la pintaron hace veinte años.",
+    "Siempre digo lo mismo. Esta valla la pintaron hace veinte años.",
+    "No es que no tenga otra frase. Es que el convenio fija esta."
+  ],
+  "dlg_nino": [
+    "No puedes pasar. Esta puerta no lleva a ninguna parte.",
+    "Pero es mi puerta. Me la asignó el Ayuntamiento.",
+    "El Elegido sí pasó. Con las botas puestas."
+  ],
+  "dlg_enfermera_saludo": [
+    "Bienvenido al Centro Pokémon. Aquí se atiende en horario NPC.",
+    "A los NPC les cobramos. Al niño de la gorra, no. Ni idea."
+  ],
+  "dlg_enfermera_cobro": [
+    "?¿Curamos a tus Pokémon por {price} ₽? Factura incluida."
+  ],
+  "dlg_enfermera_curando": [
+    "Un momentito, que ando de tramitación.",
+    "Listo. Tus Pokémon están como nuevos. Tú, no tanto."
+  ],
+  "dlg_enfermera_sin_dinero": [
+    "No llegas a {price} ₽. Tienes {money} ₽.",
+    "Te curo igual y te quedas a cero. Mañana pásate por ventanilla.",
+    "Es un favor entre profesionales. No se lo digas al sindicato."
+  ],
+  "dlg_enfermera_adios": [
+    "Vuelva pronto. O no. Los NPC siempre acaban volviendo."
+  ],
+  "dlg_dependiente_bienvenida": [
+    "Bienvenido. Aquí no hay rebajas. Es política de empresa.",
+    "Mi trabajo es decir esto cada vez que te acercas."
+  ],
+  "dlg_dependiente_comprar": [
+    "?¿Cuántos {item} quieres? Son {price} ₽ cada uno."
+  ],
+  "dlg_dependiente_compra_ok": [
+    "Marchando {item}. El ticket es opcional, el IVA no.",
+    "Gracias por su compra. Que le aproveche."
+  ],
+  "dlg_dependiente_falta_dinero": [
+    "Eso son {price} ₽ y tienes {money} ₽.",
+    "Aquí no se fía. El Elegido tampoco, pero él se lo lleva igual."
+  ],
+  "dlg_dependiente_adios": [
+    "Hasta pronto. Mi frase de despedida está en el contrato."
+  ],
+  "dlg_centro_espera": [
+    "Llevo aquí sentado desde el lunes de la semana pasada.",
+    "Espero turno. El Elegido entró, curó y salió en 3 segundos.",
+    "Yo tengo el número 4.612. Me lo han cambiado dos veces."
+  ],
+  "dlg_cartel_ruta3": [
+    "Ruta 3. Prohibido ser Elegido.",
+    "Abstenerse el niño de la gorra. Sanción: ninguna, nunca."
+  ],
+  "dlg_t_ruta3_1_pre": [
+    "¡Eh, {player_title}! Te he visto. Mi vista llega a cuatro metros.",
+    "Soy cazador y hoy me toca combatir. ¡A ello!"
+  ],
+  "dlg_t_ruta3_1_derrota": [
+    "Perdí. Otra vez el cuadrante de turnos me deja mal.",
+    "Toma tu premio, que lo pone el convenio."
+  ],
+  "dlg_t_ruta3_1_post": [
+    "Sigo mirando hacia aquí. Es mi orientación contractual.",
+    "Ya no te veo. Oficialmente, estás derrotado... digo, yo."
+  ],
+  "dlg_t_ruta3_2_pre": [
+    "¡Mis Pokémon son poquitos pero muy motivados!",
+    "Mi mami dice que solo me ves a tres metros. ¡Combate!"
+  ],
+  "dlg_t_ruta3_2_derrota": [
+    "¡Buaaa! Se lo digo a mi madre.",
+    "Y a la tuya. Seguro que se conocen."
+  ],
+  "dlg_t_ruta3_2_post": [
+    "Ya no lloro. Es parte de mi rutina.",
+    "Cuando crezca, funcionario de grupo B."
+  ],
+  "dlg_t_ruta3_3_pre": [
+    "Silencio. He venido a meditar y me has pillado.",
+    "Cinco metros de mirada serena. Ahora, combate."
+  ],
+  "dlg_t_ruta3_3_derrota": [
+    "He perdido. Qué paz.",
+    "Perder es ganar paz. El premio, en cambio, es dinero."
+  ],
+  "dlg_t_ruta3_3_post": [
+    "Medito sobre por qué todos perdemos contra el mismo niño.",
+    "Aún no he llegado a ninguna conclusión. Sigo."
+  ],
+  "dlg_t_ruta3_4_pre": [
+    "¿No me ves? Voy de camuflaje, ¡pero tú sí me ves a mí!",
+    "Cinco metros me bastan para plantarte cara. ¡Va!"
+  ],
+  "dlg_t_ruta3_4_derrota": [
+    "Imposible. Si estaba perfectamente integrado.",
+    "Anda, toma el premio y no se lo cuentes a nadie."
+  ],
+  "dlg_t_ruta3_4_post": [
+    "Vuelvo a mi arbusto. Si me buscan, no estoy.",
+    "El trabajo de camuflado no tiene vacaciones."
+  ],
+  "dlg_elegido_pre": [
+    "...",
+    "(El Elegido te mira bajo la gorra. No dice nada. Nunca dice nada.)",
+    "(Parece que tiene prisa. Dicen que gana la Liga en 21 días.)"
+  ],
+  "dlg_elegido_derrota": [
+    "...",
+    "(¡Le has ganado! Pone cara de no haber perdido jamás.)",
+    "(Es la primera vez que pierde. La prensa está confusa.)",
+    "(Se aparta y mira el suelo. Las cámaras no saben qué enfocar.)"
+  ],
+  "dlg_elegido_victoria": [
+    "...",
+    "(El Elegido gana. Como siempre. No celebra nada.)",
+    "(Al menos has aguantado. Eso cuenta como mérito.)"
+  ],
+  "dlg_elegido_post": [
+    "...",
+    "(El Elegido ya no te presta atención. Va hacia la Liga.)"
+  ],
+  "dlg_objeto_encontrado": [
+    "Encontraste {item}.",
+    "El Elegido no lo vio. Raro."
+  ],
+  "dlg_objeto_vacio": [
+    "No hay nada. El Elegido ya pasó por aquí."
+  ],
+  "dlg_fin_prototipo": [
+    "Paso cerrado por obras. Reapertura: próxima legislatura.",
+    "Más allá, la cordillera. Allí manda otra comarca.",
+    "Vuelve a casa. Tu madre te espera con la comparación lista."
+  ],
+  "dlg_guardado": [
+    "Anotado.",
+    "Tu expediente queda archivado. Sin papeleo extra."
+  ],
+  "dlg_confirmar_guardar": [
+    "?¿Archivar tu expediente? Sustituye al anterior."
+  ],
+  "dlg_confirmar_nueva_partida": [
+    "?Ya existe un expediente archivado. ¿Abrir otro?",
+    "Sustituirá al anterior al archivar, no antes."
+  ],
+  "dlg_confirmar_salir": [
+    "?¿Volver al inicio? Lo no archivado se pierde."
+  ],
+  "dlg_cartel_pueblo": [
+    "Villanueva del Cupo. Población: la justa.",
+    "Cupo de habitantes completo. No se admiten más Elegidos."
+  ],
+  "_notas": {
+    "formato": "Cada id es una lista de páginas. Una página que empieza por '?' es pregunta Sí/No (se muestra sin el '?').",
+    "preguntas": [
+      "dlg_enfermera_cobro (usa {price})",
+      "dlg_dependiente_comprar (usa {item} y {price}; luego selector de cantidad)",
+      "dlg_confirmar_guardar",
+      "dlg_confirmar_nueva_partida",
+      "dlg_confirmar_salir"
+    ],
+    "sufijos_creados": [
+      "dlg_sindicalista_despues: tras haber hablado con él o con licencia",
+      "dlg_enfermera_curando: tras Sí",
+      "dlg_enfermera_sin_dinero: usa {price} y {money}",
+      "dlg_dependiente_compra_ok: tras comprar",
+      "dlg_dependiente_adios: al cerrar",
+      "dlg_objeto_vacio: opcional, objeto ya recogido",
+      "dlg_madre_inicio frente a dlg_madre_vuelta: antes y después de recibir dinero",
+      "dlg_cartel_pueblo: cartel del pueblo (añadido por programación)"
+    ],
+    "variables": "{player_title} {price} {money} {item} {pokemon}",
+    "elegido": "elegido_derrota = ganas tú; elegido_victoria = pierdes tú; elegido_post = después de cualquiera",
+    "tono": "Sin cuarta pared: todo ocurre dentro del mundo (sociedad real, NPC con sindicato). Guardar/cargar se dice como archivar el expediente."
+  }
+}

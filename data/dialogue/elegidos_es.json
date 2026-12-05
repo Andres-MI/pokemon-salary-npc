@@ -1,0 +1,266 @@
+{
+  "names": {
+    "elegido": ["el de la gorra"],
+    "speedrunner": ["Cronos", "Veloz", "Atajo Toni", "Récord Ramón", "Mejor Marca", "Tic Tac", "Segundero", "Zas Zas"],
+    "monotematico": ["Cayetano III", "Don Alfredo", "Sir Brasas", "Fortunato", "Marqués de Llama", "Borja Monopoke", "Gonzalo Alfa", "Rico Mc Pato"],
+    "coleccionista": ["Pokedex Paco", "Completista", "Atrápalos Lola", "Nacho 151", "Catalogador", "Marisa Sobres", "Tengo Todos", "Fichero Fede"],
+    "nuzlocker": ["Lágrimas", "Luto Lucía", "Sin Excepción", "Epitafio", "Viuda de Ruta", "Mari Funeral", "Duelo Dani", "Pésame"]
+  },
+
+  "dlg_reto_cartel": [
+    "{name}\nElegido nº{cycle}  -  {badges} medallas",
+    "{name} ({archetype}) te reta. No se admite un 'No'."
+  ],
+  "dlg_reto_cartel_b": [
+    "RETO OFICIAL: {name}\nElegido nº{cycle}. Medallas: {badges}.",
+    "Rechazar el reto no consta en el reglamento."
+  ],
+
+  "dlg_elegido_pre": [
+    "...",
+    "... ...",
+    "(Te mira. Tú eres el obstáculo de la ruta.)"
+  ],
+  "dlg_elegido_derrota": [
+    "...?",
+    "... (Parpadea. Es la primera vez.)",
+    "...  ...  (Se va dignamente, sin decir nada.)"
+  ],
+  "dlg_elegido_victoria": [
+    "...",
+    "... (Asiente. Lo ha hecho mil veces.)",
+    "(Se marcha. Tú sigues en tu sitio.)"
+  ],
+  "dlg_elegido_post": [
+    "...",
+    "(Ya se ha ido. Sigues sin saber su voz.)"
+  ],
+
+  "dlg_mc_speedrunner_pre": [
+    "¡Shh! Voy a por la plusmarca. Cada segundo cuenta.",
+    "Tú eres un atajo de dos segundos. Vamos."
+  ],
+  "dlg_mc_speedrunner_derrota": [
+    "¡Noooo! ¡Se me va la marca! ¡Otra vez desde el principio!",
+    "Esto no entra en mi mejor marca. Me vuelvo al Centro."
+  ],
+  "dlg_mc_speedrunner_victoria": [
+    "Marca intacta. Has sido un retraso menor de lo previsto.",
+    "Te adelantaba hasta con los ojos cerrados."
+  ],
+  "dlg_mc_speedrunner_post": [
+    "Si me sigues por el atajo del seto, te lo enseño.",
+    "No, no es legal. Sí, ahorra cuatro segundos."
+  ],
+
+  "dlg_mc_monotematico_pre": [
+    "Mira qué Charizard. Nivel 90, sin trampa.",
+    "Mi único Pokémon. Los demás son de pobres."
+  ],
+  "dlg_mc_monotematico_derrota": [
+    "¿Cómo? Mi Charizard nivel 90...",
+    "...es nivel {level} por las normas. Lo firmé."
+  ],
+  "dlg_mc_monotematico_victoria": [
+    "Te lo dije: uno solo y basta.",
+    "El nivel 90 estaba en mi corazón."
+  ],
+  "dlg_mc_monotematico_post": [
+    "Mi Charizard sigue siendo nivel 90.",
+    "En el Registro Civil, no. Cosas de la ley."
+  ],
+
+  "dlg_mc_coleccionista_pre": [
+    "¡Quiero completar la Pokédex contigo!",
+    "Te falta mucho. Yo te ayudo. Tengo equipo."
+  ],
+  "dlg_mc_coleccionista_derrota": [
+    "¡Se me han caído los sobres!",
+    "Faltaba uno. Siempre falta uno."
+  ],
+  "dlg_mc_coleccionista_victoria": [
+    "Entrada nueva: {player_title}, derrotado.",
+    "Ya solo me faltan 150 como tú."
+  ],
+  "dlg_mc_coleccionista_post": [
+    "¿Tienes repetidos? Yo los apunto igual.",
+    "La Pokédex no se completa sola, {player_title}."
+  ],
+
+  "dlg_mc_nuzlocker_pre": [
+    "Si uno de los míos se retira, no vuelve.",
+    "Es mi norma. Y no piso las rayas del suelo."
+  ],
+  "dlg_mc_nuzlocker_derrota": [
+    "He perdido... y Chispita no está para verlo.",
+    "Se me cae el alma. Y la Poción."
+  ],
+  "dlg_mc_nuzlocker_victoria": [
+    "Descansa, {player_title}. Yo ya tengo tumba.",
+    "Chispita y Brasas te saludan desde arriba."
+  ],
+  "dlg_mc_nuzlocker_post": [
+    "Visito a mis retirados cada domingo.",
+    "Hay cola en el cementerio de Ruta 3."
+  ],
+  "dlg_mc_nuzlocker_llora": [
+    "¡NOOO! ¡Chispita! ¡Tenías toda la vida!",
+    "¡Brasas, mi pobre Brasas! Te vengaré.",
+    "Adiós, Manolo. Disfruta la jubilación. Te debo un jardín.",
+    "Se acabó, Rayito. Te jubilo con mi gorra."
+  ],
+
+  "dlg_mc_ayto_elegido": [
+    "Una gorra se cuela en la cola del Ayuntamiento.",
+    "'...'. El funcionario suspira: ya tiene cita."
+  ],
+  "dlg_mc_ayto_mc": [
+    "Un aspirante {archetype} se cuela en tu turno.",
+    "'No tengo cita, pero tengo prisa', dice {name}."
+  ],
+
+  "dlg_news_llegada": [
+    "Última hora: llega el Elegido nº{cycle}.\nSin equipaje y sin conversación."
+  ],
+  "dlg_news_llegada_b": [
+    "Un niño con gorra entra por el norte.\nLos vecinos lo llaman \"el de la gorra\"."
+  ],
+  "dlg_news_llegada_c": [
+    "Los NPC avisan: llega otro Elegido.\nEl sindicato pide que no abra las casas."
+  ],
+  "dlg_news_medalla_1_3": [
+    "{name} ya lleva {badges} medallas.\nNo ha dicho ni mu. Ni 'hola'."
+  ],
+  "dlg_news_medalla_1_3_b": [
+    "Última hora: {badges} medallas para {name}.\nLa gorra, según fuentes, intacta."
+  ],
+  "dlg_news_medalla_1_3_c": [
+    "El Elegido suma su medalla nº{badges}.\nEl líder rival declara: '...'. Es contagioso."
+  ],
+  "dlg_news_medalla_4_7": [
+    "Última hora: {badges} medallas para {name}\nsin pronunciar palabra."
+  ],
+  "dlg_news_medalla_4_7_b": [
+    "{name} consigue la medalla {badges}.\nLa audiencia exige una frase. No llega."
+  ],
+  "dlg_news_medalla_4_7_c": [
+    "Récord: {badges} medallas en {day} días.\nEl Elegido celebra con una pausa. Larga."
+  ],
+  "dlg_news_hesperia": [
+    "El Elegido llega a Hesperia por la octava.\nCola en el Ayuntamiento: es muy larga."
+  ],
+  "dlg_news_hesperia_b": [
+    "{name} pasa la Prueba de Convalidación.\nEl funcionario aplaude. Con sello."
+  ],
+  "dlg_news_hesperia_c": [
+    "Medalla 8 para el Elegido, trámite incluido.\nSe pidió cita previa. No se esperó."
+  ],
+  "dlg_news_liga": [
+    "En directo desde la Liga: el Elegido avanza.\nEl Alto Mando pide un día libre."
+  ],
+  "dlg_news_liga_b": [
+    "El Elegido arrasa en la Liga.\nSus rivales piden que hable, al menos."
+  ],
+  "dlg_news_liga_c": [
+    "Liga Pokémon: el Elegido, sin despeinarse.\nTampoco dice nada. Muy sobrio."
+  ],
+  "dlg_news_coronado": [
+    "¡Nuevo Campeón! {name} gana la Liga\nen 21 días. Y sin una palabra."
+  ],
+  "dlg_news_coronado_b": [
+    "El Elegido, Campeón de la Liga.\nSu discurso: '...'. Cinco minutos de aplausos."
+  ],
+  "dlg_news_coronado_c": [
+    "Fiesta en Hesperia: tenemos Campeón.\nTú sigues en tu sitio. Enhorabuena."
+  ],
+  "dlg_news_nuevo": [
+    "Se abre un nuevo ciclo: llega {name},\nun {archetype}. El anterior ya es historia."
+  ],
+  "dlg_news_nuevo_b": [
+    "Nuevo año, nuevo Elegido: {name}.\nPerfil: {archetype}. Ruta 3, a su paso."
+  ],
+  "dlg_news_nuevo_c": [
+    "Última hora: otro Elegido nº{cycle} en ruta.\nLos de siempre le dejan paso."
+  ],
+
+  "dlg_rumor_0": [
+    "Dicen que llega un Elegido. Nunca avisan.",
+    "Yo repito esto porque es mi trabajo."
+  ],
+  "dlg_rumor_0_b": [
+    "Aún no ha llegado. Cuando llegue, te caerá.",
+    "Me lo contó mi primo, el que sabe de todo."
+  ],
+  "dlg_rumor_1_3": [
+    "{name} lleva {badges} medallas. Ni 'hola' ha dicho.",
+    "Ojalá yo avanzara tan rápido en mi turno."
+  ],
+  "dlg_rumor_1_3_b": [
+    "Va por la medalla {badges}. Va rápido, el crío.",
+    "Mi nieto a esa edad ya sabía hablar."
+  ],
+  "dlg_rumor_4_7": [
+    "{badges} medallas ya. Y todavía no ha dicho nada.",
+    "Se corre la voz: no hay quien le tosa."
+  ],
+  "dlg_rumor_4_7_b": [
+    "El {archetype}, {name}, anda en {badges}.",
+    "Si te lo cruzas, ve preparado con curas."
+  ],
+  "dlg_rumor_8": [
+    "Tiene ocho medallas y viene a la Liga.",
+    "Yo, cuarenta años en esta esquina."
+  ],
+  "dlg_rumor_liga": [
+    "Ya está en la Liga. Ni la tele da abasto.",
+    "El Alto Mando teme el día {day}."
+  ],
+  "dlg_rumor_campeon": [
+    "¡Es Campeón! Y mañana, otro Elegido.",
+    "Esto es un ciclo. Como las oposiciones."
+  ],
+  "dlg_rumor_campeon_b": [
+    "Campeón en 21 días. Tú aún no cobras el finiquito.",
+    "No te lo tomes a mal, {player_title}."
+  ],
+
+  "dlg_madre_elegido": [
+    "'{name} lleva {badges} medallas.\nTú, ninguna. Y coméis lo mismo.'"
+  ],
+  "dlg_madre_elegido_b": [
+    "'El Elegido ya va por {badges}, {player_title}.\nA tu edad ya era Campeón.'"
+  ],
+  "dlg_madre_elegido_c": [
+    "'¿{badges} medallas? Qué niño tan aplicado.\nNo habla, pero cumple. No como otros.'"
+  ],
+
+  "ui_pokenews_actual": [
+    "ELEGIDO ACTUAL\n{name} - {archetype}\n{badges} medallas - día {day}/21"
+  ],
+  "ui_pokenews_historial": [
+    "HISTORIAL DE ELEGIDOS\nCiclo {cycle}: {name} ({archetype}), {badges} medallas."
+  ],
+  "ui_pokenews_sin_datos": [
+    "Sin datos. Hasta ahora no ha pasado nadie\nque merezca titular."
+  ],
+  "ui_pausa_elegido": [
+    "Elegido: {badges} medallas - día {day}/21"
+  ],
+
+  "_notas": {
+    "formato": "id -> lista de páginas (strings). Sin '?': ninguna página es pregunta Sí/No. '\\n' = salto de línea dentro de la página (2 líneas de ~44 caracteres). 'names' no es diálogo: nombres por arquetipo (elegido: solo 'el de la gorra'; >=6 en el resto).",
+    "variantes": "Para variar, cada titular/rumor/cartel tiene una base y variantes con sufijo _b, _c (p.ej. dlg_news_coronado, dlg_news_coronado_b). El código elige entre base+variantes por seed/día; los ids base de la spec existen todos. Si el motor no soporta variantes, usar solo la base.",
+    "variables": {
+      "{name}": "nombre del Elegido del ciclo (de 'names')",
+      "{archetype}": "name_es del arquetipo (Plusmarquista, Monotemático, Supersticioso...)",
+      "{badges}": "medallas del Elegido (0-8)",
+      "{day}": "cday+1 (1-21) en news/rumor/pokenews/pausa",
+      "{cycle}": "cycle+1 (Elegido nº)",
+      "{player_title}": "tratamiento de quien habla con el NPC, sin asumir género",
+      "{level}": "solo en dlg_mc_monotematico_derrota: nivel real capado del rival"
+    },
+    "gags": "Plusmarquista (ids dlg_mc_speedrunner_*): obseso de marcas, cronómetros y atajos. Monotemático: Charizard 'nivel 90' pero nivel real {level}. Supersticioso (ids dlg_mc_nuzlocker_*): normas autoimpuestas estrictas; sus Pokémon caídos 'se retiran/jubilan' y los llora. dlg_mc_nuzlocker_llora tiene 4 páginas alternativas (el código elige 1 al caer un Pokémon, no las enlaza). Elegido: solo '...' con matices entre paréntesis.",
+    "especiales": "dlg_reto_cartel y dlg_reto_cartel_b: 1ª pág. tarjeta, 2ª aviso. dlg_mc_ayto_*: líneas descriptivas, no habladas.",
+    "tono": "Sin cuarta pared: Hesperia es una sociedad real; los NPC no saben que están en un juego."
+  }
+}

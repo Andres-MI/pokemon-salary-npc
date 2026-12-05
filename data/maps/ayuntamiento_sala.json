@@ -1,0 +1,91 @@
+{
+ "id": "ayuntamiento_sala",
+ "name_es": "Sala de exámenes",
+ "encounter_zone": "",
+ "outdoor": false,
+ "fill": "ǿ",
+ "layers": {
+  "ground": [
+   "ȀȁȁȂȃȄȅȆȆȆ",
+   "ȇȈȈȉȊȋȌȍȎȏ",
+   "ȐȑȑȒȓȔȐȑȕȖ",
+   "ȗȘȘȘșȚȘȘȑȑ",
+   "ȗȘȘȘțȜȘȘȘȘ",
+   "ȗȘȘȘȝȝȘȘȘȘ",
+   "ȞȘȘȘȟȟȘȘȘȠ",
+   "ȡȘȘȢȣȤȘȘȘȥ",
+   "ǿǿǿȦȧȨǿǿǿǿ"
+  ],
+  "over": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "at": [
+    3,
+    7
+   ],
+   "to": "ayuntamiento",
+   "to_at": [
+    6,
+    3
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    4,
+    7
+   ],
+   "to": "ayuntamiento",
+   "to_at": [
+    6,
+    3
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    5,
+    7
+   ],
+   "to": "ayuntamiento",
+   "to_at": [
+    6,
+    3
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [],
+ "trainers": [],
+ "signs": [],
+ "items": [],
+ "triggers": [],
+ "scripts": {
+  "orphan": [
+   {
+    "cmd": "say",
+    "text": "dlg_sala_ocupada"
+   },
+   {
+    "cmd": "warp",
+    "to": "ayuntamiento",
+    "to_at": [
+     4,
+     4
+    ],
+    "facing": "up"
+   }
+  ]
+ }
+}

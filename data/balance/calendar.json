@@ -1,0 +1,16 @@
+{
+  "start": {"day_index": 0, "slot": 0},
+  "slots": ["manana", "tarde", "noche"],
+  "points_per_slot": 12,
+  "points": {"combat": 2, "warp": 1, "heal": 1, "shop": 1},
+  "week_len": 7,
+  "season_len_days": 28,
+  "closed_weekdays": {"ayuntamiento": [6]},
+  "tint": {"manana": [1, 1, 1], "tarde": [1, 0.86, 0.72], "noche": [0.42, 0.48, 0.82]},
+  "indoor_tint_strength": 0.25,
+  "tint_tween_s": 1.0,
+  "forced_sleep": true,
+  "weekday_names_es": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
+  "season_names_es": ["Primavera", "Verano", "Otoño", "Invierno"],
+  "slot_names_es": ["Mañana", "Tarde", "Noche"]
+}

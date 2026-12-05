@@ -1,0 +1,25 @@
+{
+  "_doc": "Textos del turno de examinador. {result}: aprobado/suspendido (lo compone el código).",
+  "aspirant_names": [
+    "Anselmo",
+    "Berta",
+    "Ceferino",
+    "Dolores",
+    "Eladio",
+    "Fabiola",
+    "Genaro",
+    "Herminia",
+    "Isidro",
+    "Jacinta",
+    "Leovigildo",
+    "Marcelina"
+  ],
+  "result": {
+    "pass": "Aprobado. El aspirante sonríe y el sello cae como una guillotina.",
+    "fail": "Suspendido. El aspirante dice que lo va a recurrir."
+  },
+  "verdicts": {
+    "right": "Correcta",
+    "wrong": "Incorrecta"
+  }
+}

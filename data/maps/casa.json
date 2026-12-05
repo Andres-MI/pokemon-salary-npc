@@ -1,0 +1,221 @@
+{
+ "id": "casa",
+ "name_es": "Casa",
+ "encounter_zone": "",
+ "outdoor": false,
+ "fill": "Ā",
+ "layers": {
+  "ground": [
+   "ĀāāĂăāĄąĆāāāā",
+   "ĀćĈĉĊċČčĎċċďĐ",
+   "ĀđĒēĔĕĖĕĕĕėĘę",
+   "ĀĕĚĚěĜĜĜĜĝĞğĠ",
+   "ĀġĢĚģĤĥĦħĨĚĚĚ",
+   "ĀġĢĚģĤĩĪħĨĚĚĚ",
+   "ĀīĚĚĬĭĭĭĭĮĚĚį",
+   "ĀİĚĚĚĚĚĚĚĚĚĚı",
+   "ĀĕĚĲĳĴĚĚĚĚĚĚĚ",
+   "ĀĀĀĵĶķĀĀĀĀĀĀĀ"
+  ],
+  "over": [
+   ".............",
+   ".............",
+   ".............",
+   ".B...........",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   "............."
+  ]
+ },
+ "warps": [
+  {
+   "at": [
+    3,
+    8
+   ],
+   "to": "pueblo",
+   "to_at": [
+    6,
+    9
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    4,
+    8
+   ],
+   "to": "pueblo",
+   "to_at": [
+    6,
+    9
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    5,
+    8
+   ],
+   "to": "pueblo",
+   "to_at": [
+    6,
+    9
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "madre",
+   "sprite": "mom",
+   "at": [
+    4,
+    4
+   ],
+   "facing": "down",
+   "behavior": "still",
+   "talk": "",
+   "script": "madre"
+  }
+ ],
+ "trainers": [],
+ "signs": [
+  {
+   "at": [
+    6,
+    2
+   ],
+   "script": "tv"
+  },
+  {
+   "at": [
+    1,
+    4
+   ],
+   "script": "cama"
+  },
+  {
+   "at": [
+    1,
+    5
+   ],
+   "script": "cama"
+  },
+  {
+   "at": [
+    2,
+    4
+   ],
+   "script": "cama"
+  },
+  {
+   "at": [
+    2,
+    5
+   ],
+   "script": "cama"
+  }
+ ],
+ "items": [],
+ "triggers": [
+  {
+   "rect": [
+    3,
+    7,
+    3,
+    1
+   ],
+   "script": "madre",
+   "if_not_flag": "got_start_kit"
+  }
+ ],
+ "scripts": {
+  "madre": [
+   {
+    "cmd": "if_flag",
+    "flag": "got_start_kit",
+    "goto": "vuelta"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_madre_inicio",
+    "who": "madre"
+   },
+   {
+    "cmd": "start_kit"
+   },
+   {
+    "cmd": "set_flag",
+    "flag": "got_start_kit"
+   },
+   {
+    "cmd": "goto",
+    "goto": "fin"
+   },
+   {
+    "cmd": "label",
+    "name": "vuelta"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_madre_vuelta",
+    "who": "madre"
+   },
+   {
+    "cmd": "mc_say",
+    "kind": "mother"
+   },
+   {
+    "cmd": "if_flag",
+    "flag": "gym_open",
+    "goto": "gimnasio"
+   },
+   {
+    "cmd": "goto",
+    "goto": "fin"
+   },
+   {
+    "cmd": "label",
+    "name": "gimnasio"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_madre_gimnasio",
+    "who": "madre"
+   },
+   {
+    "cmd": "label",
+    "name": "fin"
+   }
+  ],
+  "tv": [
+   {
+    "cmd": "mc_say",
+    "kind": "news"
+   }
+  ],
+  "cama": [
+   {
+    "cmd": "ask",
+    "text": "dlg_cama_confirmar",
+    "yes": "dormir",
+    "no": "fin"
+   },
+   {
+    "cmd": "label",
+    "name": "dormir"
+   },
+   {
+    "cmd": "sleep"
+   },
+   {
+    "cmd": "label",
+    "name": "fin"
+   }
+  ]
+ }
+}

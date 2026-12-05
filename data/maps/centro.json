@@ -1,0 +1,166 @@
+{
+ "id": "centro",
+ "name_es": "Centro Pokémon",
+ "encounter_zone": "",
+ "outdoor": false,
+ "fill": "ĸ",
+ "respawn_at": [
+  7,
+  7
+ ],
+ "layers": {
+  "ground": [
+   "ĹĺĻļĽĽĽľĿĽĽŀŁłŃ",
+   "ńŅņŇňŉŊŋŌōŎŏŐőŒ",
+   "œŔŕŖŗŘřŚśŜŝŞşŠš",
+   "ŢţţţŤťťŦťťŧŨţţũ",
+   "ŢţţţŪŠŠŠŠŠŠūţţţ",
+   "ŬŭţţţţŮůŰţţűŲţţ",
+   "ųŴţţţţŵŶŷţţŸŹźű",
+   "ŻżţţţţŽžſţţƀƁŨŲ",
+   "ƂţţţţţƃƄƅţţŪŠūƆ",
+   "ĸĸĸĸĸĸƇƈƉĸĸĸĸĸĸ"
+  ],
+  "over": [
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "...............",
+   "..............."
+  ]
+ },
+ "warps": [
+  {
+   "at": [
+    6,
+    8
+   ],
+   "to": "pueblo",
+   "to_at": [
+    7,
+    17
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    7,
+    8
+   ],
+   "to": "pueblo",
+   "to_at": [
+    7,
+    17
+   ],
+   "facing": "down"
+  },
+  {
+   "at": [
+    8,
+    8
+   ],
+   "to": "pueblo",
+   "to_at": [
+    7,
+    17
+   ],
+   "facing": "down"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "enfermera",
+   "sprite": "nurse",
+   "at": [
+    7,
+    2
+   ],
+   "facing": "down",
+   "behavior": "still",
+   "script": "enfermera"
+  },
+  {
+   "id": "espera",
+   "sprite": "old_man_1",
+   "at": [
+    10,
+    6
+   ],
+   "facing": "left",
+   "behavior": "look_around",
+   "talk": "dlg_centro_espera"
+  }
+ ],
+ "trainers": [],
+ "signs": [
+  {
+   "at": [
+    11,
+    2
+   ],
+   "script": "pc"
+  },
+  {
+   "at": [
+    12,
+    1
+   ],
+   "script": "pokenews_board"
+  },
+  {
+   "at": [
+    13,
+    1
+   ],
+   "script": "pokenews_board"
+  }
+ ],
+ "items": [],
+ "triggers": [],
+ "scripts": {
+  "pc": [
+   {
+    "cmd": "pc"
+   }
+  ],
+  "pokenews_board": [
+   {
+    "cmd": "mc_board"
+   }
+  ],
+  "enfermera": [
+   {
+    "cmd": "say",
+    "text": "dlg_enfermera_saludo",
+    "who": "enfermera"
+   },
+   {
+    "cmd": "ask",
+    "text": "dlg_enfermera_cobro",
+    "yes": "curar",
+    "no": "adios"
+   },
+   {
+    "cmd": "label",
+    "name": "curar"
+   },
+   {
+    "cmd": "heal"
+   },
+   {
+    "cmd": "label",
+    "name": "adios"
+   },
+   {
+    "cmd": "say",
+    "text": "dlg_enfermera_adios",
+    "who": "enfermera"
+   }
+  ]
+ }
+}

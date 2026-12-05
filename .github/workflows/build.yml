@@ -1,0 +1,137 @@
+name: Builds
+
+# Builds de web/Android/escritorio SOLO cuando se piden:
+# - a mano: Actions -> Builds -> Run workflow (eliges rama y plataformas)
+# - al publicar una Release (tags proto-* / fase-*)
+# - al mergear a main (cierre de fase)
+on:
+  workflow_dispatch:
+    inputs:
+      plataformas:
+        description: "Qué compilar"
+        type: choice
+        options: [todas, android, web, escritorio]
+        default: todas
+  push:
+    branches: [main]
+    tags: ["proto-*", "fase-*"]
+
+concurrency:
+  group: builds-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Caché de plantillas de exportación
+        id: tplcache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates
+          key: godot-templates-${{ env.GODOT_VERSION }}-v1
+
+      - name: Instalar Godot
+        run: |
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+
+      - name: Descargar plantillas (solo si no están en caché)
+        if: steps.tplcache.outputs.cache-hit != 'true'
+        run: |
+          curl -sSL -o tpl.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          T=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$T"
+          unzip -q -j tpl.tpz 'templates/web_nothreads_*' 'templates/android_*' 'templates/windows_release_x86_64.exe' 'templates/linux_release.x86_64' 'templates/macos.zip' 'templates/version.txt' -d "$T"
+          rm tpl.tpz
+          ls "$T"
+
+      - name: Configurar Android SDK y keystore de debug
+        run: |
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey \
+            -keypass android -keyalg RSA -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          mkdir -p ~/.config/godot
+          MINOR=$(echo $GODOT_VERSION | cut -d. -f1,2)
+          cat > ~/.config/godot/editor_settings-${MINOR}.tres <<TRES
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_SDK_ROOT"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/debug_keystore = "$PWD/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          TRES
+
+      - name: Exportar
+        env:
+          PLATFORMS: ${{ inputs.plataformas }}
+        run: |
+          mkdir -p build/web build/android build/windows build/linux build/macos
+          godot --headless --import || true
+          P="${PLATFORMS:-todas}"
+          want() { [ "$P" = "todas" ] || [ "$P" = "$1" ]; }
+          mkdir -p dist
+          if want web; then
+            godot --headless --export-release "Web" build/web/index.html
+            (cd build/web && zip -qr ../../dist/Ruta3-web.zip .)
+          fi
+          if want android; then
+            godot --headless --export-debug "Android" build/android/ruta3.apk
+            cp build/android/ruta3.apk dist/Ruta3-android.apk
+          fi
+          if want escritorio; then
+            godot --headless --export-release "Windows" build/windows/Ruta3.exe
+            godot --headless --export-release "Linux" build/linux/Ruta3.x86_64
+            godot --headless --export-release "macOS" build/macos/Ruta3.zip
+            cp build/windows/Ruta3.exe dist/Ruta3-windows.exe
+            (cd build/linux && zip -q ../../dist/Ruta3-linux.zip Ruta3.x86_64)
+            cp build/macos/Ruta3.zip dist/Ruta3-macos.zip
+          fi
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('dist/*') != ''
+        with:
+          name: ruta3-web
+          retention-days: 7
+          if-no-files-found: ignore
+          path: build/web
+
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('dist/*') != ''
+        with:
+          name: ruta3-android-apk
+          retention-days: 7
+          if-no-files-found: ignore
+          path: build/android/ruta3.apk
+
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('dist/*') != ''
+        with:
+          name: ruta3-desktop
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            dist/Ruta3-windows.exe
+            dist/Ruta3-linux.zip
+            dist/Ruta3-macos.zip
+
+      - name: Publicar Release (solo tags proto-* / fase-*)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ startsWith(github.ref_name, 'proto-') }}
+          generate_release_notes: true
+          files: dist/*
